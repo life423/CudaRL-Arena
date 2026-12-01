@@ -1,0 +1,34 @@
+[
+  {
+    "file": "build\\flexible-tail\\credit-window-v1\\from-128.bin",
+    "sha256": "6362831E113966B6B63A036B4219ED0DCFA89C0350988485504CC5C9AB87D8CC"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+  },
+  {
+    "file": "build\\flexible-tail\\credit-window-v1\\native\\Release\\pond_flexible_tail_rate_chooser.exe",
+    "sha256": "A4FB9C4377F6A1097C7556E3645475DA4CC0057602ABC1EF5CE19B31CA5CB6D7"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-credit-window-v1\\protocol.md",
+    "sha256": "EABA59CCE3A903D0F921589F45E08ECEA3CA74DDE2433A298968FF6D4ED9D189"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-dual-forecast-v1\\data\\selected-session.bin",
+    "sha256": "67103D38EE2F63A0A8E2D01C4F0BAF4DF74BA13F87D3567A53C9ED042B8C8827"
+  }
+]

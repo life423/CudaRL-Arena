@@ -1,0 +1,13 @@
+group,depth,case,time_s,gap_mm,beat_speed_mm_s,forecast_source,forecast_loss_s,old_cost_per_s,new_cost_per_s,classification,actual_stop_within_12s,twelve_s_observed,case_accepted_s
+close_safe_linear_warning,72,phase8-bank0-direction-1,2.399999946,13.6411963,10.16239452,2,12,0.03593618795,0,straight_only,0,1,180
+curved_only_before_stop,72,phase8-bank1-direction-1,0.7999999821,20.3647825,10.38684177,2,6,0,0.05000000075,curve_only,1,0,4.33125
+both_before_stop,72,phase8-bank1-direction-1,1.599999964,16.54304946,10.35339832,2,4,0.0253277123,0.06666666269,both,1,0,4.33125
+neither_before_stop,72,phase9-bank1-direction1,0.7999999821,19.32626775,10.04292488,2,12,0,0,neither,1,0,3.755
+close_safe_linear_warning,75,phase8-bank0-direction-1,2.399999946,13.64468194,10.16237354,2,12,0.03593606874,0,straight_only,0,1,180
+curved_only_before_stop,75,phase8-bank1-direction-1,0.7999999821,20.32430693,10.38683701,2,6,0,0.05000000075,curve_only,1,0,4.33125
+both_before_stop,75,phase8-bank1-direction-1,1.599999964,16.53594628,10.3533659,2,4,0.02532747388,0.06666666269,both,1,0,4.33125
+neither_before_stop,75,phase9-bank1-direction1,0.7999999821,19.30237182,10.04293919,2,12,0,0,neither,1,0,3.75625
+close_safe_linear_warning,80,phase8-bank0-direction-1,2.399999946,13.65479613,10.16236973,2,12,0.03593603522,0,straight_only,0,1,180
+curved_only_before_stop,80,phase8-bank1-direction-1,0.7999999821,20.2412231,10.38684177,2,6,0,0.05000000075,curve_only,1,0,4.33375
+both_before_stop,80,phase8-bank1-direction-1,1.599999964,16.51888562,10.35337162,2,4,0.02532751672,0.06666666269,both,1,0,4.33375
+neither_before_stop,80,phase9-bank1-direction1,0.7999999821,19.25140196,10.04292393,2,12,0,0,neither,1,0,3.75875

@@ -1,0 +1,3 @@
+case,event,target_s,simulated_s,stage_pass,fault,accepted_substeps,attempted_substeps,unique_cells,max_stall_controls,min_clearance_mm,mean_speed_mm_s,max_depth_error_mm,max_tilt_deg,reason
+endurance_west,stage,1800,1800,1,0,1440000,1440000,218,0,62.99899518,13.58901457,0,0,pass
+endurance_west,stop,3600,3027.89875,0,2,2422319,2422320,242,516,-0.03792451389,13.13520789,0,0,native_stop

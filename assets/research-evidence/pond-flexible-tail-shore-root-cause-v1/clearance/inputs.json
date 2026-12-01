@@ -1,0 +1,132 @@
+[
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-72\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-72/phase8-terminal.bin",
+    "sha256": "FF66F10357BE610DF9CFF216FD7B1E655FE1B17BF3FF4B950E40BE21ECE58541"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-72\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-72/phase9-terminal.bin",
+    "sha256": "A7EDA2098BBCA31CA34647AC7F54CF126FFF5B174BAB07161C20A5419FFE2A60"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-75\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-75/phase8-terminal.bin",
+    "sha256": "ADBDA8093CC95EA5D9607809EF8C1D365D33B30EA52EE5F444B518287D2B8CFD"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-75\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-75/phase9-terminal.bin",
+    "sha256": "81F44D1645FD7C76372A9C1685083FCFDDBD3A68B1730605C4AE8D18DE8D1557"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-80\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-80/phase8-terminal.bin",
+    "sha256": "D42BD7EB4D7372420E914DDA09AD5B48AD52B3BBCD4C701316996D628F3DED0C"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\candidate-80\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-80/phase9-terminal.bin",
+    "sha256": "A106A776FDCA4FF7CBA4E6AE3C759725ECF69E51B54C9AA4A960FB111A86A9A7"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-72\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-72/phase8-terminal.bin",
+    "sha256": "76BAB6B1FF3E90F6606ABADB82471BEE2ED4FF699BA283488D7582F92B0D8B5E"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-72\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-72/phase9-terminal.bin",
+    "sha256": "64ABE149FFBBB677B9F35CF0DC7BF775A87BA8AAC30B5EE90D9A853811E8DFE1"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-75\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-75/phase8-terminal.bin",
+    "sha256": "0260483EFEC1389A919C4027DF7A033B29AAF2B962D42B1ECF4B50E55AA5F546"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-75\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-75/phase9-terminal.bin",
+    "sha256": "F646BA479BB0B9FF87405E68AACED007DF7C36B7EACD696321FA18B6A7E8A25B"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-80\\phase8-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-80/phase8-terminal.bin",
+    "sha256": "AEAF29561260718D2816C8CBA64EB03F3829A3916EB2B435E93DCDA20323695B"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\parent-80\\phase9-terminal.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/parent-80/phase9-terminal.bin",
+    "sha256": "C45EB5DD671393785093C570DD8B7631F4C4FC9669EA6A93B3B6BFDC107D5FFF"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-2956795942-72\\states\\approach_ccw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-72/states/approach_ccw-stop.bin",
+    "sha256": "FB446472EED91C73A16E6446A8F1361E0520CE4D2BE29BBB26972AA687F6E97F"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-2956795942-72\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-72/states/parallel_cw-stop.bin",
+    "sha256": "93AAA12F955312F50AE7BD7C3194651375411B86D1659099CD9A7520786A75E9"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-2956795942-75\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-75/states/parallel_cw-stop.bin",
+    "sha256": "9B28A8DD211917EF28CC94F5BDA4D0AA7BD82D20F1D2AE19F9D3749066662CC2"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-2956795942-80\\states\\approach_ccw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-80/states/approach_ccw-stop.bin",
+    "sha256": "4ECC2A013914E5B191EB00165F8D6DCDB9C2E402AAEB3D2449D3BD702EDAA229"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-2956795942-80\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-80/states/parallel_cw-stop.bin",
+    "sha256": "AA1519A70BD50A27EA502594B2C4641626DCF48468CFB1B3B0AAD9A228F3BA72"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-745152550-72\\states\\parallel_ccw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-72/states/parallel_ccw-stop.bin",
+    "sha256": "B87DDB4934CB0B676435626291BA914423DC55E1A0A1BEB9938982CFF5F20D4C"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-745152550-75\\states\\approach_ccw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-75/states/approach_ccw-stop.bin",
+    "sha256": "0BBF8607ED6EEF0BBD6087448AE3FB12771C09EF356AB1324D537D6ADE18011D"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-745152550-75\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-75/states/parallel_cw-stop.bin",
+    "sha256": "387DCBB0D4912AF164CF2DAA3A1081F94603A193CCC2F495C6BB15D17A972D29"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\candidate-745152550-80\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-80/states/parallel_cw-stop.bin",
+    "sha256": "A5AF02D650C69FC82CE8BFAAC33B1FDF053CC887AB2D7B9470558AC409A893B9"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\parent-2956795942-72\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/parent-2956795942-72/states/parallel_cw-stop.bin",
+    "sha256": "9E532E53E47661C36BF00DE6CD9630F6EE1C89AF975AA89E7EFA4D11AE0ACF1A"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\parent-2956795942-75\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/parent-2956795942-75/states/parallel_cw-stop.bin",
+    "sha256": "6F5B139EF91F49DC5A855B76A2A707EB3F6EF097B9DF877E5E0FAAC44BF86B65"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\parent-2956795942-80\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/parent-2956795942-80/states/parallel_cw-stop.bin",
+    "sha256": "3518A2D0DB092AD4A6D4F3EB27827A1A496461184AA12814027549EC36B03E23"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\parent-745152550-75\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/parent-745152550-75/states/parallel_cw-stop.bin",
+    "sha256": "DFB0F8D886AD6CE7C5C61283BC65B2185D07ECF5717C52BBDF44771C9893894E"
+  },
+  {
+    "source": "build/flexible-tail/shore-root-cause-v1\\unseen\\parent-745152550-80\\states\\parallel_cw-stop.bin",
+    "archive": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/parent-745152550-80/states/parallel_cw-stop.bin",
+    "sha256": "9171CD318598FB0F9D11C8A584A98293E74B17ACDB959CCC4EEA68428813C9D0"
+  }
+]

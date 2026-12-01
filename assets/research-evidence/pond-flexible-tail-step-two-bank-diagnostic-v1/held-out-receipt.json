@@ -1,0 +1,350 @@
+{
+  "role": "Evaluation and diagnostic only. Exclude this seed, exact fixture and all captured states or continuations from PPO, including future studies.",
+  "seed": 1833833067,
+  "case": "approach_ccw",
+  "depth_mm": 75,
+  "cue_control": 40,
+  "captures": [
+    {
+      "step": 1,
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/capture/states/approach_ccw-c40-a9.bin",
+      "sha256": "DDFBF69C1717AF6B7DE8D634F3C92E982F6583BE7C160CCDE9F4005E77ADF674"
+    },
+    {
+      "step": 2,
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/capture/states/approach_ccw-c40-a4.bin",
+      "sha256": "B28AB5B98C81C19248D4C03CD948C2306A1F5DBE19F81A094737413D897B12F6"
+    }
+  ],
+  "second_snapshot_identical_files": 35,
+  "bindings": [
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/protocol.md",
+      "sha256": "89AD291C4DCD0582C172EF560703357D0FD6C650E2DABB0822DA087E5097C7D6"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/inputs.csv",
+      "sha256": "6F96096265C0FE7D8381EB53840C9687DF8B943481AF1F5078C94B8A7F941292"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/minibatch-2.csv",
+      "sha256": "4B825692DEA63542DEF152D561545489927788E51145E2FCFED20A9CB2963BBE"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/results.json",
+      "sha256": "DD99A0F539740EB4B60223A5676622984111F2922B4C327E6183E8A4A5C7AA51"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/optimizer-effect.json",
+      "sha256": "588D483C75B86A53F88B34FF07730404B3772AAF61DC3E571C07C426FFE4956A"
+    },
+    {
+      "file": "tools/pond-flexible-tail-chooser/request-bank-swap-audit.cpp",
+      "sha256": "E0714D16E8354816666EE21A8B8FB57DB41C945E9110B1F61AC20953E7FC7918"
+    },
+    {
+      "file": "tools/pond-flexible-tail-qualification/request-bank-swap-results.mjs",
+      "sha256": "7597E156123BC7AAF2C5F09AE438E2AF21C920FA78787E6080BBF2DDEE8FA229"
+    },
+    {
+      "file": "tools/pond-flexible-tail-qualification/request-bank-swap-optimizer.mjs",
+      "sha256": "84E8ABE10A8C0D6CACA1836FC913C92BAB4D73EC5763854D77FBE1A67C0DADC0"
+    },
+    {
+      "file": "build/flexible-tail/request-early-v1/native/Release/request_bank_swap_audit.exe",
+      "sha256": "B35B23F649CC59880B6DAD4DD3773BFFB567923C8A0258EB1CDD6BB22C076E88"
+    },
+    {
+      "file": "build/flexible-tail/request-diagnostic-v1/native/Release/request_development_trace.exe",
+      "sha256": "32A9644C4D86687D35AE8490F299BBC7FFA9D84467C4DD24BC7E0CFAB64D6D12"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/training/rollout.bin",
+      "sha256": "935CD8AB4CD79695A648BE4AA6A6E34F0F9BAE8DDDEBBF92E0F29EACEB90023A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/checkpoint-hashes.json",
+      "sha256": "D651E2375DAE9BEE43B14A3D37046B236DFCA7ACA0562123BB269F591A38F8EA"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/bindings.json",
+      "sha256": "E10A054201A8145B8539D79A5F4E3ED29BD652D027BA3F26EEDB65698B0F051A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/baseline/traces/approach_ccw.csv",
+      "sha256": "719DF630A0C80440DF37F4E31E96E27CBBD2EB5B3BCE78B0F4B71E416FA909A2"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/baseline/cases.csv",
+      "sha256": "76475A47056EFF2CDD229D7BAFAD78AE5FE38E24651647F7F98F381ADADADA06"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/baseline/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/baseline/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/speed/assessment/traces/approach_ccw.csv",
+      "sha256": "112B7E52E521357C4FEDD9BF23751D70B2658EC942BBF623D9AD05B7255C3547"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/speed/assessment/cases.csv",
+      "sha256": "551C72E13F062FBFD20B0E32DB9350D8EB3733A6BAD5248C35BDD953415C92F7"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/speed/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/speed/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/rate/assessment/traces/approach_ccw.csv",
+      "sha256": "719DF630A0C80440DF37F4E31E96E27CBBD2EB5B3BCE78B0F4B71E416FA909A2"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/rate/assessment/cases.csv",
+      "sha256": "76475A47056EFF2CDD229D7BAFAD78AE5FE38E24651647F7F98F381ADADADA06"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/rate/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/rate/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/both/assessment/traces/approach_ccw.csv",
+      "sha256": "112B7E52E521357C4FEDD9BF23751D70B2658EC942BBF623D9AD05B7255C3547"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/both/assessment/cases.csv",
+      "sha256": "551C72E13F062FBFD20B0E32DB9350D8EB3733A6BAD5248C35BDD953415C92F7"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/both/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-1/both/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/training/actor-1.bin",
+      "sha256": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/training/optimizer-1.bin",
+      "sha256": "8FE397E60F501E809EFFE53AB7069F8748340E2A0F50B84F4241294E3D891D5C"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/baseline/traces/approach_ccw.csv",
+      "sha256": "B5DFCC377F2479BFD5FF307386878DC1A5F9509F174B1320042983737647DC54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/baseline/cases.csv",
+      "sha256": "1FA543E02A6F0E9BA4EECA0E0A24343981ADAD74AC4A86CB91D66ACD533DF20D"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/baseline/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/baseline/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/speed/assessment/traces/approach_ccw.csv",
+      "sha256": "8554CEE9860F14F80932A648236FFCEDB7176F9C3D56E8C14504AE7D48FEDCC3"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/speed/assessment/cases.csv",
+      "sha256": "76475A47056EFF2CDD229D7BAFAD78AE5FE38E24651647F7F98F381ADADADA06"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/speed/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/speed/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/rate/assessment/traces/approach_ccw.csv",
+      "sha256": "B5DFCC377F2479BFD5FF307386878DC1A5F9509F174B1320042983737647DC54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/rate/assessment/cases.csv",
+      "sha256": "1FA543E02A6F0E9BA4EECA0E0A24343981ADAD74AC4A86CB91D66ACD533DF20D"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/rate/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/rate/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/both/assessment/traces/approach_ccw.csv",
+      "sha256": "8554CEE9860F14F80932A648236FFCEDB7176F9C3D56E8C14504AE7D48FEDCC3"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/both/assessment/cases.csv",
+      "sha256": "76475A47056EFF2CDD229D7BAFAD78AE5FE38E24651647F7F98F381ADADADA06"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/both/assessment/starts.csv",
+      "sha256": "B5BC97AF94C5CAF13A94D5A3431C30F2A88AC669AF2364DF1B04694893344B9B"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/physical/step-2/both/assessment/initial-physical-states.bin",
+      "sha256": "1277BA7CC1A8C9132A1991FAD38D1DE8670D2E50DF7DA04AF5E9ECC646B6DF54"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/training/actor-2.bin",
+      "sha256": "7F2B542EA40B575D9A47D55C27CD7A8487F9ADA0A02F9DD0D0B3F93B22ABA15F"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-early-v1/data/training/optimizer-2.bin",
+      "sha256": "59DC4BAC2675A9DD4232596B11787458F74A0BEDBD02663498DFFBC95E6E0A87"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations--1.csv",
+      "sha256": "7EDCB5A3E8046E977B8255BC2F9EDDDB0A7F4F0612C656B991260643F309EA7E"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-0.csv",
+      "sha256": "1E533C6DF89E33E8679B31D4B275C3B3314C6406323B26436E818D14A2DBA162"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-1.csv",
+      "sha256": "634FB352DF96ECC45A94D360796A7E030CB069546765DF4B3D0479B6BB48DC98"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-10.csv",
+      "sha256": "5B2D7D81DE943419623379FCA34273010487C0AB845E962760F409AC880EAFC7"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-11.csv",
+      "sha256": "583D27668866D69B530DB57C6BA4C993C157CB47A824DE8275A1209F4107CA85"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-12.csv",
+      "sha256": "15336C5E45D1AF048F16E6330F4CFFA75C577A530BEEDA9D3A710B565C050F0A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-13.csv",
+      "sha256": "4977F4841392F0BAA29AAEA9881541A2E2768A6212F548F61E97AA322631EF1A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-14.csv",
+      "sha256": "E4DD96F56C94D29C3BA50B8C02264A5B624F0516A4117344D2385472EED57582"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-15.csv",
+      "sha256": "6A9985F45F5C8D2D39B1CA94A880D88BF24ED655901593ACB15D699428F2F9D4"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-16.csv",
+      "sha256": "09599D9333ED05AF962B27C985D4AEEC42D1DDFD51168B5A2CED52D75CE08B4A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-17.csv",
+      "sha256": "13C8C7C2673B2E4F112A61EDA92121E850893379F0BD9AFAEE726D4303225C9D"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-18.csv",
+      "sha256": "4DA6C32E211F2296848C887D0E0D8EA07680307671CCC68305A9DFC631446321"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-19.csv",
+      "sha256": "DE3390620FCC4048EE13D4EE3C6D21178635C8F34B9DAB084B56E87594CFAFBB"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-2.csv",
+      "sha256": "1B402281E089908BC40EB38B51C94E024ED1439A314C6CB304384E4096212D9F"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-20.csv",
+      "sha256": "9DEA27FE849A5E3605DEA48BD68A306E333FF702C832789AA4DDC05D685405C1"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-21.csv",
+      "sha256": "1F8CD906C32DFCF14649CEAA44A06508AD7DC4CBAC48D2B3EF805E3441F560BE"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-22.csv",
+      "sha256": "DE01E2829C858129E1A35C3418F5F579D329DE74228870A557BEEEFB7F191789"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-23.csv",
+      "sha256": "E08FBE776A7FC9169398FB564D86BA403E6A050B70B966C5A69DAF221F26B41A"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-24.csv",
+      "sha256": "7F46E4FF1F4A4B14A8587CAD56FD5A558946C0359988F9925D55F1DBF7228639"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-25.csv",
+      "sha256": "B8973F443AA93F6A8FEF1068CFBB37F3AB7C3F9CCC0695A4D56D631D7FF69D7E"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-26.csv",
+      "sha256": "AF1872A5BD1E80B8BE552CDB0750A38C15D1666D968667C01B9F013D36C29C9C"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-27.csv",
+      "sha256": "7BFEB7D166BE01CD56FA42F5C4C0835D55316D675A42D1ED2D9AC0B0D057F6D2"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-28.csv",
+      "sha256": "2E295BB60011B972D40ED79FA62D3B5D0ADE3FFA8671D77B08B46E3D3EB65D9E"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-29.csv",
+      "sha256": "7646BC1E837AA5A78C4AC42EBE1D0A71A07E8EDD75B33AFD417D7273651CAFD1"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-3.csv",
+      "sha256": "76C6F7255066B6F38BFEB2F79C4439E6EEFCE40FC57CEA1820BEAC9CEC15C666"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-30.csv",
+      "sha256": "B2FCD34BBD22C0B12CF95B8EB85D261C75F8BF83DB0A52ED3EA2308B4503874C"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-31.csv",
+      "sha256": "5E80911B2C19FBED57A51117C80F9CA65D582619399E48D3C5FA609A2B57F511"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-4.csv",
+      "sha256": "6BFAC60FA574393EDD04C33B371EB222A22FD1C7E80F1BB4337D25BCF5F93CD2"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-5.csv",
+      "sha256": "D5A7AEB4C4B2BD50FB08D92F61889788EED5D86FE017FD6166365068E37449B1"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-6.csv",
+      "sha256": "EA677D0734D14069AB9F2EA497866765296D41B8FBA48224BFFEAFDEC0914847"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-7.csv",
+      "sha256": "44B1022C21ED74C5CDC4D7F6F11E38BE7C39E2678B2409819D74C149063749AD"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-8.csv",
+      "sha256": "388C92841A2633EE1D2F63185CC5B9F93DC27973FB63E22CFA1AF6ACFF20AB6D"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/credit/continuations-9.csv",
+      "sha256": "D4D79FBAA3A317D5B7433CEC99F8864F7CEBB94452CC6F820D4A202166467C1E"
+    }
+  ]
+}

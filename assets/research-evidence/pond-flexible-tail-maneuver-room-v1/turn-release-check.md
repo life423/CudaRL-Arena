@@ -1,0 +1,5 @@
+# Pretraining turn-release check
+
+The first predictor passed the declared 90 outward-start tests. An additional check started with the tadpole already turning near the bank. At 72, 75 and 80 mm, holding the turn and reversing classified correctly on all twelve tested branches. Asking for straight travel misclassified all six release branches, including three that lost clearance. These checks preceded all optimizer updates.
+
+The original calibration for the straight request began with a swimmer already going straight. The course after releasing a sustained turn must be calibrated on independent open-water transitions. Preserve the first results, repeat the original checks at the same limits, and test the revised estimator on separate moving approaches. Use the same native motor, geometry, action set and independent policy-selection protocol. Archive the evidence with the trainer's exact sensor identity. Safe continuation alongside the bank and a clearance loss after release must remain distinguishable. If this cannot be demonstrated on independent probes, do not train with that estimator.

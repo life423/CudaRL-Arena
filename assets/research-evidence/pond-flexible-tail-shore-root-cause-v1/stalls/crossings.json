@@ -1,0 +1,16 @@
+[
+  {
+    "case_id": "parent-2956795942-80",
+    "case": "approach_cw",
+    "first_slow_s": 123.06,
+    "first_disqualified_s": 131.2,
+    "max_stall_s": 8.38
+  },
+  {
+    "case_id": "parent-745152550-75",
+    "case": "approach_cw",
+    "first_slow_s": 137.52,
+    "first_disqualified_s": 145.66,
+    "max_stall_s": 8.52
+  }
+]

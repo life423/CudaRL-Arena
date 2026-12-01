@@ -1,0 +1,163 @@
+{
+  "groups": [
+    {
+      "key": "candidate-72-unseen-2956795942",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-2956795942/states/approach_cw-c160-a10.bin",
+          "sha256": "3CD1DCA5B17B3933530CB41257497C0D9EF72647DBB713B1E38CBBCC1A12C955"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-2956795942/states/approach_cw-c400-a10.bin",
+          "sha256": "8CCD66AD17339AE11FE60ADA7C3EE364983C1C88794B3C61FDB690C1D3505DF8"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-2956795942/states/approach_ccw-c160-a14.bin",
+          "sha256": "2B438E2B5F36223DDBA38944D2794F5DB151570A9B1918E8F259F2B658F5E393"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-2956795942/states/approach_ccw-c400-a14.bin",
+          "sha256": "E2B7E453097E7C42E5C592C0D1740F8E400491FB9798294EE4ED9CA934EF457B"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-72/states/approach_ccw-c4000-a10.bin",
+          "sha256": "DE914FD17AFE85ECAF5D88E3C2D0DBA326C93173EB682FE86DBBAFDFAF80E9E5"
+        }
+      ]
+    },
+    {
+      "key": "candidate-72-unseen-745152550",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-745152550/states/approach_cw-c160-a10.bin",
+          "sha256": "70BA117239D4D1C6C6022615E3E3E06D5EDEEF09D109A354A4A75B7843FE2C1B"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-745152550/states/approach_cw-c400-a10.bin",
+          "sha256": "07A54DE67846FE89DA5DDCD65CB5FF3B77E82415A854F9CE1CFEBAFB60DE07F3"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-745152550/states/approach_ccw-c160-a14.bin",
+          "sha256": "7B27695738485FA98CCE5EDA77656B37516E5C1172BB9EB82CF0C70A45C86312"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-72-unseen-745152550/states/approach_ccw-c400-a14.bin",
+          "sha256": "5D2E5CA3ADFA596D639FECD6B7D5CC8F23B333C1B0BD9271A2E5D15825974DB7"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-72/states/parallel_ccw-c160-a9.bin",
+          "sha256": "650C1615A694F4C9C9F711CDC285A5C972022349A598D7B28924E17EAA5601FB"
+        }
+      ]
+    },
+    {
+      "key": "candidate-75-unseen-2956795942",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-2956795942/states/approach_cw-c160-a10.bin",
+          "sha256": "AC571306F77C458BF7CA0D3B97A098E930FC3688B6F38291C270790B86400635"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-2956795942/states/approach_cw-c400-a10.bin",
+          "sha256": "F52A709466EC69F342D6E598006B78FF2F45DC44897C8A260A7CA9CADA38B0FD"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-2956795942/states/approach_ccw-c160-a14.bin",
+          "sha256": "639474055C2A3148C41D5C9D8E2A192DCFCC0E09B18E5E324E15A192FFA0B0E1"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-2956795942/states/approach_ccw-c400-a14.bin",
+          "sha256": "A10F15168310FD8DC9AC8341E5927A2BE0C78F6CB282D58029BFBCEE24B85647"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-75/states/parallel_cw-c120-a10.bin",
+          "sha256": "587095D5D6682F7BC8DDE3EBA0810FD99A35AC453DBD33C0F2066023A8DA909C"
+        }
+      ]
+    },
+    {
+      "key": "candidate-75-unseen-745152550",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-745152550/states/approach_cw-c160-a10.bin",
+          "sha256": "E605659A1BF905B29342812B4AA26A31674BB1A2AE56F305363FBADD3C86773C"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-745152550/states/approach_cw-c400-a10.bin",
+          "sha256": "C70F221E7113D0390A60EAF9EF2F4677FF6EADF6AAE397489CA81877F10AAA0B"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-745152550/states/approach_ccw-c160-a14.bin",
+          "sha256": "1C5C11B0F3BE847DBA5D04094A678DD19CDB11BEDBB1C898166DEC19CB41A37D"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-75-unseen-745152550/states/approach_ccw-c400-a14.bin",
+          "sha256": "206BB969A27CDF2CA25B5D2B1EA98C4BAC692CDBFEA18BB88ADBB4BEB65596BB"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-75/states/approach_ccw-c3120-a9.bin",
+          "sha256": "4C1B6FA2B1B0A4F81A22351BE2C47FEC094F0535EEAB50F17E1333CAEDE64F06"
+        }
+      ]
+    },
+    {
+      "key": "candidate-80-unseen-2956795942",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-2956795942/states/approach_cw-c160-a10.bin",
+          "sha256": "DE01AFB7B1802C503C48ED7C68C057202CB6459CF0649E203A544D644F72D6F3"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-2956795942/states/approach_cw-c400-a10.bin",
+          "sha256": "298DC8D29D2F7F63753BBB376835619174177EAC76A4EA502DC7745B5C0DB0BA"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-2956795942/states/approach_ccw-c160-a14.bin",
+          "sha256": "3E9ECD614080BF81B2B63CE363B6185627C085F4658D4CDCECADC6DE064E743E"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-2956795942/states/approach_ccw-c400-a9.bin",
+          "sha256": "853166F2F0FA4901F358A8495FB7AA006FA0AFE85EBCAF2D29981A0420AADACF"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-2956795942-80/states/approach_ccw-c6360-a9.bin",
+          "sha256": "0E7EB98920C5F3947B2AF7179E4119B03D23E13F744DD00E1F2FAC4CA8E45AE1"
+        }
+      ]
+    },
+    {
+      "key": "candidate-80-unseen-745152550",
+      "contexts": [
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-745152550/states/approach_cw-c160-a10.bin",
+          "sha256": "20AC795FCDEF9A874143DC102DB39FD65B3213C89A843D6AC256F8D1FAAC0401"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-745152550/states/approach_cw-c400-a10.bin",
+          "sha256": "14FC31099DE81AB1709AD7E0705A9CC869F09792EB02B1ADD78197A31D861DA8"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-745152550/states/approach_ccw-c160-a14.bin",
+          "sha256": "1675BCF0D686DE48303120B93E8970BBB35BE55FD8A089914E113E42F9CA6CC9"
+        },
+        {
+          "path": "build/flexible-tail/local-bed-v2/replays/candidate-80-unseen-745152550/states/approach_ccw-c400-a9.bin",
+          "sha256": "7612412CB40A4A1E067A7FE648B7EE5B75A4EE8830A4CEA4CAACA8988B182424"
+        },
+        {
+          "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/unseen/candidate-745152550-80/states/parallel_cw-c240-a10.bin",
+          "sha256": "45DF468184933C4BB537EB14F7BACA20226B24219DA214B7E0AD07E1DC897240"
+        }
+      ]
+    }
+  ],
+  "exe": "4160AD8F2775B727EAFBF8CEB70BE9FC69EDFBFEC09B1051BEF64E36C9706AC4",
+  "motor": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E",
+  "gait": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6",
+  "controls": [
+    160,
+    400
+  ],
+  "historical": "latest archived candidate decision per depth and seed",
+  "timeout_per_batch_s": 100
+}

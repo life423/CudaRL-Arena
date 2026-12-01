@@ -1,0 +1,27 @@
+diff --git a/tools/pond-flexible-tail-chooser/rate-evaluate.cpp b/build/flexible-tail/shore-horizon-descriptive-v1/rate-evaluate-horizons.cpp
+index 3a59e82..0a98bc0 100644
+--- a/tools/pond-flexible-tail-chooser/rate-evaluate.cpp
++++ b/build/flexible-tail/shore-horizon-descriptive-v1/rate-evaluate-horizons.cpp
+@@ -234,5 +234,5 @@ Case run_case(Start start, int horizon_s, int cell_floor, const Models& models,
+         risks.exceptions(std::ios::failbit | std::ios::badbit);
+         risks.open(output / (std::string(start.name) + "-risk.csv"));
+-        risks << std::setprecision(10) << "control,time_s,gap_mm,beat_speed_mm_s,estimate,new_loss_s,old_cost_per_s,new_cost_per_s\n";
++        risks << std::setprecision(10) << "control,time_s,gap_mm,beat_speed_mm_s,estimate,new_loss_s,old_cost_per_s,new_cost_per_s,loss_through_24s,measured_rate_deg_s\n";
+     }
+     const auto& archived = models.starts.at(start.archived_row);
+@@ -309,5 +309,10 @@ Case run_case(Start start, int horizon_s, int cell_floor, const Models& models,
+                       << 1000 * physics::norm(tail::fast::feedback_sample(world.motor).velocity_m_s) << ','
+                       << static_cast<int>(risk.estimate) << ',' << risk.seconds_to_loss << ',' << old_cost << ','
+-                      << risk.cost_per_second() << '\n';
++                      << risk.cost_per_second();
++                const auto forecast = tail::curved_bank::observe(world.motor, larger_pond);
++                const bool fallback = risk.estimate == tail::shore_boundary::Estimate::Straight;
++                const float time24 = forecast.valid ? forecast.loss_s
++                    : fallback && input[tail::bank::TransportTimeValid] > 0 ? remaining : 24.f;
++                risks << ',' << time24 << ',' << forecast.rate_rad_s * (180.f/tail::pi) << '\n';
+             }
+             actor.forward(input, 1);
+@@ -730,2 +735,3 @@ int main(int argc, char** argv) {
+     }
+ }
++

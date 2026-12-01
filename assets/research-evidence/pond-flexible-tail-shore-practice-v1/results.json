@@ -1,0 +1,412 @@
+{
+  "calibration": {
+    "only_held": [
+      92,
+      93
+    ],
+    "only_release": [
+      30,
+      42
+    ],
+    "held": {
+      "false_safe": 4,
+      "stops": 249,
+      "false_stop": 5,
+      "completions": 201
+    },
+    "pulse": {
+      "false_safe": 5,
+      "stops": 300,
+      "false_stop": 16,
+      "completions": 150
+    }
+  },
+  "placement": {
+    "count": 768,
+    "gap_mm": [
+      7.01045,
+      15.9749
+    ],
+    "speed_mm_s": [
+      10.9087,
+      11.2775
+    ],
+    "tangent_error_deg": [
+      -9.55932,
+      9.54943
+    ],
+    "sides": [
+      [
+        72,
+        129,
+        129
+      ],
+      [
+        75,
+        126,
+        126
+      ],
+      [
+        80,
+        129,
+        129
+      ]
+    ]
+  },
+  "probes": {
+    "original": [
+      {
+        "probe": "zero_held",
+        "changes": 0,
+        "mean_total_variation": 0.0175561673315,
+        "max_total_variation": 0.04894938797,
+        "mean_logit_margin": 0.9413776517513999,
+        "mean_feature_span": 1.64225037897,
+        "p_straight": 0.004713968349919998,
+        "ablated_p_straight": 0.005935699407293333
+      },
+      {
+        "probe": "zero_pulse",
+        "changes": 1,
+        "mean_total_variation": 0.00587294046916,
+        "max_total_variation": 0.03230439741,
+        "mean_logit_margin": 0.9413776517513999,
+        "mean_feature_span": 0.5900572742096666,
+        "p_straight": 0.004713968349919998,
+        "ablated_p_straight": 0.004884128442783333
+      },
+      {
+        "probe": "zero_both",
+        "changes": 0,
+        "mean_total_variation": 0.02341624371383334,
+        "max_total_variation": 0.09820390024,
+        "mean_logit_margin": 0.9413776517513999,
+        "mean_feature_span": 1.6428508163033335,
+        "p_straight": 0.004713968349919998,
+        "ablated_p_straight": 0.006270951768153333
+      },
+      {
+        "probe": "swap_directions",
+        "changes": 1,
+        "mean_total_variation": 0.0462861009257,
+        "max_total_variation": 0.1242677421,
+        "mean_logit_margin": 0.9413776517513999,
+        "mean_feature_span": 1.6428508163033335,
+        "p_straight": 0.004713968349919998,
+        "ablated_p_straight": 0.008620046262023336
+      }
+    ],
+    "initial": [
+      {
+        "probe": "zero_held",
+        "changes": 0,
+        "mean_total_variation": 0.01584010181823333,
+        "max_total_variation": 0.0410838997,
+        "mean_logit_margin": 0.9713535864713666,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.004014397215706667,
+        "ablated_p_straight": 0.00512324894874
+      },
+      {
+        "probe": "zero_pulse",
+        "changes": 1,
+        "mean_total_variation": 0.006227830327490331,
+        "max_total_variation": 0.02668288701,
+        "mean_logit_margin": 0.9713535864713666,
+        "mean_feature_span": 0.5555670003133334,
+        "p_straight": 0.004014397215706667,
+        "ablated_p_straight": 0.00420493813914
+      },
+      {
+        "probe": "zero_both",
+        "changes": 1,
+        "mean_total_variation": 0.02181688639252,
+        "max_total_variation": 0.07354381098,
+        "mean_logit_margin": 0.9713535864713666,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.004014397215706667,
+        "ablated_p_straight": 0.005475179129166668
+      },
+      {
+        "probe": "swap_directions",
+        "changes": 1,
+        "mean_total_variation": 0.040762408806066665,
+        "max_total_variation": 0.09383410592,
+        "mean_logit_margin": 0.9713535864713666,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.004014397215706667,
+        "ablated_p_straight": 0.0075847038364300024
+      }
+    ],
+    "update-4": [
+      {
+        "probe": "zero_held",
+        "changes": 0,
+        "mean_total_variation": 0.015479287494133335,
+        "max_total_variation": 0.03654842942,
+        "mean_logit_margin": 0.9773273468013334,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.003763123310276667,
+        "ablated_p_straight": 0.0047810422096366675
+      },
+      {
+        "probe": "zero_pulse",
+        "changes": 0,
+        "mean_total_variation": 0.006314583422337,
+        "max_total_variation": 0.02330164129,
+        "mean_logit_margin": 0.9773273468013334,
+        "mean_feature_span": 0.5555670003133334,
+        "p_straight": 0.003763123310276667,
+        "ablated_p_straight": 0.003876322091870001
+      },
+      {
+        "probe": "zero_both",
+        "changes": 0,
+        "mean_total_variation": 0.02016930265066667,
+        "max_total_variation": 0.06087277266,
+        "mean_logit_margin": 0.9773273468013334,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.003763123310276667,
+        "ablated_p_straight": 0.0050071096215966665
+      },
+      {
+        "probe": "swap_directions",
+        "changes": 1,
+        "mean_total_variation": 0.03947886666783333,
+        "max_total_variation": 0.082173758,
+        "mean_logit_margin": 0.9773273468013334,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.003763123310276667,
+        "ablated_p_straight": 0.0073354816779000005
+      }
+    ],
+    "update-8": [
+      {
+        "probe": "zero_held",
+        "changes": 0,
+        "mean_total_variation": 0.021665009047866668,
+        "max_total_variation": 0.04941313475,
+        "mean_logit_margin": 1.1043265581233332,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.002909467836796666,
+        "ablated_p_straight": 0.004026859410656666
+      },
+      {
+        "probe": "zero_pulse",
+        "changes": 0,
+        "mean_total_variation": 0.008057463764330001,
+        "max_total_variation": 0.03088611843,
+        "mean_logit_margin": 1.1043265581233332,
+        "mean_feature_span": 0.5555670003133334,
+        "p_straight": 0.002909467836796666,
+        "ablated_p_straight": 0.00317879580351
+      },
+      {
+        "probe": "zero_both",
+        "changes": 0,
+        "mean_total_variation": 0.028812624739433332,
+        "max_total_variation": 0.08253085101,
+        "mean_logit_margin": 1.1043265581233332,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.002909467836796666,
+        "ablated_p_straight": 0.00453353531197
+      },
+      {
+        "probe": "swap_directions",
+        "changes": 0,
+        "mean_total_variation": 0.05579562666066668,
+        "max_total_variation": 0.1133228474,
+        "mean_logit_margin": 1.1043265581233332,
+        "mean_feature_span": 1.5402093173133329,
+        "p_straight": 0.002909467836796666,
+        "ablated_p_straight": 0.007320357870696665
+      }
+    ]
+  },
+  "forecast_weights": {
+    "update-4": [
+      {
+        "first_input": 35,
+        "changed_of_480": 480,
+        "rms_delta": 0.0036855476485589105
+      },
+      {
+        "first_input": 50,
+        "changed_of_480": 480,
+        "rms_delta": 0.0032494915233269557
+      }
+    ],
+    "update-8": [
+      {
+        "first_input": 35,
+        "changed_of_480": 480,
+        "rms_delta": 0.010656519998414594
+      },
+      {
+        "first_input": 50,
+        "changed_of_480": 480,
+        "rms_delta": 0.006444405878080475
+      }
+    ]
+  },
+  "curves": [
+    {
+      "label": "original",
+      "actor_sha256": "DC0611DAE7E94604680B13A207527D9B8C057906386B05CD651E9C4A9C437B1B",
+      "interior": 6,
+      "interior_cells": 238,
+      "approach": 17,
+      "tangent": 18,
+      "sustained": 0,
+      "depths": [
+        0,
+        0,
+        0
+      ],
+      "longest": 12,
+      "safe_exits": 18,
+      "signs": 0
+    },
+    {
+      "label": "initial",
+      "actor_sha256": "499E6B731A4266CA63FBB1E1096B5B7024424BBD87753B8176C0BBF7212EE784",
+      "interior": 6,
+      "interior_cells": 238,
+      "approach": 18,
+      "tangent": 18,
+      "sustained": 0,
+      "depths": [
+        0,
+        0,
+        0
+      ],
+      "longest": 12,
+      "safe_exits": 18,
+      "signs": 0
+    },
+    {
+      "label": "update-4",
+      "actor_sha256": "08CE12FFB25FE630B41B3F09E48C4F7C6837E87F2794BECF84FAB51823F62723",
+      "interior": 4,
+      "interior_cells": 160,
+      "approach": 17,
+      "tangent": 18,
+      "sustained": 0,
+      "depths": [
+        0,
+        0,
+        0
+      ],
+      "longest": 12,
+      "safe_exits": 18,
+      "signs": 0
+    },
+    {
+      "label": "update-8",
+      "actor_sha256": "B9CE59F0DCF8ACC957BA032E54D489C8AD1D0FBDEA1B9FAE3D5FECE69A8843A4",
+      "interior": 2,
+      "interior_cells": 88,
+      "approach": 16,
+      "tangent": 18,
+      "sustained": 0,
+      "depths": [
+        0,
+        0,
+        0
+      ],
+      "longest": 12,
+      "safe_exits": 18,
+      "signs": 0
+    }
+  ],
+  "episodes": {
+    "72": {
+      "tangent_decisions": 5504,
+      "starting_decisions": 363,
+      "starts_in_band": 363,
+      "decisions_in_band": 2527,
+      "credited_decisions": 1778,
+      "credit_sum": 181.39206000000001
+    },
+    "75": {
+      "tangent_decisions": 5376,
+      "starting_decisions": 363,
+      "starts_in_band": 363,
+      "decisions_in_band": 2503,
+      "credited_decisions": 1757,
+      "credit_sum": 178.7039
+    },
+    "80": {
+      "tangent_decisions": 5504,
+      "starting_decisions": 342,
+      "starts_in_band": 342,
+      "decisions_in_band": 2473,
+      "credited_decisions": 1748,
+      "credit_sum": 174.95996
+    }
+  },
+  "transitions": {
+    "update-4": [
+      {
+        "mm": 80,
+        "transitions": 10944
+      },
+      {
+        "mm": 75,
+        "transitions": 10944
+      },
+      {
+        "mm": 72,
+        "transitions": 10880
+      }
+    ],
+    "update-8": [
+      {
+        "mm": 80,
+        "transitions": 21888
+      },
+      {
+        "mm": 75,
+        "transitions": 21888
+      },
+      {
+        "mm": 72,
+        "transitions": 21760
+      }
+    ]
+  },
+  "steering": {
+    "original": {
+      "straightened": 0,
+      "continued_turn": 182,
+      "reversed": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    },
+    "update-8": {
+      "straightened": 0,
+      "continued_turn": 181,
+      "reversed": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    }
+  },
+  "timing": {
+    "update-4": 225.6001775,
+    "update-8": 222.6247423
+  },
+  "publication": {
+    "update": null,
+    "fixed": null,
+    "unseen": null,
+    "original_moving": null,
+    "navigation": null,
+    "continuous": null,
+    "hours": null,
+    "installed": false,
+    "eligible_for_native_playback": false,
+    "failures": [
+      "No checkpoint passed the sustained tangent and open-water screens together."
+    ]
+  }
+}

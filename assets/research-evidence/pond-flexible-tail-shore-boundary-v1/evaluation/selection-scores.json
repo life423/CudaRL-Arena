@@ -1,0 +1,172 @@
+[
+  {
+    "update": 0,
+    "actor_sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+    "interior_finishes": 4,
+    "retained_interior": 4,
+    "shore_finishes": 9,
+    "safe_exits": 5,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 647
+  },
+  {
+    "update": 8,
+    "actor_sha256": "D4B4D4332B3EE3E5AE4D21CDACA8FEA6F590761ECBFEE119CBE99CC413B74B92",
+    "interior_finishes": 5,
+    "retained_interior": 5,
+    "shore_finishes": 7,
+    "safe_exits": 5,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 976
+  },
+  {
+    "update": 16,
+    "actor_sha256": "01A72AC4610A45E84F2B908BDC6F0E4280EC63B012E3AC189756ADD76F299FA7",
+    "interior_finishes": 3,
+    "retained_interior": 2,
+    "shore_finishes": 6,
+    "safe_exits": 4,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 527
+  },
+  {
+    "update": 24,
+    "actor_sha256": "02905A4B317785520174590B645FADE0F3318F6B620876BD5850BC00AB62F49F",
+    "interior_finishes": 1,
+    "retained_interior": 1,
+    "shore_finishes": 6,
+    "safe_exits": 4,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 196
+  },
+  {
+    "update": 32,
+    "actor_sha256": "952F8FE87686012E13E93AFF3A9C06C743358518D121456A26B40B10FDABFC88",
+    "interior_finishes": 2,
+    "retained_interior": 2,
+    "shore_finishes": 6,
+    "safe_exits": 4,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 343
+  },
+  {
+    "update": 40,
+    "actor_sha256": "95159D2C853B3A9894E7364789D3AE74A6E0ADF9848C209C43D8835480288946",
+    "interior_finishes": 2,
+    "retained_interior": 1,
+    "shore_finishes": 6,
+    "safe_exits": 4,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 337
+  },
+  {
+    "update": 48,
+    "actor_sha256": "9E9EDF88A5901F55CC34A9F87CBF7B5DF5EC9AD16E1923B22325BC3BC8D4540D",
+    "interior_finishes": 1,
+    "retained_interior": 1,
+    "shore_finishes": 8,
+    "safe_exits": 6,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 154
+  },
+  {
+    "update": 56,
+    "actor_sha256": "EF26D74DB39BDF24A0509E39C584214973474C25D0A25B22F607C4AF0397A7C9",
+    "interior_finishes": 0,
+    "retained_interior": 0,
+    "shore_finishes": 8,
+    "safe_exits": 6,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 0
+  },
+  {
+    "update": 64,
+    "actor_sha256": "8473159709AC2702302EE3D1C7171E7E562D90474C004E7215BE6DD4A793C318",
+    "interior_finishes": 0,
+    "retained_interior": 0,
+    "shore_finishes": 8,
+    "safe_exits": 6,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 0
+  },
+  {
+    "update": 72,
+    "actor_sha256": "C082396FACA7224A188DCC075AA1C3449B89115352B8C011BD2DFEA0E7C02B73",
+    "interior_finishes": 2,
+    "retained_interior": 1,
+    "shore_finishes": 8,
+    "safe_exits": 6,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 280
+  },
+  {
+    "update": 80,
+    "actor_sha256": "BE5FC7ADF95E067ABCE4F00782EDCF3EFA6C739FD6BA95A61FD6D136DB290E49",
+    "interior_finishes": 3,
+    "retained_interior": 3,
+    "shore_finishes": 9,
+    "safe_exits": 7,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 550
+  },
+  {
+    "update": 88,
+    "actor_sha256": "B88956A45281F7012D4999A760D51F5431529088BED24A45399DA4EF14EE248C",
+    "interior_finishes": 5,
+    "retained_interior": 5,
+    "shore_finishes": 9,
+    "safe_exits": 7,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 987
+  },
+  {
+    "update": 96,
+    "actor_sha256": "56841A38FDC224F6F98C39DCE41C5F71D3AAF74906EC836599A19A4656A95642",
+    "interior_finishes": 2,
+    "retained_interior": 0,
+    "shore_finishes": 11,
+    "safe_exits": 7,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 159
+  },
+  {
+    "update": 104,
+    "actor_sha256": "F7E3E7288A10436E7796D11443EEB106251CE241BABF897D119BBA689952F548",
+    "interior_finishes": 3,
+    "retained_interior": 1,
+    "shore_finishes": 12,
+    "safe_exits": 8,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 384
+  },
+  {
+    "update": 112,
+    "actor_sha256": "2F5980CE379F397F2DA392E8816B5168DE9C8F7513A14EF117C5ED14CB9F9B5F",
+    "interior_finishes": 0,
+    "retained_interior": 0,
+    "shore_finishes": 14,
+    "safe_exits": 9,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 0
+  },
+  {
+    "update": 120,
+    "actor_sha256": "328B887D3EC72F409F252E3973B68BF65B3D16053581B395DAB6E89C232B8ACA",
+    "interior_finishes": 0,
+    "retained_interior": 0,
+    "shore_finishes": 14,
+    "safe_exits": 8,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 0
+  },
+  {
+    "update": 128,
+    "actor_sha256": "FEEA00146F7EFCA66C3B7D85B4074002D8CE40880089ADA70D6146216B76EEE9",
+    "interior_finishes": 3,
+    "retained_interior": 3,
+    "shore_finishes": 12,
+    "safe_exits": 9,
+    "worst_safe_coverage_ratio": 0,
+    "safe_interior_cells": 600
+  }
+]

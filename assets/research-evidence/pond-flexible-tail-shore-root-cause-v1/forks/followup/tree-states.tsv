@@ -1,0 +1,16 @@
+id	owner	depth_mm	phase	control	chosen	file
+parent-72-p8-c200	parent	72	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/parent-72/phase8-c200.bin
+candidate-72-p8-c200	candidate	72	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/candidate-72/phase8-c200.bin
+parent-75-p8-c200	parent	75	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/parent-75/phase8-c200.bin
+candidate-75-p8-c200	candidate	75	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/candidate-75/phase8-c200.bin
+parent-80-p8-c200	parent	80	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/parent-80/phase8-c200.bin
+candidate-80-p8-c200	candidate	80	8	200	10	C:/Users/aiand/Documents/programming/CudaRL-Arena/.worktrees/minimal-foundation/build/flexible-tail/shore-root-cause-v1/candidate-80/phase8-c200.bin
+parent-2956795942-72-parallel_cw-c200	parent	72	8	200	10	build/flexible-tail/shore-root-cause-v1/unseen/parent-2956795942-72/states/parallel_cw-c200-a10.bin
+candidate-2956795942-72-approach_ccw-c4000	candidate	72	9	4000	10	build/flexible-tail/shore-root-cause-v1/unseen/candidate-2956795942-72/states/approach_ccw-c4000-a10.bin
+candidate-2956795942-72-parallel_cw-c200	candidate	72	8	200	10	build/flexible-tail/shore-root-cause-v1/unseen/candidate-2956795942-72/states/parallel_cw-c200-a10.bin
+candidate-2956795942-80-approach_ccw-c6280	candidate	80	8	6280	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-2956795942-80/states/approach_ccw-c6280-a9.bin
+candidate-2956795942-80-approach_ccw-c6320	candidate	80	8	6320	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-2956795942-80/states/approach_ccw-c6320-a9.bin
+candidate-2956795942-80-approach_ccw-c6360	candidate	80	8	6360	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-2956795942-80/states/approach_ccw-c6360-a9.bin
+candidate-745152550-75-approach_ccw-c3040	candidate	75	8	3040	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-745152550-75/states/approach_ccw-c3040-a9.bin
+candidate-745152550-75-approach_ccw-c3080	candidate	75	8	3080	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-745152550-75/states/approach_ccw-c3080-a9.bin
+candidate-745152550-75-approach_ccw-c3120	candidate	75	8	3120	9	build/flexible-tail/shore-root-cause-v1/unseen/candidate-745152550-75/states/approach_ccw-c3120-a9.bin

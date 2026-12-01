@@ -8,7 +8,17 @@ $gate=Join-Path $PSScriptRoot 'pond-flexible-tail-qualification/publication.mjs'
 if($CandidateActor -or $QualificationPath){
     if(!$CandidateActor -or !$QualificationPath){throw 'Candidate publication requires both its actor and matched native assessments.'}
     $study=Split-Path -Parent (Resolve-Path -LiteralPath $QualificationPath).Path
-    if((Test-Path -LiteralPath "$study/selection-preregistered.json") -or
+    $actorPath=(Resolve-Path -LiteralPath $CandidateActor).Path
+    $studyPattern='(?:^|[\\/])(?:pond-flexible-tail-)?shore-boundary-v1(?:[\\/]|$)'
+    $candidateBindings=Join-Path $QualificationPath 'candidate/bindings.json'
+    $isBoundary=($study -match $studyPattern -or $actorPath -match $studyPattern -or
+        (Test-Path -LiteralPath "$QualificationPath/shore-boundary-study.json") -or
+        (Test-Path -LiteralPath "$QualificationPath/shore-boundary-summary.json") -or
+        (Test-Path -LiteralPath "$QualificationPath/seed-2956795942") -or
+        ((Test-Path -LiteralPath $candidateBindings) -and ((Get-Content -Raw $candidateBindings|ConvertFrom-Json).path -match $studyPattern)))
+    if($isBoundary){
+        & node (Join-Path $PSScriptRoot 'pond-flexible-tail-qualification/shore-boundary-publication.mjs') $QualificationPath $actorPath
+    }elseif((Test-Path -LiteralPath "$study/selection-preregistered.json") -or
        (Test-Path -LiteralPath "$QualificationPath/candidate/original-moving-72")){
         $movingGate=Join-Path $PSScriptRoot 'pond-flexible-tail-qualification/moving-publication.mjs'
         & node $movingGate $QualificationPath $CandidateActor "$study/selection/selected.json"

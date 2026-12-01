@@ -1,0 +1,42 @@
+[
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-request-selection-v1\\data\\selection.json",
+    "sha256": "1AB923ECC445F1AECF65281EA9A0072F4894181023C692089B8288D1839BBBBA"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_ccw-fork.bin",
+    "sha256": "A3593C69BDF276499521E8F01F25D84B15294804138FF7F3B339C53DA975B474"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_cw-fork.bin",
+    "sha256": "E26263EBD12F222876C85A745404839F669AB25752C133C6D2A7596B3EFEFB34"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_ccw-fork.bin",
+    "sha256": "3FF354B4CBBDECAE26EA1F18DA794A826EC4E04463C66A6583C996D8E530BAD2"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_cw-fork.bin",
+    "sha256": "4767A1F5DEA835A3DCAE5A7EBA7233AB5B0D683C9E1A4126194286FACF4326E2"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_ccw-fork.bin",
+    "sha256": "7A8E46D4B940A106D11196A7107B8BB696A667337A31BE5315E2ACCACF630A69"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_cw-fork.bin",
+    "sha256": "5E6D90A04496DCD89A82D577D6E0B9543CD6B063FA7A67134EB55BA4437C2C01"
+  },
+  {
+    "file": "build\\flexible-tail\\request-selection-v1\\native\\Release\\shore_free_choices.exe",
+    "sha256": "1B53D96AF551832AAB72192EB669F4621B8E8AE661F3D257193A74E303421715"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  }
+]

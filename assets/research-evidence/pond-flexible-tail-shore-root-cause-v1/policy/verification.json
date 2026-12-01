@@ -1,0 +1,38 @@
+{
+  "states": 229,
+  "actions_per_state": 15,
+  "trajectories_per_action": 4,
+  "branches": 13740,
+  "cpu_gpu_comparisons": [
+    {
+      "scope": "fixed",
+      "branches": 3240,
+      "cpu_gpu_mismatches": {
+        "pass": 0,
+        "guard": 0,
+        "safe_with_15mm_end": 0
+      }
+    },
+    {
+      "scope": "unseen",
+      "branches": 8880,
+      "cpu_gpu_mismatches": {
+        "pass": 27,
+        "guard": 27,
+        "safe_with_15mm_end": 32
+      }
+    },
+    {
+      "scope": "stalls",
+      "branches": 1620,
+      "cpu_gpu_mismatches": {
+        "pass": 25,
+        "guard": 0,
+        "safe_with_15mm_end": 25
+      }
+    }
+  ],
+  "protected_files_matched": 24,
+  "candidate_sha256": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+  "optimizer_updates": 0
+}

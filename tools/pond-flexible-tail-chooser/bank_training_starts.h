@@ -4,6 +4,18 @@
 #include "rl/flexible_tail_chooser.h"
 
 namespace cudarl::flexible_tail::bank_training {
+// Moving approach runway can be referenced to a safely measurable contour.
+#if defined(CUDARL_SHORE_PRACTICE)
+inline constexpr double runway_contour_m=.012;
+CUDARL_HD inline double training_gap(const pond_geometry_v1::Parameters& p,const physics::BodyState& b,const Snapshot& s){
+    return shoreline_clearance_m(p,b,s);
+}
+#else
+inline constexpr double runway_contour_m=0.;
+CUDARL_HD inline double training_gap(const pond_geometry_v1::Parameters& p,const physics::BodyState& b,const Snapshot& s){
+    return submerged_gap_m(p,b,s);
+}
+#endif
 
 inline constexpr float min_slant_deg = 34.f;
 inline constexpr float max_slant_deg = 44.f;
@@ -23,8 +35,13 @@ struct ApproachEvidence {
 // The 24-lane block contains all practice groups and depths. Keeping the
 // distance stratum fixed per lane makes exposure countable across respawns.
 CUDARL_HD inline int moving_runway_band(uint32_t lane) { return (lane / 24) % 3; }
+#if defined(CUDARL_SHORE_BOUNDARY) || defined(CUDARL_MANEUVER_ROOM)
+CUDARL_HD inline float minimum_runway_m(int band) { return band == 0 ? .100f : band == 1 ? .125f : .158f; }
+CUDARL_HD inline float maximum_runway_m(int band) { return band == 0 ? .125f : band == 1 ? .158f : .205f; }
+#else
 CUDARL_HD inline float minimum_runway_m(int band) { return band == 0 ? .038f : band == 1 ? .070f : .125f; }
 CUDARL_HD inline float maximum_runway_m(int band) { return band == 0 ? .070f : band == 1 ? .125f : .200f; }
+#endif
 
 // This is a spawn geometry query. It leaves the saved fixture unchanged and
 // neither advances the body nor prescribes any chooser action.
@@ -37,7 +54,13 @@ CUDARL_HD inline bool approach_start(uint32_t lane, uint32_t episode, const Navi
 
     const uint32_t pair_seed = rng::hash_u32(lane / 2) ^ rng::hash_u32(episode + 1);
 #if defined(CUDARL_MOVING_STARTS)
+#if defined(CUDARL_MANEUVER_ROOM)
+    const uint32_t moving_seed = 26112631u;
+#elif defined(CUDARL_SHORE_BOUNDARY)
+    const uint32_t moving_seed = 26112611u;
+#else
     const uint32_t moving_seed = 26112529u;
+#endif
     const int band = moving_runway_band(lane);
     const float moving_lower_slant = 40.f, moving_upper_slant = 83.f;
     const float moving_lower_runway = minimum_runway_m(band), moving_upper_runway = maximum_runway_m(band);
@@ -89,7 +112,7 @@ CUDARL_HD inline bool approach_start(uint32_t lane, uint32_t episode, const Navi
         body.position = (head_m + com_horizontal_m) / physics::scale;
         auto shifted = pose;
         for (auto& station : shifted.spine_m) station += com_horizontal_m;
-        return submerged_gap_m(pond, body, shifted);
+        return training_gap(pond, body, shifted);
     };
 
     // Each pose component has a convex elliptical radius along a line.
@@ -100,7 +123,7 @@ CUDARL_HD inline bool approach_start(uint32_t lane, uint32_t episode, const Navi
     float blocked_radius = 1.f;
     for (int i = 0; i < 18; ++i) {
         const float middle = (clear_radius + blocked_radius) * .5f;
-        if (fixed_pose_gap(radial * middle) > 0.) clear_radius = middle;
+        if (fixed_pose_gap(radial * middle) > runway_contour_m) clear_radius = middle;
         else blocked_radius = middle;
     }
     const auto end = radial * blocked_radius;
@@ -147,32 +170,59 @@ CUDARL_HD inline bool moving_start(uint32_t lane, uint32_t episode, const Naviga
 // azimuth, gap and gait phase vary independently of the fixed held-out starts.
 CUDARL_HD inline bool close_start(uint32_t lane,uint32_t episode,const NavigationWorld& source,
     const pond_geometry_v1::Parameters& pond,physics::V& position_m,float& yaw,bool north_sector=false){
-    const uint32_t draw=rng::hash_u32(lane/2)^rng::hash_u32(episode+1);
+    uint32_t draw=rng::hash_u32(lane/2)^rng::hash_u32(episode+1);
+#if defined(CUDARL_MANEUVER_ROOM)
+    draw = rng::hash_u32(26112632u ^ draw);
+#elif defined(CUDARL_SHORE_BOUNDARY)
+    draw = rng::hash_u32(26112612u ^ draw);
+#endif
     const float azimuth_draw=rng::uniform(26112503u,draw,0);
     // Leave a three-degree exclusion on both sides of the held-out north tangent.
     const float azimuth=north_sector ? pi/2 + (rng::bits(26112503u,draw,2)&1u ? 1.f:-1.f)*
         (3.f+21.f*azimuth_draw)*(pi/180.f) : 2*pi*azimuth_draw;
     const float gap_draw=rng::uniform(26112503u,draw,1);
+#if defined(CUDARL_SHORE_PRACTICE)
+    const float wanted=.007f+.009f*gap_draw;
+#else
     const float wanted=north_sector ? .013f+.007f*gap_draw : .015f+.015f*gap_draw;
+#endif
     const float x=cosf(azimuth),z=sinf(azimuth);
     const physics::V radial{float(pond.water_radius_x_m)*x,0,float(pond.water_radius_z_m)*z};
     auto normal=physics::V{x/float(pond.water_radius_x_m),0,z/float(pond.water_radius_z_m)};
+#if defined(CUDARL_SHORE_PRACTICE)
+    const auto bed=pond_geometry_v1::sample(pond,.76*radial.x,.76*radial.z);
+    if(bed.valid && hypot(bed.normal.x,bed.normal.z)>1.e-4)
+        normal={-float(bed.normal.x),0,-float(bed.normal.z)};
+#endif
     normal=normal/physics::norm(normal);
     auto tangent=physics::cross({0,1,0},normal)*(lane%2? -1.f:1.f);
-    if(north_sector){
+#if !defined(CUDARL_SHORE_PRACTICE)
+    if(north_sector)
+#endif
+    {
         const float yaw_jitter=(2.f*rng::uniform(26112503u,draw,3)-1.f)*(8.f*pi/180.f);
         tangent=physics::axis_rotation({0,1,0},yaw_jitter).rotate(tangent);
     }
+#if defined(CUDARL_SHORE_PRACTICE)
+    const auto course=chooser::horizontal(snapshot(source.motion.body).com_velocity_m_s);
+    if(physics::norm(course)<.006f)return false;
+#else
     const auto& first=source.legs[0];const auto course=chooser::horizontal(yaw_offset_turn(first.choice)?source.motion.entry_course:first.heading);
+#endif
     yaw=atan2f(physics::cross(course,tangent).y,physics::dot(course,tangent));
     const auto rotation=physics::axis_rotation({0,1,0},yaw);auto body=source.motion.body;auto pose=snapshot(body);
     const auto origin=chooser::horizontal(pose.com_m),head=rotation.rotate(body.position*physics::scale-origin);
     for(auto& point:pose.spine_m)point=rotation.rotate(point-origin);
-    const auto gap=[&](physics::V p){body.position=(head+p)/physics::scale;auto moved=pose;for(auto& point:moved.spine_m)point+=p;return submerged_gap_m(pond,body,moved);};
+    const auto gap=[&](physics::V p){body.position=(head+p)/physics::scale;auto moved=pose;for(auto& point:moved.spine_m)point+=p;return training_gap(pond,body,moved);};
     if(gap({})<wanted||gap(radial)>wanted)return false;
     float low=0,high=1;for(int k=0;k<22;++k){const float mid=.5f*(low+high);if(gap(radial*mid)>=wanted)low=mid;else high=mid;}
     position_m=radial*low;
+#if defined(CUDARL_SHORE_PRACTICE)
+    const double actual=gap(position_m);
+    return actual>=wanted && actual<near_shore_m && gap(position_m+tangent*.016f)>.002;
+#else
     return gap(position_m)>=wanted&&gap(position_m+tangent*.016f)>.002;
+#endif
 }
 } // namespace cudarl::flexible_tail::bank_training
 

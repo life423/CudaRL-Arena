@@ -1,0 +1,31 @@
+{
+  "id": "candidate-80-unseen-2956795942",
+  "owner": "candidate",
+  "mode": "unseen",
+  "mm": 80,
+  "seed": 2956795942,
+  "exit": 0,
+  "wall_s": 1.2290613000000012,
+  "actor": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+  "fixture_sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-maneuver-room-v1\\training\\actor-8.bin",
+    "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "build\\flexible-tail\\local-bed-v2\\replays\\candidate-80-unseen-2956795942",
+    "0",
+    "--seeded-bank",
+    "2956795942"
+  ],
+  "cases_sha256": "EB53AFB639B8F9E2AC4E14E095739FCEF5310F1B13B45C618DD449A6B6B8CFCE",
+  "prior": 4,
+  "pass": 5,
+  "count": 6,
+  "stops": 1,
+  "lost": [],
+  "gained": [
+    "parallel_cw"
+  ],
+  "stdout": ""
+}

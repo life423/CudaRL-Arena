@@ -1,4 +1,27 @@
-# AI status — November 25, 2026
+# AI status — December 1, 2026
+
+**Stopping point.** The offline body-orientation forecast reduced false shoreline warnings from 73 to 58 across 1,423 safe command replays. It caught 459 of 467 protective stops and retained all 458 stops the current forecast caught. Fourteen of the 15 net false warnings removed came from the 80 mm clockwise approach. The next check is the same comparison on fresh shoreline starts. The installed Godot chooser and motor 88 remain frozen. [Forecast comparison and replay evidence](../assets/research-evidence/pond-flexible-tail-forecast-ablation-v1/README.md)
+
+**Dual-forecast chooser +8 finished 24/24 fixed and 34/36 unseen bank cases.** The separate CUDA run completed 32 updates from three-depth chooser 128 with motor 88 frozen. The selected actor continued the same turn at all 54 successive decisions in the near-bank band. Its longest uninterrupted near-bank swim was 1.04 seconds and the 15-second gate failed at every depth. The study stopped before 30-minute qualification. Godot retains appended-16. An offline geometry check traced all four prior protective-envelope stops to the head certificate's work limit. [Experiment, checkpoints and decision evidence](../assets/research-evidence/pond-flexible-tail-dual-forecast-v1/README.md)
+
+**Frozen chooser +8 passed 24/24 fixed shore starts with corrected clearance, but only 1/4 long swims.** The parent at update 128 passed 4/4 with 57.90% coverage. Both scored 34/36 unseen starts. The candidate averaged 41.38% coverage, exceeded the northeast stall limit and stopped on west and southwest approaches. Independent checks confirmed that the body was still clear at the four final refusals. A one-decision turn-and-release forecast reduced mean endpoint error from 187.37 to 16.61 mm on 150 completed matching continuations. All 442 CPU/CUDA geometry checks passed. Training stayed paused. The registered Godot project uses appended-16 and motor 88. [Study, per-swimmer outcomes and evidence](../assets/research-evidence/pond-flexible-tail-local-bed-v3/README.md)
+
+**Frozen replay found premature clearance stops in both shoreline choosers.** Independent whole-body geometry certified positive clearance at all 26 first rejected substeps. All 26 cases had an alternative request sequence that completed the original 180-second individual swim with motor 88. The two additional update-128 stall-limit misses also had recoveries. A two-request intervention extended the latest verified recovery on the mirrored fixed approach to 4.0 s. The first correction to evaluate is a conservative local bed check when the broad clearance check is inconclusive. PPO remains paused and Godot uses appended-16. [Shoreline diagnosis and exact-state evidence](../assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/README.md)
+
+**The chooser with 24-second forecasts improved on the interior selection swims and failed shoreline qualification.** A separate native CUDA policy trained for 128 updates from three-depth update 128 with motor 88 frozen. Independent selection chose +8. It completed 6/6 15-minute interior swims versus 5/6, finished 18/24 fixed shoreline starts versus 18/24, and finished 27/36 unseen approaches versus 29/36. Six fixed north-bank starts repeated a sharp turn until the native clearance guard stopped the swimmer. The early rejection skipped this candidate's four 30-minute swims, multi-hour trials and Godot staging. The live package retains appended-16. [Maneuver study and evidence](../assets/research-evidence/pond-flexible-tail-maneuver-room-v1/README.md)
+
+**Shoreline PPO improved the fixed shore score and regressed on long swims.** One
+128-update CUDA run forked the three-depth update-128 chooser with motor 88 frozen.
+The selected +88 finished 20/24 fixed shore cases versus 18/24, 25/36 unseen
+approaches versus 29/36, and 1/4 standard 30-minute swims versus 4/4. Coverage
+fell from 57.90% to 38.04%. Both parent and candidate failed the one-hour
+qualification. Godot retains appended-16. Matched frozen trajectories explain
+why lookahead length and penalty length need separate tests. A 24-second forecast
+flagged 21/24 sustained outward decisions where a straight continuation stopped
+12–24 seconds later, versus 1/24 for the inherited 12-second horizon. On ordinary
+shore trajectories the same extension increased warnings during subsequently
+safe swims from 115 to 432 of 3,510 decisions.
+[Study, independent tests, recovery and horizon comparisons](../assets/research-evidence/pond-flexible-tail-shore-boundary-v1/README.md)
 
 **Motor 88 recovered all twelve moving approaches when given 120 mm more room.**
 The frozen diagnostic reproduced all twelve original clearance stops. None of

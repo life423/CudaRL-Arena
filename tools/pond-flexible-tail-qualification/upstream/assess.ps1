@@ -1,10 +1,16 @@
+param(
+  [string]$Run='build/flexible-tail/moving-start-chooser-v1',
+  [string]$Evidence='assets/research-evidence/pond-flexible-tail-moving-start-chooser-v1/upstream',
+  [string]$Evaluator='build/flexible-tail/moving-start-chooser-v1/upstream-build/Release/upstream.exe'
+)
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../../..").Path
 Set-Location $repo
-$root='build/flexible-tail/moving-start-chooser-v1'
+$root=$Run
 $selectedFile="$root/selection/selected.json"
 $selected=Get-Content $selectedFile -Raw|ConvertFrom-Json
-$archive='assets/research-evidence/pond-flexible-tail-moving-start-chooser-v1/upstream'
+$archive=$Evidence
+$protocol='assets/research-evidence/pond-flexible-tail-moving-start-chooser-v1/upstream/protocol.md'
 $base='assets/research-evidence/pond-flexible-tail-moving-start-recovery-v1/results'
 $actor="$root/training/actor-$($selected.update).bin"
 $gait='flexible-tail-preview/live_data/fitted-gait.bin'
@@ -12,12 +18,14 @@ $motor='flexible-tail-preview/live_data/exploration-motor-88.bin'
 $reference104='assets/research-evidence/pond-flexible-tail-open-water-chooser-v1/results/training/actor-104.bin'
 $reference112='assets/research-evidence/pond-flexible-tail-north-bank-three-depth-v1/training/actor-112.bin'
 $reference128='build/flexible-tail/three-depth-exploration-v1/training/actor-128.bin'
-$native="$root/upstream-build/Release/upstream.exe"
+$native=$Evaluator
 if((Get-FileHash $actor).Hash -ne $selected.actor_sha256){throw 'Selection hash differs'}
 $old=Get-Content "$base/bindings.json" -Raw|ConvertFrom-Json
 $raw="$root/upstream"
 if(Test-Path $raw){throw 'Preserve existing upstream run'}
-$inputFiles=@($native,$actor,$selectedFile,$gait,$motor,$reference104,$reference112,$reference128,"$archive/protocol.md","$PSScriptRoot/upstream.cpp")
+if(Test-Path "$archive/summary.json"){throw 'Preserve existing upstream results'}
+$null=New-Item -ItemType Directory -Force $archive
+$inputFiles=@($native,$actor,$selectedFile,$gait,$motor,$reference104,$reference112,$reference128,$protocol,"$PSScriptRoot/upstream.cpp")
 foreach($bound in $old) {
   if($bound.path -in @($gait,$motor,$reference104,$reference112,$reference128) -and (Get-FileHash $bound.path).Hash -ne $bound.sha256){throw "Frozen input changed: $($bound.path)"}
 }

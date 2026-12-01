@@ -1,0 +1,2 @@
+case,control,hold,action,original,applied,pass,original_scoring_pass,fault,attempted_substeps,accepted_substeps,unique_cells,mean_mm_s,minimum_gap_mm,stall_controls,depth_error_mm,tilt_deg,near_s,first_exit_s,inherited_stall_controls,first_disqualified_control,second_action
+phase9-bank1-direction1,160,1,5,9,1,1,1,0,144000,144000,62,15.073756236,0.53466658574,74,0,0,8,12.48,0,0,-1

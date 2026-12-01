@@ -1,0 +1,9 @@
+# Frozen replay of the 75 mm counterclockwise approach
+
+Reserve seed 1833833067, depth 75 mm and case `approach_ccw`, including its states and branches, for diagnosis only. Use the original one- and two-minibatch checkpoints, motor 88, fitted gait, deterministic development evaluator and two-minute limit. Check each baseline against the corresponding archived case file, starts and binary placement.
+
+At the first different requested action, run baseline, speed-only, turn-rate-only and joint substitutions for exactly one 0.8-second request in each direction. Then return control to the branch's original chooser. Equal action components must give identical native traces. Preserve signed COM course change, body facing, target heading, position, speed and native clearance. A guard stop ends the branch.
+
+Score the moving-approach task using its native base reward and regional discovery, including the physical stop cost. Tangent-only reward is inactive for a moving-approach lane. Compare earned rewards over the next 24 requests (19.2 s, ending early at physical failure), and separately to the test endpoint. Reconstruct GAE using the training discount and lambda, the original collection critic and the two saved critics. Distinguish a continuing boundary bootstrap from earned reward. Report deterministic continuations and a matched panel of 32 seeded stochastic continuations per chooser and initial request. The held-out fixture contributes zero training samples.
+
+Inspect the actual second minibatch from the saved rollout. On the moving-approach training lanes at 75 mm, rank observations by mean squared distance to the held-out decision over all 65 actor features. Report action exposure and raw advantages for the closest 32 examples across the rollout and for that subset in the second minibatch. Treat this as evidence of local sampling, not proof of why a parameter changed. No optimizer steps or deployment.

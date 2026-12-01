@@ -1,0 +1,41 @@
+{
+  "id": "candidate-80-endurance",
+  "owner": "candidate",
+  "mode": "endurance",
+  "mm": 80,
+  "exit": 1,
+  "wall_s": 9.4293884,
+  "actor": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+  "fixture_sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-maneuver-room-v1\\training\\actor-8.bin",
+    "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "build\\flexible-tail\\local-bed-v2\\replays\\candidate-80-endurance",
+    "0",
+    "--continuous-coverage"
+  ],
+  "cases_sha256": "B574DE29AC7003358105AAB4AAC2C3F1BFCDC8A6928FFB023E07DAC2EC224CB1",
+  "prior": null,
+  "pass": 1,
+  "count": 4,
+  "stops": 2,
+  "lost": [],
+  "gained": [],
+  "coverage": [
+    262,
+    240,
+    37,
+    32
+  ],
+  "coverage_mean": 0.4137681159475,
+  "stall_s": [
+    3.66,
+    12.46,
+    5.5,
+    0
+  ],
+  "individual_floors": false,
+  "stdout": "individual coverage min=0.0927536 mean=0.413768 physical=2/4 coverage80=0/4\r\n"
+}

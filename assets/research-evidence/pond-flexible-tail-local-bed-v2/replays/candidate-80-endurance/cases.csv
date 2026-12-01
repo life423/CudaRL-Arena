@@ -1,0 +1,5 @@
+case,simulated_s,physical_pass,fault,unique_cells,coverage_fraction,outside_reference_cells,min_clearance_mm,max_stall_s,mean_speed_mm_s,tilt_deg,depth_error_mm,keep,left,right,attempted_substeps,accepted_substeps,max_stall_controls
+endurance_godot_rest,1800,1,0,262,0.7594202899,0,1.992945094,3.66,13.91064133,0,0,0,486,1763,1440000,1440000,183
+endurance_northeast,1800,1,0,240,0.6956521739,0,57.30634928,12.46,13.70688509,0,0,0,444,1805,1440000,1440000,623
+endurance_west,97.525,0,2,37,0.1072463768,0,-0.003863820439,5.5,20.30810158,0,0,0,118,3,78021,78020,275
+endurance_southwest,84.1625,0,2,32,0.09275362319,1,-0.002916577841,0,20.98945455,0,0,0,105,0,67331,67330,0

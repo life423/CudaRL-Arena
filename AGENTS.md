@@ -1,5 +1,7 @@
 # Workspace instructions
 
+The 75 mm `approach_ccw` fixture from development seed `1833833067`, its saved states and its continuations are reserved for evaluation. Exclude them from future chooser training, reset pools and replay sampling. Similar independently generated approaches are suitable training examples. See [the fixture receipt](assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/held-out-receipt.json).
+
 ## Episodic bank practice and learning-signal audit — November 25, 2026
 
 User authorized steps1/2/3: safe-vs-failed signal,repeated bank encounters and

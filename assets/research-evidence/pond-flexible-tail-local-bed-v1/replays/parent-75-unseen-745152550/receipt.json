@@ -1,0 +1,31 @@
+{
+  "id": "parent-75-unseen-745152550",
+  "owner": "parent",
+  "mode": "unseen",
+  "mm": 75,
+  "seed": 745152550,
+  "exit": 0,
+  "wall_s": 1.2533512000000004,
+  "actor": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+  "fixture_sha256": "31ECBEDFB9B4F6752044171EADF59AB934DD8EFB407140170C6A961EB15355C4",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin",
+    "build\\flexible-tail\\local-bed-v1\\replays\\parent-75-unseen-745152550",
+    "0",
+    "--seeded-bank",
+    "745152550"
+  ],
+  "cases_sha256": "350FA4F3925951CA71BA1DC57DC84AFAE81F898BAFBDBA49356DCD04FCFEE80D",
+  "prior": 4,
+  "pass": 5,
+  "count": 6,
+  "stops": 0,
+  "lost": [],
+  "gained": [
+    "parallel_cw"
+  ],
+  "stdout": ""
+}

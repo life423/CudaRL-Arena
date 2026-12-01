@@ -1,0 +1,62 @@
+[
+  {
+    "file": "flexible-tail-preview/live_data/fitted-gait.bin",
+    "sha256": "2192d3a710ee3de4d4bc24e32891eb6af9d09d1f81600215927aa38a59d716c6"
+  },
+  {
+    "file": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+    "sha256": "01b74a18e83933e41734a29e9b6fb9abdb9951dc2ab306d4f0cf4505015c561e"
+  },
+  {
+    "file": "src/rl/flexible_tail_rate_chooser.h",
+    "sha256": "2696461f8a71fadeec901c3bf4fa51ff5467ffb2974a771a3d74cc80bc66525b"
+  },
+  {
+    "file": "src/rl/flexible_tail_fast_steering.h",
+    "sha256": "9ef71f41496917f7f9a6200f059076a45b1c073011e54a938549248a6596ed9a"
+  },
+  {
+    "file": "src/rl/flexible_tail_steering_policy.h",
+    "sha256": "c2fb3fe93612fb20444dc7133e28bf749898d0106f46d721e9fcc822d1dee617"
+  },
+  {
+    "file": "tools/pond-maneuver-sensor/motor-handoff.cpp",
+    "sha256": "23ae16a7e18dfc60fb05c51888fd968475695fd2ee88291911877a834d8d6328"
+  },
+  {
+    "file": "build/flexible-tail/maneuver-sensor-v1/Release/motor_handoff_audit.exe",
+    "sha256": "1cdf7beb9d8cc7e9990643fc606970a6b469b789a790fe0da447d76caaf5da9e"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/parent-80/phase8-c40.bin",
+    "sha256": "4b9d36fd11af83ac50590cda50bd0c73a3e7c4892026cfada0b0ebfb85afc8a5"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/parent-80/phase8-c160.bin",
+    "sha256": "2f517ddf764741a425941b1b2eb1b04847d0c44db58891f4569aa190a61de3f9"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/parent-80/phase9-c40.bin",
+    "sha256": "3a8b79bdc5516eba8d09de605f6b1a0424b3dba68c102598dab5cc816d4ed011"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/parent-80/phase9-c160.bin",
+    "sha256": "45ff6ae400b5db17366eeb358240f671230087ae73e3811d11ad22ba0a0c02c6"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/candidate-80/phase8-c40.bin",
+    "sha256": "769dfbe16af4fc98ce7be7a0ac6eb45caa07dfe18ed24e31630c3a5f4da5cf0c"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/candidate-80/phase8-c160.bin",
+    "sha256": "9ef2b2a7d255c146eff9fa96bce3f772d380728e2c62c8ae8d5f481a726c46b4"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/candidate-80/phase9-c40.bin",
+    "sha256": "bb0f1afc147664ede99b284440658d0cf0607b7f91fb3fbbad7578b770d41ecb"
+  },
+  {
+    "file": "build/flexible-tail/shore-root-cause-v1/candidate-80/phase9-c160.bin",
+    "sha256": "304e005e8821707883acc819f08e7c36d32f8767abf80cafaa8810fb23d305bf"
+  }
+]

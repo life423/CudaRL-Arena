@@ -63,7 +63,7 @@ export function coverageLosses(candidate, parent) {
         return cells < required ? [row.case+' covered '+cells+' cells; update 128 covered '+required+'.'] : [];
     });
 }
-function assessment(dir, name, actorHash, fixtureHash) {
+export function assessment(dir, name, actorHash, fixtureHash) {
     const where = path.join(dir,name);
     const receipt = json(path.join(where,name+'.receipt.json'));
     const bindings = json(path.join(dir,'bindings.json'));
@@ -145,8 +145,15 @@ export function evaluate(root, actorFile) {
     let shoreArc = null;
     const traceDir = path.join(candidate,'shore-80','assessment','traces');
     if (existsSync(traceDir) || failures.length===0) {
-        const shoreRows = csv(path.join(candidate,'shore-80','assessment','cases.csv'));
-        const arcs = shoreRows.map(row => {
+        shoreArc=maximumShoreArc(traceDir,csv(path.join(candidate,'shore-80','assessment','cases.csv')));
+        check(shoreArc>=11.81,'Maximum uninterrupted 80 mm shoreline arc '+shoreArc.toFixed(2)+'° fell below 11.81°.');
+    }
+    return {actor_sha256:actorHash,motor_sha256:motor,stall_limit_controls:407,control_ms:20,
+        longest_80mm_shore_arc_deg:shoreArc,
+        eligible_for_staging:failures.length===0,failures};
+}
+export function maximumShoreArc(traceDir,shoreRows) {
+    return Math.max(...shoreRows.map(row=>{
             const points = csv(path.join(traceDir,row.case+'.csv')).filter(r=>r.event==='start' || r.event==='macro');
             assert(points.length>0 && points[0].event==='start');
             assert.equal(points.length,1+Math.floor(number(row,'accepted_substeps')/64));
@@ -156,13 +163,7 @@ export function evaluate(root, actorFile) {
                 for (const key of ['x_m','z_m','clearance_bound_mm']) number(r,key);
             }
             return shorelineArcDegrees(points);
-        });
-        shoreArc = Math.max(...arcs);
-        check(shoreArc>=11.81,'Maximum uninterrupted 80 mm shoreline arc '+shoreArc.toFixed(2)+'° fell below 11.81°.');
-    }
-    return {actor_sha256:actorHash,motor_sha256:motor,stall_limit_controls:407,control_ms:20,
-        longest_80mm_shore_arc_deg:shoreArc,
-        eligible_for_staging:failures.length===0,failures};
+    }));
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
     const [root,actor,option]=process.argv.slice(2);

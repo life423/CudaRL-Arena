@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    {
+      "file": "build\\flexible-tail\\temperature-v1\\native\\Release\\request_sampled_temperature.exe",
+      "hash": "649E8C83ACF1AF08417A3AB34E1B80620BE96326E26047D55C6992E0792258BE"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "hash": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "hash": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-temperature-v1\\data\\1\\training\\actor-1.bin",
+      "hash": "0EAD9CD1AE5DD2256FDDCD8C5435AB8C895A3B9510D4B4F2D263100D908E57C8"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+      "hash": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689"
+    }
+  ],
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-temperature-v1\\data\\1\\training\\actor-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-temperature-v1\\data\\1\\crossover\\1958547746\\72",
+    "0",
+    "--sampled-cool",
+    "1958547746"
+  ],
+  "stdout": "",
+  "stderr": "",
+  "code": 0,
+  "signal": null,
+  "timeout": false,
+  "wall_s": 1.6483391
+}

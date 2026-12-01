@@ -1,0 +1,1 @@
+{"pass":true,"max_difference":2.324581146e-06,"worst_lane":465,"input":39,"cpu":-0.2052653879,"cuda":-0.2052677125,"new_field_maximum":0,"legacy_maximum":1.519918442e-06,"other_GPU_inputs_unchanged":true,"physics_steps":0,"optimizer_updates":0}

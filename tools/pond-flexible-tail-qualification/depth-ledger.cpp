@@ -22,15 +22,15 @@ struct Totals {
 };
 enum class Practice { OpenApproach, NearParallel, Interior };
 constexpr const char* practice_names[]={"open_approach","near_parallel","interior"};
-Practice practice(int lane) {
-    const auto group=(lane/2)%4;
+Practice practice(int lane, bool shore_boundary, bool maneuver_room) {
+    const auto group=(lane/2)%((shore_boundary||maneuver_room)?8:4);
     if(group<2) return Practice::OpenApproach;
-    return group==2 ? Practice::NearParallel : Practice::Interior;
+    return group==2 || (maneuver_room && group==3) ? Practice::NearParallel : Practice::Interior;
 }
 // Reconstruct the spawn stratum independently from the serialized lane index.
 // Each 24-lane block covers both approach signs, all depths and all cohorts.
-int reporting_group(int lane, bool bands) {
-    const auto p=practice(lane);
+int reporting_group(int lane, bool bands, bool shore_boundary, bool maneuver_room) {
+    const auto p=practice(lane,shore_boundary,maneuver_room);
     if(!bands) return static_cast<int>(p);
     return p==Practice::OpenApproach ? (lane/24)%3 : p==Practice::NearParallel ? 3 : 4;
 }
@@ -38,14 +38,17 @@ constexpr const char* band_names[]={"short_moving","medium_moving","long_moving"
 struct Cohort {
     int lanes=0, decisions=0, presentations=0;
     uint64_t starts=0, stops=0, limits=0, near=0;
+    std::array<uint64_t,15> sampled_actions{};
 };
 void require(bool ok) { if (!ok) throw std::runtime_error("Inconsistent three-depth checkpoint record"); }
 
 int main(int argc, char** argv) {
     try {
-        const bool bands=argc==4 && std::string(argv[2])=="--moving-bands";
+        const bool shore_boundary=argc==4 && std::string(argv[2])=="--shore-boundary";
+        const bool maneuver_room=argc==4 && std::string(argv[2])=="--maneuver-room";
+        const bool bands=shore_boundary || maneuver_room || (argc==4 && std::string(argv[2])=="--moving-bands");
         const bool open_water = bands || (argc==4 && std::string(argv[2])=="--open-water");
-        if (argc != 2 && !open_water) throw std::runtime_error("Expected checkpoint directory [--open-water|--moving-bands cohort-output.csv]");
+        if (argc != 2 && !open_water) throw std::runtime_error("Expected checkpoint directory [--open-water|--moving-bands|--shore-boundary|--maneuver-room cohort-output.csv]");
         std::array<Totals,3> totals{};
         std::array<std::array<Cohort,5>,3> cohorts{};
         int previous_steps = 0, unexpected = 0;
@@ -57,7 +60,7 @@ int main(int argc, char** argv) {
             const auto version=in.value<uint32_t>();
             require(version==2 || version==4);
             require(in.array<char>(64).size()==64);
-            for(int field : {lanes,decisions,35,15,batch,4,40,128}) require(in.value<int>()==field);
+            for(int field : {lanes,decisions,maneuver_room?50:35,15,batch,4,40,128}) require(in.value<int>()==field);
             const auto lane_bytes=in.value<uint32_t>(), count_bytes=in.value<uint32_t>();
             require(lane_bytes>=sizeof(World) && count_bytes==136);
             for(int i=0;i<3;++i) in.value<uint64_t>();
@@ -83,7 +86,7 @@ int main(int argc, char** argv) {
                         const auto row=rl::permute(perm,(m%8)*batch+i);
                         const int lane=row%lanes, depth=(lane/2)%3;
                         auto& cohort=totals[depth];
-                        auto& group=cohorts[depth][reporting_group(lane,bands)];
+                        auto& group=cohorts[depth][reporting_group(lane,bands,shore_boundary,maneuver_room)];
                         ++cohort.presentations;
                         ++group.presentations;
                         if(!seen[row]) { ++cohort.unique; ++group.decisions; seen[row]=true; }
@@ -102,7 +105,12 @@ int main(int argc, char** argv) {
                 auto& total=totals[(i/2)%3];
                 in.position=counts+i*count_bytes+4*sizeof(uint64_t);
                 int actions=0;
-                for(int a=0;a<15;++a) actions+=in.value<uint32_t>();
+                for(int a=0;a<15;++a) {
+                    const auto count=in.value<uint32_t>();
+                    actions+=count;
+                    if(maneuver_room && u==128)
+                        cohorts[(i/2)%3][reporting_group(i,bands,shore_boundary,maneuver_room)].sampled_actions[a]+=count;
+                }
                 require(actions==u*decisions);
                 auto ends=in.value<uint32_t>(); in.value<uint32_t>(); in.value<uint32_t>();
                 const auto starts=in.value<uint32_t>();
@@ -126,10 +134,10 @@ int main(int argc, char** argv) {
                         total.near_decisions+=near;
                         require(in.value<uint64_t>()==decisions*u);
                         if(open_water) {
-                            auto& group=cohorts[(i/2)%3][reporting_group(i,bands)];
+                            auto& group=cohorts[(i/2)%3][reporting_group(i,bands,shore_boundary,maneuver_room)];
                             ++group.lanes; group.starts+=starts; group.stops+=ends;
                             group.limits+=limits; group.near+=near;
-                            if(practice(i)==Practice::Interior) require(limits==0);
+                            if(practice(i,shore_boundary,maneuver_room)==Practice::Interior) require(limits==0);
                         } else {
                             if((i/2)%2==0) { total.north_starts+=starts; total.north_stops+=ends; total.north_limits+=limits; }
                             else require(limits==0);
@@ -159,6 +167,23 @@ int main(int argc, char** argv) {
                 require(v.lanes>0 && v.decisions>0 && v.starts>=uint64_t(v.lanes));
                 report<<depth_mm[d]<<','<<(bands?band_names[g]:practice_names[g])<<','<<v.lanes<<','<<v.decisions<<','<<v.presentations<<','
                       <<v.starts<<','<<v.stops<<','<<v.limits<<','<<v.near<<'\n';
+            }
+        }
+        if(maneuver_room) {
+            std::ofstream report;
+            report.exceptions(std::ios::failbit|std::ios::badbit);
+            report.open(std::filesystem::path(argv[3]).parent_path()/"sampled-actions.csv");
+            report<<"depth_mm,practice,requested_mm_s,requested_deg_s,sampled_decisions\n";
+            constexpr std::array<int,3> speeds{6,8,12};
+            for(int d=2;d>=0;--d) for(int g=0;g<5;++g) {
+                const auto& v=cohorts[d][g];
+                uint64_t count=0;
+                for(int a=0;a<15;++a) {
+                    count+=v.sampled_actions[a];
+                    report<<depth_mm[d]<<','<<band_names[g]<<','<<speeds[a/5]<<','
+                          <<tail::rate_chooser::action_rate_deg_s(a)<<','<<v.sampled_actions[a]<<'\n';
+                }
+                require(count==uint64_t(v.lanes)*decisions*128);
             }
         }
         std::cout<<"depth_mm,initial_worlds,respawns,training_clearance_stops,unique_PPO_decisions,minibatch_presentations,boundary_COM_samples,max_boundary_COM_error_mm,final_fields_changed_when_history_cleared,largest_history_delta";

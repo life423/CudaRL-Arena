@@ -1,0 +1,3 @@
+# Research and publication gates
+
+Clarification recorded before candidate training results. All checkpoint selection and ranking rules in the original protocol remain binding. Once the single selected checkpoint is frozen, a valid result of at least 19/24 fixed finishes and 29/36 reserved finishes earns the four 30-minute research evaluations, even if a stricter publication rule has already failed. This measures the coverage and reliability of a candidate with genuine shoreline improvement. Either short research gate failing ends evaluation early. Full publication continues to require all original physical, shoreline, coverage, individual stall and retention tests. Only a checkpoint passing all regressions proceeds to multi-hour trials.

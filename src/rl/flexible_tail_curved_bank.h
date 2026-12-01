@@ -11,8 +11,9 @@ struct Forecast {float loss_s=horizon_s,min_gap_m=FLT_MAX,rate_rad_s=0;bool vali
 // envelope is swept along a constant-curvature path. Half-interval inflation
 // bounds motion between samples for this kinematic model only.
 CUDARL_HD inline Forecast project(const physics::BodyState& body,const Snapshot& pose,
-    const pond_geometry_v1::Parameters& pond,physics::V velocity,float omega) {
-    Forecast out;out.rate_rad_s=omega;velocity.y=0;
+    const pond_geometry_v1::Parameters& pond,physics::V velocity,float omega,
+    float lookahead_s=horizon_s) {
+    Forecast out;out.loss_s=lookahead_s;out.rate_rad_s=omega;velocity.y=0;
     const float speed=physics::norm(velocity);
     if(speed<.003f||!physics::finite_number(omega)||!physics::finite_body(body))return out;
     out.valid=true;
@@ -20,7 +21,7 @@ CUDARL_HD inline Forecast project(const physics::BodyState& body,const Snapshot&
     float extent=physics::norm(body.position*physics::scale-origin);
     for(const auto& point:pose.spine_m)extent=fmaxf(extent,physics::norm(point-origin));
     const float margin=(speed+fabsf(omega)*extent)*interval_s*.5f;
-    for(int step=0;step<int(horizon_s/interval_s);++step){
+    for(int step=0;step<int(lookahead_s/interval_s);++step){
         const float time=(step+.5f)*interval_s,angle=omega*time;
         const auto rotation=physics::axis_rotation({0,1,0},angle);
         const auto sideways=physics::cross({0,1,0},velocity);

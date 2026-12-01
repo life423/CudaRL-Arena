@@ -1,0 +1,32 @@
+{
+  "id": "parent-72-fixed",
+  "owner": "parent",
+  "mode": "fixed",
+  "mm": 72,
+  "exit": 1,
+  "wall_s": 1.4218563,
+  "actor": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+  "fixture_sha256": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+    "build\\flexible-tail\\local-bed-v1\\replays\\parent-72-fixed",
+    "0",
+    "--close-shore"
+  ],
+  "cases_sha256": "8BC4352FCFC6111C7B1605182F0F080B73D64AD9D730FC273259AFA75353C8EA",
+  "prior": 6,
+  "pass": 7,
+  "count": 8,
+  "stops": 0,
+  "lost": [],
+  "gained": [
+    "phase9-bank1-direction1"
+  ],
+  "near": 0,
+  "mean_close_s": 1.69,
+  "max_arc_deg": 1.3733991254540494,
+  "stdout": "close-shore 8/8, near 0/8, mean close 1.69s\r\n"
+}

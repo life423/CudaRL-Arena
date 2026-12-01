@@ -8,20 +8,29 @@
 // optimized MLP/GEMM and GPU Adam. Only its task/runtime and saved schema differ.
 struct RateIdentity { uint64_t gait=0, motor=0, starts=0; tail::steering::Kind kind{};
     tail::steering::Config config{}; };
+void bind_rate_runtime(const RateIdentity& id){
+#if defined(CUDARL_DUAL_FORECAST)
+    const auto& surface=tail::dual_forecast::host_map(larger_pond);
+    CUDA_CHECK_THROW(cudaMemcpyToSymbol(tail::dual_forecast::device_map,surface.data(),sizeof(surface)));
+#endif
+    CUDA_CHECK_THROW(cudaMemcpyToSymbol(session_motor_kind,&id.kind,sizeof(id.kind)));
+    CUDA_CHECK_THROW(cudaMemcpyToSymbol(session_motor_config,&id.config,sizeof(id.config)));
+}
 #if defined(CUDARL_EPISODIC_BANK)
 inline constexpr bool episodic_session=true;
 #else
 inline constexpr bool episodic_session=false;
 #endif
 
-void rate_header(cudarl::checkpoint::Writer& out, const RateIdentity& id, const char* task_id=CUDARL_RATE_TASK_ID,int input_width=channels,bool episodic=episodic_session) {
+void rate_header(cudarl::checkpoint::Writer& out, const RateIdentity& id, const char* task_id=CUDARL_RATE_TASK_ID,int input_width=channels,bool episodic=episodic_session,float entropy=loss.ent_coef) {
     out.value<uint32_t>(0x52435446); out.value<uint32_t>(episodic?4:(input_width==39?3:(input_width==35?2:1))); // FTCR
     const std::string task(task_id);
     out.array(std::vector<char>(task.begin(),task.end()));
-    for (int x : {worlds,decisions,input_width,actions,batch_size,epochs,macro_controls,max_updates}) out.value(x);
+    const int rollout_decisions=input_width==channels?decisions:8;
+    for (int x : {worlds,rollout_decisions,input_width,actions,batch_size,epochs,macro_controls,max_updates}) out.value(x);
     out.value<uint32_t>(sizeof(Lane)); out.value<uint32_t>(sizeof(Counts));
     out.value(id.gait);out.value(id.motor);out.value(id.starts);out.value(id.kind);out.value(id.config);
-    for(float x : {gamma,lambda,max_kl,loss.clip,loss.ent_coef,loss.vf_coef,.0003f,.001f})out.value(x);
+    for(float x : {gamma,lambda,max_kl,loss.clip,entropy,loss.vf_coef,.0003f,.001f})out.value(x);
     out.value(larger_pond);
 #if defined(CUDARL_EPISODIC_BANK)
     if(episodic){out.value(training_episode_controls);out.value<uint32_t>(sizeof(EpisodeInfo));}
@@ -46,15 +55,15 @@ void rate_load_adam(cudarl::checkpoint::Reader& in,nn::GpuAdam& adam,int width,i
 }
 std::vector<uint8_t> rate_payload(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic,
     nn::GpuAdam& aa, nn::GpuAdam& ca, const Ledger& l, const RateIdentity& id, cudaStream_t stream,
-    const char* task_id=CUDARL_RATE_TASK_ID,int input_width=channels,bool episodic=episodic_session) {
+    const char* task_id=CUDARL_RATE_TASK_ID,int input_width=channels,bool episodic=episodic_session,float entropy=loss.ent_coef) {
     CUDA_CHECK_THROW(cudaStreamSynchronize(stream));
-    cudarl::checkpoint::Writer out;rate_header(out,id,task_id,input_width,episodic);
+    cudarl::checkpoint::Writer out;rate_header(out,id,task_id,input_width,episodic,entropy);
     out.value(l.completed);out.value(l.actor_steps);out.value(l.critic_steps);
     out.array(chooser::resize_input_parameters(actor.get_params(),channels,input_width));
     out.array(chooser::resize_input_parameters(critic.get_params(),channels,input_width));
     rate_save_adam(out,aa,input_width);rate_save_adam(out,ca,input_width);
     if(input_width>=35){out.value(aa.fresh_steps());out.value(ca.fresh_steps());}
-    if(input_width==39){out.value(aa.fresh_steps(1));out.value(ca.fresh_steps(1));}
+    if(input_width>35){out.value(aa.fresh_steps(1));out.value(ca.fresh_steps(1));}
     std::vector<Lane> lanes(worlds);std::vector<Counts> counts(worlds);
     roll.lanes.copy_to_host(lanes.data(),lanes.size());roll.counts.copy_to_host(counts.data(),counts.size());
     out.array(lanes);out.array(counts);
@@ -83,8 +92,12 @@ void rate_restore(const std::vector<uint8_t>& bytes, Rollout& roll, nn::GpuMlp& 
         const int actor_age=input_width>=35?in.value<int>():0;
         const int critic_age=input_width>=35?in.value<int>():0;
         aa.set_fresh_column(channels,32,actor_age,3,32);ca.set_fresh_column(channels,32,critic_age,3,32);
-        if(channels==39){const int actor_curve_age=input_width==39?in.value<int>():0,critic_curve_age=input_width==39?in.value<int>():0;
-            aa.set_secondary_fresh_column(channels,32,actor_curve_age,4,35);ca.set_secondary_fresh_column(channels,32,critic_curve_age,4,35);}
+        if(channels>35){
+            const int actor_age2=input_width>35?in.value<int>():0;
+            const int critic_age2=input_width>35?in.value<int>():0;
+            aa.set_secondary_fresh_column(channels,32,actor_age2,channels-35,35);
+            ca.set_secondary_fresh_column(channels,32,critic_age2,channels-35,35);
+        }
     }
     if(aa.steps()!=as||ca.steps()!=cs||aa.config().lr!=.0003f||ca.config().lr!=.001f)
         throw std::runtime_error("Rate optimizer identity mismatch");
@@ -189,6 +202,12 @@ void rate_result(const fs::path& dir,const Ledger& l,bool verification) {
 #endif
     out<<"}\n";
 }
+#if defined(CUDARL_CREDIT_COMPARISON)
+#include "credit-comparison.cuh"
+#endif
+#ifdef CUDARL_REQUEST_SELECTION
+#include "request-selection.cuh"
+#endif
 int rate_main(int argc,char** argv) {
     fs::path output;
     try {
@@ -198,9 +217,12 @@ int rate_main(int argc,char** argv) {
         const bool fork=mode=="fork"||mode=="verify-fork"||inspect;
         if((mode!="new"&&!verify&&!resume&&!fork)||(fork!=(argc>=11)))throw std::runtime_error("Invalid rate session mode/parent arguments");
         const int parent_inputs=argc==12?std::stoi(argv[11]):32;
-        if((parent_inputs!=32&&parent_inputs!=35&&parent_inputs!=39)||parent_inputs>channels)throw std::runtime_error("Unsupported explicit parent input width");
+        if((parent_inputs!=32&&parent_inputs!=35&&parent_inputs!=39&&parent_inputs!=50&&parent_inputs!=65)||parent_inputs>channels)throw std::runtime_error("Unsupported explicit parent input width");
         output=fs::u8path(argv[5]);const int target=std::stoi(argv[6]);const double wall=std::stod(argv[7]);
         const int material=std::stoi(argv[8]);
+#if defined(CUDARL_CREDIT_COMPARISON)
+        if(!fork || verify || target!=1 || parent_inputs!=35)throw std::runtime_error("Credit comparison needs one matched update from the 35-input parent");
+#endif
         if(target<1||target>max_updates||!std::isfinite(wall)||wall<=0||wall>1200||material<0||material>1)
             throw std::runtime_error("Rate study exceeds finite budget");
         if(!resume){if(!fs::create_directory(output))throw std::runtime_error("Rate output must be unused");fs::create_directory(output/"checkpoints");}
@@ -222,6 +244,10 @@ int rate_main(int argc,char** argv) {
         int checked_starts=0;
 #if defined(CUDARL_OPEN_WATER)
         int by_depth_cohort[3][3]{};
+#if defined(CUDARL_SHORE_PRACTICE)
+        std::ofstream placements(output/(resume?"resume-tangents.csv":"tangents.csv"));
+        placements<<"episode,lane,source,depth_mm,x_m,z_m,clearance_mm,speed_mm_s,signed_deviation_deg,side\n";
+#endif
         double min_start_speed=1.,max_start_speed=0.;
 #endif
         for(int level=0;level<3;++level)for(int lane=0;lane<worlds;++lane) {
@@ -242,13 +268,26 @@ int rate_main(int argc,char** argv) {
             if(group==Practice::Moving){
                 if(!bank_training::moving_start(lane,level,initial[row],larger_pond,com,yaw,proof))throw std::runtime_error("Moving approach preflight failed");
             }else if(group==Practice::Tangent){
-                if(!bank_training::close_start(lane,level,initial[row],larger_pond,com,yaw,(lane/8)%2==0))throw std::runtime_error("Tangent approach preflight failed");
+                if(!bank_training::close_start(lane,level,initial[row],larger_pond,com,yaw,north_tangent(lane)))throw std::runtime_error("Tangent approach preflight failed");
             }else place_interior(draw,larger_pond,com,yaw);
             tail::chooser::World placed{};
             tail::chooser::initialize(placed,initial[row],com,yaw);
             const auto speed=cudarl::physics::norm(tail::chooser::horizontal(placed.pose.com_velocity_m_s));
-            if(placed.fault || !(speed>.003f) || !(tail::submerged_gap_m(larger_pond,placed.navigation.motion.body,placed.pose)>0.))
+            const auto placement_gap=bank_training::training_gap(larger_pond,placed.navigation.motion.body,placed.pose);
+            if(placed.fault || !(speed>.003f) || !(placement_gap>0.))
                 throw std::runtime_error("Invalid moving initial body");
+#if defined(CUDARL_SHORE_PRACTICE)
+            if(group==Practice::Tangent){
+                const auto v=tail::chooser::horizontal(placed.pose.com_velocity_m_s)/speed;
+                const auto ground=geometry::sample(larger_pond,com.x,com.z);
+                const auto n=cudarl::physics::V{-float(ground.normal.x),0,-float(ground.normal.z)};
+                const auto d=atan2f(cudarl::physics::dot(v,n),fabsf(cudarl::physics::cross(v,n).y))*180.f/tail::pi;
+                const int side=cudarl::physics::cross(n,v).y>0?1:-1;
+                if(!ground.valid || !(placement_gap<=tail::near_shore_m && speed>=.006 && fabsf(d)<=20) || side!=(lane%2?-1:1))
+                    throw std::runtime_error("Tangent placement missed native band, speed or contour at lane "+std::to_string(lane));
+                placements<<level<<','<<lane<<','<<row<<','<<-1000*placed.pose.com_m.y<<','<<com.x<<','<<com.z<<','<<1000*placement_gap<<','<<1000*speed<<','<<d<<','<<side<<'\n';
+            }
+#endif
             if(group==Practice::Moving){min_start_speed=std::min(min_start_speed,double(speed));max_start_speed=std::max(max_start_speed,double(speed));}
             ++by_depth_cohort[practice_depth_index(lane)][int(group)];
             ++checked_starts;continue;
@@ -283,8 +322,7 @@ int rate_main(int argc,char** argv) {
             cudarl::checkpoint::checksum(cudarl::checkpoint::read(argv[4])),motor.kind,{}};
         id.config.study=tail::steering::Study::Rate;id.config.material=static_cast<tail::Material>(material);
         Stream stream;Rollout roll;Batch batch;Events events;
-        CUDA_CHECK_THROW(cudaMemcpyToSymbol(session_motor_kind,&id.kind,sizeof(id.kind)));
-        CUDA_CHECK_THROW(cudaMemcpyToSymbol(session_motor_config,&id.config,sizeof(id.config)));
+        bind_rate_runtime(id);
         device_ptr<tail::NavigationWorld> starts(initial.size());device_ptr<float> gait(fitted.size()),offset(packed.size());
         starts.copy_from_host(initial.data(),initial.size());gait.copy_from_host(fitted.data(),fitted.size());
         offset.copy_from_host(packed.data(),packed.size());
@@ -434,7 +472,8 @@ int rate_main(int argc,char** argv) {
                         for(int i=0;i<channels;++i){
                             maximum_legacy=std::max(maximum_legacy,std::abs(legacy[i]-legacy_device_observation[lane*channels+i]));
                             const int first_new=channels>=35?32:21;
-                            if(i<first_new||(channels<35&&i>first_new+2)){
+                            const bool corrected_bank=chooser::default_observation_mode==6 && (i==0 || (i>=6 && i<=14));
+                            if(!corrected_bank && (i<first_new||(channels<35&&i>first_new+2))){
                                 if(expected[i]!=legacy[i])throw std::runtime_error("Distant feedback changed another CPU input");
                                 if(device_observation[lane*channels+i]!=legacy_device_observation[lane*channels+i])gpu_unchanged=false;
                             }
@@ -454,6 +493,29 @@ int rate_main(int argc,char** argv) {
                     <<",\"legacy_maximum\":"<<maximum_legacy<<",\"other_GPU_inputs_unchanged\":"<<(gpu_unchanged?"true":"false")
                     <<",\"physics_steps\":0,\"optimizer_updates\":0}\n";}
                 if(maximum_new_field>1.e-6f||!gpu_unchanged||active_probes==0)throw std::runtime_error("New distant input disagreement or legacy GPU input change");
+#if defined(CUDARL_MANEUVER_ROOM)
+                {
+                    observe_lanes<<<worlds/lane_threads,lane_threads,0,stream.value>>>(roll.lanes.get(),larger_pond,roll.obs.get(),roll.first_fault.get(),roll.fault_code.get(),2);
+                    check_launch(); CUDA_CHECK_THROW(cudaStreamSynchronize(stream.value));
+                    std::vector<float> old_obs(worlds*channels); roll.obs.copy_to_host(old_obs.data(),old_obs.size());
+                    float discrepancy=0.f;
+                    for(int lane=0;lane<worlds;++lane) {
+                        float expected[channels]{};
+                        if(!probe[lane].needs_start) chooser::observe(probe[lane].state,larger_pond,expected,chooser::default_observation_mode);
+                        for(int i=0;i<35;++i) if(!(chooser::default_observation_mode==6 && (i==0 || (i>=6 && i<=14))) && device_observation[lane*channels+i]!=old_obs[lane*channels+i])
+                            throw std::runtime_error("Maneuver sensing changed an inherited GPU input");
+                        for(int i=(chooser::default_observation_mode==6?0:35);i<channels;++i) {
+                            const float difference=std::abs(expected[i]-device_observation[lane*channels+i]);
+                            if(!std::isfinite(difference))throw std::runtime_error("Nonfinite maneuver input");
+                            discrepancy=std::max(discrepancy,difference);
+                        }
+                    }
+                    if(discrepancy>1.e-4f||(parent_inputs<channels && (aa.fresh_steps(1)!=0||ca.fresh_steps(1)!=0)))
+                        throw std::runtime_error("Maneuver input CPU/GPU parity or new optimizer age mismatch");
+                    std::ofstream metrics(output/"maneuver-inputs.json");
+                    metrics<<"{\"pass\":true,\"archived_worlds\":"<<active_probes<<",\"inherited_GPU_inputs_bit_exact\":"<<(chooser::default_observation_mode==6?25:35)<<",\"forecast_inputs\":"<<(channels-35)<<",\"forecast_Adam_age\":"<<aa.fresh_steps(1)<<",\"maximum_normalized_CPU_GPU_difference\":"<<discrepancy<<"}\n";
+                }
+#endif
 #if defined(CUDARL_CURVED_BANK)
                 {
                     observe_lanes<<<worlds/lane_threads,lane_threads,0,stream.value>>>(roll.lanes.get(),larger_pond,roll.obs.get(),roll.first_fault.get(),roll.fault_code.get(),2);
@@ -563,6 +625,16 @@ int rate_main(int argc,char** argv) {
                     chooser::write_weights((output/"parent-actor.bin").u8string(),actor.get_params());
                     return 0;
                 }
+#ifdef CUDARL_REQUEST_SELECTION
+                if(parent_inputs!=channels)throw std::runtime_error("Request-selection parent must include both forecasts");
+                // A power-of-two scale preserves the ranking of requests. This is
+                // applied once, before collection. PPO then trains a normal categorical
+                // actor against its own sampled log probabilities at every update.
+                auto weights=actor.get_params();
+                const int head=actor.spec().weight_offset(actor.spec().num_layers()-1);
+                for(auto i=size_t(head);i<weights.size();++i)weights[i]*=.5f;
+                actor.set_params(weights);
+#endif
                 // New study budget and sampling counter; retain learned state.
                 ledger.completed=ledger.started=0; ledger.counts={};
                 zero(roll.counts.get(),roll.counts.size_bytes(),stream.value);
@@ -595,6 +667,9 @@ int rate_main(int argc,char** argv) {
             b.value(target);b.value(wall);b.value(used);cudarl::checkpoint::write_atomic((output/"budget.checkpoint").u8string(),b.data);
         };
         if(!resume)save_budget(0);
+#if defined(CUDARL_CREDIT_COMPARISON)
+        return credit_comparison(output,roll,batch,actor,critic,aa,ca,starts,gait,offset,ledger,id,stream.value,events,wall);
+#endif
         const auto launch=Clock::now();std::vector<uint8_t> one,expected;
         bool checking=false;int executed_updates=0;
         std::ofstream curve(output/(resume?"resume-updates.csv":"updates.csv"));
@@ -603,6 +678,17 @@ int rate_main(int argc,char** argv) {
         regional_log.exceptions(std::ios::badbit|std::ios::failbit);
         regional_log<<"update,rewarded_transitions,new_regions\n";
         std::vector<int> region_hits(rows);
+#endif
+        #if defined(CUDARL_MANEUVER_ROOM)
+        std::ofstream room_log(output/(resume?"resume-maneuver-rewards.csv":"maneuver-rewards.csv"));
+        room_log.exceptions(std::ios::badbit|std::ios::failbit);
+        room_log<<"update,depth_mm,decisions,valid_forecast_pairs,charged_decisions,total_cost,safe_near_uncharged,first_spawn,later_spawn,negative_rate,zero_rate,positive_rate\n";
+        std::vector<ManeuverDecision> maneuvers(rows);
+#ifdef CUDARL_SHORE_PRACTICE
+        std::ofstream lessons(output/(resume?"resume-lessons.csv":"lessons.csv"));
+        lessons.exceptions(std::ios::badbit|std::ios::failbit);
+        lessons<<"update,depth_mm,tangent_decisions,starting_decisions,starts_in_band,decisions_in_band,credited_decisions,credit_sum\n";
+#endif
 #endif
         curve<<"update,reward,kl,policy_loss,value_loss,entropy,explained_variance,stops,samples,wall_s\n";
         try{while(ledger.completed<target && prior_used+elapsed(launch)<wall && !fs::exists(output/"STOP")) {
@@ -623,6 +709,37 @@ int rate_main(int argc,char** argv) {
             CUDA_CHECK_THROW(cudaEventRecord(events.end,stream.value));CUDA_CHECK_THROW(cudaEventSynchronize(events.end));
             float ms=0;CUDA_CHECK_THROW(cudaEventElapsedTime(&ms,events.start,events.end));ledger.gpu_optimization_ms+=ms;
             ledger.completed=update;++executed_updates;
+#ifdef CUDARL_REQUEST_SELECTION
+            if(!ledger.minibatches)throw std::runtime_error("No request-selection PPO step completed");
+            score_request_learning(output,roll,actor,update,stream.value);
+#endif
+#if defined(CUDARL_MANEUVER_ROOM)
+            roll.maneuver_decisions.copy_to_host(maneuvers.data(),maneuvers.size());
+            for(int depth=0;depth<3;++depth){
+                int n=0,valid=0,paid=0,safe=0,first=0,sign[3]{};
+                double cost_sum=0.;
+#ifdef CUDARL_SHORE_PRACTICE
+                int tangent=0,entries=0,inside=0,entered=0,credited=0;double credit=0;
+#endif
+                for(const auto& sample:maneuvers)if(sample.depth==depth){
+                    ++n;valid+=sample.valid;paid+=sample.cost>0;cost_sum+=sample.cost;
+                    safe+=sample.safe_near;first+=sample.first_spawn;
+#ifdef CUDARL_SHORE_PRACTICE
+                    tangent+=sample.tangent;entries+=sample.tangent_entry;inside+=sample.entered_band;
+                    entered+=sample.tangent_entry && sample.entered_band;
+                    credited+=sample.tangent_credit>0;credit+=sample.tangent_credit;
+#endif
+                    const float rate=chooser::action_rate_deg_s(sample.action);
+                    ++sign[(rate>0)-(rate<0)+1];
+                    if(sample.safe_near&&sample.cost>0)throw std::runtime_error("Safe parallel action charged");
+                }
+                room_log<<std::setprecision(12)<<update<<','<<std::lround(-1000*tail::distant_map::depth_at(depth))<<','<<n<<','<<valid<<','<<paid<<','<<cost_sum<<','<<safe<<','<<first<<','<<n-first<<','<<sign[0]<<','<<sign[1]<<','<<sign[2]<<'\n';
+#ifdef CUDARL_SHORE_PRACTICE
+                lessons<<update<<','<<std::lround(-1000*tail::distant_map::depth_at(depth))<<','<<tangent<<','<<entries<<','<<entered<<','<<inside<<','<<credited<<','<<credit<<std::endl;
+#endif
+            }
+            room_log.flush();
+#endif
             if(verify){auto payload=rate_payload(roll,actor,critic,aa,ca,ledger,id,stream.value);
                 if(update==1)one=payload;
                 else if(!checking){expected=payload;rate_restore(one,roll,actor,critic,aa,ca,ledger,id,stream.value);checking=true;continue;}
@@ -638,6 +755,13 @@ int rate_main(int argc,char** argv) {
             curve<<update<<','<<reward<<','<<kl<<','<<ledger.policy_loss<<','<<ledger.value_loss<<','<<ledger.entropy<<','
                 <<ledger.explained_variance<<','<<ledger.counts.stops<<','<<samples<<','<<ledger.wall_s<<'\n';curve.flush();
             rate_result(output,ledger,verify);
+#if defined(CUDARL_REQUEST_SELECTION)
+            if(!verify)break; // Screen this immutable checkpoint before the next collection.
+#elif defined(CUDARL_SHORE_PRACTICE)
+            if(!verify && executed_updates==4)break;
+#elif defined(CUDARL_DUAL_FORECAST)
+            if(!verify && executed_updates==8)break; // Resume only after the independent screen.
+#endif
         }}catch(...){
             ledger.wall_s=prior_used+elapsed(launch);ledger.stage="fault";
             try{count_work(roll,ledger,stream.value);auto rejected=rate_payload(roll,actor,critic,aa,ca,ledger,id,stream.value);

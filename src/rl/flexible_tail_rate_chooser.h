@@ -5,13 +5,29 @@
 #include "rl/flexible_tail_bank_observation.h"
 #include "rl/flexible_tail_distant_coverage.h"
 #include "rl/flexible_tail_curved_bank.h"
+#if defined(CUDARL_MANEUVER_ROOM)
+#include "rl/flexible_tail_maneuver_room.h"
+#if defined(CUDARL_DUAL_FORECAST)
+#include "rl/flexible_tail_dual_forecast.h"
+#endif
+#endif
+#if defined(CUDARL_SHORE_BOUNDARY)
+#include "rl/flexible_tail_shore_boundary.h"
+#endif
 #include "core/checkpoint.h"
 #include <climits>
 
 namespace cudarl::flexible_tail::rate_chooser {
 
 inline constexpr int local_inputs=32, decision_controls = 40, cue_limit_controls = 40;
-#if defined(CUDARL_CURVED_BANK)
+#if defined(CUDARL_SHORE_PRACTICE)
+inline constexpr int inputs=35+2*dual_forecast::count, default_observation_mode=6;
+#elif defined(CUDARL_DUAL_FORECAST)
+inline constexpr int inputs=35+2*dual_forecast::count, default_observation_mode=5;
+#elif defined(CUDARL_MANEUVER_ROOM)
+inline constexpr int inputs=35 + maneuver_room::feature_count, default_observation_mode=4;
+static_assert(inputs == 50);
+#elif defined(CUDARL_CURVED_BANK)
 inline constexpr int inputs=39, default_observation_mode=3;
 #elif defined(CUDARL_APPENDED_COVERAGE)
 inline constexpr int inputs=35, default_observation_mode=2;
@@ -61,6 +77,7 @@ struct World {
     float peak_tilt_deg = 0, peak_depth_error_m = 0, stall_s = 0, max_stall_s = 0, transport_m = 0;
 };
 struct Result { float reward = 0; int controls = 0, fault = Healthy;
+    bool stayed_near=true;
     int attempted_substeps = 0, accepted_substeps = 0; };
 
 CUDARL_HD inline bool ready(const World& w) {
@@ -109,12 +126,16 @@ CUDARL_HD inline bool accept(World& w, int action) {
 }
 
 CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters& pond,
-    float (&out)[inputs], int observation_mode=default_observation_mode) {
+    float (&out)[inputs], int observation_mode=default_observation_mode
+#if defined(CUDARL_MANEUVER_ROOM)
+    , maneuver_room::Forecast* saved_forecast=nullptr
+#endif
+    ) {
     for (auto& v : out) v = 0;
     const auto sample = fast::feedback_sample(w.motor);
     float bank_features[bank::inputs];
     bank::observe(w.motor.navigation.motion.body, w.pose, pond, sample.velocity_m_s,
-        sample.reliable, bank_features);
+        sample.reliable, bank_features,observation_mode==6);
     for (int i = 0; i < bank::inputs; ++i) out[i] = bank_features[i];
     const auto& nav = w.motor.navigation;
     const auto& body = nav.motion.body;
@@ -126,7 +147,7 @@ CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters
         out[18 + side] = chooser::novelty_at(w, w.pose.com_m + direction * .08f, nav.motion.controls);
         out[21 + side] = chooser::novelty_at(w, w.pose.com_m + direction * .24f, nav.motion.controls);
     }
-    if(observation_mode==1||((observation_mode==2||observation_mode==3)&&inputs>=35)){
+    if(observation_mode==1||(observation_mode>=2&&inputs>=35)){
         float field[3];distant::observe(w,w.pose.com_m,course,nav.motion.request.origin_m.y,nav.motion.controls,field);
         if(observation_mode==1){for(int side=0;side<3;++side)out[21+side]=field[side];}
         if constexpr(inputs>=35){if(observation_mode>=2){for(int side=0;side<3;++side)out[32+side]=field[side];}}
@@ -139,6 +160,23 @@ CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters
     out[29] = chooser::novelty_at(w, w.pose.com_m, nav.motion.controls);
     out[30] = body.angle[2] / .2f;
     out[31] = physics::clamp(w.stall_s / 2.f, 0.f, 1.f);
+#if defined(CUDARL_DUAL_FORECAST)
+    if(observation_mode==5 || observation_mode==6){
+        const auto f=dual_forecast::forecast(w.motor,pond,observation_mode==6);
+        for(int a=0;a<actions;++a){
+            out[35+a]=physics::clamp(f.held[a]/.08f,-1.f,1.f);
+            out[35+actions+a]=physics::clamp(f.pulse[a]/.08f,-1.f,1.f);
+        }
+        if(saved_forecast)saved_forecast->valid=f.valid;
+    }
+#endif
+#if defined(CUDARL_MANEUVER_ROOM)
+    if (observation_mode == 4) {
+        const auto forecast = maneuver_room::forecast(w.motor, pond);
+        maneuver_room::encode(forecast, out + 35);
+        if (saved_forecast) *saved_forecast = forecast;
+    }
+#endif
     if constexpr(inputs==39){if(observation_mode==3){const auto curve=curved_bank::observe(w.motor,pond);
         if(curve.valid){out[35]=curve.loss_s/curved_bank::horizon_s;out[36]=physics::clamp(curve.min_gap_m/.05f,-1.f,1.f);
             out[37]=curve.rate_rad_s/(8*pi/180.f);out[38]=1;}}}
@@ -147,7 +185,7 @@ CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters
 // packed_motor contains the model's parameters, followed by its frozen skip.
 // Both are immutable throughout chooser PPO and saved in its input bindings.
 CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed_motor,
-    const pond_geometry_v1::Parameters& pond, int max_controls = decision_controls) {
+    const pond_geometry_v1::Parameters& pond, int max_controls = decision_controls,bool track_shore=false) {
     Result out{};
     while (out.controls < max_controls && w.fault == Healthy && !ready(w)) {
         auto& motor = w.motor;
@@ -169,6 +207,10 @@ CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed
         w.peak_tilt_deg = fmaxf(w.peak_tilt_deg, motor.peak_tilt_deg);
         w.peak_depth_error_m = fmaxf(w.peak_depth_error_m, motor.peak_depth_error_m);
         if (step.fault) { w.fault = step.fault; break; }
+        if(track_shore && out.stayed_near){
+            const auto gap=shoreline_clearance_m(pond,motor.navigation.motion.body,w.pose);
+            out.stayed_near=gap>0 && gap<=near_shore_m;
+        }
         const auto sample = fast::feedback_sample(motor);
         const float speed = physics::norm(sample.velocity_m_s);
         w.min_speed_m_s = fminf(w.min_speed_m_s, speed);
@@ -189,7 +231,14 @@ CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed
         else { w.stall_s += seconds; out.reward -= seconds * .10f; }
         w.max_stall_s = fmaxf(w.max_stall_s, w.stall_s);
         out.reward += chooser::visit_reward_at(w, w.pose.com_m, motor.navigation.motion.controls, speed);
-#if !defined(CUDARL_CURVED_BANK)
+#if defined(CUDARL_SHORE_BOUNDARY)
+        // Score the measured path once at the end of the chooser's action.
+        // This endpoint is identical when playback advances four controls at a time.
+        if (ready(w)) {
+            const auto risk = shore_boundary::observe(motor, pond);
+            out.reward -= (decision_controls * motor_control_s) * risk.cost_per_second();
+        }
+#elif !defined(CUDARL_CURVED_BANK) && !defined(CUDARL_MANEUVER_ROOM)
         float senses[bank::inputs];
         bank::observe(motor.navigation.motion.body,w.pose,pond,sample.velocity_m_s,sample.reliable,senses);
         // Penalize an approaching loss of clearance, not proximity alone.
@@ -212,7 +261,7 @@ inline nn::MlpSpec actor_spec() { return {{inputs,32,actions},{nn::Activation::T
 // their exact bits; newly appended columns (including Adam moments) are zero.
 inline std::vector<float> resize_input_parameters(const std::vector<float>& p,int from,int to){
     if(from==to)return p;
-    if((from!=32&&from!=35&&from!=39)||(to!=32&&to!=35&&to!=39)||p.size()<size_t(from*32))
+    if((from!=32&&from!=35&&from!=39&&from!=50&&from!=65)||(to!=32&&to!=35&&to!=39&&to!=50&&to!=65)||p.size()<size_t(from*32))
         throw std::runtime_error("Unsupported chooser input migration");
     std::vector<float> result(size_t(int64_t(p.size())+32*(to-from)),0.f);
     for(int row=0;row<32;++row){
@@ -229,10 +278,17 @@ inline void validate_weights(const std::vector<float>& weights) {
 }
 inline void write_weights(const std::string& path, const std::vector<float>& weights) {
     validate_weights(weights); checkpoint::Writer out;
-    out.value<uint32_t>(0x48435446); out.value(inputs==39?uint32_t(6):(inputs==35?uint32_t(5):(default_distant?uint32_t(4):model_version))); out.value(inputs==39?uint32_t(5):(inputs==35?uint32_t(4):(default_distant?uint32_t(3):schema)));
+    constexpr uint32_t version = default_observation_mode==6 ? 9 : inputs==65 ? 8 : inputs==50 ? 7 : inputs==39 ? 6 : inputs==35 ? 5 : default_distant ? 4 : model_version;
+    constexpr uint32_t request_schema = inputs>=35 ? version-1 : default_distant ? 3 : schema;
+    out.value<uint32_t>(0x48435446); out.value(version); out.value(request_schema);
     out.value(inputs); out.value(actions); out.value(decision_controls);
     if constexpr(default_distant||inputs>=35)out.value(distant_map::identity);
     if constexpr(inputs==39)out.value(curved_bank::identity);
+#if defined(CUDARL_DUAL_FORECAST)
+    out.value(dual_forecast::identity);
+#elif defined(CUDARL_MANEUVER_ROOM)
+    out.value(maneuver_room::identity);
+#endif
     out.array(weights);
     checkpoint::write_atomic(path,out.data);
 }
@@ -243,14 +299,24 @@ inline std::vector<float> read_weights(const std::string& path, int* observation
     const bool is_distant=version==4&&request_schema==3&&actions==15;
     const bool is_appended=version==5&&request_schema==4&&actions==15;
     const bool is_curved=version==6&&request_schema==5&&actions==15;
+    const bool is_maneuver=version==7&&request_schema==6&&actions==15;
+    const bool qualified=version==9&&request_schema==8&&default_observation_mode==6;
+    const bool dual=(version==8&&request_schema==7&&actions==15)||qualified;
     const int saved_inputs=in.value<int>();
-    if((!is_distant&&!is_appended&&!is_curved&&(version!=model_version||request_schema!=schema)) ||
-        saved_inputs!=(is_curved?39:(is_appended?35:32)) || saved_inputs>inputs || in.value<int>()!=actions || in.value<int>()!=decision_controls)
+    if((!is_distant&&!is_appended&&!is_curved&&!is_maneuver&&!dual&&(version!=model_version||request_schema!=schema)) ||
+        saved_inputs!=(dual?65:is_maneuver?50:is_curved?39:is_appended?35:32) || saved_inputs>inputs || in.value<int>()!=actions || in.value<int>()!=decision_controls)
         throw std::runtime_error("Rate chooser schema mismatch");
-    if((is_distant||is_appended||is_curved)&&in.value<uint64_t>()!=distant_map::identity)throw std::runtime_error("Distant coverage map binding mismatch");
+    if((is_distant||is_appended||is_curved||is_maneuver||dual)&&in.value<uint64_t>()!=distant_map::identity)throw std::runtime_error("Distant coverage map binding mismatch");
+#if defined(CUDARL_DUAL_FORECAST)
+    if(dual&&in.value<uint64_t>()!=dual_forecast::identity)throw std::runtime_error("Dual forecast binding mismatch");
+#endif
     if(is_curved&&in.value<uint64_t>()!=curved_bank::identity)throw std::runtime_error("Curved forecast binding mismatch");
-    if((is_distant||is_appended||is_curved)&&!observation_mode&&!default_distant)throw std::runtime_error("Chooser needs an observation-mode consumer");
-    if(observation_mode)*observation_mode=is_curved?3:(is_appended?2:(is_distant?1:0));
+    #if defined(CUDARL_MANEUVER_ROOM)
+    if(is_curved)throw std::runtime_error("Incompatible forecast observation schema");
+    if(is_maneuver&&in.value<uint64_t>()!=maneuver_room::identity)throw std::runtime_error("Maneuver forecast binding mismatch");
+#endif
+    if((is_distant||is_appended||is_curved||is_maneuver||dual)&&!observation_mode&&!default_distant)throw std::runtime_error("Chooser needs an observation-mode consumer");
+    if(observation_mode)*observation_mode=qualified?6:dual?5:is_maneuver?4:is_curved?3:(is_appended?2:(is_distant?1:0));
     auto weights=in.array<float>(actor_spec().num_params()); in.finish();
     const nn::MlpSpec saved_spec{{saved_inputs,32,actions},{nn::Activation::Tanh,nn::Activation::Identity}};
     if(weights.size()!=size_t(saved_spec.num_params()))throw std::runtime_error("Saved chooser parameter count differs");

@@ -1,0 +1,28 @@
+{
+  "final_static_and_focused_verification": "All 26 static rows and all 30 held critical fork rows reproduced byte-for-byte with final source",
+  "all_forecasts_valid": true,
+  "inputs": [
+    {
+      "sha256": "3954592CF2464B320EEB5BEB3E9A1990F1712E968A8A5613BE9D639DE7FDE5B6",
+      "path": "tools/pond-flexible-tail-qualification/shore-geometry-audit.cpp"
+    },
+    {
+      "sha256": "13324A8A7AA0D5D6768E07A0172A3A1C84D71851ED9D57AEFC450D22990C3829",
+      "path": "tools/pond-flexible-tail-qualification/score-physical-forks.mjs"
+    },
+    {
+      "sha256": "6EDAFECF7BA9C24ECD799B6264C64C188CC40FBFE3DF645EC89CD5E4502E7F33",
+      "path": "build/flexible-tail/shore-root-cause-v1/geometry-build/held-fixed-unseen-original.exe"
+    },
+    {
+      "sha256": "90CC4C4AC003365B08D7CF94847BC43DFC8727E9C27DD7BB06851F8EDF183C98",
+      "path": "build/flexible-tail/shore-root-cause-v1/geometry-build-stall/Release/shore_geometry_audit.exe"
+    },
+    {
+      "sha256": "ACBB0CF684682AB583711FDFDFADE2DA789514830988E1A4A3562F21752F5F7E",
+      "path": "build/flexible-tail/shore-root-cause-v1/geometry-build/Release/shore_geometry_audit.exe"
+    }
+  ],
+  "fixed_unseen_implementation": "fixed/unseen executable rejects missing forecasts; output elsewhere identical to current source",
+  "stall_implementation": "stall executable permits missing forecasts; final source also allows single-world CLI calls"
+}

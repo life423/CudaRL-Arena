@@ -1,0 +1,4 @@
+horizon_s,warn_in_stop_12,total_stop_12,missed_before_stop,warn_in_stop_12_to_24,total_stop_12_to_24,warn_in_clear_24,total_clear_24,mean_cost_clear_24,warn_in_close_clear_24,total_close_clear_24,mean_cost_close_clear_24,censored
+12,18,27,9,0,0,115,3510,0.002021604938271603,69,139,0.04544364508393282,522
+20,18,27,9,0,0,169,3510,0.002705128205128205,69,139,0.04712230215827335,522
+24,18,27,9,0,0,432,3510,0.003814696106362763,69,139,0.047541966426858484,522

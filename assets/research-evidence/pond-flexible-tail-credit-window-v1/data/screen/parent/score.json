@@ -1,0 +1,12 @@
+{
+  "name": "parent",
+  "actor_hash": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+  "interior": 5,
+  "interior_cells": 187,
+  "approaches": 17,
+  "tangent": 12,
+  "sustained": 0,
+  "depth_count": 0,
+  "directions": 0,
+  "longest_near_s": 12
+}

@@ -1,0 +1,12 @@
+{
+  "before_margin": 0.0004900472990952975,
+  "after_margin": -0.00021769778940716744,
+  "change": -0.000707745088502465,
+  "midpoint_linearization": -0.0007077451196567945,
+  "prior_first_moment_contribution": -0.0004682169576756741,
+  "second_minibatch_innovation_contribution": -0.000239542067133877,
+  "max_abs_parameter_delta_reconstruction_error": 2.9593598499411014e-8,
+  "greedy_flips_over_saved_observations": 131,
+  "observations": 24576,
+  "mean_kl_step_1_to_2": 0.000001477726669373213
+}

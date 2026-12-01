@@ -4,6 +4,9 @@
 #include "rl/flexible_tail_chooser_checkpoint.h"
 #endif
 #include "bank_training_starts.h"
+#ifdef CUDARL_REQUEST_DURATION
+#include "request-duration.h"
+#endif
 #if defined(CUDARL_REGION_CREDIT)
 #include "region_credit.h"
 #endif
@@ -24,6 +27,7 @@
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <cstring>
@@ -53,7 +57,12 @@ namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
 #if defined(CUDARL_SUSTAINED_CHOOSER)
-constexpr int worlds = 1024, decisions = 8, rows = worlds * decisions;
+#if defined(CUDARL_CREDIT_COMPARISON) || defined(CUDARL_REQUEST_DURATION) || defined(CUDARL_REQUEST_SELECTION)
+constexpr int decisions = 24;
+#else
+constexpr int decisions = 8;
+#endif
+constexpr int worlds = 1024, rows = worlds * decisions;
 constexpr int batch_size = 1024, epochs = 4;
 #if defined(CUDARL_RELIABLE_CHOOSER)
 constexpr int max_updates = 128;
@@ -178,8 +187,25 @@ struct Ledger {
 constexpr int training_episode_controls=1200; // Serialized base interval shared with the parent.
 enum class Practice { Moving, Tangent, Interior };
 CUDARL_HD Practice practice_for(int lane) {
+#if defined(CUDARL_MANEUVER_ROOM)
+    const int group = (lane / 2) % 8;
+    if (group < 2) return Practice::Moving;
+    if (group < 4) return Practice::Tangent;
+    return Practice::Interior;
+#elif defined(CUDARL_SHORE_BOUNDARY)
+    const int group = (lane / 2) % 8;
+    return group < 2 ? Practice::Moving : group == 2 ? Practice::Tangent : Practice::Interior;
+#else
     const int pair_group = (lane / 2) % 4;
     return pair_group < 2 ? Practice::Moving : pair_group == 2 ? Practice::Tangent : Practice::Interior;
+#endif
+}
+CUDARL_HD bool north_tangent(int lane) {
+#if defined(CUDARL_SHORE_BOUNDARY) || defined(CUDARL_MANEUVER_ROOM)
+    return (lane / 16) % 2 == 0;
+#else
+    return (lane / 8) % 2 == 0;
+#endif
 }
 CUDARL_HD int practice_limit(int lane) {
     const auto group = practice_for(lane);
@@ -194,7 +220,22 @@ constexpr int training_episode_controls=3000; // 60 seconds, training only.
 #endif
 struct EpisodeInfo {int first_decision_control=0;uint64_t time_limits=0,near_decisions=0,decisions=0;};
 #endif
+#if defined(CUDARL_MANEUVER_ROOM)
+struct ManeuverDecision {
+    float cost;
+    int depth, action;
+    bool valid, safe_near, first_spawn;
+#ifdef CUDARL_SHORE_PRACTICE
+    bool tangent, tangent_entry, entered_band;
+    float tangent_credit;
+#endif
+};
+#endif
 struct Rollout {
+#if defined(CUDARL_MANEUVER_ROOM)
+    device_ptr<ManeuverDecision> maneuver_decisions{rows};
+    device_ptr<tail::maneuver_room::Forecast> forecasts{worlds};
+#endif
 #if defined(CUDARL_REGION_CREDIT)
     device_ptr<int> region_hits{rows};
 #endif
@@ -214,6 +255,7 @@ struct Rollout {
 };
 
 struct Batch {
+    device_ptr<float> temperature_logits{batch_size * actions};
     device_ptr<float> obs{batch_size * channels}, old_logp{batch_size};
     device_ptr<int> action{batch_size};
     device_ptr<float> advantage{batch_size}, target_return{batch_size};
@@ -251,7 +293,13 @@ __global__ void initialize_lanes(Lane* lanes) {
 }
 
 CUDARL_HD uint32_t start_episode_seed(uint32_t lane, uint32_t episode) {
+#if defined(CUDARL_MANEUVER_ROOM)
+    return cudarl::rng::hash_u32(26112633u ^ lane ^ cudarl::rng::hash_u32(episode));
+#elif defined(CUDARL_SHORE_BOUNDARY)
+    return cudarl::rng::hash_u32(26112613u ^ lane ^ cudarl::rng::hash_u32(episode));
+#else
     return cudarl::rng::hash_u32(lane ^ cudarl::rng::hash_u32(episode));
+#endif
 }
 
 CUDARL_HD void place_interior(uint32_t episode_seed, geometry::Parameters pond, cudarl::physics::V& com,float& yaw) {
@@ -325,7 +373,7 @@ __global__ void start_needed_lanes(Lane* lanes, Counts* counts, const tail::Navi
         }
     } else if (practice==Practice::Tangent) {
         approach.inward_side=lane_index%2 ? -1:1;
-        const bool north=(lane_index/8)%2==0;
+        const bool north=north_tangent(lane_index);
         if (!bank_training::close_start(lane_index,lane.episode,starts[row],pond,com,yaw,north)) {
             fail(lane_index,42,first_fault,fault_code);return;
         }
@@ -402,7 +450,11 @@ constexpr int collector_distant_default=chooser::default_observation_mode;
 constexpr int collector_distant_default=0;
 #endif
 __global__ void observe_lanes(const Lane* lanes, geometry::Parameters pond, float* rows,
-                              int* first_fault, int* fault_code,int observation_mode=collector_distant_default) {
+                              int* first_fault, int* fault_code,int observation_mode=collector_distant_default
+#if defined(CUDARL_MANEUVER_ROOM)
+                              ,tail::maneuver_room::Forecast* forecasts=nullptr
+#endif
+                              ) {
     const int lane_index = blockIdx.x * blockDim.x + threadIdx.x;
     if (lane_index >= worlds) return;
     float obs[channels]{};
@@ -411,7 +463,11 @@ __global__ void observe_lanes(const Lane* lanes, geometry::Parameters pond, floa
         if (!chooser::ready(lane.state)) fail(lane_index, 30, first_fault, fault_code);
         else {
 #if defined(CUDARL_RATE_CHOOSER)
-            chooser::observe(lane.state, pond, obs,observation_mode);
+            chooser::observe(lane.state, pond, obs,observation_mode
+#if defined(CUDARL_MANEUVER_ROOM)
+                ,forecasts ? &forecasts[lane_index] : nullptr
+#endif
+                );
 #else
             chooser::observe(lane.state, pond, obs);
 #endif
@@ -430,6 +486,9 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
                            const float* value, const float* gait, const float* offset,
                            geometry::Parameters pond, float* reward, float* done,
                            int* first_fault, int* fault_code
+#if defined(CUDARL_MANEUVER_ROOM)
+                           ,const tail::maneuver_room::Forecast* forecasts,ManeuverDecision* maneuver_decisions
+#endif
 #if defined(CUDARL_REGION_CREDIT)
                            ,int* region_hits
 #endif
@@ -452,7 +511,7 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
     auto& lane = lanes[lane_index];
 #if defined(CUDARL_EPISODIC_BANK)
     auto& episode=episodes[lane_index];++episode.decisions;
-    const auto initial_gap=tail::submerged_gap_m(pond,lane.state.motor.navigation.motion.body,lane.state.pose);
+    const auto initial_gap=bank_training::training_gap(pond,lane.state.motor.navigation.motion.body,lane.state.pose);
     if(initial_gap>0&&initial_gap<=.020)++episode.near_decisions;
 #endif
     const int proposed = action[lane_index];
@@ -474,7 +533,14 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
     const float potential_before=tail::frontier::potential(lane.state,lane.state.pose.com_m,
         lane.state.motor.navigation.motion.request.origin_m.y);
 #endif
+#if defined(CUDARL_SHORE_PRACTICE)
+    const auto entry_com=lane.state.pose.com_m;
+    const bool first_choice=lane.state.motor.navigation.motion.controls==episode.first_decision_control;
+    const bool shore_lesson=initial_gap>0 && initial_gap<=tail::near_shore_m && practice_for(lane_index)==Practice::Tangent;
+    const auto result=chooser::advance(lane.state,gait,offset,pond,macro_controls,shore_lesson);
+#else
     const auto result = chooser::advance(lane.state, gait, offset, pond, macro_controls);
+#endif
     auto& counter = counts[lane_index];
     counter.attempted += result.attempted_substeps;
     counter.accepted += result.accepted_substeps;
@@ -484,6 +550,50 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
         return;
     }
     reward[lane_index] = result.reward;
+#if defined(CUDARL_MANEUVER_ROOM)
+    auto& decision = maneuver_decisions[lane_index];
+    decision = {};
+    decision.depth = practice_depth_index(lane_index);
+    decision.action = proposed;
+    decision.first_spawn = counter.curriculum_starts[0]+counter.curriculum_starts[1]+counter.curriculum_starts[2]==1;
+#if defined(CUDARL_DUAL_FORECAST)
+    // Forecasts are observations. The physical stop, stall and exploration
+    // signals supply the reward for this isolated chooser comparison.
+    decision.valid=forecasts[lane_index].valid;
+    decision.safe_near=!result.fault && initial_gap>0. && initial_gap<=.020;
+#if defined(CUDARL_SHORE_PRACTICE)
+    // Bounded lesson only on tangent-training lanes. Pay for physical
+    // transport along either local contour, independent of the chosen action.
+    decision.tangent=practice_for(lane_index)==Practice::Tangent;
+    decision.tangent_entry=decision.tangent && first_choice;
+    decision.entered_band=shore_lesson;
+    if(shore_lesson && !result.fault && result.stayed_near){
+        const auto end=lane.state.pose.com_m;
+        const auto bed=geometry::sample(pond,.5*(entry_com.x+end.x),.5*(entry_com.z+end.z));
+        const float slope=hypotf(float(bed.normal.x),float(bed.normal.z));
+        const auto delta=end-entry_com;
+        const float distance=hypotf(delta.x,delta.z);
+        const float dt=result.controls*tail::motor_control_s;
+        if(bed.valid && slope>1.e-4f && distance>=.006f*dt){
+            const float along=fabsf((delta.x*float(bed.normal.z)-delta.z*float(bed.normal.x))/slope);
+            const float alignment=cudarl::physics::clamp((along/distance-.85f)/.15f,0.f,1.f);
+            decision.tangent_credit=.16f*dt*alignment*fminf(1.f,along/(.008f*dt));
+            reward[lane_index]+=decision.tangent_credit;
+        }
+    }
+#endif
+#else
+    if (!result.fault) {
+        const auto after = tail::maneuver_room::forecast(lane.state.motor, pond);
+        const auto cost = tail::maneuver_room::recovery_cost(forecasts[lane_index], after, proposed);
+        if (!isfinite(cost) || cost < 0.f) { fail(lane_index, 33, first_fault, fault_code); return; }
+        decision.cost = cost;
+        decision.valid = forecasts[lane_index].valid && after.valid;
+        decision.safe_near = decision.valid && initial_gap > 0. && initial_gap <= .020 && after.minimum_gap_m[proposed]>0.f;
+        reward[lane_index] -= cost;
+    }
+#endif
+#endif
 #if defined(CUDARL_REGION_CREDIT)
     // Each credit needs one second of residence in a cell. A 0.8 s decision
     // can therefore contain at most one newly credited cell.
@@ -670,9 +780,18 @@ float finite_mean(Rollout& roll, const float* in, int count, cudaStream_t stream
     return result[0];
 }
 
+__global__ void scale_policy(const float* input,float* output,int n,float factor) {
+    const int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<n)output[i]=input[i]*factor;
+}
+const float* policy_logits(const float* input,float* scratch,int n,float inv,cudaStream_t stream){
+    if(inv==1.f)return input;
+    scale_policy<<<(n+255)/256,256,0,stream>>>(input,scratch,n,inv);
+    check_launch();return scratch;
+}
 bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_ptr<tail::NavigationWorld>& starts,
              const device_ptr<float>& gait, const device_ptr<float>& offset, Ledger& ledger, int update,
-             cudaStream_t stream, Events& events, Clock::time_point launch) {
+             cudaStream_t stream, Events& events, Clock::time_point launch,float inv_temperature=1.f) {
     ledger.stage = "collection";
     ledger.started = update;
     constexpr int blocks = (worlds + lane_threads - 1) / lane_threads;
@@ -701,18 +820,27 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
         check_launch();
         CUDA_CHECK_THROW(cudaEventRecord(events.after_start, stream));
         observe_lanes<<<blocks, lane_threads, 0, stream>>>(roll.lanes.get(), larger_pond, observation,
-            roll.first_fault.get(), roll.fault_code.get());
+            roll.first_fault.get(), roll.fault_code.get()
+#if defined(CUDARL_MANEUVER_ROOM)
+            ,collector_distant_default,roll.forecasts.get()
+#endif
+            );
         check_launch();
         actor.forward(observation, worlds, stream);
         critic.forward(observation, worlds, stream);
-        copy_device(roll.logits.get() + first * actions, actor.output(), worlds * actions, stream);
+        float* stored_logits=roll.logits.get()+first*actions;
+        const auto logits=policy_logits(actor.output(),stored_logits,worlds*actions,inv_temperature,stream);
+        if(logits!=stored_logits)copy_device(stored_logits,logits,worlds*actions,stream);
         copy_device(value, critic.output(), worlds, stream);
         const uint32_t draw = uint32_t((update - 1) * decisions + t);
-        rl::sample_actions(actor.output(), worlds, actions, seed, draw, false, stored_action, old_logp, stream);
+        rl::sample_actions(stored_logits, worlds, actions, seed, draw, false, stored_action, old_logp, stream);
         CUDA_CHECK_THROW(cudaEventRecord(events.after_network, stream));
         move_lanes<<<blocks, lane_threads, 0, stream>>>(roll.lanes.get(), roll.counts.get(), stored_action, old_logp,
             value, gait.get(), offset.get(), larger_pond, roll.reward.get() + first, roll.done.get() + first,
             roll.first_fault.get(), roll.fault_code.get()
+#if defined(CUDARL_MANEUVER_ROOM)
+            ,roll.forecasts.get(),roll.maneuver_decisions.get()+first
+#endif
 #if defined(CUDARL_REGION_CREDIT)
             ,roll.region_hits.get()+first
 #endif
@@ -764,15 +892,22 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
 }
 
 float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& critic,
-               nn::GpuAdam& actor_adam, nn::GpuAdam& critic_adam, Ledger& ledger, int update, cudaStream_t stream) {
+               nn::GpuAdam& actor_adam, nn::GpuAdam& critic_adam, Ledger& ledger, int update, cudaStream_t stream,
+               int credit_window=decisions, rl::PpoCoefficients coefficients=loss,
+               const std::function<bool(int)>& after_minibatch={},float inv_temperature=1.f) {
     ledger.stage = "ppo";
-    rl::compute_gae(decisions, worlds, roll.reward.get(), roll.value.get(), roll.done.get(),
+    if(credit_window<=0 || decisions%credit_window)throw std::runtime_error("Invalid GAE window");
+    for(int t=0;t<decisions;t+=credit_window){
+        const int first=t*worlds;
+        const float* bootstrap=t+credit_window==decisions?roll.final_value.get():roll.value.get()+(t+credit_window)*worlds;
+        rl::compute_gae(credit_window, worlds, roll.reward.get()+first, roll.value.get()+first, roll.done.get()+first,
 #if defined(CUDARL_EPISODIC_BANK)
-        roll.truncated.get(),roll.terminal_value.get(),roll.final_value.get(),gamma,lambda,roll.advantage.get(),
+            roll.truncated.get()+first,roll.terminal_value.get()+first,bootstrap,gamma,lambda,roll.advantage.get()+first,
 #else
-        roll.zero.get(), roll.zero.get(), roll.final_value.get(), gamma, lambda, roll.advantage.get(),
+            roll.zero.get()+first,roll.zero.get()+first,bootstrap,gamma,lambda,roll.advantage.get()+first,
 #endif
-        roll.target_return.get(), stream);
+            roll.target_return.get()+first, stream);
+    }
     audit(roll.advantage.get(), rows, roll, stream);
     audit(roll.target_return.get(), rows, roll, stream);
     require_clear(roll, ledger, stream, false);
@@ -789,9 +924,10 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
             actor.forward(batch.obs.get(), batch_size, stream);
             critic.forward(batch.obs.get(), batch_size, stream);
             zero(batch.stats.get(), batch.stats.size_bytes(), stream);
-            rl::ppo_loss_grad(actor.output(), critic.output(), batch_size, actions, batch.action.get(),
+            const auto logits=policy_logits(actor.output(),batch.temperature_logits.get(),batch_size*actions,inv_temperature,stream);
+            rl::ppo_loss_grad(logits, critic.output(), batch_size, actions, batch.action.get(),
                 batch.old_logp.get(), batch.advantage.get(), batch.target_return.get(), roll.advantage_stats.get(),
-                loss, batch.logit_grad.get(), batch.value_grad.get(), batch.row_stats.get(), batch.stats.get(), stream);
+                coefficients, batch.logit_grad.get(), batch.value_grad.get(), batch.row_stats.get(), batch.stats.get(), stream);
 #if defined(CUDARL_SUSTAINED_CHOOSER)
             std::array<float, rl::kPpoStats> statistics{};
             download(statistics, batch.stats.get(), stream);
@@ -810,6 +946,7 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
 #endif
             actor.zero_grad(stream);
             critic.zero_grad(stream);
+            policy_logits(batch.logit_grad.get(),batch.logit_grad.get(),batch_size*actions,inv_temperature,stream);
             actor.backward(batch.logit_grad.get(), batch_size, nullptr, stream);
             critic.backward(batch.value_grad.get(), batch_size, nullptr, stream);
             audit(batch.stats.get(), rl::kPpoStats, roll, stream);
@@ -826,6 +963,10 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
             audit(actor.params(), actor.num_params(), roll, stream);
             audit(critic.params(), critic.num_params(), roll, stream);
             require_clear(roll, ledger, stream, false);
+            if (after_minibatch && !after_minibatch(ledger.minibatches)) {
+                target_kl_reached = true;
+                break;
+            }
         }
     }
     if (ledger.minibatches > 0) {
@@ -836,8 +977,9 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
     }
     for (int first = 0; first < rows; first += batch_size) {
         actor.forward(roll.obs.get() + first * channels, batch_size, stream);
+        const auto logits=policy_logits(actor.output(),batch.temperature_logits.get(),batch_size*actions,inv_temperature,stream);
         exact_kl<<<(batch_size + math_threads - 1) / math_threads, math_threads, 0, stream>>>(
-            roll.logits.get() + first * actions, actor.output(), roll.kl.get() + first, batch_size);
+            roll.logits.get() + first * actions, logits, roll.kl.get() + first, batch_size);
         check_launch();
         critic.forward(roll.obs.get() + first * channels, batch_size, stream);
         value_residual<<<(batch_size + math_threads - 1) / math_threads, math_threads, 0, stream>>>(
@@ -1054,13 +1196,19 @@ void train(const std::string& gait_path, const std::string& offset_path, const s
 #endif
 #if defined(CUDARL_RATE_CHOOSER)
 #include "rate_session.cuh"
+#ifdef CUDARL_REQUEST_DURATION
+#include "request-duration.cuh"
+#endif
 #elif defined(CUDARL_SUSTAINED_CHOOSER)
 #include "sustained_session.cuh"
 #endif
 } // namespace
 
 int main(int argc, char** argv) {
-#if defined(CUDARL_RATE_CHOOSER)
+#if defined(CUDARL_REQUEST_DURATION)
+    try { return duration_main(argc,argv); }
+    catch(const std::exception& error){ std::cerr<<error.what()<<'\n';return 1; }
+#elif defined(CUDARL_RATE_CHOOSER)
     return rate_main(argc, argv);
 #elif defined(CUDARL_SUSTAINED_CHOOSER)
     return sustained_main(argc, argv);

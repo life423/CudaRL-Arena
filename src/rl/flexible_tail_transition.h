@@ -101,7 +101,7 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE TurnStep step_turn_control(
             return result;
         }
         pose = snapshot(world.body);
-        const float gap = static_cast<float>(submerged_gap_m(pond, world.body, pose));
+        const float gap = static_cast<float>(motion_wet_gap_m(pond, world.body, pose));
         result.min_gap_m = fminf(result.min_gap_m, gap);
         if (!(gap > 0)) {
             result.fault = 2;

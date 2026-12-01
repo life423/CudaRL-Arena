@@ -1,0 +1,12 @@
+{
+  "name": "entropy",
+  "actor_hash": "87B198B150862AE7D0463A0A2333D9FA7C3977B9ABB14FD58775FD8A79DE7E23",
+  "interior": 5,
+  "interior_cells": 199,
+  "approaches": 14,
+  "tangent": 12,
+  "sustained": 0,
+  "depth_count": 0,
+  "directions": 0,
+  "longest_near_s": 12
+}

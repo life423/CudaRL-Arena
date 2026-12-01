@@ -1,0 +1,24 @@
+{
+  "name": "initial",
+  "actor": "F7358C1679CBFBABEEFE87A9DD106D86D77020594CC8662316A728A1FD679621",
+  "interior": 6,
+  "approach": 17,
+  "tangent": 12,
+  "sustained": 0,
+  "depthSigns": [],
+  "best_near_s": 12,
+  "interior_cells": 198,
+  "failures": [
+    {
+      "suite": "parallel",
+      "depth_mm": 80,
+      "case": "parallel_cw",
+      "fault": 0,
+      "time_s": 120,
+      "stall_controls": 410,
+      "cells": 31
+    }
+  ],
+  "retained": true,
+  "eligible": false
+}

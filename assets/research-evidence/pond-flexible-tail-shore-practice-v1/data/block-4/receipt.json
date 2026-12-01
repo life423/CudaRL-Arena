@@ -1,0 +1,18 @@
+{
+  "args": [
+    "fork",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\shore-practice-v1\\training",
+    "16",
+    "900",
+    "0",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\shore-practice-v1\\start-8.bin",
+    "ee8c1f61b9e0f1d4a50cc23efd933b4bb0b3c94e11df4cebabd75d25fc6dc8f0",
+    "65"
+  ],
+  "wall_s": 225.6001775,
+  "stdout": "",
+  "stderr": ""
+}

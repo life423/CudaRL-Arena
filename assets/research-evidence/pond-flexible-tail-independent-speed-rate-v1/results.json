@@ -1,0 +1,269 @@
+{
+  "runtime_s": 23.3432356,
+  "results": [
+    {
+      "depth": 72,
+      "name": "approach_cw",
+      "id": 5,
+      "stateHash": "FCFF488A7D5CCE46B4DFA9F4E990E87E7C72159F363B277CF7490497C37F489B",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 22.9271613061,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_cw",
+      "id": 9,
+      "stateHash": "FCFF488A7D5CCE46B4DFA9F4E990E87E7C72159F363B277CF7490497C37F489B",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 9.83695685863,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_cw",
+      "id": 10,
+      "stateHash": "FCFF488A7D5CCE46B4DFA9F4E990E87E7C72159F363B277CF7490497C37F489B",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 22.8188335896,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_cw",
+      "id": 14,
+      "stateHash": "FCFF488A7D5CCE46B4DFA9F4E990E87E7C72159F363B277CF7490497C37F489B",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 9.50702745467,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_ccw",
+      "id": 5,
+      "stateHash": "3CC949B4CC32B2DE35E6C71581A5804F9F72C39F3EF745F82D6389FB7F20FE69",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 23.5785394907,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_ccw",
+      "id": 9,
+      "stateHash": "3CC949B4CC32B2DE35E6C71581A5804F9F72C39F3EF745F82D6389FB7F20FE69",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 0.0000145711256394,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_ccw",
+      "id": 10,
+      "stateHash": "3CC949B4CC32B2DE35E6C71581A5804F9F72C39F3EF745F82D6389FB7F20FE69",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 18.3585230261,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 72,
+      "name": "approach_ccw",
+      "id": 14,
+      "stateHash": "3CC949B4CC32B2DE35E6C71581A5804F9F72C39F3EF745F82D6389FB7F20FE69",
+      "entry_mm": 59.99898945,
+      "minimum_bound_mm": 40.4645428061,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_cw",
+      "id": 5,
+      "stateHash": "0FE300ED366F2B722FAD3C0844F038150E70831B2162E11AFD3691D12B8357E7",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 47.4594049156,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_cw",
+      "id": 9,
+      "stateHash": "0FE300ED366F2B722FAD3C0844F038150E70831B2162E11AFD3691D12B8357E7",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 56.6003024578,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_cw",
+      "id": 10,
+      "stateHash": "0FE300ED366F2B722FAD3C0844F038150E70831B2162E11AFD3691D12B8357E7",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 47.017712146,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_cw",
+      "id": 14,
+      "stateHash": "0FE300ED366F2B722FAD3C0844F038150E70831B2162E11AFD3691D12B8357E7",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 56.3464649022,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_ccw",
+      "id": 5,
+      "stateHash": "3539E634DC780A7DDF1DF362734C34554A65151CA9DD8A1768EB56DFD82FC95F",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 16.1473359913,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_ccw",
+      "id": 9,
+      "stateHash": "3539E634DC780A7DDF1DF362734C34554A65151CA9DD8A1768EB56DFD82FC95F",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 34.2389903963,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_ccw",
+      "id": 10,
+      "stateHash": "3539E634DC780A7DDF1DF362734C34554A65151CA9DD8A1768EB56DFD82FC95F",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 12.0591595769,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 75,
+      "name": "approach_ccw",
+      "id": 14,
+      "stateHash": "3539E634DC780A7DDF1DF362734C34554A65151CA9DD8A1768EB56DFD82FC95F",
+      "entry_mm": 62.9989880791,
+      "minimum_bound_mm": 34.3154296279,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_cw",
+      "id": 5,
+      "stateHash": "EBF0EC6ECAEF68F2AFD82647906B9E883EFAF1A0AB2CBC0AEEDC073E67C407CA",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 0.00198004431695,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_cw",
+      "id": 9,
+      "stateHash": "EBF0EC6ECAEF68F2AFD82647906B9E883EFAF1A0AB2CBC0AEEDC073E67C407CA",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": -7.54550844431,
+      "fault": 2,
+      "time_s": 25.185,
+      "finish": false
+    },
+    {
+      "depth": 80,
+      "name": "approach_cw",
+      "id": 10,
+      "stateHash": "EBF0EC6ECAEF68F2AFD82647906B9E883EFAF1A0AB2CBC0AEEDC073E67C407CA",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 0.0000163675331066,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_cw",
+      "id": 14,
+      "stateHash": "EBF0EC6ECAEF68F2AFD82647906B9E883EFAF1A0AB2CBC0AEEDC073E67C407CA",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": -7.5686071068,
+      "fault": 2,
+      "time_s": 25.19,
+      "finish": false
+    },
+    {
+      "depth": 80,
+      "name": "approach_ccw",
+      "id": 5,
+      "stateHash": "0C0F37CF860CD268C4A647186A03A746F4CA6244D040B5FA78E760AE98A8CF42",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 15.1653019711,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_ccw",
+      "id": 9,
+      "stateHash": "0C0F37CF860CD268C4A647186A03A746F4CA6244D040B5FA78E760AE98A8CF42",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 0.00116509625059,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_ccw",
+      "id": 10,
+      "stateHash": "0C0F37CF860CD268C4A647186A03A746F4CA6244D040B5FA78E760AE98A8CF42",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 13.0260176957,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    },
+    {
+      "depth": 80,
+      "name": "approach_ccw",
+      "id": 14,
+      "stateHash": "0C0F37CF860CD268C4A647186A03A746F4CA6244D040B5FA78E760AE98A8CF42",
+      "entry_mm": 67.9989982119,
+      "minimum_bound_mm": 0.000798604219199,
+      "fault": 0,
+      "time_s": 120,
+      "finish": true
+    }
+  ]
+}

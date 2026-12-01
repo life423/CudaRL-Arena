@@ -20,7 +20,16 @@ CUDARL_HD MovingPlacement measure_moving_placement(int lane, int episode,
     const auto speed = cudarl::physics::norm(v);
     if (w.fault || !(speed > .003f)) return result;
     const auto direction = v / speed;
+#if defined(CUDARL_SHORE_PRACTICE)
+    // Match the placement's 12 mm runway contour. Reconstruct it along
+    // measured travel from the placed pose, independently of the radial search.
+    float lo=0,hi=.5f;
+    for(int k=0;k<12;++k){const float mid=(lo+hi)*.5f;
+        if(tail::bank::translated_gap(w.navigation.motion.body,w.pose,pond,direction*mid,true)>bank_training::runway_contour_m)lo=mid;else hi=mid;}
+    const tail::bank::TransportRange distance{lo,hi<.5f};
+#else
     const auto distance = tail::bank::transport_range(w.navigation.motion.body, w.pose, pond, direction);
+#endif
     const auto end = tail::chooser::horizontal(w.pose.com_m) + direction * proposed.straight_runway_m;
     const auto ax = float(pond.water_radius_x_m), az = float(pond.water_radius_z_m);
     auto outward = cudarl::physics::V{end.x/(ax*ax), 0, end.z/(az*az)};
@@ -28,7 +37,7 @@ CUDARL_HD MovingPlacement measure_moving_placement(int lane, int episode,
     const auto tangent = cudarl::physics::cross({0,1,0}, outward);
     const float along = cudarl::physics::dot(direction, tangent);
     const float slant = atan2f(cudarl::physics::dot(direction, outward), fabsf(along)) * 180.f/tail::pi;
-    const auto gap = tail::submerged_gap_m(pond, w.navigation.motion.body, w.pose);
+    const auto gap = bank_training::training_gap(pond, w.navigation.motion.body, w.pose);
     if (!distance.bounded || !(gap > 0.) || proposed.inward_side*along <= 0 ||
         !(fabsf(slant-proposed.slant_deg) < .002f) ||
         !(fabsf(distance.distance_m-proposed.straight_runway_m) < .00051f)) return result;
@@ -82,7 +91,12 @@ void verify_moving_geometry(const std::vector<tail::NavigationWorld>& initial,
         for(int depth=0;depth<3;++depth) for(int side=0;side<2;++side)
             if(!counts[depth][band][side]) throw std::runtime_error("Missing depth, runway or turn direction");
     }
-    if(total!=1536 || quadrants!=15 || max_position_error>.00001f || max_range_error>.00050f)
+#if defined(CUDARL_SHORE_BOUNDARY) || defined(CUDARL_MANEUVER_ROOM)
+    constexpr int expected_total = 3 * (worlds / 4);
+#else
+    constexpr int expected_total = 3 * (worlds / 2);
+#endif
+    if(total!=expected_total || quadrants!=15 || max_position_error>.00001f || max_range_error>.00050f)
         throw std::runtime_error("Moving placement coverage or CPU/CUDA geometry error");
     std::ofstream out(output/"moving-geometry.json");
     out<<"{\"pass\":true,\"paired_placements\":"<<total<<",\"positive_and_negative_sides_each_depth_band\":true,"

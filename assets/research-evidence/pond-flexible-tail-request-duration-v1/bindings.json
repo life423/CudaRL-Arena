@@ -1,0 +1,74 @@
+[
+  {
+    "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\yaw-offset-update-8.bin",
+    "sha256": "52BA55F110DD1227CBFEB1E47E6199E50DE74687E82E9DD651114CDA86FEC354"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-chooser-88.bin",
+    "sha256": "9CA99020979DB1AF2D4505499A142FFB552933321B73A7B8FE9EA60B03AF2C7C"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+  },
+  {
+    "file": "flexible-tail-preview\\addons\\flexible_tail_live\\bin\\flexible_tail_live.dll",
+    "sha256": "FB9FE791A6F93C397BDA9C3A5B0E57ABD2B91E77C09B0108429B35A3F2E31F88"
+  },
+  {
+    "file": "flexible-tail-preview\\flexible_tail_preview.gd",
+    "sha256": "7496FE23126C6E8208708E5654BCA64E974286B6C4FA92BCC1CF92AC27CE9B9C"
+  },
+  {
+    "file": "flexible-tail-preview\\flexible_tail_preview.tscn",
+    "sha256": "1A3F96B3A0373F44A7FCA099DD78B63EC64F0739909C7FF8C0DF2E397FC2FC69"
+  },
+  {
+    "file": "flexible-tail-preview\\habitat.json",
+    "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-chooser-coverage-80.bin",
+    "sha256": "DAC82FD96B2D37D984EFE13B02C6C31F8F0E3617EF6A79A2034936BE8466DE66"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-chooser-appended-16.bin",
+    "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-credit-window-v1\\data\\long\\session.bin",
+    "sha256": "DF980881E5BCA84959264A98073DD5C7DC38BF81EE08D74C67754653A39EEDCF"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-credit-window-v1\\data\\long\\actor.bin",
+    "sha256": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "file": "build\\flexible-tail\\request-duration-v1\\native\\Release\\pond_flexible_tail_rate_chooser.exe",
+    "sha256": "0ADD4DBDCA29F3EBAFEB9A746E9B852ED01F36F8A70914A17E943718667A785A"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-request-duration-v1\\protocol.md",
+    "sha256": "DBE37B806911D6FF19DB4AD2868B11B832B0712E6971E12B6A79C9FAC928B66A"
+  }
+]

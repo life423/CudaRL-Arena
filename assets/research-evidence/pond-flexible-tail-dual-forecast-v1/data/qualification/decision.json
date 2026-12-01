@@ -1,0 +1,74 @@
+{
+  "update": 8,
+  "actor_sha256": "DC0611DAE7E94604680B13A207527D9B8C057906386B05CD651E9C4A9C437B1B",
+  "fixed": {
+    "passes": 24,
+    "total": 24,
+    "by_depth": [
+      {
+        "mm": 72,
+        "finishes": 8,
+        "parent": 7,
+        "sustained": 0,
+        "mean_close_s": 1.74,
+        "arc_deg": null
+      },
+      {
+        "mm": 75,
+        "finishes": 8,
+        "parent": 7,
+        "sustained": 0,
+        "mean_close_s": 1.78,
+        "arc_deg": null
+      },
+      {
+        "mm": 80,
+        "finishes": 8,
+        "parent": 7,
+        "sustained": 0,
+        "mean_close_s": 1.88,
+        "arc_deg": 1.6133048210030427
+      }
+    ],
+    "research_pass": true
+  },
+  "unseen": {
+    "passes": 34,
+    "total": 36,
+    "parent": 34,
+    "by_depth": [
+      {
+        "mm": 72,
+        "ccw": 6,
+        "cw": 6
+      },
+      {
+        "mm": 75,
+        "ccw": 5,
+        "cw": 6
+      },
+      {
+        "mm": 80,
+        "ccw": 5,
+        "cw": 6
+      }
+    ]
+  },
+  "original_moving": null,
+  "navigation": null,
+  "continuous": null,
+  "hours": null,
+  "installed": false,
+  "eligible_for_native_playback": false,
+  "failures": [
+    "72 mm has 0/8 safe sustained shore swims; four required.",
+    "72 mm mean close time 1.740 s is below 10.96 s.",
+    "75 mm has 0/8 safe sustained shore swims; four required.",
+    "75 mm mean close time 1.780 s is below 10.96 s.",
+    "80 mm has 0/8 safe sustained shore swims; four required.",
+    "80 mm mean close time 1.880 s is below 10.96 s.",
+    "80 mm arc 1.613 degrees is below 11.81.",
+    "Lost reserved finish 745152550/75/approach_ccw",
+    "Lost reserved finish 745152550/80/approach_ccw"
+  ]
+}

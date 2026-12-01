@@ -1,0 +1,62 @@
+[
+  {
+    "depth_mm": 72,
+    "passed_motion_matches_archive": true,
+    "wall_s": 1.3413305,
+    "expected_suite_exit": 1,
+    "attempt": 870471,
+    "accepted": 870469,
+    "passes": 6,
+    "optimizer_updates": 0,
+    "executable_sha256": "9FD473E04F989DA2CE91666C3A5D93F29A7CD83F502B8569F338B730AE59248D",
+    "arguments": [
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\three-depth-exploration-v1\\training\\actor-128.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+      "build/flexible-tail/shore-boundary-v1/reward-audit/depth-72",
+      "0",
+      "--shore-boundary-audit"
+    ]
+  },
+  {
+    "depth_mm": 75,
+    "passed_motion_matches_archive": true,
+    "wall_s": 1.2401876,
+    "expected_suite_exit": 1,
+    "attempt": 870472,
+    "accepted": 870470,
+    "passes": 6,
+    "optimizer_updates": 0,
+    "executable_sha256": "9FD473E04F989DA2CE91666C3A5D93F29A7CD83F502B8569F338B730AE59248D",
+    "arguments": [
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\three-depth-exploration-v1\\training\\actor-128.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin",
+      "build/flexible-tail/shore-boundary-v1/reward-audit/depth-75",
+      "0",
+      "--shore-boundary-audit"
+    ]
+  },
+  {
+    "depth_mm": 80,
+    "passed_motion_matches_archive": true,
+    "wall_s": 1.7411785,
+    "expected_suite_exit": 1,
+    "attempt": 870476,
+    "accepted": 870474,
+    "passes": 6,
+    "optimizer_updates": 0,
+    "executable_sha256": "9FD473E04F989DA2CE91666C3A5D93F29A7CD83F502B8569F338B730AE59248D",
+    "arguments": [
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\three-depth-exploration-v1\\training\\actor-128.bin",
+      "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "build/flexible-tail/shore-boundary-v1/reward-audit/depth-80",
+      "0",
+      "--shore-boundary-audit"
+    ]
+  }
+]
