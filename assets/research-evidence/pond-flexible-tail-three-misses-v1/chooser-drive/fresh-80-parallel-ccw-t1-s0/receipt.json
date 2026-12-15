@@ -1,0 +1,23 @@
+{
+  "exe": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\chooser-drive\\build\\drive.exe",
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\chooser-drive\\fresh-80-parallel-ccw-t1-s0",
+    "0x20261223",
+    "80",
+    "1",
+    "1"
+  ],
+  "env": {
+    "ACTION": "4",
+    "PULSE": "1",
+    "INDEX": "19",
+    "REPLACE_AT": "-1",
+    "REPLACEMENT": "-1"
+  },
+  "timeout_ms": 20000,
+  "elapsed_s": 0.5650668999999999
+}

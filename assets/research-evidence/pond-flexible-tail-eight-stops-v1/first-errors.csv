@@ -1,0 +1,97 @@
+case,fixture,model,part,criterion,time_s,actual_gap_mm,forecast_gap_mm,pred_minus_actual_mm,actual_tail_link,forecast_tail_link,actual_certified_part_mm,forecast_certified_part_mm
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,head,first comparable sample,0.8,25.8746452017,25.3796930578,-0.49495214390000086,,,17.0807288475,16.5780145408
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,head,first 1 mm error,19.2,11.2582793429,10.1878213813,-1.0704579616000007,,,2.37661302067,1.3003180846
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,head,first common 0.8 s sample,0.8,25.8746452017,25.3796930578,-0.49495214390000086,,,17.0807288475,16.5780145408
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,tail,first comparable sample,0.8,13.3478791675,23.1389462707,9.7910671032,5,0,2.86108635353,13.1632418394
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,tail,first 1 mm error,0.8,13.3478791675,23.1389462707,9.7910671032,5,0,2.86108635353,13.1632418394
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",current,tail,first common 0.8 s sample,0.8,13.3478791675,23.1389462707,9.7910671032,5,0,2.86108635353,13.1632418394
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,head,first comparable sample,0.05,25.1706319647,25.3090789852,0.13844702049999924,,,16.3596980776,16.5002566671
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,head,first 1 mm error,2.4,24.7456995765,25.7839452683,1.0382456917999967,,,15.945275993,16.9998943916
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,head,first common 0.8 s sample,0.8,25.8746452017,25.5362807048,-0.33836449690000237,,,17.0807288475,16.7370522237
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,tail,first comparable sample,0.05,21.8771589464,21.1922663926,-0.684892553800001,0,0,11.8812461675,11.187706957
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,tail,first 1 mm error,0.1,20.8862114312,19.874017745,-1.0121936861999998,0,0,10.8727384462,9.85001375323
+72-parallel-ccw_1_2_0,"72 mm parallel, 6 mm/s, +0°/s",sweep,tail,first common 0.8 s sample,0.8,13.3478791675,15.3640322811,2.0161531135999997,5,5,2.86108635353,4.89335738857
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,head,first comparable sample,0.8,28.7155905113,28.1354184792,-0.5801720321000019,,,20.097116253,19.5079798
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,head,first 1 mm error,4.8,28.840343368,29.8452075418,1.0048641738000015,,,20.4276434623,21.4553113376
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,head,first common 0.8 s sample,0.8,28.7155905113,28.1354184792,-0.5801720321000019,,,20.097116253,19.5079798
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,tail,first comparable sample,0.8,18.6880210842,25.8471713975,7.1591503133,5,0,8.45216777495,15.7020725378
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,tail,first 1 mm error,0.8,18.6880210842,25.8471713975,7.1591503133,5,0,8.45216777495,15.7020725378
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",current,tail,first common 0.8 s sample,0.8,18.6880210842,25.8471713975,7.1591503133,5,0,8.45216777495,15.7020725378
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,head,first comparable sample,0.05,28.0094414078,28.1678933398,0.1584519319999984,,,19.3349663432,19.4966096283
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,head,first 1 mm error,3.55,29.0833269373,30.1081164605,1.024789523199999,,,20.6199939621,21.6681388808
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,head,first common 0.8 s sample,0.8,28.7155905113,28.1738266875,-0.5417638238000002,,,20.097116253,19.5471332366
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,tail,first comparable sample,0.05,25.2851824844,24.8050765806,-0.4801059037999984,0,0,15.0471019407,14.5662050603
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,tail,first 1 mm error,0.6,23.6759133819,22.1361463345,-1.539767047399998,1,2,13.3473125322,11.6944450687
+75-parallel-ccw_1_9_1,"75 mm parallel, 8 mm/s, +8°/s pulse",sweep,tail,first common 0.8 s sample,0.8,18.6880210842,20.1265811716,1.4385600874000026,5,5,8.45216777495,9.91007302499
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first comparable sample,0.8,36.1474813388,35.7318449182,-0.41563642060000205,,,22.1619328495,21.7250328641
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first 1 mm error,7.2,13.6979719291,14.8883733512,1.1904014221000008,,,8.48170743418,0.825853776962
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,36.1474813388,35.7318449182,-0.41563642060000205,,,22.1619328495,21.7250328641
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first comparable sample,0.8,40.210640453,38.6226605978,-1.587979855200004,0,0,24.5477206585,22.9540295241
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first 1 mm error,0.8,40.210640453,38.6226605978,-1.587979855200004,0,0,24.5477206585,22.9540295241
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,40.210640453,38.6226605978,-1.587979855200004,0,0,24.5477206585,22.9540295241
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first comparable sample,0.05,39.1474688925,39.23755683,0.09008793750000166,,,25.2876894466,25.3832591339
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first 1 mm error,6.8,14.8537880892,15.8986345928,1.0448465036000005,,,0.748444743567,1.80477946934
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,36.1474813388,35.7803925027,-0.3670888360999953,,,22.1619328495,21.7761991382
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,41.5785014134,41.1990272632,-0.37947415019999653,0,0,26.4612546398,26.0696315789
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first 1 mm error,0.5,37.0622098531,38.3136760155,1.2514661623999999,0,0,21.5039233304,22.7901028469
+80-approach-ccw_1_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,40.210640453,41.2063987474,0.9957582943999981,0,0,24.5477206585,25.4943617833
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,head,first comparable sample,0.8,35.3378966097,35.4232398311,0.08534322139999517,,,26.5616638846,26.6533262625
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,head,first 1 mm error,2.4,27.4891453965,26.3591527816,-1.1299926149000008,,,18.4702980606,17.3420597872
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,35.3378966097,35.4232398311,0.08534322139999517,,,26.5616638846,26.6533262625
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,tail,first comparable sample,0.8,34.5645122224,34.863422615,0.29891039259999985,0,0,24.6083357068,24.9526794566
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,tail,first 1 mm error,1.6,36.9335784601,29.4689064582,-7.464672001900002,0,0,27.0506623605,19.3888434301
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,34.5645122224,34.863422615,0.29891039259999985,0,0,24.6083357068,24.9526794566
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,head,first comparable sample,0.05,40.4112068466,40.3126122862,-0.09859456040000225,,,31.8029973101,31.7022303595
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,head,first 1 mm error,1.2,33.429791205,32.3013988675,-1.128392337500003,,,24.5875154897,23.4467589911
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,35.3378966097,34.8109439179,-0.5269526918000054,,,26.5616638846,26.0293252892
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,41.2495677811,41.375786004,0.1262182229000004,0,0,31.5760667021,31.7027252962
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,tail,first 1 mm error,0.25,43.4296741301,44.5652075068,1.1355333767000033,0,0,33.8516056719,35.0141449901
+72-approach-ccw_3_3_0,"72 mm approach, 6 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,34.5645122224,37.2831843698,2.7186721473999995,0,0,24.6083357068,27.3207081032
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,head,first comparable sample,0.8,35.2936869701,35.3375476409,0.04386067080000089,,,26.5163476212,26.5651145781
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,head,first 1 mm error,2.4,27.4062419217,25.8098549591,-1.5963869626000005,,,18.3843475422,16.7809053452
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,35.2936869701,35.3375476409,0.04386067080000089,,,26.5163476212,26.5651145781
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,tail,first comparable sample,0.8,34.4530729713,34.7871310043,0.33405803299999803,0,0,24.4925341617,24.8733571376
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,tail,first 1 mm error,1.6,36.9430615411,29.2056341532,-7.737427387900002,0,0,27.0597065871,19.1168210509
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,34.4530729713,34.7871310043,0.33405803299999803,0,0,24.4925341617,24.8733571376
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,head,first comparable sample,0.05,40.4110134196,40.3074873352,-0.1035260844000021,,,31.8027990766,31.6969284172
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,head,first 1 mm error,1.15,33.5999949238,32.4767514566,-1.1232434671999982,,,24.7639742736,23.6268403368
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,35.2936869701,34.7263040898,-0.567382880299995,,,26.5163476212,25.9422371651
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,41.2476704751,41.3708539165,0.12318344140000193,0,0,31.5739893436,31.6975700047
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,tail,first 1 mm error,0.25,43.437572787,44.5408650498,1.1032922627999966,0,0,33.8602985701,34.9886089183
+72-approach-ccw_3_8_0,"72 mm approach, 8 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,34.4530729713,37.2025930552,2.749520083899995,0,0,24.4925341617,27.2368364584
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,head,first comparable sample,0.8,35.1859437549,35.2565227619,0.0705790069999992,,,26.4059586285,26.4817327308
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,head,first 1 mm error,1.6,31.1311702496,30.0796492926,-1.051520957000001,,,22.2176731623,21.1581912785
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,35.1859437549,35.2565227619,0.0705790069999992,,,26.4059586285,26.4817327308
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,tail,first comparable sample,0.8,34.1749837562,34.7196299002,0.5446461439999979,0,0,24.2031529919,24.8030394912
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,tail,first 1 mm error,1.6,36.9848933473,28.9574654448,-8.027427902500001,0,0,27.0999365121,18.860211699
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,34.1749837562,34.7196299002,0.5446461439999979,0,0,24.2031529919,24.8030394912
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,head,first comparable sample,0.05,40.4105894659,40.3026595486,-0.10792991730000523,,,31.8023650255,31.6919348444
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,head,first 1 mm error,0.45,38.0228989099,37.0218918062,-1.0010071036999975,,,29.3295204651,28.3078401064
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,35.1859437549,34.6469427988,-0.5390009561000042,,,26.4059586285,25.8605999544
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,41.2437194335,41.3663697225,0.1226502890000063,0,0,31.5696653712,31.6928831123
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,tail,first 1 mm error,0.25,43.4560122657,44.5182678368,1.0622555711000032,0,0,33.8805171477,34.9648989035
+72-approach-ccw_3_13_0,"72 mm approach, 12 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,34.1749837562,37.1280848135,2.953101057300003,0,0,24.2031529919,27.1592712959
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first comparable sample,0.8,28.6014181741,28.6159516402,0.014533466099997838,,,14.417384746,14.4256244428
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first 1 mm error,4.0,19.0724519865,17.6596553435,-1.412796643,,,4.98621187889,3.49640225659
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,28.6014181741,28.6159516402,0.014533466099997838,,,14.417384746,14.4256244428
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first comparable sample,0.8,27.2069192283,27.3757216465,0.16880241820000208,0,0,10.9342742897,11.0490533848
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first 1 mm error,1.6,29.7275818218,23.7553944635,-5.972187358300001,0,0,13.4736564928,7.30253038363
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,27.2069192283,27.3757216465,0.16880241820000208,0,0,10.9342742897,11.0490533848
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first comparable sample,0.05,32.0194926783,31.9359393899,-0.08355328839999743,,,17.9029791488,17.8152618245
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first 1 mm error,1.25,27.2799051756,26.1966473678,-1.083257807799999,,,13.0974998223,11.9628338158
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,28.6014181741,28.1209601558,-0.480458018300002,,,14.417384746,13.9110101527
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,31.8268782419,31.9194701021,0.09259186019999888,0,0,15.6964851281,15.7979437541
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first 1 mm error,0.3,34.2949367211,35.3109180794,1.015981358299996,0,0,18.2315798129,19.325329239
+80-approach-ccw_3_3_0,"80 mm approach, 6 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,27.2069192283,29.2468989305,2.0399797022,0,0,10.9342742897,13.2418551513
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,head,first comparable sample,0.8,28.569359361,28.5568665539,-0.012492807099999226,,,14.3844094076,14.365428618
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,head,first 1 mm error,2.4,23.460282579,22.1306122477,-1.329670331300001,,,9.29258786354,7.90130661691
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,head,first common 0.8 s sample,0.8,28.569359361,28.5568665539,-0.012492807099999226,,,14.3844094076,14.365428618
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,tail,first comparable sample,0.8,27.1234714766,27.3247119655,0.20124048890000168,0,0,10.849618998,10.9967551289
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,tail,first 1 mm error,1.6,29.7467798001,23.5792985635,-6.1674812366000005,0,0,13.4934320442,7.12356951902
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",current,tail,first common 0.8 s sample,0.8,27.1234714766,27.3247119655,0.20124048890000168,0,0,10.849618998,10.9967551289
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,head,first comparable sample,0.05,32.0193274622,31.9324402422,-0.08688722000000482,,,17.9028061861,17.8116702435
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,head,first 1 mm error,1.2,27.3801432742,26.3070145454,-1.0731287288000004,,,13.1965495056,12.074711807
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,head,first common 0.8 s sample,0.8,28.569359361,28.0627905571,-0.5065688038999987,,,14.3844094076,13.8518154103
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,tail,first comparable sample,0.05,31.8253515051,31.9161850761,0.090833571000001,0,0,15.6950764897,15.7945154395
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,tail,first 1 mm error,0.6,31.7124150736,32.8612967193,1.1488816457000013,0,0,15.669818348,17.0486846407
+80-approach-ccw_3_8_0,"80 mm approach, 8 mm/s, +4°/s",sweep,tail,first common 0.8 s sample,0.8,27.1234714766,29.1923163667,2.0688448900999994,0,0,10.849618998,13.1856694481

@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="Tadpole Pond | Shoreline replay"
+run/main_scene="res://replay.tscn"
+config/features=PackedStringArray("4.4")
+[display]
+window/size/viewport_width=840
+window/size/viewport_height=670
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035,0.085,0.093,1)

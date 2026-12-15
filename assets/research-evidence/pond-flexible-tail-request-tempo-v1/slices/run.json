@@ -1,0 +1,247 @@
+{
+  "receipts": [
+    {
+      "id": "fresh-72-approach-ccw-g0",
+      "fixture": "fresh-72-approach-ccw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.0210871
+    },
+    {
+      "id": "fresh-72-approach-ccw-g3",
+      "fixture": "fresh-72-approach-ccw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.2298011
+    },
+    {
+      "id": "fresh-72-approach-ccw-g2",
+      "fixture": "fresh-72-approach-ccw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.1975408
+    },
+    {
+      "id": "fresh-72-approach-ccw-g1",
+      "fixture": "fresh-72-approach-ccw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.8896220999999995
+    },
+    {
+      "id": "fresh-75-approach-ccw-g0",
+      "fixture": "fresh-75-approach-ccw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 3.5989786000000006
+    },
+    {
+      "id": "fresh-72-approach-ccw-g4",
+      "fixture": "fresh-72-approach-ccw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.9509285
+    },
+    {
+      "id": "fresh-75-approach-ccw-g3",
+      "fixture": "fresh-75-approach-ccw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 1.993414999999999
+    },
+    {
+      "id": "fresh-75-approach-ccw-g2",
+      "fixture": "fresh-75-approach-ccw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.2070178
+    },
+    {
+      "id": "fresh-75-approach-ccw-g1",
+      "fixture": "fresh-75-approach-ccw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.906543200000001
+    },
+    {
+      "id": "fresh-75-approach-ccw-g4",
+      "fixture": "fresh-75-approach-ccw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 2.5853529000000015
+    },
+    {
+      "id": "fresh-75-parallel-cw-g0",
+      "fixture": "fresh-75-parallel-cw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 2.3676435000000002
+    },
+    {
+      "id": "fresh-75-parallel-cw-g2",
+      "fixture": "fresh-75-parallel-cw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 2.4558293999999985
+    },
+    {
+      "id": "fresh-75-parallel-cw-g1",
+      "fixture": "fresh-75-parallel-cw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 2.963404699999999
+    },
+    {
+      "id": "fresh-75-parallel-cw-g3",
+      "fixture": "fresh-75-parallel-cw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 3.656873799999999
+    },
+    {
+      "id": "fresh-75-parallel-cw-g4",
+      "fixture": "fresh-75-parallel-cw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.368542400000002
+    },
+    {
+      "id": "fresh-75-parallel-ccw-g0",
+      "fixture": "fresh-75-parallel-ccw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.0650523
+    },
+    {
+      "id": "fresh-75-parallel-ccw-g1",
+      "fixture": "fresh-75-parallel-ccw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.101224900000001
+    },
+    {
+      "id": "fresh-75-parallel-ccw-g2",
+      "fixture": "fresh-75-parallel-ccw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.147543899999999
+    },
+    {
+      "id": "fresh-75-parallel-ccw-g3",
+      "fixture": "fresh-75-parallel-ccw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.126332900000001
+    },
+    {
+      "id": "fresh-75-parallel-ccw-g4",
+      "fixture": "fresh-75-parallel-ccw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.5339319
+    },
+    {
+      "id": "fresh-80-approach-cw-g0",
+      "fixture": "fresh-80-approach-cw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.666938300000002
+    },
+    {
+      "id": "fresh-80-approach-cw-g1",
+      "fixture": "fresh-80-approach-cw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.609699199999999
+    },
+    {
+      "id": "fresh-80-approach-cw-g2",
+      "fixture": "fresh-80-approach-cw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.897284899999999
+    },
+    {
+      "id": "fresh-80-approach-cw-g4",
+      "fixture": "fresh-80-approach-cw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 2.8459198
+    },
+    {
+      "id": "fresh-80-approach-cw-g3",
+      "fixture": "fresh-80-approach-cw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.575354800000001
+    },
+    {
+      "id": "fresh-80-parallel-ccw-g0",
+      "fixture": "fresh-80-parallel-ccw",
+      "group": 0,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.6724994
+    },
+    {
+      "id": "fresh-80-parallel-ccw-g1",
+      "fixture": "fresh-80-parallel-ccw",
+      "group": 1,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.645449099999998
+    },
+    {
+      "id": "fresh-80-parallel-ccw-g2",
+      "fixture": "fresh-80-parallel-ccw",
+      "group": 2,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.1754748
+    },
+    {
+      "id": "fresh-80-parallel-ccw-g3",
+      "fixture": "fresh-80-parallel-ccw",
+      "group": 3,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 5.650399000000001
+    },
+    {
+      "id": "fresh-80-parallel-ccw-g4",
+      "fixture": "fresh-80-parallel-ccw",
+      "group": 4,
+      "ok": true,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "seconds": 4.716112000000001
+    }
+  ],
+  "elapsed_s": 35.3735755,
+  "weights_verified": true,
+  "optimizer_updates": 0
+}

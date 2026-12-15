@@ -1,0 +1,5 @@
+suite,source,safe,base_flags,cleared,new,flags,stops,base_caught,caught,lost,gained
+prior,oracle,409,6,6,0,0,563,557,557,0,0
+prior,decision-time persistence path,409,6,3,1,4,563,557,550,9,2
+fresh,oracle,420,13,12,0,1,552,549,549,0,0
+fresh,decision-time persistence path,420,13,4,1,10,552,549,543,9,3

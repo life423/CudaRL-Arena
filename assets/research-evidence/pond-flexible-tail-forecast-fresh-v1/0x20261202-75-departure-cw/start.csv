@@ -1,0 +1,2 @@
+seed,depth,family,sign,phase,azimuth_deg,target_bearing,actual_bearing,target_gap_mm,actual_gap_mm,x,z
+539365890,75,2,-1,8,159.368743896,-135.528198242,-135.529141627,11.6207427979,11.620786782,-0.563499689102,0.14465212822

@@ -1,0 +1,24 @@
+{
+  "exe": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\decision-horizon\\build\\horizon.exe",
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\decision-horizon\\fork\\fresh-80-parallel-ccw-t1-s0-24",
+    "0x20261223",
+    "80",
+    "1",
+    "1"
+  ],
+  "env": {
+    "MODE": "fork",
+    "ACTION": "4",
+    "PULSE": "1",
+    "STOP_STEP": "18313",
+    "INDEX": "24"
+  },
+  "timeout_ms": 20000,
+  "elapsed_s": 3.043478500000001,
+  "stdout": "safe_moving=0\r\n"
+}

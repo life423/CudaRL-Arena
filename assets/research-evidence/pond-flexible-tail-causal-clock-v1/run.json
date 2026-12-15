@@ -1,0 +1,223 @@
+{
+  "receipts": [
+    {
+      "id": "prior-72-approach-ccw",
+      "ok": true,
+      "wall_s": 4.6011189,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-approach-cw",
+      "ok": true,
+      "wall_s": 5.589096699999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-parallel-cw",
+      "ok": true,
+      "wall_s": 2.2993177000000005,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-approach-ccw",
+      "ok": true,
+      "wall_s": 7.950480399999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-approach-cw",
+      "ok": true,
+      "wall_s": 9.0313457,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-departure-cw",
+      "ok": true,
+      "wall_s": 0.6417106000000004,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-parallel-ccw",
+      "ok": true,
+      "wall_s": 3.5110644000000004,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-departure-ccw",
+      "ok": true,
+      "wall_s": 0.32958440000000155,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-parallel-cw",
+      "ok": true,
+      "wall_s": 7.6114467999999995,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-departure-cw",
+      "ok": true,
+      "wall_s": 6.616673199999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-parallel-ccw",
+      "ok": true,
+      "wall_s": 8.969972999999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-departure-ccw",
+      "ok": true,
+      "wall_s": 6.610177699999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-approach-cw",
+      "ok": true,
+      "wall_s": 5.313585100000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-parallel-cw",
+      "ok": true,
+      "wall_s": 3.435609500000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-approach-cw",
+      "ok": true,
+      "wall_s": 7.856338299999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-approach-ccw",
+      "ok": true,
+      "wall_s": 8.0607215,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-parallel-ccw",
+      "ok": true,
+      "wall_s": 4.029376899999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-approach-ccw",
+      "ok": true,
+      "wall_s": 11.0381646,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-departure-cw",
+      "ok": true,
+      "wall_s": 1.0708932000000022,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-departure-ccw",
+      "ok": true,
+      "wall_s": 0.41697420000000057,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-parallel-cw",
+      "ok": true,
+      "wall_s": 9.505178399999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-parallel-ccw",
+      "ok": true,
+      "wall_s": 9.429002700000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-departure-cw",
+      "ok": true,
+      "wall_s": 6.8812847,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-departure-ccw",
+      "ok": true,
+      "wall_s": 6.723359999999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-approach-ccw",
+      "ok": true,
+      "wall_s": 4.108316400000003,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-approach-cw",
+      "ok": true,
+      "wall_s": 8.474403699999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-approach-cw",
+      "ok": true,
+      "wall_s": 9.039269100000006,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-parallel-cw",
+      "ok": true,
+      "wall_s": 6.223454699999995,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-parallel-ccw",
+      "ok": true,
+      "wall_s": 2.665822500000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-departure-cw",
+      "ok": true,
+      "wall_s": 0.7377508999999991,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-approach-ccw",
+      "ok": true,
+      "wall_s": 11.097403299999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-departure-ccw",
+      "ok": true,
+      "wall_s": 0.6911316999999981,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-parallel-cw",
+      "ok": true,
+      "wall_s": 8.3311999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-departure-cw",
+      "ok": true,
+      "wall_s": 6.8471068000000015,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-departure-ccw",
+      "ok": true,
+      "wall_s": 6.7534737000000025,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-parallel-ccw",
+      "ok": true,
+      "wall_s": 9.6280801,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    }
+  ],
+  "elapsed_s": 55.2708986,
+  "optimizer_updates": 0,
+  "weights_verified": true
+}

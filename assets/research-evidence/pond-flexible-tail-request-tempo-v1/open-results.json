@@ -1,0 +1,85 @@
+{
+  "advance": true,
+  "swims": 324,
+  "all": {
+    "incoming": {
+      "period_mae_ms": 101.97022929144599,
+      "cycles_mae": 0.8313542657016916,
+      "last_cycles_error": 1.603706175256503
+    },
+    "pooled": {
+      "period_mae_ms": 59.93322370328857,
+      "cycles_mae": 0.43470151668315515,
+      "last_cycles_error": 0.8639064510252257
+    },
+    "speed": {
+      "period_mae_ms": 56.35551053184753,
+      "cycles_mae": 0.38887014135713227,
+      "last_cycles_error": 0.7519232100594561
+    },
+    "rate": {
+      "period_mae_ms": 42.92888358916352,
+      "cycles_mae": 0.29153657635143077,
+      "last_cycles_error": 0.5309178011118559
+    },
+    "request": {
+      "period_mae_ms": 33.65515905481225,
+      "cycles_mae": 0.23793335694912432,
+      "last_cycles_error": 0.36310269096725806
+    }
+  },
+  "held": {
+    "incoming": {
+      "period_mae_ms": 116.20892239200852,
+      "cycles_mae": 0.9264719365450114,
+      "last_cycles_error": 1.8237796099451185
+    },
+    "pooled": {
+      "period_mae_ms": 83.70878434498553,
+      "cycles_mae": 0.597876983522573,
+      "last_cycles_error": 1.232666324177699
+    },
+    "speed": {
+      "period_mae_ms": 83.02301654774116,
+      "cycles_mae": 0.5981124394284338,
+      "last_cycles_error": 1.2342566119741722
+    },
+    "rate": {
+      "period_mae_ms": 52.435473106603155,
+      "cycles_mae": 0.32757010163003086,
+      "last_cycles_error": 0.6285651566141133
+    },
+    "request": {
+      "period_mae_ms": 41.310097195538006,
+      "cycles_mae": 0.30035676053575616,
+      "last_cycles_error": 0.5088695254652439
+    }
+  },
+  "pulse": {
+    "incoming": {
+      "period_mae_ms": 84.17186291574282,
+      "cycles_mae": 0.712457177147542,
+      "last_cycles_error": 1.3286143818957334
+    },
+    "pooled": {
+      "period_mae_ms": 30.21377290116735,
+      "cycles_mae": 0.23073218313388283,
+      "last_cycles_error": 0.4029566095846341
+    },
+    "speed": {
+      "period_mae_ms": 23.021128011980473,
+      "cycles_mae": 0.12731726876800534,
+      "last_cycles_error": 0.14900645766606085
+    },
+    "rate": {
+      "period_mae_ms": 31.045646692363977,
+      "cycles_mae": 0.24649466975318068,
+      "last_cycles_error": 0.40885860673403435
+    },
+    "request": {
+      "period_mae_ms": 24.086486378905057,
+      "cycles_mae": 0.15990410246583453,
+      "last_cycles_error": 0.18089414784477575
+    }
+  }
+}

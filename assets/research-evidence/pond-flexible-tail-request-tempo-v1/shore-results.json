@@ -1,0 +1,47 @@
+{
+  "accepted": false,
+  "sets": {
+    "prior": {
+      "prefix_stops": 0,
+      "fixtures": 18,
+      "windows": 972,
+      "stops": 563,
+      "safe": 409,
+      "close": 109,
+      "current_caught": 557,
+      "current_close_false": 5,
+      "current_all_false": 6,
+      "clock_caught": 556,
+      "clock_close_false": 11,
+      "clock_all_false": 12,
+      "tempo_caught": 556,
+      "tempo_close_false": 9,
+      "tempo_all_false": 10,
+      "lost_current": 4,
+      "gained_current": 3,
+      "new_close_false": 4,
+      "cleared_close_false": 0
+    },
+    "fresh": {
+      "prefix_stops": 0,
+      "fixtures": 18,
+      "windows": 972,
+      "stops": 552,
+      "safe": 420,
+      "close": 126,
+      "current_caught": 549,
+      "current_close_false": 9,
+      "current_all_false": 13,
+      "clock_caught": 545,
+      "clock_close_false": 16,
+      "clock_all_false": 20,
+      "tempo_caught": 544,
+      "tempo_close_false": 16,
+      "tempo_all_false": 20,
+      "lost_current": 5,
+      "gained_current": 0,
+      "new_close_false": 8,
+      "cleared_close_false": 1
+    }
+  }
+}

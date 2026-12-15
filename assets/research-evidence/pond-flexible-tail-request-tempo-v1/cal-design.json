@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "id": "cal-0-72--1",
+      "seed": "1189377",
+      "depth": 72,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-0-72-1",
+      "seed": "1189377",
+      "depth": 72,
+      "family": 3,
+      "sign": 1
+    },
+    {
+      "id": "cal-0-75--1",
+      "seed": "1189377",
+      "depth": 75,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-0-75-1",
+      "seed": "1189377",
+      "depth": 75,
+      "family": 3,
+      "sign": 1
+    },
+    {
+      "id": "cal-0-80--1",
+      "seed": "1189377",
+      "depth": 80,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-0-80-1",
+      "seed": "1189377",
+      "depth": 80,
+      "family": 3,
+      "sign": 1
+    },
+    {
+      "id": "cal-1-72--1",
+      "seed": "1189378",
+      "depth": 72,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-1-72-1",
+      "seed": "1189378",
+      "depth": 72,
+      "family": 3,
+      "sign": 1
+    },
+    {
+      "id": "cal-1-75--1",
+      "seed": "1189378",
+      "depth": 75,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-1-75-1",
+      "seed": "1189378",
+      "depth": 75,
+      "family": 3,
+      "sign": 1
+    },
+    {
+      "id": "cal-1-80--1",
+      "seed": "1189378",
+      "depth": 80,
+      "family": 3,
+      "sign": -1
+    },
+    {
+      "id": "cal-1-80-1",
+      "seed": "1189378",
+      "depth": 80,
+      "family": 3,
+      "sign": 1
+    }
+  ],
+  "pins": [
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\yaw-offset-update-8.bin",
+      "sha256": "52BA55F110DD1227CBFEB1E47E6199E50DE74687E82E9DD651114CDA86FEC354"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-chooser-88.bin",
+      "sha256": "9CA99020979DB1AF2D4505499A142FFB552933321B73A7B8FE9EA60B03AF2C7C"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-chooser-coverage-80.bin",
+      "sha256": "DAC82FD96B2D37D984EFE13B02C6C31F8F0E3617EF6A79A2034936BE8466DE66"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-chooser-appended-16.bin",
+      "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+      "sha256": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\optimizer-1.bin",
+      "sha256": "8FE397E60F501E809EFFE53AB7069F8748340E2A0F50B84F4241294E3D891D5C"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+      "sha256": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin",
+      "sha256": "31ECBEDFB9B4F6752044171EADF59AB934DD8EFB407140170C6A961EB15355C4"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-sweep-v1/qualified/calibration/beat.txt",
+      "sha256": "2C95D5071FD7C03B49C1BAF545CBB87022B41DFE86D89FBC0BD099671B7B31FB"
+    },
+    {
+      "file": "build/flexible-tail/request-tempo-v1/tempo.exe",
+      "sha256": "1BF40CFB78E33974218A445E3611A2C251CE1BAA8FCEE5E542605C4E86A24706"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-request-tempo-v1/protocol.md",
+      "sha256": "4BBC1909FAEFB98383827CA5B753858D712FCEA6639B50085C656D2B06B9C93E"
+    },
+    {
+      "file": "tools/pond-flexible-tail-chooser/forecast-ablation/request-tempo.cpp.inc",
+      "sha256": "E2F1A7F4078D2C2F64895F9F4AC16B5D2EF1B81E09F709E6BC675D26F16829F1"
+    }
+  ],
+  "timeout_s": 20
+}

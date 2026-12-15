@@ -1,0 +1,79 @@
+{
+  "receipts": [
+    {
+      "id": "validation-0-72--1",
+      "ok": true,
+      "wall_s": 5.786018199999999,
+      "stdout": ""
+    },
+    {
+      "id": "validation-0-72-1",
+      "ok": true,
+      "wall_s": 5.793317,
+      "stdout": ""
+    },
+    {
+      "id": "validation-0-75-1",
+      "ok": true,
+      "wall_s": 5.7915361,
+      "stdout": ""
+    },
+    {
+      "id": "validation-0-75--1",
+      "ok": true,
+      "wall_s": 5.8100463,
+      "stdout": ""
+    },
+    {
+      "id": "validation-0-80--1",
+      "ok": true,
+      "wall_s": 5.795772399999999,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-72--1",
+      "ok": true,
+      "wall_s": 5.7737678,
+      "stdout": ""
+    },
+    {
+      "id": "validation-0-80-1",
+      "ok": true,
+      "wall_s": 5.7920523,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-72-1",
+      "ok": true,
+      "wall_s": 5.809685900000001,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-75-1",
+      "ok": true,
+      "wall_s": 5.784126199999998,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-75--1",
+      "ok": true,
+      "wall_s": 5.8208531,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-80--1",
+      "ok": true,
+      "wall_s": 5.8069632,
+      "stdout": ""
+    },
+    {
+      "id": "validation-1-80-1",
+      "ok": true,
+      "wall_s": 5.8490715,
+      "stdout": ""
+    }
+  ],
+  "elapsed_s": 17.490430900000003,
+  "optimizer_updates": 0,
+  "weights_verified": true
+}
