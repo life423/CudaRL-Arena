@@ -1,0 +1,24 @@
+{
+  "step": 3,
+  "fixed": {
+    "name": "step-3",
+    "actor": "6E147185C4D763A97A2CF1370B3EBB9DAE6808F24439DE8F88C999A204444E7D",
+    "interior": 6,
+    "approach": 18,
+    "tangent": 12,
+    "sustained": 0,
+    "depthSigns": [],
+    "best_near_s": 12,
+    "interior_cells": 200,
+    "failures": [],
+    "retained": true,
+    "eligible": false
+  },
+  "sampled_bank": 36,
+  "sampled_interior": 12,
+  "losses": [],
+  "retained": true,
+  "eligible": false,
+  "trainer_wall_s": 0.023408999999999652,
+  "assessment_wall_s": 6.156116599999994
+}

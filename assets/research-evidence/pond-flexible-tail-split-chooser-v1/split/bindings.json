@@ -1,0 +1,139 @@
+{
+  "pins": [
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+      "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\post-collection.bin",
+      "sha256": "BAE0C5DF69AD2A9CE143647C77CA3327BE592DB0FA1118D266D9C574A54043FC"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\optimizer-1.bin",
+      "sha256": "8FE397E60F501E809EFFE53AB7069F8748340E2A0F50B84F4241294E3D891D5C"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/yaw-offset-update-8.bin",
+      "sha256": "52BA55F110DD1227CBFEB1E47E6199E50DE74687E82E9DD651114CDA86FEC354"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-88.bin",
+      "sha256": "9CA99020979DB1AF2D4505499A142FFB552933321B73A7B8FE9EA60B03AF2C7C"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    },
+    {
+      "file": "flexible-tail-preview/addons/flexible_tail_live/bin/flexible_tail_live.dll",
+      "sha256": "FB9FE791A6F93C397BDA9C3A5B0E57ABD2B91E77C09B0108429B35A3F2E31F88"
+    },
+    {
+      "file": "flexible-tail-preview/flexible_tail_preview.gd",
+      "sha256": "7496FE23126C6E8208708E5654BCA64E974286B6C4FA92BCC1CF92AC27CE9B9C"
+    },
+    {
+      "file": "flexible-tail-preview/flexible_tail_preview.tscn",
+      "sha256": "1A3F96B3A0373F44A7FCA099DD78B63EC64F0739909C7FF8C0DF2E397FC2FC69"
+    },
+    {
+      "file": "flexible-tail-preview/habitat.json",
+      "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-coverage-80.bin",
+      "sha256": "DAC82FD96B2D37D984EFE13B02C6C31F8F0E3617EF6A79A2034936BE8466DE66"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-appended-16.bin",
+      "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
+    },
+    {
+      "file": "build\\flexible-tail\\split-chooser-v1\\native\\Release\\split_chooser_train.exe",
+      "sha256": "E953C22FB30BBA4301C4E809B9F5657F474C65CEF5CD1A3918C8D1CE37D44056"
+    },
+    {
+      "file": "build\\flexible-tail\\split-chooser-v1\\native\\Release\\split_chooser_eval.exe",
+      "sha256": "6FB8AED17AB36DFC41936F38E16CEF325DA744A1BB27402DD9C59B42454D3338"
+    },
+    {
+      "file": "build\\flexible-tail\\split-chooser-v1\\native\\Release\\split_chooser_sampled.exe",
+      "sha256": "FCA3C39B5CBC1D2B0CE81E5C1908C7DB150A02F28CE9697F6C360B2D0809185A"
+    },
+    {
+      "file": "build\\flexible-tail\\split-chooser-v1\\native\\Release\\split_policy_test.exe",
+      "sha256": "A848C35E8C9B843A5A8B6BB8E4573A80E2D13B9348575A18F6D3DCAB47E01A61"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\split-chooser-study.mjs",
+      "sha256": "526E301DB1476AA59F0A3FCF77BEE7BE041A17DC63AE1456C15F7918BD61166F"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-split-chooser-v1\\protocol.md",
+      "sha256": "32249C7AC3F623718C6208BC174D9E36A74AEA0A75872D973311B615BABB8BF6"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\step-0.json",
+      "sha256": "E1A1F489908227124F6C4706FA0F255B1F79BAB231BBE93CFBCC0C1731B55D6B"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-split.cu",
+      "sha256": "1252AF3693AAE733A1709D2D2B4DAFA554879AC2EFBD140C625E75E72101985E"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\split-chooser.h",
+      "sha256": "1018F287C764B375019AA73B1DDB0B02DC43ACECA6D734EB7FAECE709E061E0E"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-early-checkpoints.cu",
+      "sha256": "2635AEE3EA70A42B2F14CC247F2D914CE6A175A7F989109CBF7CA452D734936B"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\train.cu",
+      "sha256": "ED8D0DE482892294B2549991ECB0BCECB9F684A6B87C85EFB34C2C9D54004370"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\rate-evaluate.cpp",
+      "sha256": "80499C39A834B535FF9F4DB294A7D769E30332C9DDE2003F37E897B9F057F1EE"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\CMakeLists.txt",
+      "sha256": "AA7DF22866AB8A612E94987A734737AB8055CDDCBD863B0F66412ACF677CC609"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\clearance-prefetch.cuh",
+      "sha256": "80F84E9E7AA44286762B4BF4C37A9C7E535B3C41399C96EA5920CB57E12D4726"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\split-policy-test.cpp",
+      "sha256": "E4E232DC75D9E0A7CED29D30069137DADC0D1DFCA48BD939FBC142790D1E9DEF"
+    }
+  ],
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\post-collection.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\optimizer-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-split-chooser-v1\\split\\training",
+    "ac4b5116e02ef7bca43454844bb786b1c575e0473bc1200bd7469a7ce5ebb341",
+    "split"
+  ],
+  "watchdog_s": 900
+}

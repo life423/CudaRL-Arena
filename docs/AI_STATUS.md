@@ -1,4 +1,24 @@
-# AI status — December 1, 2026
+# AI status — December 15, 2026
+
+## Agreed chooser work, in order
+
+1. Measure the CUDA collector on identical saved worlds, then optimize its costliest operation. Target a 10× speedup. Require equivalent observations, sampled actions, rewards, physical state and stop outcomes.
+2. Compare frozen checkpoints on matched fixtures and paired random seeds. Separate deterministic failures, sampled outcomes and sustained near-bank movement from final publication.
+3. Experiment with separating turn and speed selection. Keep the existing 15 requests as the control. Check the effect of each change independently.
+4. Test feedback for sustained useful movement and exploration, including safe shoreline swimming and exits. Avoid incentives for permanent shoreline following or steering by rule.
+5. Run sustained native CUDA PPO on a separate chooser in 1,024 worlds with intermediate checks, protected checkpoints and independent qualification. Never feed held-out approaches into training.
+
+The goal is food-free exploration throughout the navigable pond. Freeze motor 88 and the installed appended-16 chooser. The [qualification requirements](../assets/research-evidence/pond-flexible-tail-sequence-ppo-v1/protocol.md) apply to a single checkpoint before Godot changes.
+
+**Progress.** [CUDA profiling](../assets/research-evidence/pond-flexible-tail-collector-profile-v1/README.md) reduced matched collection time from 177.24 to 38.21 s (4.64×). Paired checks now compare fixed and sampled outcomes by fixture and seed. The [moving approach credit pilot](../assets/research-evidence/pond-flexible-tail-approach-credit-v1/README.md) stopped on the same 75 mm regression at step two. No promotion. Neither this pilot nor the [earlier sequence study](../assets/research-evidence/pond-flexible-tail-sequence-ppo-v1/README.md) is pending continuation.
+
+**December 15 update.** The [split chooser study](../assets/research-evidence/pond-flexible-tail-split-chooser-v1/README.md) finished. Separate speed and turn scores retained the 75 mm approach that the combined control lost. Steps 2 and 3 passed all 84 short finishes, but 0/12 sustained 15 seconds of useful near-bank movement. Step 4 lost a sampled interior swim. Preserve step 2 for research. No publication or pending continuation.
+
+**Stopping point.** The [offline momentum audit](../assets/research-evidence/pond-flexible-tail-parent-momentum-v1/README.md) reproduced both older pilots. Inherited actor momentum alone reproduced 128 of 164 changed choices. Removing only the inherited first moment from the recorded second update restored the 120 s swim at 75 mm. Both split-study arms already had fresh actor moments. No training is running or pending. Keep motor 88 and the installed chooser unchanged.
+
+**Next.** Preserve split step 2 and examine why the swimmer leaves the band early. All 12 tangent swims returned to open water without stalling. Compare the existing reward and time spent moving along the bank versus exiting safely on independent training starts. Preserve useful exploration without paying for proximity or scripted behavior. Sustained training, independent qualification and the 10× target remain open.
+
+## Earlier status — December 1, 2026
 
 **Stopping point.** The offline body-orientation forecast reduced false shoreline warnings from 73 to 58 across 1,423 safe command replays. It caught 459 of 467 protective stops and retained all 458 stops the current forecast caught. Fourteen of the 15 net false warnings removed came from the 80 mm clockwise approach. The next check is the same comparison on fresh shoreline starts. The installed Godot chooser and motor 88 remain frozen. [Forecast comparison and replay evidence](../assets/research-evidence/pond-flexible-tail-forecast-ablation-v1/README.md)
 

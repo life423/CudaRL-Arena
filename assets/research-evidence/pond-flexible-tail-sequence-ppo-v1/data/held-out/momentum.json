@@ -1,0 +1,18 @@
+[
+  {
+    "step": 1,
+    "margin_before": 0.0004900472990954632,
+    "margin_after": 0.00003164140415737229,
+    "margin_without_carried_first_moment": 0.0004971474464606643,
+    "margin_history_only": 0.00002475749322216128,
+    "maxError": 9.313225746154785e-10
+  },
+  {
+    "step": 2,
+    "margin_before": 0.00003164140415737229,
+    "margin_after": -0.00037226696315332836,
+    "margin_without_carried_first_moment": 0.0000395493079724191,
+    "margin_history_only": -0.00038008068094435785,
+    "maxError": 4.656612873077393e-10
+  }
+]

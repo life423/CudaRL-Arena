@@ -102,6 +102,16 @@ struct Stream {
 };
 
 struct Events {
+#ifdef CUDARL_ROLLOUT_PROFILE
+    cudaEvent_t after_observe{}, after_limits{};
+    std::ofstream profile;
+    int waves = decisions;
+    static float duration(cudaEvent_t a, cudaEvent_t b) {
+        float ms=0;
+        CUDA_CHECK_THROW(cudaEventElapsedTime(&ms,a,b));
+        return ms;
+    }
+#endif
     cudaEvent_t start = nullptr, end = nullptr;
     cudaEvent_t after_start = nullptr, after_network = nullptr;
     cudaEvent_t after_bootstrap = nullptr;
@@ -115,8 +125,18 @@ struct Events {
         CUDA_CHECK_THROW(cudaEventCreate(&after_start));
         CUDA_CHECK_THROW(cudaEventCreate(&after_network));
         CUDA_CHECK_THROW(cudaEventCreate(&after_bootstrap));
+#ifdef CUDARL_ROLLOUT_PROFILE
+        CUDA_CHECK_THROW(cudaEventCreate(&after_observe));
+        CUDA_CHECK_THROW(cudaEventCreate(&after_limits));
+#endif
     }
-    ~Events() { cudaEventDestroy(after_bootstrap); cudaEventDestroy(after_network); cudaEventDestroy(after_start); cudaEventDestroy(end); cudaEventDestroy(start); }
+    ~Events() {
+#ifdef CUDARL_ROLLOUT_PROFILE
+        cudaEventDestroy(after_observe);
+        cudaEventDestroy(after_limits);
+#endif
+        cudaEventDestroy(after_bootstrap); cudaEventDestroy(after_network); cudaEventDestroy(after_start); cudaEventDestroy(end); cudaEventDestroy(start);
+    }
     Events(const Events&) = delete;
     Events& operator=(const Events&) = delete;
 };
@@ -231,7 +251,17 @@ struct ManeuverDecision {
 #endif
 };
 #endif
+#ifdef CUDARL_PREFETCH_CLEARANCE
+#include "clearance-prefetch.cuh"
+#endif
 struct Rollout {
+#ifdef CUDARL_PREFETCH_CLEARANCE
+    device_ptr<prefetch::Query> queries{worlds*prefetch::capacity};
+    device_ptr<int> query_counts{worlds};
+#ifdef CUDARL_ROLLOUT_PROFILE
+    device_ptr<int> drafts{worlds};
+#endif
+#endif
 #if defined(CUDARL_MANEUVER_ROOM)
     device_ptr<ManeuverDecision> maneuver_decisions{rows};
     device_ptr<tail::maneuver_room::Forecast> forecasts{worlds};
@@ -449,6 +479,23 @@ constexpr int collector_distant_default=chooser::default_observation_mode;
 #else
 constexpr int collector_distant_default=0;
 #endif
+#ifdef CUDARL_PARALLEL_FORECAST
+// One warp per world. Each worker writes a disjoint column. A straight
+// request has no distinct pulse projection, so its worker writes both.
+__global__ void observe_forecasts(const Lane* lanes,geometry::Parameters pond,float* out,
+        tail::maneuver_room::Forecast* forecasts,int* first_fault,int* fault_code) {
+    static_assert(channels==35+2*actions && actions==15 && collector_distant_default==6);
+    const int i=blockIdx.x, column=threadIdx.x, a=column%actions;
+    const bool pulse=column>=actions, straight=a%5==2;
+    if(column>=2*actions || (pulse && straight) || lanes[i].needs_start)return;
+    const auto f=tail::dual_forecast::forecast<true>(lanes[i].state.motor,pond,true,column);
+    if(column==0 && forecasts) forecasts[i].valid=f.valid;
+    const float value=cudarl::physics::clamp((pulse?f.pulse[a]:f.held[a])/.08f,-1.f,1.f);
+    if(!isfinite(value)){fail(i,31,first_fault,fault_code);return;}
+    out[i*channels+35+column]=value;
+    if(straight)out[i*channels+35+actions+a]=value;
+}
+#endif
 __global__ void observe_lanes(const Lane* lanes, geometry::Parameters pond, float* rows,
                               int* first_fault, int* fault_code,int observation_mode=collector_distant_default
 #if defined(CUDARL_MANEUVER_ROOM)
@@ -463,11 +510,15 @@ __global__ void observe_lanes(const Lane* lanes, geometry::Parameters pond, floa
         if (!chooser::ready(lane.state)) fail(lane_index, 30, first_fault, fault_code);
         else {
 #if defined(CUDARL_RATE_CHOOSER)
+#ifdef CUDARL_PARALLEL_FORECAST
+            chooser::observe<false>(lane.state,pond,obs,observation_mode);
+#else
             chooser::observe(lane.state, pond, obs,observation_mode
 #if defined(CUDARL_MANEUVER_ROOM)
                 ,forecasts ? &forecasts[lane_index] : nullptr
 #endif
                 );
+#endif
 #else
             chooser::observe(lane.state, pond, obs);
 #endif
@@ -486,6 +537,9 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
                            const float* value, const float* gait, const float* offset,
                            geometry::Parameters pond, float* reward, float* done,
                            int* first_fault, int* fault_code
+#ifdef CUDARL_PREFETCH_CLEARANCE
+                           ,const prefetch::Query* queries, const int* query_counts
+#endif
 #if defined(CUDARL_MANEUVER_ROOM)
                            ,const tail::maneuver_room::Forecast* forecasts,ManeuverDecision* maneuver_decisions
 #endif
@@ -494,6 +548,9 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
 #endif
 #if defined(CUDARL_EPISODIC_BANK)
                            ,EpisodeInfo* episodes,float* truncated
+#endif
+#ifdef CUDARL_SHORE_PRACTICE
+                           ,bool include_approaches=false
 #endif
                            ) {
     const int lane_index = blockIdx.x * blockDim.x + threadIdx.x;
@@ -536,8 +593,16 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
 #if defined(CUDARL_SHORE_PRACTICE)
     const auto entry_com=lane.state.pose.com_m;
     const bool first_choice=lane.state.motor.navigation.motion.controls==episode.first_decision_control;
-    const bool shore_lesson=initial_gap>0 && initial_gap<=tail::near_shore_m && practice_for(lane_index)==Practice::Tangent;
+    const auto group=practice_for(lane_index);
+    const bool eligible_group=group==Practice::Tangent || (include_approaches && group==Practice::Moving);
+    const bool shore_lesson=initial_gap>0 && initial_gap<=tail::near_shore_m && eligible_group;
+#ifdef CUDARL_PREFETCH_CLEARANCE
+    int next=0;
+    const auto result=chooser::advance(lane.state,gait,offset,pond,macro_controls,shore_lesson,
+        prefetch::Certified{queries+lane_index*prefetch::capacity,query_counts[lane_index],&next});
+#else
     const auto result=chooser::advance(lane.state,gait,offset,pond,macro_controls,shore_lesson);
+#endif
 #else
     const auto result = chooser::advance(lane.state, gait, offset, pond, macro_controls);
 #endif
@@ -562,7 +627,7 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
     decision.valid=forecasts[lane_index].valid;
     decision.safe_near=!result.fault && initial_gap>0. && initial_gap<=.020;
 #if defined(CUDARL_SHORE_PRACTICE)
-    // Bounded lesson only on tangent-training lanes. Pay for physical
+    // Bounded lesson on selected training lanes. Pay for physical
     // transport along either local contour, independent of the chosen action.
     decision.tangent=practice_for(lane_index)==Practice::Tangent;
     decision.tangent_entry=decision.tangent && first_choice;
@@ -789,13 +854,25 @@ const float* policy_logits(const float* input,float* scratch,int n,float inv,cud
     scale_policy<<<(n+255)/256,256,0,stream>>>(input,scratch,n,inv);
     check_launch();return scratch;
 }
-bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_ptr<tail::NavigationWorld>& starts,
+template<class Actor>
+bool collect(Rollout& roll, Actor& actor, nn::GpuMlp& critic, const device_ptr<tail::NavigationWorld>& starts,
              const device_ptr<float>& gait, const device_ptr<float>& offset, Ledger& ledger, int update,
-             cudaStream_t stream, Events& events, Clock::time_point launch,float inv_temperature=1.f) {
+             cudaStream_t stream, Events& events, Clock::time_point launch,float inv_temperature=1.f,
+             bool include_approaches=false) {
     ledger.stage = "collection";
     ledger.started = update;
+#ifdef CUDARL_PREFETCH_CLEARANCE
+    int* draft_counts=nullptr;
+#ifdef CUDARL_ROLLOUT_PROFILE
+    draft_counts=roll.drafts.get();
+    zero(draft_counts,roll.drafts.size_bytes(),stream);
+#endif
+#endif
     constexpr int blocks = (worlds + lane_threads - 1) / lane_threads;
     for (int t = 0; t < decisions; ++t) {
+#ifdef CUDARL_ROLLOUT_PROFILE
+        if(t==events.waves) return true;
+#endif
         const auto counters_before = ledger.counts;
 #if !defined(CUDARL_SUSTAINED_CHOOSER)
         if (elapsed(launch) + ledger.max_wave_s >= deadline_s) {
@@ -826,6 +903,13 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
 #endif
             );
         check_launch();
+#ifdef CUDARL_PARALLEL_FORECAST
+        observe_forecasts<<<worlds,32,0,stream>>>(roll.lanes.get(),larger_pond,observation,
+            roll.forecasts.get(),roll.first_fault.get(),roll.fault_code.get());check_launch();
+#endif
+#ifdef CUDARL_ROLLOUT_PROFILE
+        CUDA_CHECK_THROW(cudaEventRecord(events.after_observe,stream));
+#endif
         actor.forward(observation, worlds, stream);
         critic.forward(observation, worlds, stream);
         float* stored_logits=roll.logits.get()+first*actions;
@@ -835,9 +919,18 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
         const uint32_t draw = uint32_t((update - 1) * decisions + t);
         rl::sample_actions(stored_logits, worlds, actions, seed, draw, false, stored_action, old_logp, stream);
         CUDA_CHECK_THROW(cudaEventRecord(events.after_network, stream));
+#ifdef CUDARL_PREFETCH_CLEARANCE
+        prefetch::prepare<<<blocks,lane_threads,0,stream>>>(roll.lanes.get(),stored_action,gait.get(),offset.get(),
+            larger_pond,roll.queries.get(),roll.query_counts.get(),draft_counts);check_launch();
+        prefetch::certify<<<dim3(prefetch::capacity/32,worlds),32,0,stream>>>(
+            roll.queries.get(),roll.query_counts.get(),larger_pond);check_launch();
+#endif
         move_lanes<<<blocks, lane_threads, 0, stream>>>(roll.lanes.get(), roll.counts.get(), stored_action, old_logp,
             value, gait.get(), offset.get(), larger_pond, roll.reward.get() + first, roll.done.get() + first,
             roll.first_fault.get(), roll.fault_code.get()
+#ifdef CUDARL_PREFETCH_CLEARANCE
+            ,roll.queries.get(),roll.query_counts.get()
+#endif
 #if defined(CUDARL_MANEUVER_ROOM)
             ,roll.forecasts.get(),roll.maneuver_decisions.get()+first
 #endif
@@ -847,11 +940,17 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
 #if defined(CUDARL_EPISODIC_BANK)
             ,roll.episodes.get(),roll.truncated.get()+first
 #endif
+#ifdef CUDARL_SHORE_PRACTICE
+            ,include_approaches
+#endif
             );
         check_launch();
         CUDA_CHECK_THROW(cudaEventRecord(events.end, stream));
 #if defined(CUDARL_EPISODIC_BANK)
         observe_time_limits<<<blocks,lane_threads,0,stream>>>(roll.lanes.get(),roll.truncated.get()+first,larger_pond,roll.final_obs.get());check_launch();
+#ifdef CUDARL_ROLLOUT_PROFILE
+        CUDA_CHECK_THROW(cudaEventRecord(events.after_limits,stream));
+#endif
         critic.forward(roll.final_obs.get(),worlds,stream);
         copy_device(roll.terminal_value.get()+first,critic.output(),worlds,stream);
         CUDA_CHECK_THROW(cudaEventRecord(events.after_bootstrap,stream));
@@ -881,20 +980,37 @@ bool collect(Rollout& roll, nn::GpuMlp& actor, nn::GpuMlp& critic, const device_
         CUDA_CHECK_THROW(cudaEventElapsedTime(&ms,events.end,events.after_bootstrap));ledger.gpu_inference_ms+=ms;
 #endif
         ledger.max_wave_s = std::max(ledger.max_wave_s, elapsed(wave_start));
+#ifdef CUDARL_ROLLOUT_PROFILE
+        const double wall=elapsed(wave_start)*1000.;
+        events.profile<<t+1<<','<<ledger.executed_attempted<<','<<ledger.executed_accepted<<','
+            <<events.duration(events.start,events.after_start)<<','
+            <<events.duration(events.after_start,events.after_observe)<<','
+            <<events.duration(events.after_observe,events.after_network)<<','
+            <<events.duration(events.after_network,events.end)<<','
+            <<events.duration(events.end,events.after_limits)<<','
+            <<events.duration(events.after_limits,events.after_bootstrap)<<','
+            <<wall-events.duration(events.start,events.after_bootstrap)<<','<<wall<<std::endl;
+#endif
     }
     observe_lanes<<<blocks, lane_threads, 0, stream>>>(roll.lanes.get(), larger_pond, roll.final_obs.get(),
         roll.first_fault.get(), roll.fault_code.get());
     check_launch();
+#ifdef CUDARL_PARALLEL_FORECAST
+    observe_forecasts<<<worlds,32,0,stream>>>(roll.lanes.get(),larger_pond,roll.final_obs.get(),
+            nullptr,roll.first_fault.get(),roll.fault_code.get());check_launch();
+#endif
     critic.forward(roll.final_obs.get(), worlds, stream);
     copy_device(roll.final_value.get(), critic.output(), worlds, stream);
     require_clear(roll, ledger, stream, true);
     return true;
 }
 
-float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& critic,
+template<class Actor>
+float optimize(Rollout& roll, Batch& batch, Actor& actor, nn::GpuMlp& critic,
                nn::GpuAdam& actor_adam, nn::GpuAdam& critic_adam, Ledger& ledger, int update, cudaStream_t stream,
                int credit_window=decisions, rl::PpoCoefficients coefficients=loss,
-               const std::function<bool(int)>& after_minibatch={},float inv_temperature=1.f) {
+               const std::function<bool(int)>& after_step={},float inv_temperature=1.f,
+               bool full_rollout_step=false) {
     ledger.stage = "ppo";
     if(credit_window<=0 || decisions%credit_window)throw std::runtime_error("Invalid GAE window");
     for(int t=0;t<decisions;t+=credit_window){
@@ -914,6 +1030,8 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
     rl::mean_std(roll.advantage.get(), rows, roll.advantage_stats.get(), stream);
     ledger.policy_loss = ledger.value_loss = ledger.entropy = ledger.clip_fraction = 0.f;
     ledger.minibatches = 0;
+    int optimizer_steps = 0;
+    const float gradient_scale = full_rollout_step ? float(batch_size) / rows : 1.f;
     bool target_kl_reached = false;
     for (int epoch = 0; epoch < epochs && !target_kl_reached; ++epoch) {
         const auto perm = rl::make_permutation(rows, cudarl::rng::bits(seed, uint32_t(update), uint32_t(epoch)));
@@ -944,26 +1062,35 @@ float optimize(Rollout& roll, Batch& batch, nn::GpuMlp& actor, nn::GpuMlp& criti
             ledger.entropy += statistics[2] / batch_size;
             ledger.clip_fraction += statistics[4] / batch_size;
 #endif
-            actor.zero_grad(stream);
-            critic.zero_grad(stream);
-            policy_logits(batch.logit_grad.get(),batch.logit_grad.get(),batch_size*actions,inv_temperature,stream);
+            // backward() accumulates parameter gradients. In the full-rollout
+            // experiment each GPU tile contributes its share of one mean loss.
+            if (!full_rollout_step || first == 0) {
+                actor.zero_grad(stream);
+                critic.zero_grad(stream);
+            }
+            policy_logits(batch.logit_grad.get(),batch.logit_grad.get(),batch_size*actions,
+                          inv_temperature*gradient_scale,stream);
+            if (full_rollout_step)
+                policy_logits(batch.value_grad.get(),batch.value_grad.get(),batch_size,gradient_scale,stream);
             actor.backward(batch.logit_grad.get(), batch_size, nullptr, stream);
             critic.backward(batch.value_grad.get(), batch_size, nullptr, stream);
             audit(batch.stats.get(), rl::kPpoStats, roll, stream);
             audit(actor.grads(), actor.num_params(), roll, stream);
             audit(critic.grads(), critic.num_params(), roll, stream);
             require_clear(roll, ledger, stream, false);
+            ++ledger.minibatches;
+            if (full_rollout_step && first + batch_size < rows) continue;
             actor_adam.step(actor.params(), actor.grads(), stream);
             ++ledger.actor_steps;
             ++ledger.executed_actor_steps;
             critic_adam.step(critic.params(), critic.grads(), stream);
             ++ledger.critic_steps;
             ++ledger.executed_critic_steps;
-            ++ledger.minibatches;
+            ++optimizer_steps;
             audit(actor.params(), actor.num_params(), roll, stream);
             audit(critic.params(), critic.num_params(), roll, stream);
             require_clear(roll, ledger, stream, false);
-            if (after_minibatch && !after_minibatch(ledger.minibatches)) {
+            if (after_step && !after_step(optimizer_steps)) {
                 target_kl_reached = true;
                 break;
             }

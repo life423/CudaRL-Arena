@@ -48,7 +48,11 @@ CUDARL_HD inline float bed(const Bed* table,float gx,float gz,bool head){
     const int k=j*grid+i;
     return (1-v)*((1-u)*h(k)+u*h(k+1))+v*((1-u)*h(k+grid)+u*h(k+grid+1));
 }
-CUDARL_HD inline Pair forecast(const fast::World& w,const pond_geometry_v1::Parameters& p,bool qualified=false){
+// A CUDA worker can request one column. The ordinary caller still gets both
+// full vectors. Column a is held, count+a is released after the first request.
+template<bool single_column=false>
+CUDARL_HD inline Pair forecast(const fast::World& w,const pond_geometry_v1::Parameters& p,bool qualified=false,
+                               int column=0){
     Pair out;
     const auto now=fast::feedback_sample(w);
     if(!now.reliable||w.fault!=fast::Healthy)return out;
@@ -87,7 +91,8 @@ CUDARL_HD inline Pair forecast(const fast::World& w,const pond_geometry_v1::Para
     };
     const float current=qualified?float(shoreline_clearance_m(p,w.navigation.motion.body,w.pose)):initial;
     constexpr float dt=.8f;
-    for(int a=0;a<count;++a){
+    const int first=single_column?column%count:0;
+    for(int a=first;a<(single_column?first+1:count);++a){
         const auto r=maneuver_room::response(a);const auto rel=maneuver_room::release(a/5);
         const float target_rate=r.rate_deg_s*pi/180.f;
         const float requested=(a%5-2)*4.f*pi/180.f;
@@ -98,7 +103,8 @@ CUDARL_HD inline Pair forecast(const fast::World& w,const pond_geometry_v1::Para
         const float target=rel.gain*remainderf(held_error+requested*pivot-theta0,2.f*pi);
         const auto turn_speed=[&](float t){return r.speed_mm_s*.001f+(speed-r.speed_mm_s*.001f)*expf(-t/r.speed_tau_s);};
         const float speed0=turn_speed(pivot);
-        for(int pulse=0;pulse<(straight?1:2);++pulse){
+        const int start_pulse=single_column && !straight && column>=count ? 1:0;
+        for(int pulse=start_pulse;pulse<(single_column?start_pulse+1:(straight?1:2));++pulse){
             float minimum=initial;auto com=w.pose.com_m,closest=com;float closest_angle=0.f;
             for(int step=0;step<30;++step){
                 const bool release=straight||(pulse&&step>=1);

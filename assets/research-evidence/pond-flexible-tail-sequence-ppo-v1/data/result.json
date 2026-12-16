@@ -1,0 +1,185 @@
+{
+  "scores": [
+    {
+      "step": 0,
+      "fixed": {
+        "name": "step-0",
+        "actor": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545",
+        "interior": 6,
+        "approach": 17,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 198,
+        "failures": [
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 0.5381277,
+      "assessment_wall_s": 6.3074376999999995
+    },
+    {
+      "step": 1,
+      "fixed": {
+        "name": "step-1",
+        "actor": "72298463A709C6298DDF519C7E4A26B4C934FA415B58C6FFB98D3F863073AA98",
+        "interior": 6,
+        "approach": 17,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 181.57839049999998,
+      "assessment_wall_s": 6.374953900000023
+    },
+    {
+      "step": 2,
+      "fixed": {
+        "name": "step-2",
+        "actor": "1C12F71144FAABCAB90F990F6DFFE1E4293F1491AC249C9326EAEA8C5ED3DA1B",
+        "interior": 6,
+        "approach": 16,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [
+          {
+            "suite": "approach",
+            "depth_mm": 75,
+            "case": "approach_ccw",
+            "fault": 2,
+            "time_s": 16.935,
+            "stall_controls": 0,
+            "cells": 5
+          },
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": false,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "losses": [
+        {
+          "suite": "approach",
+          "depth_mm": 75,
+          "case": "approach_ccw",
+          "fault": 2,
+          "time_s": 16.935,
+          "stall_controls": 0,
+          "cells": 5
+        }
+      ],
+      "retained": false,
+      "eligible": false,
+      "trainer_wall_s": 0.016497600000002423,
+      "assessment_wall_s": 5.715819400000008
+    }
+  ],
+  "selected": null,
+  "history": [
+    {
+      "step": "1",
+      "epoch": "1",
+      "actor_adam_steps": "10069",
+      "critic_adam_steps": "10069",
+      "exact_kl": "3.266912927e-06"
+    },
+    {
+      "step": "2",
+      "epoch": "2",
+      "actor_adam_steps": "10070",
+      "critic_adam_steps": "10070",
+      "exact_kl": "1.324500317e-05"
+    }
+  ],
+  "files": [
+    {
+      "file": "actor-0.bin",
+      "sha256": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545"
+    },
+    {
+      "file": "actor-1.bin",
+      "sha256": "72298463A709C6298DDF519C7E4A26B4C934FA415B58C6FFB98D3F863073AA98"
+    },
+    {
+      "file": "actor-2.bin",
+      "sha256": "1C12F71144FAABCAB90F990F6DFFE1E4293F1491AC249C9326EAEA8C5ED3DA1B"
+    },
+    {
+      "file": "collection.csv",
+      "sha256": "E5CE16D100C3C82AD8264EABDD8052DAE7FE3F56336E73FBBEC1E2235CFC6D31"
+    },
+    {
+      "file": "optimizer-1.bin",
+      "sha256": "A772AA9C7E03D7DFA240EAD2B6DD961F78EB3607A9257B7AC25DA3F4F3193B3F"
+    },
+    {
+      "file": "optimizer-2.bin",
+      "sha256": "C38D4BDA66FFB10743E8093ECFA69D2C2FA562A8E864BC71DA20A7C42CB83523"
+    },
+    {
+      "file": "optimizer.csv",
+      "sha256": "DAD6AAF71E1E8891EA4201C593ED6DD20F6239CC7014B145B0E1B962FEE9F374"
+    },
+    {
+      "file": "pairs.csv",
+      "sha256": "89428E06B2ABFB6F8E33F21D3D5A9CB9B9E1634DF4B7D3AEF36C41C9C3A36E35"
+    },
+    {
+      "file": "post-collection.bin",
+      "sha256": "12F273730CD557CDD755493D312B511B8FED7898A74FE2EA6F083725ECB6992D"
+    },
+    {
+      "file": "rollout.csv",
+      "sha256": "B53E949C8C3E54F5E3D989C3ACA9D5CA021C58110D02FF1A7FF48A12DC8B9AFA"
+    }
+  ],
+  "elapsed_s": 200.6513641
+}

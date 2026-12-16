@@ -1,0 +1,2 @@
+wave,attempted_total,accepted_total,start_ms,observe_ms,policy_ms,move_ms,timeout_observe_ms,bootstrap_ms,wall_less_gpu_ms,wall_ms
+1,659384,659378,433.803,2004.12,1.0872,479.965,0.19248,0.02256,0.239809,2919.43

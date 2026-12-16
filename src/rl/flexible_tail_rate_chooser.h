@@ -125,6 +125,7 @@ CUDARL_HD inline bool accept(World& w, int action) {
     return true;
 }
 
+template<bool include_dual=true>
 CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters& pond,
     float (&out)[inputs], int observation_mode=default_observation_mode
 #if defined(CUDARL_MANEUVER_ROOM)
@@ -161,7 +162,7 @@ CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters
     out[30] = body.angle[2] / .2f;
     out[31] = physics::clamp(w.stall_s / 2.f, 0.f, 1.f);
 #if defined(CUDARL_DUAL_FORECAST)
-    if(observation_mode==5 || observation_mode==6){
+    if(include_dual && (observation_mode==5 || observation_mode==6)){
         const auto f=dual_forecast::forecast(w.motor,pond,observation_mode==6);
         for(int a=0;a<actions;++a){
             out[35+a]=physics::clamp(f.held[a]/.08f,-1.f,1.f);
@@ -184,8 +185,10 @@ CUDARL_HD inline void observe(const World& w, const pond_geometry_v1::Parameters
 
 // packed_motor contains the model's parameters, followed by its frozen skip.
 // Both are immutable throughout chooser PPO and saved in its input bindings.
+template<class GapQuery = NativeSubstepClearance>
 CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed_motor,
-    const pond_geometry_v1::Parameters& pond, int max_controls = decision_controls,bool track_shore=false) {
+    const pond_geometry_v1::Parameters& pond, int max_controls = decision_controls,bool track_shore=false,
+    GapQuery clearance = {}) {
     Result out{};
     while (out.controls < max_controls && w.fault == Healthy && !ready(w)) {
         auto& motor = w.motor;
@@ -198,7 +201,7 @@ CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed
             w.motor_kind == steering::Kind::ProgramNonlinear ? packed_motor + count : nullptr,
             observation, mean);
         const auto step = fast::advance_program(motor, mean, gait, pond, w.config,
-            (max_controls - out.controls < 4 ? max_controls - out.controls : 4));
+            (max_controls - out.controls < 4 ? max_controls - out.controls : 4), IgnoreTurnSubstep{}, clearance);
         out.attempted_substeps += step.attempted_substeps;
         out.accepted_substeps += step.accepted_substeps;
         out.controls += step.controls;

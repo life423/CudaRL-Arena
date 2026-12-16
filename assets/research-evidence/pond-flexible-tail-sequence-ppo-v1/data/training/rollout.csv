@@ -1,0 +1,2 @@
+worlds,decisions_per_world,decisions,attempted_substeps,accepted_substeps,gpu_physics_ms,gpu_observation_inference_ms
+1024,24,24576,15939228,15939010,124497,53469.5

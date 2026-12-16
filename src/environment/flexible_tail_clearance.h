@@ -5,6 +5,15 @@
 
 namespace cudarl::flexible_tail {
 
+#if defined(CUDARL_CLEARANCE_COUNTS) && defined(__CUDACC__)
+// Frozen-collector instrumentation. Each lane is owned by one thread per
+// launch. Separate substeps (band=0) from metric, forecast and start queries.
+struct ClearanceCounts {
+    unsigned long long queries, refined, footprints, proofs, visits, exhausted;
+};
+static __device__ ClearanceCounts query_counts[2][1024];
+#endif
+
 // A certified vertical gap for the fully submerged, contact-free model.
 // Each segment's capsule is enclosed by the convex hull of its end balls.
 // The head ellipsoid fits inside an 11 mm ball, and the tapered tail's
@@ -160,30 +169,63 @@ CUDARL_HD inline double certify_capsule(const pond_geometry_v1::Parameters& p,
 CUDARL_HD inline double motion_wet_gap_m(const pond_geometry_v1::Parameters& pond,
     const physics::BodyState& body, const Snapshot& pose, double band_m=0.) {
     const double broad=submerged_gap_m(pond,body,pose);
+#if defined(CUDARL_CLEARANCE_COUNTS) && defined(__CUDA_ARCH__)
+    auto& counts=query_counts[band_m!=0.][blockIdx.x*blockDim.x+threadIdx.x];
+    ++counts.queries;
+#endif
 #ifdef CUDARL_LOCAL_WET_CLEARANCE
     if (!pond_geometry_v1::valid_parameters(pond) || !physics::finite_vector(body.position)) return -1.;
     for (const auto& point:pose.spine_m) if (!physics::finite_vector(point)) return -1.;
     if (broad<=band_m) {
+#if defined(CUDARL_CLEARANCE_COUNTS) && defined(__CUDA_ARCH__)
+        ++counts.refined;
+#endif
         const double min_axis=fmin(pond.water_radius_x_m,pond.water_radius_z_m);
         const double min_flat=fmin(pond.flat_radius_x_m/pond.water_radius_x_m,
                                    pond.flat_radius_z_m/pond.water_radius_z_m);
         const auto head=body.position*physics::scale;
-        const auto section=[&](physics::V a,physics::V b,double radius) {
+        const auto section=[&](physics::V a,physics::V b,double radius,double best) {
             const double sector=capsule_wet_gap(pond,a,b,radius,min_axis,min_flat);
 #ifdef CUDARL_LOCAL_CAPSULE_FOOTPRINT
+#if defined(CUDARL_PARALLEL_FORECAST) && defined(__CUDA_ARCH__)
+            // Refinement can only increase this section's lower bound. Once it
+            // is strictly above the running minimum it cannot change the result.
+            if(sector>best)return sector;
+#endif
             if(sector<=0.) {
+#if defined(CUDARL_CLEARANCE_COUNTS) && defined(__CUDA_ARCH__)
+                ++counts.footprints;
+#endif
                 const double footprint=fmax(sector,footprint_wet_gap(pond,a,b,radius));
 #ifdef CUDARL_CERTIFY_CAPSULE
+#if defined(CUDARL_PARALLEL_FORECAST) && defined(__CUDA_ARCH__)
+                if(footprint>best)return footprint;
+#endif
+#if defined(CUDARL_CLEARANCE_COUNTS) && defined(__CUDA_ARCH__)
+                if(footprint<=0.){
+                    ProofTrace trace{};
+                    const double result=certify_capsule(pond,a,b,radius,footprint,&trace);
+                    ++counts.proofs;
+                    counts.visits+=trace.visits;
+                    counts.exhausted+=trace.reason==ProofExit::WorkLimit;
+                    return result;
+                }
+#else
                 if(footprint<=0.)return certify_capsule(pond,a,b,radius,footprint);
+#endif
 #endif
                 return footprint;
             }
 #endif
             return sector;
         };
-        double local=section(head,head,.011);
-        for (int link=0;link<stations;++link)
-            local=fmin(local,section(pose.spine_m[link],pose.spine_m[link+1],.012));
+        double local=section(head,head,.011,INFINITY);
+        for (int link=0;link<stations;++link) {
+#if defined(CUDARL_PARALLEL_FORECAST) && defined(__CUDA_ARCH__)
+            if(local<broad)return broad;
+#endif
+            local=fmin(local,section(pose.spine_m[link],pose.spine_m[link+1],.012,local));
+        }
         return fmax(broad,local);
     }
 #endif

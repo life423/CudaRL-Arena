@@ -1,5 +1,8 @@
 #include "habitat_config.h"
 #include "nn/mlp_cpu.h"
+#ifdef CUDARL_SPLIT_EVAL
+#include "split-chooser.h"
+#endif
 #ifdef CUDARL_SAMPLED_TEMPERATURE
 #include "rl/ppo_math.h"
 #endif
@@ -92,6 +95,9 @@ constexpr int substep_cap =
 static_assert(substep_cap == 2112000);
 
 struct Models {
+#ifdef CUDARL_SPLIT_EVAL
+    cudarl::split::Model split_policy;
+#endif
 #ifdef CUDARL_SAMPLED_TEMPERATURE
     float inverse_temperature=1.f;
     uint32_t sampling_seed=0;
@@ -285,8 +291,12 @@ Case run_case(Start start, int horizon_s, int cell_floor, const Models& models,
     if(!models.duration_weights.empty()) duration.params()=models.duration_weights;
 #endif
     trace << ",fault\n";
+#ifdef CUDARL_SPLIT_EVAL
+    cudarl::split::CpuActor actor(models.split_policy);
+#else
     cudarl::nn::CpuMlp<float> actor(chooser::actor_spec());
     actor.params() = models.policy;
+#endif
     std::ofstream risks;
     if (models.audit_shore_reward) {
         risks.exceptions(std::ios::failbit | std::ios::badbit);
@@ -548,7 +558,12 @@ int evaluate(const Models& models, const fs::path& output, Clock::time_point beg
         float observation[chooser::inputs];chooser::observe(sensory,larger_pond,observation,models.distant_feedback);
         if(std::memcmp(&before,&sensory.motor.navigation.motion.body,sizeof(before)))throw std::runtime_error("Sensory query changed native body");
         for(float value:observation)if(!physics::finite_number(value))throw std::runtime_error("Nonfinite chooser sensory input");
-        cudarl::nn::CpuMlp<float> actor(chooser::actor_spec());actor.params()=models.policy;actor.forward(observation,1);
+#ifdef CUDARL_SPLIT_EVAL
+        cudarl::split::CpuActor actor(models.split_policy);
+#else
+        cudarl::nn::CpuMlp<float> actor(chooser::actor_spec());actor.params()=models.policy;
+#endif
+        actor.forward(observation,1);
         for(int action=0;action<chooser::actions;++action)if(!physics::finite_number(actor.output()[action]))throw std::runtime_error("Invalid nine-action chooser inference");
         std::ofstream metadata(output/"metadata-check.json");
         metadata<<"{\"pass\":true,\"physics_steps\":0,\"optimizer_updates\":0,\"sensory_did_not_change_body\":true,\"old_chooser_loader_rejected\":"
@@ -843,7 +858,16 @@ int main(int argc, char** argv) {
                 cudarl::checkpoint::checksum(cudarl::checkpoint::read(selector.u8string())));
         }
 #endif
+#ifdef CUDARL_SPLIT_EVAL
+        static_assert(chooser::inputs==65 && chooser::actions==15 && chooser::default_observation_mode==6);
+        if(!screen&&!reserve_parallel)throw std::runtime_error("Split chooser supports development screens only");
+        models.split_policy=cudarl::split::load(selector.u8string(),
+            cudarl::checkpoint::checksum(cudarl::checkpoint::read(argv[2])),
+            tail::distant_map::identity,tail::dual_forecast::identity);
+        models.distant_feedback=chooser::default_observation_mode;
+#else
         models.policy=chooser::read_weights(selector.u8string(),&models.distant_feedback);
+#endif
 #ifdef CUDARL_SAMPLED_TEMPERATURE
         models.inverse_temperature=std::string(argv[7])=="--sampled-warm"?1.f:2.f;
         models.sampling_seed=uint32_t(std::stoul(argv[8]));

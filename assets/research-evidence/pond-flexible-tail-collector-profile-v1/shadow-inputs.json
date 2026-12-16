@@ -1,0 +1,185 @@
+{
+  "pins": [
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\sequence-contour-shadow.mjs",
+      "sha256": "0D4BABD7FBCD1702C29C186DD68521192607302FF3D9F2AEC8FDCD6E74361D17"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-forks.cpp",
+      "sha256": "3911198F0686D4E212C5ACF337307EB86CE4FA7DD759AA704C053C1CC2D967FB"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks.receipt.json",
+      "sha256": "191F608A0B19FB62B168908D20197E5D44CDCFAF158D2C7D63682393A2AA55F1"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\states.txt",
+      "sha256": "BDDBF50DE035F45DE2D13D83CF4FFCEE360EE8456922762462C845783E287757"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-selection-v1\\data\\training\\actor-1.bin",
+      "sha256": "490DA579BA3D464E7F72BA56453313BD8E6396CEE0EB17D2EB807A6793470B7B"
+    },
+    {
+      "file": "flexible-tail-preview\\habitat.json",
+      "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\networks.bin",
+      "sha256": "CD79AD76DC9248C29B568FCE7E5EBAC1000949425026C76A49A9A154258EE652"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\533.bin",
+      "sha256": "95A254067E299D3D517E278C1D12BE40990F8A863B23CDAA34E7AE528ECA655D"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\533.csv",
+      "sha256": "18D961D38E5C4CDFEA4C27C34D9FA52A0AA193E52D1C4E7C8C9F12C7C4CB816D"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\293.bin",
+      "sha256": "448728AEF11A98D25A018B0A23F845051B206A6D51C10C8FBD4DE88051217943"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\293.csv",
+      "sha256": "66D99928426242EED143B04F72C95EFFDCE342D20AEBD22909F6D0D34C5DB2D9"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\773.bin",
+      "sha256": "2D94410976403069F35E9F3B1E713A211FFB9598C3938AF4AD7ADB98C1BD1C41"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\773.csv",
+      "sha256": "B709C85EFD604700EEEAD0D734F0131568787E7662AD3633F679FB3211FB6CC1"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\52.bin",
+      "sha256": "B3A722969D61D4DD776CD39DB0A8B2B28D81F94648B454466FB570FE10D59FDA"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\52.csv",
+      "sha256": "3E908B0B70002F32C8987B0BACB4D0D0353642D760ED9A10055C3CA8E64FE8C0"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\310.bin",
+      "sha256": "4263E442ED006CB211E7F4BCC5813549C162A7F074E1E211262324BEC2052A9C"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\310.csv",
+      "sha256": "CD0D5772FF18F094B536AD14148F4DB87AF964DECAAFA1BC49CE80A007ECBAC0"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\502.bin",
+      "sha256": "C90DEA47C4618761620512D6E06BB15F378CA3C651A17433A0F3904DFA3D2DF8"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\502.csv",
+      "sha256": "426AA6C517AC7BABE5F56633D5073178820665EAFA6FAF4286F1EA78AE48BE16"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\375.bin",
+      "sha256": "1626439849E9FA3E75A6BFE2F6F11805EFE1B52C5B9C5E69B2FF20A58EF8F5E3"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\375.csv",
+      "sha256": "FBFE3F5FD9EB5752E28F8FA2B3FE48E29AE2D591995D83C209E15E7856032C11"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\645.bin",
+      "sha256": "22E90DF9AE9A91079D275441BF28CCAADA35E0DE11A209B2D26B7750BBB47834"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\645.csv",
+      "sha256": "D7F7D88C13FE536C178C62F0B1EC89C77E056DA0B9B2EF7F54DEF644EA8796FF"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\135.bin",
+      "sha256": "F04AE06607C282EEF2ED42811E9DF8D857F1E8DD14300E74CDD1F99CD7DA8688"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\135.csv",
+      "sha256": "40FE76B31573762C2F34B63571EF8890F058040D4D3EF4F69D8C47777F6AB72D"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\176.bin",
+      "sha256": "658F3C9970C3A13B1C5458AB2E1DA9671A2D56812B7F904F36E10ACC8C6F4701"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\176.csv",
+      "sha256": "7E70045FE92F79D09DD919E98EEBCC0F43F62F2F152729EF4E06197F81AFCF92"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\260.bin",
+      "sha256": "5145D16FB98B0E6F7FD3A9102AA03660577DDB64020E720DFC26ED1D9B34CE04"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\260.csv",
+      "sha256": "0BADB4FB34C05DAF2D6C8608AE3550D9970C3390C4B18A2839E740676AF45951"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\933.bin",
+      "sha256": "827C1006C3491E29DCFC8502D254E8725632BD13146C11DA42F0E583013E2E5A"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\933.csv",
+      "sha256": "63D314016AB9664ADECDFEBB0701DECB239014972848C9B84B0E6F7198728DF8"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\967.bin",
+      "sha256": "D26B4FD9E80D914441705B7C1FF8BAA834257A9BADDF95EE54B0610DBF6372DA"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\967.csv",
+      "sha256": "32C18AD1B04B3F617A03D92710B8D3B873A5A7F853110BFC29048437D47634B8"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\343.bin",
+      "sha256": "47997A5A83AA5475CE0B3154A336F1C30E415FB75A42820BE88CA9025EEAB392"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\343.csv",
+      "sha256": "C4DCAD18FDBC9A52D4C28ADE2A94558BBC3458AC8055ADB8F15D885CE3BFC633"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\726.bin",
+      "sha256": "DB297E52D494D5B68093D3BE2F085E66C9370F6624EB93A3247842C64D450FA1"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\726.csv",
+      "sha256": "8058430AF763E07F35CFB745A506655C622C0908BDB504B99435499C8D34FA97"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\822.bin",
+      "sha256": "5383F36E8D149A07F20F6DE35B4CF706225F7D4E9472B0BE68A65CC39879B850"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\822.csv",
+      "sha256": "784D9170F0ECFDBDC0252C1C3C1C0348BFD875A1FC03CD9B4F7B4EEA76B22566"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\306.bin",
+      "sha256": "BAB7068B915FD7B740129420170ABF0DE939302C62CD458E7453239A09163209"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\306.csv",
+      "sha256": "275D1A63338D85B5BC88B9E8045612244421BC3F36B511B21C6E236DFCD1C0BE"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\replay\\1015.bin",
+      "sha256": "A4F87DC07A1F6851DD6E758664F2898478467A935E74D6437FD0A6A32B677609"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-diagnostic-v1\\forks\\1015.csv",
+      "sha256": "189E2AFCDD0689F712202C1BBF79FC2612BD4EC1E7CCEC916F933E302FBAA756"
+    }
+  ],
+  "timeout_ms": 120000
+}

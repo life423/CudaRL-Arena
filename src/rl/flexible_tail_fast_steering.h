@@ -378,11 +378,11 @@ CUDARL_HD inline void decode_program(World& world, const float* sampled, const f
 
 // A sampled latent is held for one 80 ms decision. There is no stored offset
 // policy inside this function: the PPO sample controls the actual actuator trim.
-template <class ObserveSubstep = IgnoreTurnSubstep>
+template <class ObserveSubstep = IgnoreTurnSubstep, class Clearance = NativeSubstepClearance>
 CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_latent,
     const float* frozen_gait, const pond_geometry_v1::Parameters& pond,
     int max_controls = decision_controls, ObserveSubstep observe_substep = {},
-    const steering::Config* program = nullptr, const float* program_sample = nullptr) {
+    const steering::Config* program = nullptr, const float* program_sample = nullptr, Clearance clearance = {}) {
     Result result{};
     if (world.done || world.fault != Healthy) {
         result.fault = world.fault;
@@ -423,7 +423,7 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_late
             [&](const Snapshot& pose) {
                 record_feedback_substep(world, pose);
                 observe_substep(pose);
-            }, program ? program->material : Material::Baseline);
+            }, program ? program->material : Material::Baseline, clearance);
         result.attempted_substeps += step.attempted_substeps;
         result.accepted_substeps += step.accepted_substeps;
         world.attempted_substeps += step.attempted_substeps;
@@ -534,11 +534,11 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_late
     return result;
 }
 
-template <class ObserveSubstep = IgnoreTurnSubstep>
+template <class ObserveSubstep = IgnoreTurnSubstep, class Clearance = NativeSubstepClearance>
 CUDARL_HD inline Result advance_program(World& world, const float* sampled,
     const float* frozen_gait, const pond_geometry_v1::Parameters& pond, const steering::Config& config,
-    int max_controls = decision_controls, ObserveSubstep observe_substep = {}) {
-    return advance(world, sampled[0], frozen_gait, pond, max_controls, observe_substep, &config, sampled);
+    int max_controls = decision_controls, ObserveSubstep observe_substep = {}, Clearance clearance = {}) {
+    return advance(world, sampled[0], frozen_gait, pond, max_controls, observe_substep, &config, sampled, clearance);
 }
 
 } // namespace cudarl::flexible_tail::fast

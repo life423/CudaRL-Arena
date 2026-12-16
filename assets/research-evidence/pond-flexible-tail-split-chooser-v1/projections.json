@@ -1,0 +1,36 @@
+{
+  "scope": "Saved training states only. No rollouts, optimizer steps or held-out inputs.",
+  "trace": "build/flexible-tail/collector-speed-v1/baseline/trace.bin",
+  "sha256": "9CA3E737EE0A4C36742DB9EE362E57ECC933DF7E32CC6BC6A52DFBBC2390D575",
+  "rows": 24576,
+  "temperature": 0.5,
+  "max_abs_old_logp_error": 5.189434251207103e-7,
+  "kl_direction": "parent to independent product",
+  "parent_mean_entropy_nats": 1.7114238803454003,
+  "projections": {
+    "mean": {
+      "greedy_agree": 20669,
+      "turn_agree": 22147,
+      "speed_agree": 23085,
+      "mean_kl_nats": 0.04552604213216189,
+      "mean_entropy_nats": 1.8221030630549986,
+      "sampled_ratios_outside_0_8_to_1_2": 9200
+    },
+    "marginal": {
+      "greedy_agree": 22530,
+      "turn_agree": 22777,
+      "speed_agree": 24327,
+      "mean_kl_nats": 0.017230659574690794,
+      "mean_entropy_nats": 1.7286545399200766,
+      "sampled_ratios_outside_0_8_to_1_2": 3474
+    },
+    "max": {
+      "greedy_agree": 24576,
+      "turn_agree": 24576,
+      "speed_agree": 24576,
+      "mean_kl_nats": 0.024370213902727898,
+      "mean_entropy_nats": 1.724265319462955,
+      "sampled_ratios_outside_0_8_to_1_2": 2692
+    }
+  }
+}
