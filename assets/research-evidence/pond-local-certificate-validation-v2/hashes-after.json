@@ -1,0 +1,74 @@
+[
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-72\\d72_phase8_north_tangent_west_mirror_south-stop.bin",
+    "Hash": "5E416F3AB1D2D4D076423C8EA2BF880F0E8E3A146E02609AC1AE237F3688FC96"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-72\\d72_phase8_north_tangent_west_original_north-stop.bin",
+    "Hash": "0B15A92A3BAA82F77D9729FBD932D39EBDE9CD463049E7E592034B4735A5E29D"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-72\\d72_phase9_north_tangent_east_mirror_south-stop.bin",
+    "Hash": "4F5126913579AAF2B79A96E6B9551EA9BF4D9FFB447A8EC59D4ADADCC6C72B49"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-72\\d72_phase9_north_tangent_east_original_north-stop.bin",
+    "Hash": "936BC0F3E6655BD1A67DFC031318DFBD15B912063B9284185F61D9209CC4D4F8"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-75\\d75_phase8_north_tangent_west_mirror_south-stop.bin",
+    "Hash": "AD586CD88C5FF92C2D6B766BE6DC77FFAE0198667EEB07BF21E9D15A48E6FF3F"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-75\\d75_phase8_north_tangent_west_original_north-stop.bin",
+    "Hash": "8CEF8261E9ADD784CC5F0579C59CD229B60AED22AC3AD2BE5C15928A584FDA4B"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-75\\d75_phase9_north_tangent_east_mirror_south-stop.bin",
+    "Hash": "55587A08BD1B3155BCD8E80A37FA4A9FDDDEE4064A6050C53D7942F57D195D65"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-75\\d75_phase9_north_tangent_east_original_north-stop.bin",
+    "Hash": "1DC12250F972F765E2D4DB3AE81494B5F532EBB1FFA55B155D1C56CD1D5E2274"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-80\\d80_phase8_north_tangent_west_mirror_south-stop.bin",
+    "Hash": "9AEE55A3890A163B463BFDFE8BA32215EDACFE8FA6E6EE76925781685658FA68"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-80\\d80_phase8_north_tangent_west_original_north-stop.bin",
+    "Hash": "FC62B66A0753B1EA050EBF6A8038BAE9000622E37865ADFB9768CFDFF03FE4CB"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-80\\d80_phase9_north_tangent_east_mirror_south-stop.bin",
+    "Hash": "9D3DB41A5CF3B781FB13BC5EE560D6102F7343CAF88250AC4DC15CC10968BF4F"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\assets\\research-evidence\\pond-bank-forecast-clearance-v1\\depth-80\\d80_phase9_north_tangent_east_original_north-stop.bin",
+    "Hash": "1DCAA0BB3BEF5FB560569D36DF49B15A8A7AE51E8E079152967F681946F82B9D"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\src\\environment\\flexible_tail_clearance.h",
+    "Hash": "9295E2447B9B4274080F6BC6299B519DAD50770EEC69D97DD6E1D1C4FD9E44DF"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\src\\environment\\pond_geometry_v1.h",
+    "Hash": "19ACB2E8CEA6B2B594F69E2EEA607AE91EA0ACE30FCDAD4901649F950A5685A5"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\src\\physics\\flexible_tail.h",
+    "Hash": "05184A8EE866F2F40D8A22113C7682511D840AD3F45A04B0832EAA7C6C0CDEF6"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\tools\\pond-shore-root-cause\\certificate-static-validation.cu",
+    "Hash": "DC8D3D9668C7F6C20A1DF6B1BE3ACA970275A011E119298251AE812B7E9363B2"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\tools\\pond-shore-root-cause\\CMakeLists.txt",
+    "Hash": "2172ADCFECBCB4372516D662BFE351AB71E40DCD483A570BB8DB4BD371127A9B"
+  },
+  {
+    "Path": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\claude-audits\\local-certificate-bounded-validation-protocol.md",
+    "Hash": "163F71072EFC30D1A385722D6CF0F4418551D537FBF1B6FE00E088D265D5C4CB"
+  }
+]

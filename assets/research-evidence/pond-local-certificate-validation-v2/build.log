@@ -1,0 +1,36 @@
+CMake is re-running because C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/CMakeFiles/generate.stamp is out-of-date.
+  the file 'C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/CMakeLists.txt'
+  is newer than 'C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26340.
+-- Configuring done (0.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/CMakeLists.txt
+  Compiling CUDA source file ..\..\..\tools\pond-shore-root-cause\certificate-static-validation.cu...
+  
+  C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu   -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src\nn" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir certific.92D8EFB7\x64\Release  -maxrregcount=0    --machine 64 --compile -cudart static -std=c++17 --generate-code=arch=compute_120,code=[compute_120,sm_120] --fmad=false -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MT " -Xcompiler "/Fdcertificate_static_validation.dir\Release\vc143.pdb" -o certificate_static_validation.dir\Release\certificate-static-validation.obj "C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu" 
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu(17): error : identifier "larger_pond" is undefined in device code [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+  
+C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu(18): error : identifier "larger_pond" is undefined in device code [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+  
+C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu(21): error : identifier "larger_pond" is undefined in device code [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+  
+  3 errors detected in the compilation of "C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/certificate-static-validation.cu".
+  certificate-static-validation.cu
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\BuildCustomizations\CUDA 13.2.targets(803,9): error MSB3721: The command ""C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu   -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src\nn" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir certific.92D8EFB7\x64\Release  -maxrregcount=0    --machine 64 --compile -cudart static -std=c++17 --generate-code=arch=compute_120,code=[compute_120,sm_120] --fmad=false -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MT " -Xcompiler "/Fdcertificate_static_validation.dir\Release\vc143.pdb" -o certificate_static_validation.dir\Release\certificate-static-validation.obj "C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu"" exited with code 1. [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]

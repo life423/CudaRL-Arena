@@ -1,0 +1,45 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Compiling CUDA source file ..\..\..\tools\pond-shore-root-cause\certificate-static-validation.cu...
+  
+  C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu   -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src\nn" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir certific.92D8EFB7\x64\Release  -maxrregcount=0    --machine 64 --compile -cudart static -std=c++17 --generate-code=arch=compute_120,code=[compute_120,sm_120] --fmad=false -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MT " -Xcompiler "/Fdcertificate_static_validation.dir\Release\vc143.pdb" -o certificate_static_validation.dir\Release\certificate-static-validation.obj "C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu" 
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_validation.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  certificate-static-validation.cu
+  tmpxft_0000c068_00000000-7_certificate-static-validation.cudafe1.cpp
+  checkpoint.cpp
+     Creating library C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/Release/certificate_static_validation.lib and object C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/Release/certificate_static_validation.exp
+  certificate_static_validation.vcxproj -> C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\Release\certificate_static_validation.exe
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Building Custom Rule C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/CMakeLists.txt
+  Compiling CUDA source file ..\..\..\tools\pond-shore-root-cause\certificate-static-validation.cu...
+  
+  C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu   -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src\nn" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir certific.FC4677DB\x64\Release  -maxrregcount=0    --machine 64 --compile -cudart static -std=c++17 --generate-code=arch=compute_120,code=[compute_120,sm_120] --fmad=false -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -DCUDARL_PARALLEL_FORECAST=1 -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_LOCAL_CAPSULE_FOOTPRINT=1 -DCUDARL_CERTIFY_CAPSULE=1 -DCUDARL_PARALLEL_FORECAST=1 -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MT " -Xcompiler "/Fdcertificate_static_parallel.dir\Release\vc143.pdb" -o certificate_static_parallel.dir\Release\certificate-static-validation.obj "C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\certificate-static-validation.cu" 
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_parallel.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\certificate_static_parallel.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  certificate-static-validation.cu
+  tmpxft_0000b404_00000000-7_certificate-static-validation.cudafe1.cpp
+  checkpoint.cpp
+     Creating library C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/Release/certificate_static_parallel.lib and object C:/Users/aiand/Documents/programming/CudaRL-Arena/build/flexible-tail/local-certificate-investigation-v1/Release/certificate_static_parallel.exp
+  certificate_static_parallel.vcxproj -> C:\Users\aiand\Documents\programming\CudaRL-Arena\build\flexible-tail\local-certificate-investigation-v1\Release\certificate_static_parallel.exe
