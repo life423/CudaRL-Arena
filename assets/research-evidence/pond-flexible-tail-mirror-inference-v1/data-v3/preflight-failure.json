@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "status": "preflight_failed_before_simulation",
+  "reason": "Initialization assertion incorrectly required chooser-ready at control zero; first decision follows 40-control warmup.",
+  "physics_substeps": 0,
+  "optimizer_updates": 0,
+  "preserved_inputs": "bindings.json"
+}

@@ -1,0 +1,5 @@
+fixture,simulated_s,decision_count,fault,min_local_gap_mm,min_broad_gap_mm,attempted,accepted,optimizer_updates
+d80_phase8_north_tangent_west_original_north,120,149,0,0.0131138646975,-2.78157696871,96000,96000,0
+d80_phase8_north_tangent_west_mirror_south,120,149,0,4.07262559747e-05,-3.01419710702,96000,96000,0
+d80_phase9_north_tangent_east_original_north,120,149,0,0.00456341262907,-3.01446047777,96000,96000,0
+d80_phase9_north_tangent_east_mirror_south,120,149,0,0.0128697510809,-2.78161748847,96000,96000,0

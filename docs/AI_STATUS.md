@@ -65,6 +65,37 @@ The goal is food-free exploration throughout the navigable pond. Freeze motor 88
 
 **Next.** Preserve split step 2 and examine why the swimmer leaves the band early. All 12 tangent swims returned to open water without stalling. Compare the existing reward and time spent moving along the bank versus exiting safely on independent training starts. Preserve useful exploration without paying for proximity or scripted behavior. Sustained training, independent qualification and the 10× target remain open.
 
+**December 18 chooser diagnosis.** The installed appended-16 chooser with frozen
+motor 88 was captured in 24 deterministic 120-second mirrored bank/approach
+episodes at 72/75/80 mm. It selected `+4°/s` zero times in 1,842 decisions;
+that action's logit was below the same-speed `−4°/s` logit in 74–84% of
+sampled states. The action mapping is reachable. Existing motor-88 probes
+passed both `±4°/s` cases in two phases, with only a small mixed-sign difference
+in achieved rate. Reflected pond starts have different local bank-normal
+observations because the shoreline outline is asymmetric, so physical mirror
+pairs do not isolate chooser symmetry. The corrected results and exact limits
+are in [the inference analysis](../assets/research-evidence/pond-flexible-tail-mirror-inference-v1/data-v9/ANALYSIS.md);
+the full capture records zero optimizer updates and preserves every input hash.
+
+**Training is NOT authorized** (user direction, December 18). No PPO,
+optimizer or training run may start until the local bank-clearance safety
+question is understood: why the swimmer reaches the clearance guard, whether
+clearance between physics substeps is covered, and how the chooser behaves on
+bank inputs outside its training distribution. Even then, do not train merely
+to increase `+4` counts, and any later study needs its own preregistered finite
+protocol with retention and physical failure gates and the user's explicit
+approval. The installed chooser, motor 88 and all checkpoints remain unchanged.
+
+**Local clearance investigation.** In an isolated native build, the existing
+local capsule certificate passed 156/156 new CPU/CUDA geometry and timestep
+checks for the 12 newly identified rejected states, including overlap and
+surface-pad cases. All 12 formerly stopped approaches completed 120 seconds;
+all four archived 30-minute traces were byte-identical to the original guard
+and coverage stayed 43.91%. This does not qualify whole-pond exploration or
+establish safety for every state. The installed runtime is unchanged; inspect
+the CUDA build warning and complete grazing, transition and Godot-path checks
+before considering integration. No training ran. [Results and evidence](../assets/research-evidence/pond-local-certificate-investigation-v1/README.md)
+
 ## Earlier status — December 1, 2026
 
 **Stopping point.** The offline body-orientation forecast reduced false shoreline warnings from 73 to 58 across 1,423 safe command replays. It caught 459 of 467 protective stops and retained all 458 stops the current forecast caught. Fourteen of the 15 net false warnings removed came from the 80 mm clockwise approach. The next check is the same comparison on fresh shoreline starts. The installed Godot chooser and motor 88 remain frozen. [Forecast comparison and replay evidence](../assets/research-evidence/pond-flexible-tail-forecast-ablation-v1/README.md)

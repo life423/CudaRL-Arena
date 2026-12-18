@@ -1,0 +1,1 @@
+geometry.csv: 156 rows, pass column = 156 (from awk). Overlap cases (bed/surface, head/tail, 1 mm and 0.5 um) all have negative new_gap; surface_pad_inside -0.0005 mm refused; surface_pad_clear +0.000996 mm accepted.

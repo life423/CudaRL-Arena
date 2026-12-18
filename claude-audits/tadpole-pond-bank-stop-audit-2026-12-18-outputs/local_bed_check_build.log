@@ -1,0 +1,24 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/CMakeLists.txt
+  Compiling CUDA source file ..\..\..\..\..\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\local-bed-check.cu...
+  
+  C:\Users\aiand\.claude\jobs\41e994d0\tmp\shore-build>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu   -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src" -I"C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\..\..\src\nn" -I"C:\Users\aiand\.claude\jobs\41e994d0\tmp\shore-build" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir local_bed_check\x64\Release  -maxrregcount=0    --machine 64 --compile -cudart static -std=c++17 --generate-code=arch=compute_120,code=[compute_120,sm_120] --fmad=false -Xcompiler="/EHsc -Ob2"   -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_THREE_DEPTHS=1 -DCUDARL_MANEUVER_ROOM=1 -D"CMAKE_INTDIR=\"Release\"" -D_MBCS -DWIN32 -D_WINDOWS -DNDEBUG -DCUDARL_LOCAL_WET_CLEARANCE=1 -DCUDARL_RELIABLE_CHOOSER=1 -DCUDARL_APPENDED_COVERAGE=1 -DCUDARL_THREE_DEPTHS=1 -DCUDARL_MANEUVER_ROOM=1 -D"CMAKE_INTDIR=\"Release\"" -Xcompiler "/EHsc /W1 /nologo /O2 /FS   /MT " -Xcompiler "/Fdlocal_bed_check.dir\Release\vc143.pdb" -o local_bed_check.dir\Release\local-bed-check.obj "C:\Users\aiand\Documents\programming\CudaRL-Arena\tools\pond-shore-root-cause\local-bed-check.cu" 
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\.claude\jobs\41e994d0\tmp\shore-build\local_bed_check.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:/Users/aiand/Documents/programming/CudaRL-Arena/tools/pond-shore-root-cause/../../src\environment/flexible_tail_clearance.h(222): warning #221-D: floating-point value does not fit in required floating-point type [C:\Users\aiand\.claude\jobs\41e994d0\tmp\shore-build\local_bed_check.vcxproj]
+            double local=section(head,head,.011,((float)(1e+300)));
+                                                 ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  local-bed-check.cu
+  tmpxft_000090a8_00000000-7_local-bed-check.cudafe1.cpp
+  checkpoint.cpp
+     Creating library C:/Users/aiand/.claude/jobs/41e994d0/tmp/shore-build/Release/local_bed_check.lib and object C:/Users/aiand/.claude/jobs/41e994d0/tmp/shore-build/Release/local_bed_check.exp
+  local_bed_check.vcxproj -> C:\Users\aiand\.claude\jobs\41e994d0\tmp\shore-build\Release\local_bed_check.exe
