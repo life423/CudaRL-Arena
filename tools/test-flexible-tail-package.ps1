@@ -67,4 +67,26 @@ foreach($entry in $manifest.files){
 foreach($expected in $required){if(@($manifest.files|Where-Object path -eq $expected).Count -ne 1){throw 'Duplicate or missing package binding.'}}
 $descriptor=Get-Content -LiteralPath (Join-Path $project 'addons/flexible_tail_live/flexible_tail_live.gdextension') -Raw
 if($descriptor -notmatch 'res://addons/flexible_tail_live/bin/flexible_tail_live.dll'){throw 'Native extension library path differs.'}
-Write-Output "Verified $($required.Count) flexible-tail bundle hashes, qualified policy pair, and preserved original motor; zero physics/PPO."
+# The historical training receipts bind eleven deployment files. Validate the
+# new presentation resources separately, without changing the policy list.
+$viewer=@(
+    'project.godot','pond_locator.gd','swim_recording.gd','pond_landscape.gd',
+    'pond_bed.gdshader','pond_surface.gdshader','addons/flexible_tail_live/flexible_tail_live.gdextension',
+    'recordings/godot_rest.bin','recordings/northeast.bin','recordings/west.bin','recordings/southwest.bin',
+    'recordings/swim.json','recordings/turn.json','recordings/hold.json'
+)
+if($manifest.recorded_study -ne 'pond-flexible-tail-long-memory-v1' -or
+   $manifest.recorded_chooser_step -ne 16 -or $manifest.viewer_files.Count -ne $viewer.Count){
+    throw 'Unexpected replay source or missing viewer files.'
+}
+foreach($name in $viewer){
+    $items=@($manifest.viewer_files|Where-Object path -eq "flexible-tail-preview/$name")
+    $file=Join-Path $project $name
+    if($items.Count -ne 1 -or $items[0].sha256 -ne (Get-FileHash -LiteralPath $file).Hash){
+        throw "Presentation file mismatch for $name"
+    }
+    if($name -like 'recordings/*.bin' -and (Get-Item -LiteralPath $file).Length -ne 22501*32*4){
+        throw "Incomplete swim recording $name"
+    }
+}
+Write-Output "Verified $($required.Count) bundle hashes and $($viewer.Count) viewer assets, including four recorded swims. Active chooser and motor are qualified."

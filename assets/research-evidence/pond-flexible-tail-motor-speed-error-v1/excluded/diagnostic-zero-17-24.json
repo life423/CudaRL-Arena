@@ -1,0 +1,18 @@
+{
+  "exe": "build/flexible-tail/motor-speed-error-v1/native/Release/turn_speed_replay.exe",
+  "exeHash": "3a8125725890c4269aac113b22b7914af5d32495d88caf68af7bc0689d06a867",
+  "args": [
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "flexible-tail-preview/live_data/exploration-motor-88.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/train-worlds.bin",
+    "build/flexible-tail/motor-speed-error-v1/study/training/checkpoints",
+    "17",
+    "24",
+    "build/flexible-tail/motor-speed-error-v1/study/diagnostic-zero-17-24.csv",
+    "diagnose-zero-skip"
+  ],
+  "exit": 0,
+  "seconds": 6.302389600000001,
+  "stderr": "Diagnostic only: zero frozen skip in reconstruction\r\n",
+  "stdout": "Verified 8192 lane endpoints. Zero optimizer steps.\r\n"
+}

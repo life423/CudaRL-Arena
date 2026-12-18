@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.24)
+project(DiagnosticFoundation LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+get_filename_component(repo "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+
+add_executable(diagnostic_foundation main.cpp)
+target_include_directories(diagnostic_foundation PRIVATE "${repo}/src" "${repo}/src/nn")
+if(MSVC)
+    target_compile_options(diagnostic_foundation PRIVATE /W4 /WX /permissive-)
+else()
+    target_compile_options(diagnostic_foundation PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()

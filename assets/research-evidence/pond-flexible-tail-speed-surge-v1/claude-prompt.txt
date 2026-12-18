@@ -1,0 +1,17 @@
+Please independently audit this CudaRL-Arena tadpole speed surge, try to disprove the leading explanation, and brainstorm one high-value next experiment. Use read-only access. Do not train, edit files, run Godot, touch the mouse or change any weights. If you lack local access, tell me which specific files to attach.
+
+Authoritative Windows worktree
+C:\Users\aiand\Documents\programming\CudaRL-Arena\.worktrees\minimal-foundation
+
+Read AGENTS.md and docs\AI_STATUS.md there. All studies below are relative to assets\research-evidence in that worktree. Use local files including uncommitted evidence. The research chooser is overlap step 16, different from the installed Godot chooser. The motor is frozen motor 88.
+
+- pond-flexible-tail-speed-surge-v1\README.md and readout\actual.csv, reversal.csv, seam.csv, endurance_godot_rest.csv, held-75000.csv, held-75080.csv. Check sensitivity\freshness.csv and responses.csv too.
+- pond-flexible-tail-overlap-v1\continuous\traces\endurance_godot_rest.csv and data\training\actor-16.bin.
+- pond-flexible-tail-overlap-escape-v1\replay\branches.csv and paths\74240-10.csv versus 74240-14.csv.
+- pond-flexible-tail-rate-response-v1 for the original motor training. Also check pond-flexible-tail-chooser-sustained-v3 and pond-flexible-tail-novel-water-forks-v1.
+
+The chooser asked for 12 mm/s and −8°/s 51 times in a row. It saw 23.83 mm/s instantaneous COM speed at 1510.4 s before the clearance stop at 1510.995 s. At 1484.8 s, one +8°/s request for 0.8 s, then autonomous handback, allowed the same swimmer to finish. At 1501.84 s signed course error crossed ±180° and the motor temporarily lost reliable beat feedback. Treat these as observations to test. Separate requested heading, body orientation and travel. Check whether signed-angle discontinuity, stale beat feedback, a change of gait, a model calibration issue, or another mechanism best explains the surge. Inspect whether the motor has direct speed-error feedback and whether its original training covered this operating regime.
+
+Review src\rl\flexible_tail_fast_steering.h, flexible_tail_steering_policy.h, flexible_tail_beat_course.h, flexible_tail_rate_chooser.h, flexible_tail_dual_forecast.h, flexible_tail_maneuver_room.h, src\physics\flexible_tail.h and tools\pond-flexible-tail-chooser\straight-credit.cuh. Distinguish the forecast's internal speed model from the chooser's 65 observations and the action it actually selects. Check what the last PPO experiment could change.
+
+Return a ranked table of three possible causes, evidence for and against each, and what is still unproven. Recommend one falsifiable frozen-policy test and, only if supported, one small PPO change. Include local code line numbers, timestamps, and acceptance criteria that protect speed, turning, stalls, whole-pond coverage, clearance and autonomous endurance. No scripted avoidance, artificial speed caps, food or physics changes.

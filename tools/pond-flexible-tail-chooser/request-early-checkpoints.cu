@@ -51,20 +51,23 @@ void restore_partial(const fs::path& file,nn::GpuMlp& actor,nn::GpuMlp& critic,n
     in.finish();
 }
 template<class Reference>
-void audit_collection(Rollout& r,Reference& reference,float inv,const fs::path& output,bool report_sequences){
+void audit_collection(Rollout& r,Reference& reference,float inv,const fs::path& output,bool report_sequences,
+                      uint32_t first_draw=decisions,int length=decisions){
+    if(length<1||length>decisions)throw std::runtime_error("Invalid audit length");
+    const int samples=length*worlds;
     auto logits=read_buffer(r.logits),obs=read_buffer(r.obs),lp=read_buffer(r.old_logp);
     auto draws=read_buffer(r.action);
     auto done=read_buffer(r.done),rew=read_buffer(r.reward);
     auto truncated=read_buffer(r.truncated);
     int adjacent=0,held=0,continued=0,reversed=0,straightened=0,turning=0;
     double entropy=0,rewards=0;int terminals=0;float error=0;
-    for(int t=0;t<decisions;++t){
+    for(int t=0;t<length;++t){
         reference.forward(obs.data()+t*worlds*channels,worlds);
         for(int lane=0;lane<worlds;++lane){
             const int i=t*worlds+lane;float p[actions];
             for(int j=0;j<actions;++j)error=std::max(error,std::abs(reference.output()[lane*actions+j]*inv-logits[i*actions+j]));
             rl::log_softmax(logits.data()+i*actions,actions,p);
-            if(rl::sample_action(p,actions,cudarl::rng::uniform(seed,decisions+t,lane),false)!=draws[i]||
+            if(rl::sample_action(p,actions,cudarl::rng::uniform(seed,first_draw+t,lane),false)!=draws[i]||
                std::abs(p[draws[i]]-lp[i])>.00001f)throw std::runtime_error("Behavior distribution mismatch");
             for(float x:p)entropy-=std::exp(x)*x;
             rewards+=rew[i];terminals+=done[i]!=0;
@@ -85,7 +88,7 @@ void audit_collection(Rollout& r,Reference& reference,float inv,const fs::path& 
     }
     if(error>.0001f)throw std::runtime_error("Temperature logits mismatch");
     std::ofstream out(output/"collection.csv");out<<"rows,entropy,mean_reward,endings,max_logit_error\n"
-        <<rows<<','<<entropy/rows<<','<<rewards/rows<<','<<terminals<<','<<error<<'\n';
+        <<samples<<','<<entropy/samples<<','<<rewards/samples<<','<<terminals<<','<<error<<'\n';
     if(report_sequences){
         std::ofstream pairs(output/"pairs.csv");
         pairs.exceptions(std::ios::badbit|std::ios::failbit);

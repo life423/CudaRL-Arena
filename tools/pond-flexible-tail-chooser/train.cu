@@ -205,6 +205,10 @@ struct Ledger {
 #if defined(CUDARL_EPISODIC_BANK)
 #if defined(CUDARL_OPEN_WATER)
 constexpr int training_episode_controls=1200; // Serialized base interval shared with the parent.
+#ifdef CUDARL_SPLIT_TRAINER
+// Only the opt-in long-memory arm changes practice time limits.
+__device__ __constant__ int continuous_practice;
+#endif
 enum class Practice { Moving, Tangent, Interior };
 CUDARL_HD Practice practice_for(int lane) {
 #if defined(CUDARL_MANEUVER_ROOM)
@@ -704,6 +708,9 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const int* action, const
 #if defined(CUDARL_EPISODIC_BANK)
         const int limit=
 #if defined(CUDARL_OPEN_WATER)
+#ifdef CUDARL_SPLIT_TRAINER
+            continuous_practice ? 0 :
+#endif
             practice_limit(lane_index);
 #elif defined(CUDARL_NORTH_BANK)
             north_practice_lane(lane_index) ? training_episode_controls : 0;
@@ -858,7 +865,8 @@ template<class Actor>
 bool collect(Rollout& roll, Actor& actor, nn::GpuMlp& critic, const device_ptr<tail::NavigationWorld>& starts,
              const device_ptr<float>& gait, const device_ptr<float>& offset, Ledger& ledger, int update,
              cudaStream_t stream, Events& events, Clock::time_point launch,float inv_temperature=1.f,
-             bool include_approaches=false) {
+             bool include_approaches=false, int length=decisions, uint32_t draw_offset=0) {
+    if(length<1||length>decisions)throw std::runtime_error("Invalid collection length");
     ledger.stage = "collection";
     ledger.started = update;
 #ifdef CUDARL_PREFETCH_CLEARANCE
@@ -869,7 +877,7 @@ bool collect(Rollout& roll, Actor& actor, nn::GpuMlp& critic, const device_ptr<t
 #endif
 #endif
     constexpr int blocks = (worlds + lane_threads - 1) / lane_threads;
-    for (int t = 0; t < decisions; ++t) {
+    for (int t = 0; t < length; ++t) {
 #ifdef CUDARL_ROLLOUT_PROFILE
         if(t==events.waves) return true;
 #endif
@@ -916,7 +924,7 @@ bool collect(Rollout& roll, Actor& actor, nn::GpuMlp& critic, const device_ptr<t
         const auto logits=policy_logits(actor.output(),stored_logits,worlds*actions,inv_temperature,stream);
         if(logits!=stored_logits)copy_device(stored_logits,logits,worlds*actions,stream);
         copy_device(value, critic.output(), worlds, stream);
-        const uint32_t draw = uint32_t((update - 1) * decisions + t);
+        const uint32_t draw = draw_offset + uint32_t((update - 1) * decisions + t);
         rl::sample_actions(stored_logits, worlds, actions, seed, draw, false, stored_action, old_logp, stream);
         CUDA_CHECK_THROW(cudaEventRecord(events.after_network, stream));
 #ifdef CUDARL_PREFETCH_CLEARANCE
@@ -1010,10 +1018,11 @@ float optimize(Rollout& roll, Batch& batch, Actor& actor, nn::GpuMlp& critic,
                nn::GpuAdam& actor_adam, nn::GpuAdam& critic_adam, Ledger& ledger, int update, cudaStream_t stream,
                int credit_window=decisions, rl::PpoCoefficients coefficients=loss,
                const std::function<bool(int)>& after_step={},float inv_temperature=1.f,
-               bool full_rollout_step=false) {
+               bool full_rollout_step=false, const std::function<void()>& rolling_targets={}) {
     ledger.stage = "ppo";
     if(credit_window<=0 || decisions%credit_window)throw std::runtime_error("Invalid GAE window");
-    for(int t=0;t<decisions;t+=credit_window){
+    if(rolling_targets)rolling_targets();
+    else for(int t=0;t<decisions;t+=credit_window){
         const int first=t*worlds;
         const float* bootstrap=t+credit_window==decisions?roll.final_value.get():roll.value.get()+(t+credit_window)*worlds;
         rl::compute_gae(credit_window, worlds, roll.reward.get()+first, roll.value.get()+first, roll.done.get()+first,

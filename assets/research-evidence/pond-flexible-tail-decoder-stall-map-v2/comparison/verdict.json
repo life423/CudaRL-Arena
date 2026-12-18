@@ -1,0 +1,51 @@
+{
+  "passed": false,
+  "trials": 1056,
+  "collapsed": 142,
+  "zero_swing_violations": 0,
+  "zero_rows_exact": 96,
+  "max_zero_error_pct": 0.0,
+  "course_regressions": 730,
+  "breakdown": [
+    {
+      "subset": "aligned",
+      "n": 480,
+      "old_collapsed": 67,
+      "new_collapsed": 71,
+      "course_loss": 468,
+      "loss_2_6": 466,
+      "loss_0_6": 468,
+      "magnitude_loss": 468,
+      "groups": 60,
+      "groups_loss_2_6": 60,
+      "groups_loss_0_6": 60
+    },
+    {
+      "subset": "opposed",
+      "n": 480,
+      "old_collapsed": 51,
+      "new_collapsed": 71,
+      "course_loss": 262,
+      "loss_2_6": 260,
+      "loss_0_6": 262,
+      "magnitude_loss": 356,
+      "groups": 60,
+      "groups_loss_2_6": 34,
+      "groups_loss_0_6": 34
+    },
+    {
+      "subset": "zero",
+      "n": 96,
+      "old_collapsed": 0,
+      "new_collapsed": 0,
+      "course_loss": 0,
+      "loss_2_6": 0,
+      "loss_0_6": 0,
+      "magnitude_loss": 0,
+      "groups": 12,
+      "groups_loss_2_6": 0,
+      "groups_loss_0_6": 0
+    }
+  ],
+  "course_units": "Degrees toward held trim (zero uses requested side). The aligned series is primary. Opposed trials are stress controls."
+}

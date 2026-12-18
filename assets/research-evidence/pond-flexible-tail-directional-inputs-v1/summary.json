@@ -1,0 +1,190 @@
+{
+  "n": 2827,
+  "wall": 29.461,
+  "parts": [
+    3.35271,
+    3.3731824,
+    3.3816592,
+    3.3349137,
+    4.3364176,
+    9.7478083,
+    1.9340325
+  ],
+  "checks": {
+    "maxSpeedDifference": 9.54200000791161e-7,
+    "maxRecordedDifference": 4.9999925977317616e-8,
+    "swError": 5.000018177270249e-10
+  },
+  "positive9": {
+    "n": 1024,
+    "power": 3.821,
+    "avgPeak": 21.205,
+    "high": 678,
+    "sustain": 583
+  },
+  "negative9": {
+    "n": 1024,
+    "power": 1.001,
+    "avgPeak": 13.11,
+    "high": 5,
+    "sustain": 0
+  },
+  "attribution": [
+    {
+      "group": "incident",
+      "signal": "0 course clipped",
+      "speed": 1.987,
+      "power": 0.7
+    },
+    {
+      "group": "incident",
+      "signal": "4 course wide",
+      "speed": -0.525,
+      "power": 0.36
+    },
+    {
+      "group": "incident",
+      "signal": "8 course x speed",
+      "speed": 4.191,
+      "power": 1.022
+    },
+    {
+      "group": "incident",
+      "signal": "9 course x cos(2 phase)",
+      "speed": 8.673,
+      "power": 2.991
+    },
+    {
+      "group": "incident",
+      "signal": "10 course x sin(2 phase)",
+      "speed": -0.423,
+      "power": 0.346
+    },
+    {
+      "group": "right",
+      "signal": "0 course clipped",
+      "speed": 2.698,
+      "power": 0.882
+    },
+    {
+      "group": "right",
+      "signal": "4 course wide",
+      "speed": -0.831,
+      "power": -0.225
+    },
+    {
+      "group": "right",
+      "signal": "8 course x speed",
+      "speed": 2.741,
+      "power": 0.517
+    },
+    {
+      "group": "right",
+      "signal": "9 course x cos(2 phase)",
+      "speed": 6.626,
+      "power": 2.63
+    },
+    {
+      "group": "right",
+      "signal": "10 course x sin(2 phase)",
+      "speed": -0.58,
+      "power": -0.144
+    },
+    {
+      "group": "right",
+      "signal": "1 facing",
+      "speed": 0.828,
+      "power": 0.552
+    },
+    {
+      "group": "right",
+      "signal": "11-12 squared course x phase",
+      "speed": -0.477,
+      "power": -0.043
+    },
+    {
+      "group": "left",
+      "signal": "0 course clipped",
+      "speed": 1.746,
+      "power": 0.625
+    },
+    {
+      "group": "left",
+      "signal": "4 course wide",
+      "speed": -0.398,
+      "power": -0.284
+    },
+    {
+      "group": "left",
+      "signal": "8 course x speed",
+      "speed": 0.617,
+      "power": 0.441
+    },
+    {
+      "group": "left",
+      "signal": "9 course x cos(2 phase)",
+      "speed": 9.085,
+      "power": 3.013
+    },
+    {
+      "group": "left",
+      "signal": "10 course x sin(2 phase)",
+      "speed": -0.522,
+      "power": -0.112
+    },
+    {
+      "group": "left",
+      "signal": "1 facing",
+      "speed": 1.802,
+      "power": 0.703
+    },
+    {
+      "group": "left",
+      "signal": "11-12 squared course x phase",
+      "speed": 0.459,
+      "power": 0.02
+    },
+    {
+      "group": "pooled",
+      "signal": "0 course clipped",
+      "speed": 2.222,
+      "power": 0.754
+    },
+    {
+      "group": "pooled",
+      "signal": "4 course wide",
+      "speed": -0.615,
+      "power": -0.255
+    },
+    {
+      "group": "pooled",
+      "signal": "8 course x speed",
+      "speed": 1.679,
+      "power": 0.479
+    },
+    {
+      "group": "pooled",
+      "signal": "9 course x cos(2 phase)",
+      "speed": 7.856,
+      "power": 2.821
+    },
+    {
+      "group": "pooled",
+      "signal": "10 course x sin(2 phase)",
+      "speed": -0.551,
+      "power": -0.128
+    },
+    {
+      "group": "pooled",
+      "signal": "1 facing",
+      "speed": 1.315,
+      "power": 0.627
+    },
+    {
+      "group": "pooled",
+      "signal": "11-12 squared course x phase",
+      "speed": -0.009,
+      "power": -0.011
+    }
+  ]
+}

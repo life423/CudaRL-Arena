@@ -10,10 +10,10 @@
   "endurance_passes": 4,
   "clearance_stops": 0,
   "resets": 0,
-  "UI_checks": 215,
+  "UI_checks": 280,
   "native_Godot_parity_states": 3750,
   "max_COM_difference_m": 0,
-  "original_motor_available": true,
+  "original_motor_available": false,
   "original_native_backup": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\reliable-chooser-v1-corrected\\protected-original-godot",
   "training_active": false,
   "finite_test_only": true,
@@ -44,11 +44,11 @@
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.gd",
-      "sha256": "7496FE23126C6E8208708E5654BCA64E974286B6C4FA92BCC1CF92AC27CE9B9C"
+      "sha256": "F705B0304EED8AD6BA8576033CEBC2653857A62CE3A7892DD4F3A64F0C173D6B"
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.tscn",
-      "sha256": "1A3F96B3A0373F44A7FCA099DD78B63EC64F0739909C7FF8C0DF2E397FC2FC69"
+      "sha256": "EEC17294689C113FD7B6EBED3EA75D678E1665DFB08C53CA976E20435C6864DB"
     },
     {
       "path": "flexible-tail-preview/habitat.json",
@@ -72,5 +72,66 @@
   "minimum_individual_coverage": 0.4260869565,
   "continuous_faults": 0,
   "chooser_inputs": 35,
-  "chooser_model_version": 5
+  "chooser_model_version": 5,
+  "viewer_date": "2026-12-16",
+  "recorded_study": "pond-flexible-tail-long-memory-v1",
+  "recorded_chooser_step": 16,
+  "viewer_files": [
+    {
+      "path": "flexible-tail-preview/project.godot",
+      "sha256": "DE9AD9F1C898029A9520338B137D7341BA02A9E199CA4F01E98EAFD7169DC70F"
+    },
+    {
+      "path": "flexible-tail-preview/pond_locator.gd",
+      "sha256": "F13BF466E8B852810227F80B7E97AC1C58505B2B57CDA6BACE2C931888817836"
+    },
+    {
+      "path": "flexible-tail-preview/swim_recording.gd",
+      "sha256": "9CEF0241114CD368170AAC892DADD057C3BC09FB86A74781ADFB4C1529F6FB86"
+    },
+    {
+      "path": "flexible-tail-preview/pond_landscape.gd",
+      "sha256": "3C5CE1EB41E15B65E2952C7075C762CBDD01B49C07C74EAC00282D5935FB5D8E"
+    },
+    {
+      "path": "flexible-tail-preview/pond_bed.gdshader",
+      "sha256": "20E1061C6162B4CAA112F882CFA28AF95EE4E0EB8DA23A0B9581142BD455ED8E"
+    },
+    {
+      "path": "flexible-tail-preview/pond_surface.gdshader",
+      "sha256": "1ABF63A72EEE4FF368AD743016E0FF3736C9DC17171FBDFE153B5B21421B5A1B"
+    },
+    {
+      "path": "flexible-tail-preview/addons/flexible_tail_live/flexible_tail_live.gdextension",
+      "sha256": "F4F1F7FC5CEE0A48D1A202251B3A52B034739B692CE9BD7512043CF529862A83"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/godot_rest.bin",
+      "sha256": "D12228D3009462A4482D179289DB38D66B68B7A964F328F0A4237BF607637FF7"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/northeast.bin",
+      "sha256": "A6868419ECA7B92643717B4E1FA20A4C4BFAD902F30A492114AC8D0094A4E5FD"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/west.bin",
+      "sha256": "3CCAA2DEE43830BBA5D7FA732BC8D432F5E29D23659B49FAA666B211355D7B2A"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/southwest.bin",
+      "sha256": "DBBED079AF9C4B88CBB1B0F011FD9B5886DDA4C2E8D6B4E9710DAB0DD7C9D03B"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/swim.json",
+      "sha256": "6F656E137E5E0B2732386D2BC6BEEA8C0E4E26B8BDDB8BE39BFDB85805C355D8"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/turn.json",
+      "sha256": "DA3EBD9D8B930D849F3AD5C3C218CB1BDFD377B90649C32A53C80C42DEAD36CB"
+    },
+    {
+      "path": "flexible-tail-preview/recordings/hold.json",
+      "sha256": "88F7404481912F1D7366671C2A44F907C936B6D9875CB69CC33FB979A5905D61"
+    }
+  ]
 }

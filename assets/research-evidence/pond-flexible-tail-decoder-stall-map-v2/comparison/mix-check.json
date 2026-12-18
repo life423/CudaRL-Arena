@@ -1,0 +1,8 @@
+{
+  "logged_decisions": 79200,
+  "max_reconstructed_target_error_rad": 1.4122466851507198E-07,
+  "different_from_old_mix_on_same_state_over_1e_6": 72000,
+  "zero_trim_decisions": 7200,
+  "unmatched_zero_rows": 0,
+  "method": "Read-only reconstruction from archived phase, measured rate, logged factors, fitted gait readout and applied trim. Zero rows paired by exact complete CSV line."
+}

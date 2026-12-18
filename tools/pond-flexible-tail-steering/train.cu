@@ -63,6 +63,9 @@ Practice host_practice = Practice::Original;
 int host_sampling_update_origin = 0;
 
 const char* practice_name(Practice value) {
+#ifdef CUDARL_DIVERSE_REQUESTS
+    return "diverse-requests-v1";
+#endif
     return value == Practice::Mixed15And30 ? "mixed-15-30" : "original";
 }
 
@@ -188,9 +191,16 @@ __global__ void initialize_lanes(Lane* lanes) {
     if (lane < worlds) lanes[lane].needs_start = true;
 }
 
+#ifdef CUDARL_DIVERSE_REQUESTS
+#include "diverse-requests.cuh"
+#endif
 CUDARL_HD inline tail::steering::Config lane_program_config(const Lane& lane, int index,
                                                            tail::steering::Config config) {
     const uint32_t draw = lane.episode > 0 ? lane.episode - 1 : 0;
+#ifdef CUDARL_DIVERSE_REQUESTS
+    if(lane.state.navigation.leg_count==1)
+        return diverse::request(index,draw,lane.state.navigation.motion.controls,config);
+#endif
     if (config.study >= tail::steering::Study::Speed) {
         constexpr float speeds[]{.006f, .008f, .012f};
         config.target_speed_m_s = speeds[(uint32_t(index / 2) + draw) % 3u];
@@ -227,6 +237,9 @@ __global__ void start_needed(Lane* lanes, Counts* counts, const tail::Navigation
     lane.angle_rad = sign * magnitude
         * tail::pi / 180.f;
     fast::initialize(lane.state, starts[source], lane.angle_rad, feedback);
+#ifdef CUDARL_DIVERSE_REQUESTS
+    if (!lane.state.fault) diverse::begin(lane,index);
+#else
     if (program.study >= tail::steering::Study::Rate) {
         // A rate request begins at the measured incoming course. Only that
         // request is integrated later; the body is never rotated or reset.
@@ -234,6 +247,7 @@ __global__ void start_needed(Lane* lanes, Counts* counts, const tail::Navigation
             lane.state.navigation.legs[leg].heading = lane.state.navigation.motion.entry_course;
         tail::prepare_navigation(lane.state.navigation);
     }
+#endif
     lane.needs_start = false;
     ++lane.episode;
     ++counts[index].starts;
@@ -367,10 +381,32 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const float* sampled,
     const auto rejected_before = lane.state.beat_feedback.rejected_periods;
     float sample[3]{};
     for (int d = 0; d < dimensions; ++d) sample[d] = sampled[index * dimensions + d];
+    // Credit the request observed by the actor even when this decision
+    // finishes exactly on a speed or rate change.
+    const auto held = lane_program_config(lane,index,program);
     const auto result = program.study != tail::steering::Study::None
-        ? fast::advance_program(lane.state, sample, gait, pond, lane_program_config(lane, index, program), action_controls)
+        ? fast::advance_program(lane.state, sample, gait, pond, held, action_controls)
         : fast::advance(lane.state, sample[0], gait, pond, action_controls);
     rewards[index] = result.reward;
+#ifdef CUDARL_DIVERSE_REQUESTS
+    // V(next) reads both the request vector and the requested-speed feature.
+    // Keep those consistent on switch boundaries, including at rollout ends.
+    if (!result.done && lane.state.navigation.leg_count==1) {
+        auto& request=lane.state.navigation.motion.request;
+        request.terminal_velocity_m_s=request.heading*lane_program_config(lane,index,program).target_speed_m_s;
+    }
+#endif
+#ifdef CUDARL_TURN_SPEED
+    // Continue to distinguish large tracking errors after the existing
+    // Gaussian bonus has vanished. Use the measured whole-beat COM speed
+    // at the end of this motor decision. Preserve terminal failure scoring.
+    if (!result.fault && result.controls > 0) {
+        const float target = held.target_speed_m_s;
+        const float e = fabsf(lane.state.rolling_speed_m_s - target) / .003f;
+        const float cost = .60f * (e < 1.f ? .5f * e * e : e - .5f);
+        rewards[index] -= result.controls * tail::motor_control_s * cost;
+    }
+#endif
     done[index] = result.done ? 1.f : 0.f;
     truncated[index] = result.truncated ? 1.f : 0.f;
     physical_controls[index] = result.controls;
@@ -448,7 +484,7 @@ __global__ void compose_skip_means(const float* correction, const float* skip,
 
 void compose_means(nn::GpuMlp& actor, const float* observations, float* output,
                     int count, const Rollout& roll, cudaStream_t stream) {
-    if (actor_kind() == tail::steering::Kind::ProgramNonlinear) {
+    if (actor_kind() == tail::steering::Kind::ProgramNonlinear || actor_kind() == tail::steering::Kind::Split) {
         compose_skip_means<<<(count * 3 + math_threads - 1) / math_threads, math_threads, 0, stream>>>(
             actor.output(), roll.frozen_skip.get(), observations, output, count);
         check_launch();

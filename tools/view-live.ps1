@@ -1,7 +1,7 @@
 param([switch]$SkipBuild,[string]$GodotExe=$env:CUDARL_GODOT_EXE)
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$project = Join-Path $repo 'live'
+$project = Join-Path $repo 'flexible-tail-preview'
 if ([string]::IsNullOrWhiteSpace($GodotExe)) {
     $installedGodot=Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Godot/Godot.exe'
     if (Test-Path -LiteralPath $installedGodot -PathType Leaf) {
@@ -17,9 +17,6 @@ $engineVersion=(& $GodotExe --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or $engineVersion -notmatch '^4\.4\.1(\.|$)') {
     throw ('This native app requires Godot4.4.1; selected engine reports '+$engineVersion)
 }
-# The ordinary player launch uses the exact verified DLL shipped in Git.
-# -SkipBuild remains accepted for older shortcuts. Native development uses
-# build-native.ps1 explicitly, which stages output outside the live project.
-& (Join-Path $PSScriptRoot 'test-live-package.ps1') -ProjectPath $project
-# Interactive launch only: the scene starts paused; no verification or training runs.
+# -SkipBuild remains accepted for earlier shortcuts. The viewer never builds or trains.
+& (Join-Path $PSScriptRoot 'test-flexible-tail-package.ps1') -ProjectPath $project
 & $GodotExe --path $project

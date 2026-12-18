@@ -1,0 +1,101 @@
+{
+  "study": "pond-flexible-tail-decoder-stall-map-v3",
+  "version": 3,
+  "mode": "Native C++ CPU diagnostic. Held bias and conditional asymmetry are experimental commands only. No learned policy changes or live behavior.",
+  "optimizer_steps": 0,
+  "ppo_updates": 0,
+  "adoption": false,
+  "protection": "Hash-check 88, +29, split 32, fitted gait, withheld starts and eval-32 controls before and after. No simulator changes, retries, extensions or replacement of existing output.",
+  "preflight": "All four moving fixtures and mirrors must be >0.08 rad in phase radius and >6 mm/s entry COM speed. At each starting decision also check the frequency-scaled decoder radius >0.08. Stop before main trials if invalid.",
+  "symmetry": {
+    "pairs": 8,
+    "substeps_max": 76800,
+    "commands": "Recorded split-32 left and right 30 degree yaw and pitch targets, first 300 controls for each phase, direct to native step_turn_control. Negate yaw for reflected twin. No decoder.",
+    "max_component_error": "abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6 per reflected physical component, every substep",
+    "max_com_error_m": 0.000001,
+    "max_source_vs_archive_com_error_m": 0.000001,
+    "guards": "Native wet clearance >0, tilt <=10 degrees, depth error <=1 mm in both worlds. Fail closed.",
+    "exact": "Replay original eight mirrored physical checks directly once with exact v1 targets. Require identical CSV to v1 and zero reported state and COM error. Additionally check oscillator parity on every actually evaluated command with equal A and frequency, opposite b and asym, and root and oscillator phase shifted by pi. Max float difference 1e-6. Independently inferred actors need not choose identical propulsion. Do not call those paths exact twins."
+  },
+  "experiment": {
+    "seconds": 6,
+    "steps_per_trial": 4800,
+    "decision_ms": 80,
+    "phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reflection": [
+      0,
+      1
+    ],
+    "angles_deg": [
+      -30,
+      30
+    ],
+    "request_mm_s": 8,
+    "motors": [
+      "motor88",
+      "parent29",
+      "split32"
+    ],
+    "modes": [
+      "native",
+      "even"
+    ],
+    "trim_units": "As in v1, held -0.25 to 0.25 with native 0.02 slew. Post-slew trim becomes additive bias b in radians. Asymmetry is zero for all primary trials.",
+    "trim": [
+      -0.25,
+      -0.2,
+      -0.15,
+      -0.1,
+      -0.05,
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "projection": "Identical v1 paired matrix. Native heads use actual actor inputs. Secondary even arm averages mirrored logits before the existing factors. Only native arms qualify.",
+    "batch_size": 88,
+    "process_limit_s": 20,
+    "decoder": "f0=1 Hz. At t=0 take psi = phi_root = atan2(root yaw, root yaw rate / (2 pi f0)). At each 80 ms motor decision, evaluate target at current psi and advance by 0.08 * (2 pi f0 * frequency + k * sin(phi_root - psi)). Ignore entrainment only at exactly undefined phase. Retain measured body feedback to actor. W(psi) is the unit-amplitude fitted target tanh(L) on [sin(psi), cos(psi), 0], L uses the fitted double-tanh readout. Target in radians = b + A*W(psi) + asym*abs(W(psi)). No final squash, normalization, alternative limits or rest kick. A outside tanh differs from v1 at zero trim too.",
+    "k_per_second": [
+      0,
+      0.5,
+      2
+    ],
+    "total_primary_trajectories": 3168,
+    "trajectories_per_k": 1056,
+    "max_primary_substeps": 15206400,
+    "max_primary_decisions": 237600,
+    "max_substeps_per_k": 5068800,
+    "decisions_per_k": 79200
+  },
+  "measurements": {
+    "swing": "Radian peak-to-trough distribution of completed minima-to-minima beats using native complete_beats (rate reversal deadband 0.02 rad/s, no yaw sign requirement). Report mean, min, quartiles, max, count strictly >0.60 and every swing. Also report native 0.10-rad prominence MainStrokeTracker and inverted-root counts. Angle offset and unthresholded range measure one-sided motion independently.",
+    "time": "Full 0-6 s and settled 2-6 s. Use native midpoint convention on completed cycles, no closure extension. Time-mean actual root angle and requested-turn-side share use substep endpoints, not setpoints. Speed = mean nonoverlapping 0.5 s horizontal COM displacement/time, plus net heading-projected progress.",
+    "near_rest": "Keep raw and frequency-scaled near-rest exposures for v1 comparison. Neither activates the near-rest term when W uses unit oscillator phase. First raw and scaled radii must exceed 0.08. Same time windows, minima, swing and clearance protections as v1."
+  },
+  "decision": {
+    "trial": "Settled median completed root swing <0.30 rad is collapsed. If there are no complete cycles the effective periodic swing is zero, separately flagged, with raw range retained. Full beat requires median >0.60 and observed angles on both sides of center. Other surviving trials are biased beat. Report low cycle count and endpoint caveats. Protective stops are failures outside all three classes.",
+    "threshold": "For each motor, mode and request side scan |trim| from zero to 0.25 in 0.05 steps. Left uses negative trim and right uses positive. First pooled median of the eight start-wise settled swing scores strictly below 0.30 rad is the collapse threshold. Also report each start and both counter-directional sweeps. Always show recoveries above threshold. Zero-trim collapse is preexisting, no crossing is censored (>0.25), never impute another step.",
+    "denominators": "Per k: 240 native aligned (negative trim for left, positive for right), 48 native zero controls. All three actors must clear the rules for the same k on every matched start. 240 native opposed and 528 projected for diagnostic use only. Never combine successful trials across k.",
+    "no_collapse": "Require all 288 qualifying trials to finish. None may have settled median root swing below 0.30 rad (v1).",
+    "course": "Require no decrease in matched horizontal COM displacement bearing relative to entry, signed toward request (left +, right -), for each of 240 nonzero aligned native rows in both 0–6 and 2–6 s windows, at v1 recorded precision. Also report by level. Zero is the speed control. Do not credit turning the wrong way.",
+    "zero": "Each of 48 matched native zero-trim COM speeds must be within 10% inclusive of the same v1 start in both time windows.",
+    "safety": "If a computed target exceeds +/-1 rad, reject that trial with code 7 at that decision before applying it. Record the request and partial trajectory. Keep in denominator. Never clamp or treat as a measured collapse. Stop on actual native safety or numerical fault. Zero missing trials or preflight failures. Same protected SHA-256 checks before and after.",
+    "pass": "Exact direct-target mirror gate plus command parity, all native aligned and zero controls completed with no collapse, and course and zero-speed gates all pass for at least one k. No promotion or training.",
+    "sweep": "For each k with zero recorded native aligned or zero-control collapses and at least one observed aligned course loss, run the fixed-command test if all three motors have completed observations on both sides. Any rejected commands still block qualification and make absence of observed collapse provisional. Sweep bias zero, A=1, frequency=1, constant asymmetry in -0.25 to +0.25 by 0.05, g=abs(W). Four starts plus four mirrors per level. Fixed, no actor command or learned success. Score signed course toward asymmetry (negative left, positive right), speed and stroke versus matched asym=0. One neutral per fixture. 88 trials per triggered k, at most 264. No other experiments."
+  },
+  "reference": {
+    "study": "assets/research-evidence/pond-flexible-tail-decoder-stall-map-v1",
+    "sha256_cases": "6A1D4C6EBF9C148CCF6C9ACA8517880AD5EF70E962853AF2DA0092CAB15F19F2",
+    "sha256_protocol": "13E6B3569C097B4961A7FCB6FA790B7EB704D8A3D2E03D40F3EDDF54BCC6C218",
+    "sha256_before_after": "D4DB5925F8DCAF09088538B58009E2C942C6ADAD6E982A4612390063ADF49CE9",
+    "sha256_manifest": "227FCC4EE16C37D0DDA910D64BE2DC128DDFF59BD85D4D415E50083A81E18677"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "exe": "build/flexible-tail/motor-split-v1/native/Release/diverse_transfer.exe",
+  "exeHash": "bc2f53dc19cc742989e990606205d30b33862e009dae379464f779488b59f8fb",
+  "actor": "30e3ac339fdf6ba2abd768d838d0af01de29eae4733f4a5fd1c1aa9dc5534ed4",
+  "args": [
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "build/flexible-tail/motor-split-v1/study/training/actor-26.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/eval-turn-worlds.bin",
+    "build/flexible-tail/motor-split-v1/study/transfer-26.csv"
+  ],
+  "exit": 0,
+  "seconds": 0.19599230000000012,
+  "stderr": ""
+}

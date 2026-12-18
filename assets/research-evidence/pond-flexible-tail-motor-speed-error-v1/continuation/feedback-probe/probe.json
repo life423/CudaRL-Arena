@@ -1,0 +1,33 @@
+{
+  "optimizer_steps": 0,
+  "links": [
+    {
+      "id": 29,
+      "update": 29,
+      "muted": false,
+      "source": "d735a2b0e61c6341426da6627b95dca5358460ef5951b26df1501e49257f6dee",
+      "scratch": "d735a2b0e61c6341426da6627b95dca5358460ef5951b26df1501e49257f6dee"
+    },
+    {
+      "id": 129,
+      "update": 29,
+      "muted": true,
+      "source": "d735a2b0e61c6341426da6627b95dca5358460ef5951b26df1501e49257f6dee",
+      "scratch": "cdd1433e18052e9c33050f9520c3f49002f448ec941a3edcb351f106ca200b5f"
+    },
+    {
+      "id": 32,
+      "update": 32,
+      "muted": false,
+      "source": "72b5cdbb0a99ca7b1aa5a10f63faa90f88a792191cde65836f2edd7d938d9058",
+      "scratch": "72b5cdbb0a99ca7b1aa5a10f63faa90f88a792191cde65836f2edd7d938d9058"
+    },
+    {
+      "id": 132,
+      "update": 32,
+      "muted": true,
+      "source": "72b5cdbb0a99ca7b1aa5a10f63faa90f88a792191cde65836f2edd7d938d9058",
+      "scratch": "5def2a981720a01037a0b534b60b3c8d5eb533b7449795c88b2e260a67ff5b49"
+    }
+  ]
+}

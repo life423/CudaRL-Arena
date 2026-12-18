@@ -1,0 +1,585 @@
+{
+  "temperature": 0.5,
+  "interpretation": [
+    "Straight means any speed with zero turn rate. Greedy uses the highest-scoring joint action.",
+    "Ahead means strictly higher novelty than both side probes at that range. Contexts overlap.",
+    "Group averages compare different sampled states and do not establish causal effects.",
+    "Score is the mean (straight indicator minus straight probability) times logged normalized advantage divided by temperature. Positive favors increasing the shared straight logit at collection weights. This excludes entropy, later PPO passes and Adam.",
+    "Standard errors cluster all decisions within each lane and assume independent lanes. Null indicates insufficient observations."
+  ],
+  "overall": {
+    "all": {
+      "n": 24576,
+      "lanes": 1024,
+      "straight": {
+        "n": 1628,
+        "mean_reward": 0.2006372624794351,
+        "mean_adv": 0.6628598775671997,
+        "mean_adv_norm": -0.03192472276629814,
+        "mean_region_hits": 0.21314496314496315,
+        "true_terminals": 4,
+        "truncations": 28
+      },
+      "turn": {
+        "n": 22948,
+        "mean_reward": 0.18576897099899026,
+        "mean_adv": 0.7707139623443492,
+        "mean_adv_norm": 0.0022648297812722707,
+        "mean_region_hits": 0.1946139097089071,
+        "true_terminals": 189,
+        "truncations": 224
+      },
+      "greedy_straight": 0,
+      "sampled_fraction": 0.06624348958333333,
+      "greedy_fraction": 0,
+      "mean_p_straight": 0.06608721145854207,
+      "straight_score": -0.0006070244432433792,
+      "lane_cluster_se": 0.0011399255910357255
+    },
+    "ahead_80mm": {
+      "n": 0,
+      "lanes": 0,
+      "straight": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "turn": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "greedy_straight": 0,
+      "sampled_fraction": null,
+      "greedy_fraction": null,
+      "mean_p_straight": null,
+      "straight_score": null,
+      "lane_cluster_se": null
+    },
+    "ahead_240mm": {
+      "n": 0,
+      "lanes": 0,
+      "straight": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "turn": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "greedy_straight": 0,
+      "sampled_fraction": null,
+      "greedy_fraction": null,
+      "mean_p_straight": null,
+      "straight_score": null,
+      "lane_cluster_se": null
+    },
+    "ahead_both": {
+      "n": 0,
+      "lanes": 0,
+      "straight": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "turn": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "greedy_straight": 0,
+      "sampled_fraction": null,
+      "greedy_fraction": null,
+      "mean_p_straight": null,
+      "straight_score": null,
+      "lane_cluster_se": null
+    },
+    "ahead_either": {
+      "n": 0,
+      "lanes": 0,
+      "straight": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "turn": {
+        "n": 0,
+        "mean_reward": null,
+        "mean_adv": null,
+        "mean_adv_norm": null,
+        "mean_region_hits": null,
+        "true_terminals": 0,
+        "truncations": 0
+      },
+      "greedy_straight": 0,
+      "sampled_fraction": null,
+      "greedy_fraction": null,
+      "mean_p_straight": null,
+      "straight_score": null,
+      "lane_cluster_se": null
+    }
+  },
+  "by_group": {
+    "interior": {
+      "all": {
+        "n": 12288,
+        "lanes": 512,
+        "straight": {
+          "n": 864,
+          "mean_reward": 0.2385731396675826,
+          "mean_adv": 0.994624906738336,
+          "mean_adv_norm": 0.07324419451913614,
+          "mean_region_hits": 0.3148148148148148,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 11424,
+          "mean_reward": 0.25020970910910934,
+          "mean_adv": 1.1168615848638885,
+          "mean_adv_norm": 0.11199300156808914,
+          "mean_region_hits": 0.33639705882352944,
+          "true_terminals": 4,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": 0.0703125,
+        "greedy_fraction": 0,
+        "mean_p_straight": 0.07310262501928973,
+        "straight_score": -0.0008588771792861183,
+        "lane_cluster_se": 0.001406129209569244
+      },
+      "ahead_80mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_240mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_both": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_either": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      }
+    },
+    "tangent": {
+      "all": {
+        "n": 6144,
+        "lanes": 256,
+        "straight": {
+          "n": 409,
+          "mean_reward": 0.16338277561273915,
+          "mean_adv": 0.19789874668173582,
+          "mean_adv_norm": -0.17931656456325182,
+          "mean_region_hits": 0.029339853300733496,
+          "true_terminals": 0,
+          "truncations": 21
+        },
+        "turn": {
+          "n": 5735,
+          "mean_reward": 0.06765871419855622,
+          "mean_adv": 0.05994889806004075,
+          "mean_adv_norm": -0.22304641338384393,
+          "mean_region_hits": 0.0076721883173496075,
+          "true_terminals": 166,
+          "truncations": 170
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": 0.06656901041666667,
+        "greedy_fraction": 0,
+        "mean_p_straight": 0.06024534822288977,
+        "straight_score": 0.0003393772079064239,
+        "lane_cluster_se": 0.002668933007483249
+      },
+      "ahead_80mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_240mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_both": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_either": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      }
+    },
+    "moving": {
+      "all": {
+        "n": 6144,
+        "lanes": 256,
+        "straight": {
+          "n": 355,
+          "mean_reward": 0.15123018427639456,
+          "mean_adv": 0.3910968277877467,
+          "mean_adv_norm": -0.11807312062449866,
+          "mean_region_hits": 0.17746478873239438,
+          "true_terminals": 4,
+          "truncations": 7
+        },
+        "turn": {
+          "n": 5789,
+          "mean_reward": 0.17561027875164886,
+          "mean_adv": 0.791762019695727,
+          "mean_adv_norm": 0.00893702619850352,
+          "mean_region_hits": 0.1000172741406115,
+          "true_terminals": 19,
+          "truncations": 54
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": 0.057779947916666664,
+        "greedy_fraction": 0,
+        "mean_p_straight": 0.057898247572700186,
+        "straight_score": -0.0010497206223076946,
+        "lane_cluster_se": 0.0024082667128786164
+      },
+      "ahead_80mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_240mm": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_both": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      },
+      "ahead_either": {
+        "n": 0,
+        "lanes": 0,
+        "straight": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "turn": {
+          "n": 0,
+          "mean_reward": null,
+          "mean_adv": null,
+          "mean_adv_norm": null,
+          "mean_region_hits": null,
+          "true_terminals": 0,
+          "truncations": 0
+        },
+        "greedy_straight": 0,
+        "sampled_fraction": null,
+        "greedy_fraction": null,
+        "mean_p_straight": null,
+        "straight_score": null,
+        "lane_cluster_se": null
+      }
+    }
+  },
+  "decisions_by_depth_mm": {
+    "72": 8160,
+    "75": 8208,
+    "80": 8208
+  }
+}

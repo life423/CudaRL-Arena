@@ -483,7 +483,7 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_late
                 reward += motor_control_s * .5f * movement_quality * expf(-speed_error * speed_error);
             }
             if (program->study >= steering::Study::Rate && reliable_course) {
-                const bool response = program->study == steering::Study::RateResponse;
+                const bool response = program->study >= steering::Study::RateResponse;
                 // Whole-beat COM course endpoints half a second apart reduce
                 // stroke/period jitter in the learning signal. Legacy unchanged.
                 const int lag = response ? 25 : 1;

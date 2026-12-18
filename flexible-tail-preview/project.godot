@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 
-config/name="Tadpole Pond | Flexible Tail"
+config/name="Tadpole Pond"
 run/main_scene="res://flexible_tail_preview.tscn"
 config/features=PackedStringArray("4.4")
 

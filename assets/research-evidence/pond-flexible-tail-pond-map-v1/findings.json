@@ -1,0 +1,473 @@
+{
+  "fit": [
+    {
+      "mm": 72,
+      "positive": 345,
+      "allEight": 303,
+      "minBest": 14.3161
+    },
+    {
+      "mm": 75,
+      "positive": 345,
+      "allEight": 300,
+      "minBest": 11.3161
+    },
+    {
+      "mm": 80,
+      "positive": 345,
+      "allEight": 293,
+      "minBest": 6.31615
+    }
+  ],
+  "godot": {
+    "swims": [
+      {
+        "name": "endurance_godot_rest",
+        "depth": 72,
+        "scored": 151,
+        "entered": 157,
+        "brief": 6,
+        "never": 188,
+        "speed_mm_s": 12.18445124,
+        "stall_s": 4.56,
+        "min_bound_mm": 59.99899656,
+        "cumulative_5min": [
+          65,
+          88,
+          117,
+          133,
+          141,
+          151
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          37,
+          1586,
+          625,
+          0,
+          0
+        ],
+        "straight": 625,
+        "left": 1,
+        "right": 1623,
+        "longest_right_s": 48,
+        "flat_samples": 22409,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_northeast",
+        "depth": 80,
+        "scored": 147,
+        "entered": 152,
+        "brief": 5,
+        "never": 193,
+        "speed_mm_s": 12.31844602,
+        "stall_s": 0,
+        "min_bound_mm": 67.99899787,
+        "cumulative_5min": [
+          68,
+          87,
+          118,
+          137,
+          147,
+          147
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          31,
+          1581,
+          630,
+          0,
+          0
+        ],
+        "straight": 630,
+        "left": 7,
+        "right": 1612,
+        "longest_right_s": 78.4,
+        "flat_samples": 22500,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_west",
+        "depth": 75,
+        "scored": 148,
+        "entered": 152,
+        "brief": 4,
+        "never": 193,
+        "speed_mm_s": 12.36210994,
+        "stall_s": 0,
+        "min_bound_mm": 62.99899518,
+        "cumulative_5min": [
+          69,
+          108,
+          125,
+          139,
+          140,
+          148
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          25,
+          1858,
+          360,
+          0,
+          0
+        ],
+        "straight": 360,
+        "left": 6,
+        "right": 1883,
+        "longest_right_s": 136.8,
+        "flat_samples": 22500,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_southwest",
+        "depth": 75,
+        "scored": 160,
+        "entered": 168,
+        "brief": 8,
+        "never": 177,
+        "speed_mm_s": 13.14608329,
+        "stall_s": 8.14,
+        "min_bound_mm": 62.99899518,
+        "cumulative_5min": [
+          62,
+          99,
+          130,
+          147,
+          158,
+          160
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          367,
+          44,
+          1451,
+          384,
+          0,
+          3
+        ],
+        "straight": 384,
+        "left": 370,
+        "right": 1495,
+        "longest_right_s": 48,
+        "flat_samples": 21883,
+        "band_samples": 0,
+        "samples": 22500
+      }
+    ],
+    "union": 190,
+    "never": 151,
+    "brief": 4,
+    "allFour": 107,
+    "mean_coverage": 0.4391304347826087,
+    "mean_speed_mm_s": 12.502772622499998,
+    "decisions": 8996,
+    "straight": 1999,
+    "left": 384,
+    "right": 6613,
+    "speed12": 8615,
+    "fraction_above_flat_bed": 0.9921333333333333,
+    "band_samples": 0,
+    "zones": {
+      "northwest": {
+        "scored": 2,
+        "total": 37
+      },
+      "southwest": {
+        "scored": 8,
+        "total": 40
+      },
+      "flat": {
+        "scored": 175,
+        "total": 187
+      },
+      "northeast": {
+        "scored": 0,
+        "total": 39
+      },
+      "southeast": {
+        "scored": 5,
+        "total": 42
+      }
+    },
+    "wall_s": 9.1365109
+  },
+  "split": {
+    "swims": [
+      {
+        "name": "endurance_godot_rest",
+        "depth": 72,
+        "scored": 185,
+        "entered": 194,
+        "brief": 9,
+        "never": 151,
+        "speed_mm_s": 13.15142321,
+        "stall_s": 5.32,
+        "min_bound_mm": 34.27609429,
+        "cumulative_5min": [
+          84,
+          136,
+          168,
+          183,
+          185,
+          185
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          404,
+          1661,
+          0,
+          1,
+          183
+        ],
+        "straight": 0,
+        "left": 184,
+        "right": 2065,
+        "longest_right_s": 296,
+        "flat_samples": 20220,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_northeast",
+        "depth": 80,
+        "scored": 219,
+        "entered": 228,
+        "brief": 9,
+        "never": 117,
+        "speed_mm_s": 13.51408407,
+        "stall_s": 4.48,
+        "min_bound_mm": 67.99899787,
+        "cumulative_5min": [
+          71,
+          131,
+          164,
+          184,
+          213,
+          219
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          646,
+          1372,
+          0,
+          0,
+          231
+        ],
+        "straight": 0,
+        "left": 231,
+        "right": 2018,
+        "longest_right_s": 191.20000000000002,
+        "flat_samples": 19343,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_west",
+        "depth": 75,
+        "scored": 187,
+        "entered": 198,
+        "brief": 11,
+        "never": 147,
+        "speed_mm_s": 13.24759876,
+        "stall_s": 1.82,
+        "min_bound_mm": 62.99899518,
+        "cumulative_5min": [
+          75,
+          126,
+          164,
+          182,
+          187,
+          187
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          388,
+          1696,
+          0,
+          0,
+          165
+        ],
+        "straight": 0,
+        "left": 165,
+        "right": 2084,
+        "longest_right_s": 122.4,
+        "flat_samples": 21576,
+        "band_samples": 0,
+        "samples": 22500
+      },
+      {
+        "name": "endurance_southwest",
+        "depth": 75,
+        "scored": 195,
+        "entered": 203,
+        "brief": 8,
+        "never": 142,
+        "speed_mm_s": 13.53131786,
+        "stall_s": 1.82,
+        "min_bound_mm": 62.99899518,
+        "cumulative_5min": [
+          95,
+          142,
+          175,
+          189,
+          192,
+          195
+        ],
+        "requests": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          482,
+          1513,
+          0,
+          0,
+          254
+        ],
+        "straight": 0,
+        "left": 254,
+        "right": 1995,
+        "longest_right_s": 213.60000000000002,
+        "flat_samples": 20828,
+        "band_samples": 0,
+        "samples": 22500
+      }
+    ],
+    "union": 246,
+    "never": 96,
+    "brief": 3,
+    "allFour": 128,
+    "mean_coverage": 0.5695652173913044,
+    "mean_speed_mm_s": 13.361105975000001,
+    "decisions": 8996,
+    "straight": 0,
+    "left": 834,
+    "right": 8162,
+    "speed12": 8996,
+    "fraction_above_flat_bed": 0.9107444444444445,
+    "band_samples": 0,
+    "zones": {
+      "northwest": {
+        "scored": 10,
+        "total": 37
+      },
+      "southwest": {
+        "scored": 13,
+        "total": 40
+      },
+      "flat": {
+        "scored": 187,
+        "total": 187
+      },
+      "northeast": {
+        "scored": 20,
+        "total": 39
+      },
+      "southeast": {
+        "scored": 16,
+        "total": 42
+      }
+    },
+    "wall_s": 11.5641438
+  },
+  "east": {
+    "decision_s": 742.4,
+    "boundary_mm": 525,
+    "east_cells": 14,
+    "results": [
+      {
+        "id": "split",
+        "max_x_mm": 519.880593,
+        "time_s": 751.2,
+        "scored": 185,
+        "min_bound_mm": 34.27609429,
+        "credits_east_s": []
+      },
+      {
+        "id": "east-test",
+        "max_x_mm": 534.7164869999999,
+        "time_s": 752.48,
+        "scored": 213,
+        "min_bound_mm": 34.27609429,
+        "credits_east_s": [
+          749.62,
+          751.94,
+          755.48
+        ]
+      }
+    ]
+  }
+}

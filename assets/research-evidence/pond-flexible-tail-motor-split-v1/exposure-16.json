@@ -1,0 +1,17 @@
+{
+  "exe": "build/flexible-tail/motor-split-v1/native/Release/turn_speed_replay.exe",
+  "exeHash": "b58c52180321ce9f65433ac575c659691282ad490b39cb64bc9b4b0348193adf",
+  "args": [
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "assets/research-evidence/pond-flexible-tail-motor-speed-error-v1/continuation/training/actor-13.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/train-worlds.bin",
+    "build/flexible-tail/motor-split-v1/study/training/checkpoints",
+    "9",
+    "16",
+    "build/flexible-tail/motor-split-v1/study/exposure-16.csv"
+  ],
+  "exit": 0,
+  "seconds": 6.3295614,
+  "stderr": "",
+  "stdout": "Verified 8192 lane endpoints. Zero optimizer steps.\r\n"
+}

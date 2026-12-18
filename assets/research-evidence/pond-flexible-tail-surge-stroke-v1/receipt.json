@@ -1,0 +1,30 @@
+{
+  "inputs": [
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\training\\actor-16.bin",
+      "sha256": "46E561E071BE11D50A99900E7486352BF961B0034606D5D2E7CD6159B41ACA13"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    },
+    {
+      "file": "assets/research-evidence/pond-flexible-tail-motor-speed-error-v1/continuation/training/actor-13.bin",
+      "sha256": "d735a2b0e61c6341426da6627b95dca5358460ef5951b26df1501e49257f6dee"
+    }
+  ],
+  "source": "34AD786A13E08B14C04DE5CC2CDBDEBFDFCF759CBC721DAB6585087CFC67A564",
+  "executable": "5FEA1B3107E9FF42D0B0ADF1D5A60B22D1A98A23A6C190455148900F67426CFA",
+  "elapsed_s": 15.6861159,
+  "timeout": false,
+  "exit": 0,
+  "optimizer_steps": 0
+}

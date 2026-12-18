@@ -15,8 +15,9 @@ another dependency location.
 
 The stage target copies the built DLL into the project's extension directory.
 Godot Project Manager can then run **Tadpole Pond | Flexible Tail**. The pond
-opens paused with **Explore pond**, continuous zoom and Details in a left column.
-Restart, the original motor and saved recordings are under Details.
+starts live swimming automatically. The left column offers pause, speed,
+continuous zoom, **Full pond**, **Latest replay** and **Details** with Restart.
+The viewer preserves the live world during replay. **Back to live** returns to it.
 The default native path uses the qualified15-action appended-feedback chooser16 and
 frozen motor88 in live_data. The deployment manifest selects its separately
 named file; previous coverage80 and chooser88 are preserved. The35-input native
@@ -25,5 +26,8 @@ All32 local fields remain; the new three inputs provide distant visitation
 feedback. Motor actions are held80ms and chooser decisions0.8s,
 matching the evaluator independently of rendering. The viewer performs saved
 policy inference and physical simulation; PPO is a separate native GPU process.
-The original manual motor remains available in Details. The deployment manifest
-records exact model/library hashes and the finite qualification scope.
+The earlier manual motor remains archived. The deployment manifest
+records model and library hashes separately from the recording files.
+The four half-hour recordings contain native poses at 80 ms intervals.
+The offline `tools/pond-flexible-tail-chooser/capture-watch.ps1` exporter
+requires the exact source run and matching traces before staging recordings.

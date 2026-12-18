@@ -1,318 +1,428 @@
 extends Node3D
-## Presents frozen native physics and recorded flexible-tail trajectories.
+## The native simulator owns every live decision and physical state.
+## Replays only supply recorded poses to the same renderer.
 
+const Locator := preload("res://pond_locator.gd")
+const Recording := preload("res://swim_recording.gd")
+const LIVE_DATA := "res://live_data/"
 const METRES_PER_UNIT := 0.01
 const SPINE_POINTS := 7
 const RING_SIDES := 12
 const SAMPLES_PER_SPAN := 3
-const TRACE_ARG := "--flex-tail-trace="
-const LIVE_CLASS := &"FlexibleTailLive"
-const LIVE_DATA := "res://live_data/"
-const LIVE_CONTROL_S := 0.02
-const MAX_CONTROLS_PER_FRAME := 5
-const COURSE_OFFSET := Vector3(0, 0.7, 0)
 const ZOOM_STEP := 1.16
-const MIN_ZOOM_SPAN := 8.8
-const UI_SURFACE := Color("173e35")
+const UI_SURFACE := Color("205049")
 const UI_TEXT := Color("eff8ed")
-const UI_ACCENT := Color("b4e3cd")
-const MOVEMENT_PHASES := {
-	"swim": [{"time_s": 0, "label": "Swimming straight"}],
-	"turn": [{"time_s": 0, "label": "Swimming straight"}, {"time_s": 6, "label": "Turning · 30° request"}],
-}
-
-class TraceFrame:
-	var time_s: float
-	var body: Vector3
-	var course_position: Vector3
-	var velocity: Vector3
-	var rotation: Quaternion
-	var spine: PackedVector3Array
-
-class TracePhase:
-	var time_s: float
-	var label: String
+const UI_ACCENT := Color("a6ebce")
+const SPEEDS := [1.0, 2.0, 4.0, 8.0]
+const RECORDINGS := ["Study · Pond start", "Study · Northeast", "Study · West", "Study · Southwest",
+		"Skill · Swim", "Skill · Turn", "Skill · Hold"]
 
 @onready var camera: Camera3D = $Camera3D
-@onready var header: PanelContainer = %Header
-@onready var title: Label = %Title
-@onready var metrics: Label = %Metrics
-@onready var source: Label = %Source
-@onready var review_mode: Button = %ReviewMode
-@onready var live_mode: Button = %LiveMode
-@onready var live_play: Button = %LivePlay
-@onready var turn_left: Button = %Left
-@onready var turn_right: Button = %Right
-@onready var live_status: Label = %LiveStatus
-@onready var live_details: Button = %LiveDetails
-@onready var live_options: VBoxContainer = %LiveOptions
-@onready var control_mode: OptionButton = %ControlMode
-@onready var restart: Button = %Restart
-@onready var live_controls: VBoxContainer = %LiveControls
-@onready var playback_controls: VBoxContainer = %Playback
-@onready var open_trace: Button = %Open
-@onready var message: PanelContainer = %Message
-@onready var status: Label = %Status
-@onready var transport: VBoxContainer = %Transport
 @onready var sidebar: ScrollContainer = %Sidebar
-@onready var play: Button = %Play
+@onready var locator: Locator = %Locator
 @onready var timeline: HSlider = %Timeline
-@onready var clock: Label = %Time
-@onready var trace_dialog: FileDialog = %TraceDialog
-@onready var pond_view: Button = %PondView
-@onready var view_controls: VBoxContainer = %ViewControls
+@onready var play: Button = %Play
 @onready var zoom_in: Button = %ZoomIn
 @onready var zoom_out: Button = %ZoomOut
+@onready var pond_view: Button = %PondView
+@onready var rate: OptionButton = %Rate
+@onready var recordings: OptionButton = %Recording
 
-var frames: Array[TraceFrame] = []
-var phases: Array[TracePhase] = []
-var anchor := Vector3.INF
-var elapsed := 0.0
-var frame_index := 0
-var playing := false
-var reviewing := false
 var live_motor: Object
 var live_snapshot: Dictionary = {}
-var live_playing := false
+var previous: Dictionary = {}
 var live_accumulator := 0.0
-var live_step_s := LIVE_CONTROL_S
-var autonomous := true
-var showing_pond := false
-var zoom_span := 14.0
-var close_span := 14.0
-var pond_span := 140.0
-var pond_preset_span := 120.0
+var live_step_s := 0.08
+var live_error := ""
+var saved_route := PackedVector2Array()
+var saved_sample := -INF
+var recorded := Recording.new()
+var reviewing := false
+var playing := false
+var was_playing := false
+var elapsed := 0.0
 var last_pinch_frame := -1
 var last_pinch_factor := 0.0
 var last_pinch_position := Vector2.INF
 var follow_center := Vector3.ZERO
+var showing_pond := false
+var zoom_span := 20.0
+var close_span := 20.0
+var pond_span := 145.0
 var habitat := preload("res://pond_landscape.gd").new()
 var head := Node3D.new()
 var tail_view := MeshInstance3D.new()
 var tail := ImmediateMesh.new()
-var course_view := MeshInstance3D.new()
-var anchor_view := MeshInstance3D.new()
 var creature_marker := MeshInstance3D.new()
 
 func _ready() -> void:
-	get_window().title = "Tadpole Pond | Flexible Tail"
 	get_viewport().msaa_3d = Viewport.MSAA_4X
 	_build_world()
-	for button in [open_trace, pond_view, zoom_in, zoom_out, play, live_play, restart, live_details, control_mode]:
-		_style_button(button)
-	for button in [live_mode, review_mode, turn_left, turn_right, %Swim, %Turn, %Hold]:
+	for button in [%Play, %Restart, %PondView, %ZoomIn, %ZoomOut, %SwitchMode, %Rate,
+			%Details, %Recording, %StudyRoutes, %LoopReplay, %HideControls, %ShowControls]:
 		_style_button(button)
 	_style_timeline()
-	for readout in [live_status, %Qualification, clock]:
-		var surface := StyleBoxFlat.new()
-		surface.bg_color = UI_SURFACE
-		surface.set_corner_radius_all(9)
-		surface.set_content_margin_all(8)
-		readout.add_theme_stylebox_override("normal", surface)
-	open_trace.pressed.connect(func(): trace_dialog.popup_centered_clamped())
-	live_mode.pressed.connect(_show_live)
-	review_mode.pressed.connect(_show_recordings)
-	live_play.pressed.connect(_toggle_live_play)
-	restart.pressed.connect(_restart_live)
-	live_details.pressed.connect(func():
-		live_options.visible = not live_options.visible
-		live_details.set_pressed_no_signal(live_options.visible)
-		_fit_camera())
-	control_mode.item_selected.connect(_select_control_mode)
-	turn_left.pressed.connect(_request_live_turn.bind(1))
-	turn_right.pressed.connect(_request_live_turn.bind(-1))
+	for speed in SPEEDS:
+		rate.add_item("%d× speed" % speed)
+	for label in RECORDINGS:
+		recordings.add_item(label)
+	play.pressed.connect(_toggle_play)
+	%Restart.pressed.connect(_restart)
+	%SwitchMode.pressed.connect(_switch_mode)
+	%Details.toggled.connect(func(open: bool): %Options.visible = open)
+	%HideControls.pressed.connect(_toggle_controls)
+	%ShowControls.pressed.connect(_toggle_controls)
+	recordings.item_selected.connect(_open_recording)
+	%StudyRoutes.pressed.connect(_toggle_study_routes)
+	%LoopReplay.toggled.connect(func(enabled: bool):
+		%LoopReplay.text = "Loop replay · On" if enabled else "Loop replay · Off")
+	timeline.value_changed.connect(_seek)
 	pond_view.pressed.connect(_toggle_pond_view)
 	zoom_in.pressed.connect(_zoom_by.bind(1.0 / ZOOM_STEP))
 	zoom_out.pressed.connect(_zoom_by.bind(ZOOM_STEP))
-	trace_dialog.file_selected.connect(_open_trace)
-	play.pressed.connect(_toggle_play)
-	timeline.value_changed.connect(_seek)
-	%Swim.pressed.connect(_open_recording.bind("swim"))
-	%Turn.pressed.connect(_open_recording.bind("turn"))
-	%Hold.pressed.connect(_open_recording.bind("hold"))
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with(TRACE_ARG):
-			_set_reviewing(true)
-			_open_trace(arg.trim_prefix(TRACE_ARG))
-			return
+	get_viewport().size_changed.connect(_fit_camera)
+	_fit_camera()
+	zoom_span = close_span
+	_load_live()
 	_show_live()
 
-func _set_reviewing(value: bool) -> void:
-	reviewing = value
-	live_mode.visible = reviewing
-	review_mode.visible = not reviewing
-	live_controls.visible = not reviewing
-	live_status.visible = not reviewing
-	live_options.visible = live_details.button_pressed
-	control_mode.visible = not reviewing
-	restart.visible = not reviewing
-	%Qualification.visible = not reviewing
-	playback_controls.visible = reviewing
-	open_trace.visible = reviewing
-	source.text = "Recorded physics" if reviewing else ("Live · Autonomous" if autonomous else "Live · Original motor")
-	_fit_camera()
+func _load_live() -> void:
+	# Run can precede the first editor import on a fresh checkout.
+	if not ClassDB.class_exists(&"FlexibleTailLive"):
+		GDExtensionManager.load_extension("res://addons/flexible_tail_live/flexible_tail_live.gdextension")
+	if not ClassDB.class_exists(&"FlexibleTailLive"):
+		live_error = "Live simulator unavailable. Choose Latest replay to watch a recorded swim."
+		return
+	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(LIVE_DATA + "exploration-deployment.json"))
+	if not manifest is Dictionary or manifest.get("active_chooser_file", "").is_empty():
+		live_error = "The live policy manifest is missing or invalid."
+		return
+	var dir := ProjectSettings.globalize_path(LIVE_DATA)
+	live_motor = ClassDB.instantiate(&"FlexibleTailLive")
+	if not live_motor.load_autonomous(dir + "fitted-gait.bin", dir + "exploration-motor-88.bin",
+			dir + manifest.active_chooser_file, dir + "straight-evaluation-starts.bin"):
+		live_error = live_motor.get_error()
+		if live_error.is_empty():
+			live_error = "Could not load the live swimmer."
+		live_motor = null
+		return
+	live_snapshot = live_motor.snapshot()
+	previous = live_snapshot
+	live_step_s = live_snapshot.control_s
+	was_playing = true
 
 func _show_live() -> void:
-	if not reviewing and not live_snapshot.is_empty():
-		return
-	playing = false
-	_set_reviewing(false)
-	if live_motor == null and not _load_live_motor():
-		_update_live_controls()
-		return
-	message.hide()
-	_render_live_snapshot()
-	_update_live_controls()
+	reviewing = false
+	locator.show_study_routes([])
+	%StudyRoutes.text = "Show all 30-minute routes"
+	%Replay.hide()
+	%SwitchMode.text = "Latest replay"
+	%Source.text = "LIVE"
+	%Source.add_theme_color_override("font_color", UI_ACCENT)
+	locator.trail = saved_route
+	locator.last_sample = saved_sample
+	playing = was_playing and live_error.is_empty()
+	if not live_snapshot.is_empty():
+		_draw_live()
+	_error(live_error)
 
-func _show_recordings() -> void:
+func _switch_mode() -> void:
 	if reviewing:
+		_show_live()
 		return
-	_set_live_playing(false)
-	_set_reviewing(true)
-	if frames.is_empty():
-		_open_recording("swim")
-	else:
-		message.hide()
-		play.text = "Replay" if elapsed >= timeline.max_value else "Play"
-		_set_subject_visible(true)
-		_render_frame()
+	was_playing = playing
+	saved_route = locator.trail.duplicate()
+	saved_sample = locator.last_sample
+	reviewing = true
+	%Replay.show()
+	%SwitchMode.text = "Back to live"
+	%Source.text = "REPLAY"
+	%Source.add_theme_color_override("font_color", Color("ffe197"))
+	if recordings.selected >= Recording.SWIMS.size():
+		recordings.select(0)
+	_open_recording(recordings.selected)
+	sidebar.call_deferred("ensure_control_visible", timeline)
 
-func _load_live_motor() -> bool:
-	if not ClassDB.class_exists(LIVE_CLASS):
-		_show_live_problem("Live simulation is unavailable. You can still watch the recordings.")
-		return false
-	live_motor = ClassDB.instantiate(LIVE_CLASS)
-	if live_motor == null:
-		_show_live_problem("The live simulator could not start.")
-		return false
-	var loaded: bool
-	if autonomous:
-		var deployment: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIVE_DATA + "exploration-deployment.json"))
-		var chooser_file := String(deployment.get("active_chooser_file", "exploration-chooser-88.bin"))
-		loaded = bool(live_motor.call("load_autonomous",
-			ProjectSettings.globalize_path(LIVE_DATA + "fitted-gait.bin"),
-			ProjectSettings.globalize_path(LIVE_DATA + "exploration-motor-88.bin"),
-			ProjectSettings.globalize_path(LIVE_DATA + chooser_file),
-			ProjectSettings.globalize_path(LIVE_DATA + "straight-evaluation-starts.bin")))
-	else:
-		loaded = bool(live_motor.call("load_motor",
-			ProjectSettings.globalize_path(LIVE_DATA + "fitted-gait.bin"),
-			ProjectSettings.globalize_path(LIVE_DATA + "yaw-offset-update-8.bin"),
-			ProjectSettings.globalize_path(LIVE_DATA + "straight-evaluation-starts.bin")))
-	if not loaded:
-		var detail := String(live_motor.call("get_error"))
-		live_motor = null
-		push_warning(detail)
-		_show_live_problem("The saved live policy could not load. You can still watch the recordings.")
-		return false
-	live_snapshot = live_motor.call("snapshot")
-	live_step_s = float(live_snapshot.get("control_s", LIVE_CONTROL_S))
-	return true
-
-func _restart_live() -> void:
-	if live_motor == null:
+func _open_recording(index: int) -> void:
+	playing = false
+	var clip := Recording.new()
+	if not clip.load_swim(index):
+		_error("This recording is unavailable. Choose another swim.")
 		return
-	_set_live_playing(false)
-	if bool(live_motor.call("reset")):
-		live_snapshot = live_motor.call("snapshot")
-		message.hide()
-		_render_live_snapshot()
-	_update_live_controls()
+	recorded = clip
+	timeline.max_value = recorded.duration
+	timeline.tooltip_text = "Seek through %s of recorded swimming" % _time_label(recorded.duration)
+	%Info.text = recorded.description
+	_seek(0.0)
+	playing = true
+	_error("")
 
-func _select_control_mode(index: int) -> void:
-	_set_live_playing(false)
-	autonomous = index == 0
-	live_motor = null
-	live_snapshot = {}
-	source.text = "Live · Autonomous" if autonomous else "Live · Original motor"
-	_load_live_motor()
-	_render_live_snapshot()
-	_update_live_controls()
-
-func _show_live_problem(text: String) -> void:
-	metrics.hide()
-	_set_subject_visible(false)
-	source.text = "Live unavailable"
-	status.text = text
-	message.show()
-
-func _toggle_live_play() -> void:
-	if live_play.disabled:
+func _toggle_study_routes() -> void:
+	if not locator.study_routes.is_empty():
+		locator.show_study_routes([])
+		%StudyRoutes.text = "Show all 30-minute routes"
+		%Info.text = recorded.description
 		return
-	_set_live_playing(not live_playing)
-	_update_live_controls()
-
-func _set_live_playing(value: bool) -> void:
-	live_playing = value
-	live_accumulator = 0.0
-
-func _request_live_turn(direction: int) -> void:
-	var button := turn_left if direction > 0 else turn_right
-	if reviewing or autonomous or button.disabled:
-		return
-	if bool(live_motor.call("request_turn", direction)):
-		live_snapshot = live_motor.call("snapshot")
-		_update_live_controls()
-
-func _update_live_controls() -> void:
-	var ready := live_motor != null and not live_snapshot.is_empty()
-	var fault := int(live_snapshot.get("fault", 0))
-	var queued := int(live_snapshot.get("queued_direction", 0))
-	live_play.disabled = not ready or fault != 0
-	turn_left.disabled = live_play.disabled or queued != 0
-	turn_right.disabled = turn_left.disabled
-	%ManualControls.visible = not autonomous and not reviewing
-	%Qualification.text = "Verified: 12 pond starts, 4 five-minute runs and 4 thirty-minute runs.\nIndividual coverage: 43–46%; whole pond not yet achieved.\nSaved policies; no training in this view." if autonomous else "Original saved motor. Q / E request 15° turns.\nSwitch modes to return to learned exploration."
-	restart.disabled = not ready
-	live_play.text = "Pause" if live_playing else ("Explore pond" if autonomous else "Play")
-	live_status.text = "Paused"
-	if live_playing:
-		match String(live_snapshot.get("motion", "swim")):
-			"turn_left": live_status.text = "Turning left"
-			"turn_right": live_status.text = "Turning right"
-			_: live_status.text = "Swimming"
-	if not ready:
-		live_status.text = "Live unavailable"
-	elif fault != 0:
-		var error := String(live_motor.call("get_error"))
-		live_status.text = error if not error.is_empty() else "Simulation stopped"
-	elif queued != 0:
-		var cue := "Left turn queued" if queued > 0 else "Right turn queued"
-		live_status.text = cue if live_playing else cue + " · Paused"
-
-func _advance_live(delta: float) -> void:
-	live_accumulator = minf(live_accumulator + delta, live_step_s * MAX_CONTROLS_PER_FRAME)
-	if live_accumulator < live_step_s:
-		return
-	while live_accumulator >= live_step_s:
-		live_accumulator -= live_step_s
-		if not bool(live_motor.call("step_control")):
-			_set_live_playing(false)
-			break
-	live_snapshot = live_motor.call("snapshot")
-	_render_live_snapshot()
-	_update_live_controls()
-
-func _render_live_snapshot() -> void:
-	if live_snapshot.is_empty():
-		return
-	var head_m: Vector3 = live_snapshot["body_position_m"]
-	var orientation: Quaternion = live_snapshot["body_quaternion"]
-	var spine_m: PackedVector3Array = live_snapshot["spine_m"]
-	if spine_m.size() != SPINE_POINTS or not head_m.is_finite() or not orientation.is_finite():
-		return
-	var spine := PackedVector3Array()
-	for point in spine_m:
-		if not point.is_finite():
+	var routes: Array[PackedVector2Array] = []
+	for index in Recording.SWIMS.size():
+		var clip := Recording.new()
+		if not clip.load_swim(index):
+			_error("A 30-minute study recording is unavailable.")
 			return
-		spine.append(point / METRES_PER_UNIT)
-	var com_m: Vector3 = live_snapshot["com_m"]
-	var velocity_m_s: Vector3 = live_snapshot["com_velocity_m_s"]
-	_set_subject_visible(true)
-	_render_subject(head_m / METRES_PER_UNIT, orientation, spine, com_m / METRES_PER_UNIT)
-	var horizontal_speed := Vector2(velocity_m_s.x, velocity_m_s.z).length()
-	metrics.text = "Speed %.1f mm/s" % (horizontal_speed * 1000.0)
-	metrics.show()
+		routes.append(clip.path())
+	locator.show_study_routes(routes)
+	%StudyRoutes.text = "Hide full routes"
+	%Info.text = "Four recorded 30-minute runs\nMint · Pond start  |  Gold · Northeast\nCoral · West  |  Blue · Southwest\nResearch split 2; not the installed chooser"
+
+func _error(problem: String) -> void:
+	var failed := not problem.is_empty()
+	%Error.text = problem
+	%Error.visible = failed
+	play.disabled = failed
+	timeline.editable = not failed
+	%Restart.disabled = failed and (reviewing or not live_motor)
+	if failed:
+		playing = false
+		if reviewing or live_snapshot.is_empty():
+			head.hide()
+			tail_view.hide()
+			creature_marker.hide()
+			locator.clear_route()
+			%Speed.text = "Unavailable"
+			%Clock.text = "—"
+		sidebar.call_deferred("ensure_control_visible", %Error)
+	_update_controls()
+
+func _toggle_play() -> void:
+	if play.disabled:
+		return
+	if reviewing and elapsed >= recorded.duration:
+		_seek(0.0)
+	playing = not playing
+	_update_controls()
+
+func _update_controls() -> void:
+	play.text = "Pause" if playing else "Resume"
+	if play.disabled:
+		play.text = "Stopped"
+	elif reviewing and elapsed >= recorded.duration:
+		play.text = "Replay"
+
+func _restart() -> void:
+	if %Restart.disabled:
+		return
+	if reviewing:
+		_seek(0.0)
+		playing = true
+		_update_controls()
+		return
+	if live_motor.reset():
+		live_snapshot = live_motor.snapshot()
+		previous = live_snapshot
+		live_accumulator = 0.0
+		saved_route = PackedVector2Array()
+		saved_sample = -INF
+		live_error = ""
+		was_playing = true
+		_show_live()
+	else:
+		live_error = "Unable to restart the live swimmer."
+		_error(live_error)
+
+func _seek(time: float) -> void:
+	if not reviewing:
+		return
+	elapsed = clampf(time, 0.0, recorded.duration)
+	locator.clear_route()
+	var t := maxf(0.0, elapsed - locator.TRAIL_STEP * locator.TRAIL_POINTS)
+	while t < elapsed:
+		locator.locate(recorded.center(t), t)
+		t += locator.TRAIL_STEP
+	_draw_recording()
+	_update_controls()
+
+func _process(delta: float) -> void:
+	if not playing:
+		return
+	var advance: float = delta * SPEEDS[rate.selected]
+	if reviewing:
+		elapsed += advance
+		if elapsed >= recorded.duration:
+			if %LoopReplay.button_pressed:
+				elapsed = fposmod(elapsed, recorded.duration)
+				locator.clear_route()
+			else:
+				elapsed = recorded.duration
+				playing = false
+		_draw_recording()
+		_update_controls()
+		return
+	# Process complete native intervals. Cap catch-up after a window stall.
+	live_accumulator = minf(live_accumulator + advance, 8.0 * live_step_s)
+	var due := floori(live_accumulator / live_step_s + 1.0e-9)
+	live_accumulator = maxf(0.0, live_accumulator - due * live_step_s)
+	for tick in due:
+		previous = live_snapshot
+		var ok: bool = live_motor.step_control()
+		live_snapshot = live_motor.snapshot()
+		if not ok or live_snapshot.fault != 0:
+			live_error = live_motor.get_error()
+			if live_error.is_empty():
+				live_error = "Native simulation stopped."
+			previous = live_snapshot
+			_draw_live()
+			_error(live_error)
+			return
+	_draw_live()
+
+func _draw_live() -> void:
+	# Render between actual snapshots to smooth 80 ms controls without feeding
+	# an interpolated position back to the simulator.
+	var w := live_accumulator / live_step_s
+	var spine := PackedVector3Array()
+	for i in range(SPINE_POINTS):
+		spine.append(previous.spine_m[i].lerp(live_snapshot.spine_m[i], w))
+	_render_subject(previous.body_position_m.lerp(live_snapshot.body_position_m, w),
+		previous.body_quaternion.normalized().slerp(live_snapshot.body_quaternion.normalized(), w),
+		spine, previous.com_m.lerp(live_snapshot.com_m, w),
+		lerpf(previous.time_s, live_snapshot.time_s, w), live_snapshot.rolling_speed_mm_s)
+	%Info.text = "Installed live policy\nChooser · appended 16  |  Motor · 88\n%d pond cells visited\n%.0f mm below surface" % [
+		live_snapshot.visited_cells, -1000.0 * live_snapshot.com_m.y]
+
+func _draw_recording() -> void:
+	timeline.set_value_no_signal(elapsed)
+	var frame := recorded.frame(elapsed)
+	_render_subject(frame.body_position_m, frame.body_quaternion, frame.spine_m, frame.com_m,
+		elapsed, frame.rolling_speed_mm_s)
+
+func _time_label(seconds: float) -> String:
+	var s := floori(seconds + 0.0001)
+	return "%02d:%02d" % [s / 60, s % 60]
+
+func _render_subject(pos: Vector3, rotation: Quaternion, spine: PackedVector3Array,
+		com: Vector3, time: float, speed: float) -> void:
+	head.show()
+	tail_view.show()
+	head.position = pos / METRES_PER_UNIT
+	head.quaternion = rotation
+	for i in range(spine.size()):
+		spine[i] /= METRES_PER_UNIT
+	_draw_tail(spine, rotation)
+	# Track the body's center of mass so tail beats do not shake the camera.
+	follow_center = com / METRES_PER_UNIT
+	creature_marker.position = follow_center
+	locator.locate(com, time)
+	%Clock.text = _time_label(time)
+	if reviewing:
+		%Clock.text += " / " + _time_label(recorded.duration)
+	%Speed.text = "%.1f mm/s" % speed
+	_place_camera()
+
+func _toggle_controls() -> void:
+	sidebar.visible = not sidebar.visible
+	%ShowControls.visible = not sidebar.visible
+	if sidebar.visible:
+		sidebar.scroll_vertical = 0
+		play.grab_focus()
+	_fit_camera()
+
+func _fit_camera() -> void:
+	var window := get_viewport().get_visible_rect().size
+	var compact := window.x < 530.0 or window.y < 500
+	sidebar.offset_left = 8.0 if compact else 16.0
+	sidebar.offset_top = sidebar.offset_left
+	sidebar.offset_bottom = -sidebar.offset_left
+	sidebar.offset_right = 174.0 if compact else 234.0
+	%Title.add_theme_font_size_override("font_size", 17 if compact else 21)
+	%Clock.add_theme_font_size_override("font_size", 12 if compact else 14)
+	%Source.add_theme_font_size_override("font_size", 12 if compact else 14)
+	locator.custom_minimum_size.y = 86.0 if compact else 114.0
+	var aspect := maxf(100.0, window.x - _gutter()) / maxf(1.0, window.y)
+	var radii := habitat.water_radii_m / METRES_PER_UNIT
+	var old_close := close_span
+	var old_pond := pond_span
+	close_span = maxf(19.0, 16.0 / aspect)
+	pond_span = maxf(radii.x * 2.24 / aspect, radii.y * 1.92)
+	if is_equal_approx(zoom_span, old_pond):
+		zoom_span = pond_span
+	elif is_equal_approx(zoom_span, old_close):
+		zoom_span = close_span
+	_zoom_by(1.0)
+
+func _gutter() -> float:
+	return sidebar.offset_right + 10.0 if sidebar.visible else 0.0
+
+func _place_camera() -> void:
+	var extent := get_viewport().get_visible_rect().size
+	var target := follow_center
+	# Keep the swimmer on screen at intermediate zoom levels near the bank.
+	var ratio := clampf((extent.x - _gutter()) / maxf(1.0, extent.y), 0.1, 10.0)
+	var available := Vector2(zoom_span * ratio, zoom_span) * 0.46
+	var overview := smoothstep(close_span, pond_span, zoom_span)
+	target.x -= clampf(target.x * overview, -available.x + 3.5, available.x - 3.5)
+	target.z -= clampf(target.z * overview, -available.y + 3.5, available.y - 3.5)
+	camera.position = target + Vector3(0, 1.4, 1).normalized() * maxf(30.0, zoom_span * 2.0)
+	camera.look_at(target)
+	camera.size = zoom_span
+	camera.h_offset = -_gutter() * 0.5 / maxf(extent.y, 1.0) * zoom_span
+	showing_pond = zoom_span >= pond_span * 0.75
+	pond_view.text = "Follow" if showing_pond else "Full pond"
+	creature_marker.visible = head.visible and zoom_span >= maxf(72.0, close_span * 1.8)
+	creature_marker.scale = Vector3.ONE * maxf(10.0, 60.0 * zoom_span / maxf(extent.y, 1.0))
+
+func _toggle_pond_view() -> void:
+	var size := get_viewport().get_visible_rect().size
+	if not showing_pond and sidebar.visible and size.x < 540 and size.y > size.x:
+		# Give a portrait overview the entire screen. Controls remain one tap away.
+		_toggle_controls()
+	zoom_span = close_span if showing_pond else pond_span
+	_zoom_by(1.0)
+
+func _zoom_by(factor: float) -> void:
+	if not is_finite(factor) or factor <= 0.0:
+		return
+	var minimum := close_span * 0.68
+	zoom_span = clampf(zoom_span * factor, minimum, pond_span)
+	zoom_in.disabled = zoom_span <= minimum + 0.001
+	zoom_out.disabled = zoom_span >= pond_span - 0.001
+	_place_camera()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_PLUS, KEY_EQUAL, KEY_KP_ADD: _zoom_by(1.0 / ZOOM_STEP)
+		KEY_MINUS, KEY_KP_SUBTRACT: _zoom_by(ZOOM_STEP)
+		KEY_P, KEY_SPACE: _toggle_play()
+		KEY_V: _toggle_pond_view()
+		KEY_H: _toggle_controls()
+		KEY_R: _restart()
+		_: return
+	get_viewport().set_input_as_handled()
+
+func _unhandled_input(event: InputEvent) -> void:
+	var factor := 0.0
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			factor = 1.0 / ZOOM_STEP
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			factor = ZOOM_STEP
+	elif event is InputEventMagnifyGesture and event.factor > 0.0:
+		# Godot 4.4's injected gesture path delivers an identical transformed copy.
+		# Coalesce identical packets within a frame without throttling other inputs.
+		var frame := Engine.get_process_frames()
+		if frame == last_pinch_frame and event.factor == last_pinch_factor and event.position == last_pinch_position:
+			return
+		last_pinch_frame = frame
+		last_pinch_factor = event.factor
+		last_pinch_position = event.position
+		factor = 1.0 / event.factor
+	if factor == 0.0:
+		return
+	if sidebar.visible and sidebar.get_global_rect().has_point(event.position):
+		return
+	_zoom_by(factor)
+	get_viewport().set_input_as_handled()
 
 func _build_world() -> void:
 	var world := WorldEnvironment.new()
@@ -347,32 +457,21 @@ func _build_world() -> void:
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
 	tail_view.material_override = skin
 	add_child(tail_view)
-	var course_material := StandardMaterial3D.new()
-	course_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	course_material.albedo_color = Color("69a78b")
-	course_view.material_override = course_material
-	add_child(course_view)
-	var anchor_material := StandardMaterial3D.new()
-	anchor_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	anchor_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	anchor_material.no_depth_test = true
-	anchor_material.albedo_color = Color("f6cb86d9")
-	anchor_view.material_override = anchor_material
-	anchor_view.mesh = _anchor_mesh()
-	add_child(anchor_view)
-	var locator_material := anchor_material.duplicate() as StandardMaterial3D
-	locator_material.albedo_color = Color("fff1b4")
-	creature_marker.material_override = locator_material
-	creature_marker.mesh = _anchor_mesh()
-	creature_marker.scale = Vector3.ONE * 11.5
+	locator.configure(habitat)
+	var marker := StandardMaterial3D.new()
+	marker.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	marker.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	marker.no_depth_test = true
+	marker.albedo_color = Color("ffe197")
+	creature_marker.material_override = marker
+	creature_marker.mesh = _marker_mesh()
 	add_child(creature_marker)
-	_set_subject_visible(false)
-	_place_camera(Vector3.ZERO)
-	get_viewport().size_changed.connect(_fit_camera)
-	_fit_camera()
+	head.hide()
+	tail_view.hide()
+	creature_marker.hide()
 
 func _style_button(button: Button) -> void:
-	var primary := button == live_play or button == play
+	var primary := button == play
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var surface := StyleBoxFlat.new()
 		surface.set_corner_radius_all(9)
@@ -381,16 +480,17 @@ func _style_button(button: Button) -> void:
 		match state:
 			"normal": surface.bg_color = UI_ACCENT if primary else UI_SURFACE
 			"hover": surface.bg_color = Color("c9efdd") if primary else Color("285e50")
-			"pressed": surface.bg_color = Color("8dc7ac") if primary else Color("326d5d")
+			"pressed": surface.bg_color = Color("8dc7ac") if primary else Color("316e60")
 			"disabled": surface.bg_color = Color("243f36")
 			"focus":
 				surface.draw_center = false
 				surface.set_border_width_all(2)
-				surface.border_color = UI_ACCENT
+				surface.border_color = Color("ffe197")
 				surface.set_expand_margin_all(2)
 		button.add_theme_stylebox_override(state, surface)
 	var text_color := Color("173e35") if primary else UI_TEXT
 	button.add_theme_color_override("font_color", text_color)
+	button.add_theme_color_override("font_focus_color", text_color)
 	button.add_theme_color_override("font_hover_color", text_color)
 	button.add_theme_color_override("font_pressed_color", text_color)
 	button.add_theme_color_override("font_hover_pressed_color", text_color)
@@ -402,11 +502,11 @@ func _style_timeline() -> void:
 		track.set_corner_radius_all(3)
 		track.content_margin_top = 3.0
 		track.content_margin_bottom = 3.0
-		track.bg_color = Color("a1b8a9") if part == "slider" else Color("326d5d")
+		track.bg_color = Color("507e77") if part == "slider" else UI_ACCENT
 		timeline.add_theme_stylebox_override(part, track)
 	var dot := Gradient.new()
 	dot.offsets = PackedFloat32Array([0.0, 0.72, 0.88, 1.0])
-	dot.colors = PackedColorArray([Color("285e50"), Color("285e50"), Color("285e5000"), Color("285e5000")])
+	dot.colors = PackedColorArray([UI_ACCENT, UI_ACCENT, Color("a6ebce00"), Color("a6ebce00")])
 	var thumb := GradientTexture2D.new()
 	thumb.gradient = dot
 	thumb.width = 19
@@ -439,315 +539,14 @@ func _sphere(parent: Node3D, at: Vector3, dimensions: Vector3, color: Color) -> 
 	model.position = at
 	model.scale = dimensions
 
-func _open_recording(recording: String) -> void:
-	_open_trace("res://recordings/%s.json" % recording, recording)
-
-func _open_trace(path: String, recording: String = "") -> void:
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		_show_problem("Could not open the selected trace.")
-		return
-	var data: Variant = JSON.parse_string(file.get_as_text())
-	if not data is Dictionary or not data.get("frames") is Array:
-		_show_problem("The trace is missing its physics frames.")
-		return
-	var decoded: Array[TraceFrame] = []
-	var previous_time := -INF
-	for sample in data.frames:
-		var frame := _decode_frame(sample, previous_time)
-		if frame == null:
-			_show_problem("The trace has an invalid physics frame.")
-			return
-		decoded.append(frame)
-		previous_time = frame.time_s
-	if decoded.size() < 2:
-		_show_problem("The trace needs at least two physics frames.")
-		return
-	frames = decoded
-	phases = _read_phases(data.get("phases", MOVEMENT_PHASES.get(recording)))
-	anchor = _read_vector(data.get("anchor_m"))
-	if anchor.is_finite():
-		anchor_view.position = anchor - COURSE_OFFSET
-	elapsed = 0.0
-	frame_index = 0
-	playing = not recording.is_empty()
-	timeline.max_value = frames[-1].time_s - frames[0].time_s
-	timeline.set_value_no_signal(0.0)
-	play.text = "Pause" if playing else "Play"
-	play.disabled = false
-	timeline.editable = true
-	for button in [%Swim, %Turn, %Hold]:
-		button.set_pressed_no_signal(String(button.name).to_lower() == recording)
-	message.hide()
-	_set_subject_visible(true)
-	_build_course()
-	_render_frame()
-	print("Flexible tail preview loaded %d frames (%.3f s) from %s" % [frames.size(), timeline.max_value, path])
-
-func _decode_frame(sample: Variant, previous_time: float) -> TraceFrame:
-	if not sample is Dictionary:
-		return null
-	var time: Variant = sample.get("time_s")
-	if not _is_number(time) or float(time) <= previous_time:
-		return null
-	var origin := _read_vector(sample.get("body_position_m"))
-	var raw_rotation: Variant = sample.get("body_quaternion")
-	if not origin.is_finite() or not raw_rotation is Array or raw_rotation.size() != 4:
-		return null
-	for n in raw_rotation:
-		if not _is_number(n):
-			return null
-	var rotation := Quaternion(raw_rotation[0], raw_rotation[1], raw_rotation[2], raw_rotation[3])
-	if rotation.length_squared() < 0.000001 or not rotation.is_finite():
-		return null
-	var points: Variant = sample.get("spine_m")
-	if not points is Array or points.size() != SPINE_POINTS:
-		return null
-	var spine := PackedVector3Array()
-	for point in points:
-		var position := _read_vector(point)
-		if not position.is_finite():
-			return null
-		if not spine.is_empty() and position.distance_squared_to(spine[-1]) < 1e-8:
-			return null
-		spine.append(position)
-	var frame := TraceFrame.new()
-	frame.time_s = float(time)
-	frame.body = origin
-	frame.course_position = _read_vector(sample.get("com_m", sample.get("body_position_m")))
-	if not frame.course_position.is_finite():
-		return null
-	frame.velocity = _read_vector(sample.get("com_velocity_m_s"))
-	frame.rotation = rotation.normalized()
-	frame.spine = spine
-	return frame
-
-func _read_phases(raw: Variant) -> Array[TracePhase]:
-	var result: Array[TracePhase] = []
-	if not raw is Array:
-		return result
-	var previous_time := -INF
-	for value in raw:
-		if not value is Dictionary:
-			continue
-		var time: Variant = value.get("time_s")
-		var label: Variant = value.get("label")
-		if not _is_number(time) or not label is String:
-			continue
-		if float(time) <= previous_time or float(time) < frames[0].time_s or float(time) > frames[-1].time_s:
-			continue
-		var phase_label: String = label.strip_edges()
-		if phase_label.is_empty() or phase_label.length() > 32:
-			continue
-		var phase := TracePhase.new()
-		phase.time_s = float(time)
-		phase.label = phase_label
-		result.append(phase)
-		previous_time = phase.time_s
-	return result
-
-func _is_number(value: Variant) -> bool:
-	return (value is float or value is int) and is_finite(float(value))
-
-func _read_vector(value: Variant) -> Vector3:
-	if value is Array and value.size() == 3:
-		if _is_number(value[0]) and _is_number(value[1]) and _is_number(value[2]):
-			return Vector3(value[0], value[1], value[2]) / METRES_PER_UNIT
-	return Vector3.INF
-
-func _show_problem(problem: String) -> void:
-	playing = false
-	play.text = "Play"
-	play.disabled = true
-	timeline.editable = false
-	clock.text = ""
-	metrics.hide()
-	_set_subject_visible(false)
-	status.text = problem
-	message.show()
-	push_warning(problem)
-
-func _set_subject_visible(visible: bool) -> void:
-	head.visible = visible
-	tail_view.visible = visible
-	course_view.visible = visible and reviewing
-	anchor_view.visible = visible and reviewing and anchor.is_finite()
-	creature_marker.visible = visible and showing_pond
-
-func _anchor_mesh() -> ImmediateMesh:
+func _marker_mesh() -> ImmediateMesh:
 	var marker := ImmediateMesh.new()
 	marker.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
 	for i in range(33):
 		var angle := TAU * i / 32.0
 		marker.surface_add_vertex(Vector3(cos(angle), 0, sin(angle)) * 0.23)
 	marker.surface_end()
-	marker.surface_begin(Mesh.PRIMITIVE_LINES)
-	marker.surface_add_vertex(Vector3.LEFT * 0.12)
-	marker.surface_add_vertex(Vector3.RIGHT * 0.12)
-	marker.surface_add_vertex(Vector3.FORWARD * 0.12)
-	marker.surface_add_vertex(Vector3.BACK * 0.12)
-	marker.surface_end()
 	return marker
-
-func _build_course() -> void:
-	var course := ImmediateMesh.new()
-	course.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
-	for frame in frames:
-		course.surface_add_vertex(frame.course_position - COURSE_OFFSET)
-	course.surface_end()
-	course_view.mesh = course
-
-func _toggle_play() -> void:
-	if not playing and elapsed >= timeline.max_value:
-		_seek(0.0)
-	playing = not playing
-	play.text = "Pause" if playing else "Play"
-
-func _seek(value: float) -> void:
-	elapsed = value
-	timeline.set_value_no_signal(value)
-	_render_frame()
-
-func _process(delta: float) -> void:
-	if not reviewing:
-		if live_playing:
-			_advance_live(delta)
-		return
-	if not playing:
-		return
-	_seek(minf(timeline.max_value, elapsed + delta))
-	if elapsed >= timeline.max_value:
-		playing = false
-		play.text = "Replay"
-
-func _render_frame() -> void:
-	var time := elapsed + frames[0].time_s
-	while frame_index < frames.size() - 2 and frames[frame_index + 1].time_s < time:
-		frame_index += 1
-	while frame_index > 0 and frames[frame_index].time_s > time:
-		frame_index -= 1
-	var first := frames[frame_index]
-	var next := frames[frame_index + 1]
-	var weight := (time - first.time_s) / (next.time_s - first.time_s)
-	var spine := PackedVector3Array()
-	for i in range(SPINE_POINTS):
-		spine.append(first.spine[i].lerp(next.spine[i], weight))
-	_render_subject(first.body.lerp(next.body, weight),
-		first.rotation.slerp(next.rotation, weight).normalized(), spine,
-		first.course_position.lerp(next.course_position, weight))
-	clock.text = "%.1f / %.1f s" % [elapsed, timeline.max_value]
-	_render_metrics(time, first, next, weight)
-
-func _render_subject(position: Vector3, orientation: Quaternion, spine: PackedVector3Array, com: Vector3) -> void:
-	head.position = position
-	head.quaternion = orientation
-	_draw_tail(spine, orientation)
-	follow_center = head.position.lerp(spine[-1], 0.43)
-	creature_marker.position = com
-	_place_camera(follow_center)
-
-func _render_metrics(time: float, first: TraceFrame, next: TraceFrame, weight: float) -> void:
-	var readout := PackedStringArray()
-	var phase_label := ""
-	for phase in phases:
-		if time < phase.time_s:
-			break
-		phase_label = phase.label
-	if not phase_label.is_empty():
-		readout.append(phase_label)
-	if first.velocity.is_finite() and next.velocity.is_finite():
-		var speed_mm_s := first.velocity.lerp(next.velocity, weight).length() * METRES_PER_UNIT * 1000.0
-		readout.append("COM speed %.2f mm/s" % speed_mm_s)
-	if anchor.is_finite():
-		var offset := first.course_position.lerp(next.course_position, weight) - anchor
-		var mm_from_anchor := Vector2(offset.x, offset.z).length() * METRES_PER_UNIT * 1000.0
-		readout.append("%.1f mm from anchor" % mm_from_anchor)
-	metrics.text = "\n".join(readout)
-	metrics.visible = not readout.is_empty()
-
-func _place_camera(center: Vector3) -> void:
-	# Blend framing across one continuous orthographic zoom range.
-	var overview := smoothstep(close_span * 2.0, pond_preset_span * 0.9, zoom_span)
-	center = center.lerp(Vector3.ZERO, overview)
-	camera.position = center + Vector3(0.03, 1.4, 1.0).normalized() * maxf(30.0, zoom_span * 2.0)
-	camera.look_at(center)
-	camera.size = zoom_span
-	# Reserve the left column without changing the world's scale or creature size.
-	camera.h_offset = -sidebar.offset_right * 0.5 / maxf(get_viewport().get_visible_rect().size.y, 1.0) * zoom_span
-	showing_pond = overview > 0.5
-	pond_view.text = "Follow tadpole" if showing_pond else "Pond view"
-	creature_marker.visible = head.visible and showing_pond
-
-func _toggle_pond_view() -> void:
-	zoom_span = close_span if showing_pond else pond_preset_span
-	_fit_camera()
-
-func _zoom_by(factor: float) -> void:
-	if not is_finite(factor) or factor <= 0.0:
-		return
-	zoom_span = clampf(zoom_span * factor, close_span * 0.65, pond_span * 1.15)
-	_fit_camera()
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if trace_dialog.visible or not event is InputEventKey or not event.pressed or event.echo:
-		return
-	if event.keycode in [KEY_PLUS, KEY_EQUAL, KEY_KP_ADD]:
-		_zoom_by(1.0 / ZOOM_STEP)
-	elif event.keycode in [KEY_MINUS, KEY_KP_SUBTRACT]:
-		_zoom_by(ZOOM_STEP)
-	elif not reviewing and event.keycode == KEY_P:
-		_toggle_live_play()
-	elif not reviewing and event.keycode == KEY_Q:
-		_request_live_turn(1)
-	elif not reviewing and event.keycode == KEY_E:
-		_request_live_turn(-1)
-	elif not reviewing and event.keycode == KEY_R:
-		_restart_live()
-	else:
-		return
-	get_viewport().set_input_as_handled()
-
-func _unhandled_input(event: InputEvent) -> void:
-	if trace_dialog.visible:
-		return
-	var factor := 0.0
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			factor = 1.0 / ZOOM_STEP
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			factor = ZOOM_STEP
-	elif event is InputEventMagnifyGesture and event.factor > 0.0:
-		# Godot 4.4's injected gesture path delivers an identical transformed copy.
-		# Coalesce identical packets within a frame without throttling other inputs.
-		var frame := Engine.get_process_frames()
-		if frame == last_pinch_frame and event.factor == last_pinch_factor and event.position == last_pinch_position:
-			return
-		last_pinch_frame = frame
-		last_pinch_factor = event.factor
-		last_pinch_position = event.position
-		factor = 1.0 / event.factor
-	if factor == 0.0:
-		return
-	if sidebar.get_global_rect().has_point(event.position):
-		return
-	_zoom_by(factor)
-	get_viewport().set_input_as_handled()
-
-func _fit_camera() -> void:
-	var window := get_viewport().get_visible_rect().size
-	sidebar.offset_right = 172.0 if window.x <= 480 else 196.0
-	var available_aspect := maxf(window.x - sidebar.offset_right - 16.0, 100.0) / maxf(window.y, 1.0)
-	close_span = maxf(MIN_ZOOM_SPAN, 12.0 / available_aspect)
-	var radii := habitat.water_radii_m / METRES_PER_UNIT
-	pond_span = maxf(radii.x * 2.0 / available_aspect, radii.y * 2.0 * 0.82)
-	# Portrait framing may crop the outer banks instead of shrinking the pond
-	# into the narrow space beside the controls. Full-pond zoom remains available.
-	pond_preset_span = minf(pond_span * 0.85, radii.y * 2.0 * 0.82 * 1.5)
-	zoom_span = clampf(zoom_span, close_span * 0.65, pond_span * 1.15)
-	zoom_in.disabled = zoom_span <= close_span * 0.65 + 0.001
-	zoom_out.disabled = zoom_span >= pond_span * 1.15 - 0.001
-	title.add_theme_font_size_override("font_size", 18 if window.x <= 480.0 else 20)
-	_place_camera(follow_center)
 
 func _draw_tail(spine: PackedVector3Array, rotation: Quaternion) -> void:
 	var centerline := PackedVector3Array()

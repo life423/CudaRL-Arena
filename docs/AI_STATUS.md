@@ -1,4 +1,51 @@
-# AI status — December 15, 2026
+# AI status — December 16, 2026
+
+## Overall project mission
+
+Build a technically credible native C++/CUDA reinforcement-learning simulator
+and portfolio project to help the user get hired as an AI developer. Its
+central demonstration is an evolving physical creature that can be surprised
+by user actions and measurably adapt in real time from experience. Reproducible
+experiments, preserved checkpoints, clear separation of frozen inference from
+real learning updates, and honest limits are part of the engineering evidence.
+
+The creature's longer journey is dependable aquatic movement, interaction-driven
+adaptation that retains earlier skills, physical growth and underwater legs,
+climbing out of the pond, shallow crawling and land movement, then eventual
+manipulation. These later abilities are roadmap goals, not claims about the
+current implementation.
+
+## Current creature milestone
+
+The first physical capability milestone is for the creature to swim naturally
+around the pond for sustained periods,
+explore the whole pond when it chooses, handle banks without trapping or
+repeatedly circling into them, and swim at different depths. This goal takes
+priority over foundation tooling and architecture cleanup. Assess open-water and
+bank-adjacent coverage, time moving, stalls, bank approaches/recoveries, and
+stable swimming from representative depths, guard stops and resets separately.
+Do not count
+teleports, scripted paths or resets as competence.
+
+The installed motor-88/appended-16 pair completed four archived 30-minute swims
+without guard stops or resets, with 43.91% mean individual coverage. This is
+useful baseline evidence, not whole-pond qualification. Separate 72/75/80 mm
+evaluations are evidence for fixed-depth swimming at those starts, not broad
+depth qualification. Within-run depth transitions are not assumed by the current
+product goal. Whole-pond exploration, robust bank handling and multi-depth
+swimming remain open acceptance goals. The bounded
+native diagnostic is supporting work only; see
+[`MINIMAL_FOUNDATION_PLAN.txt`](MINIMAL_FOUNDATION_PLAN.txt).
+
+**[Overlapping returns](../assets/research-evidence/pond-flexible-tail-overlap-v1/README.md)** · Closed without promotion. The separate split-2 chooser ran four CUDA PPO batches on 1,024 worlds with 23 continuation decisions per world, 98,304 optimizer samples and 16 steps. Step 16 passed 84/84 short finishes but missed sustained proximity, west and southwest floors, and 4/4 long swims. Coverage 59.13% includes a clearance stop at 1,510.995 s on the Godot start. One straight request in 8,635 long-swim decisions. The final 51 requests were 12 mm/s at −8°/s. Diagnose that approach before further training. The logged old-window comparison was reconstructed separately. No training is active. Motor 88 and the installed chooser are unchanged.
+
+**Viewer** · The registered `flexible-tail-preview` project now starts autonomous live swimming on Run. The deployed policy is still appended-16 with motor 88. Latest replay shows the four archived long-memory step 16 swims. The native pose exporter reproduced all four traces byte for byte. Replays pause the live world and never supply commands to it. The camera, controls and playback share one main scene. Old manual steering UI and launcher script were removed. The separate `live/` project remains a regression fixture.
+
+Latest [longer-lived world study](../assets/research-evidence/pond-flexible-tail-long-memory-v1/README.md) is closed. The copied split-2 chooser saw 2,134 ahead-newer decisions in 98,304 PPO samples and tried zero turn rate 160 times there. It still repeated the same four half-hour routes. Step 16 completed 83/84 short tests, failed the sampled 72 mm counterclockwise approach, and missed the sustained shoreline and coverage gates. The study preserves 1,024 lane histories with no new timed resets. The saved motor and installed chooser remain unchanged. No training is running.
+
+The [paired pond maps](../assets/research-evidence/pond-flexible-tail-pond-map-v1/README.md) show split checkpoint 2 averaged 56.96% per swim versus 43.9% for installed appended-16. It never chose zero turn rate across 8,996 decisions. All eight half-hour swims finished safely.
+
+The [straightening continuation](../assets/research-evidence/pond-flexible-tail-straight-credit-v1/README.md) is closed. Native CUDA PPO on a copy of split 2 completed 98,304 decisions in 1,024 worlds and 16 optimizer steps. The retained checkpoint finished all 84 short swims and four half-hours but repeated the same paths. Sustained near-bank movement, mean coverage, west and southwest floors failed. Motor 88 and Godot remain unchanged. Before another run, address the training histories. Ahead looked newer than both sides at either point-probe distance on only 15 training decisions versus 892 in the long swims. No extra training is pending.
 
 ## Agreed chooser work, in order
 
@@ -1143,3 +1190,27 @@ calm holding from rest in the declared cases. It does not prove arbitrary
 arrival/braking, exact target recovery, currents or indefinite stability.
 The saved qualified candidate may be inspected in the native research viewer;
 frozen playback is not ongoing learning. Viewer validation is separate.
+# Isolated native diagnostic foundation
+
+The minimal-foundation branch/worktree has grown into substantial flexible-tail
+pond and chooser research. Preserve that work, motor 88, all checkpoints and the
+original pond. A new bounded native diagnostic is being added alongside it; it
+is not a third restart or a replacement product. Current source, not the October
+plan wording, defines the diagnostic subject: the flexible-tail body already
+used here. The October contact-v2 study used another body/contact path, so its
+failure does not diagnose flexible-tail behavior.
+
+Contact-v2 is stopped. Its 0.5 mm overlap gate failed on rolled fixture 5 at all
+three tested substeps: head overlap was 0.588119 mm at 0.185 s (5 ms), about
+0.506610 mm at 0.185 s (2.5 ms), and 0.513539 mm at 0.18625 s (1.25 ms). CPU
+and CUDA both failed; 4,440 substeps ran, while full five-second trajectories,
+support-window acceptance, free-water comparison and all new motor training or
+evaluation remained unrun. These are measured results for the stopped study,
+not a conclusion about the flexible-tail model. See `MOTOR_V2_RESULTS.md:64-82`
+and `:89-129`, plus `build/motor-v2/2026-10-30-v1/contact-run.log:1`.
+
+The proposed utility lives under `tools/diagnostic-foundation/`, steps only
+explicit bounded native hold/yaw/pitch commands, and saves a versioned physical
+state separately under the user's local application data. It does not call PPO,
+alter physics/contact limits, use motor 88, or change a pond entry/save format.
+The full field list, acceptance criteria, stop boundary and counterargument are

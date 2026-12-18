@@ -1,0 +1,631 @@
+{
+  "method": "Straight score is the normalized advantage contribution to the common zero-rate bias at collection, before entropy, Adam or later passes. Old score reuses the identical prefix, with credit cut at its original boundary. Only the first batch exactly matches the previous experiment.",
+  "optimizer_steps": 16,
+  "selected": 16,
+  "primary": {
+    "n": 98304,
+    "straight": 6708,
+    "greedy": 0,
+    "old_seconds": 9.997916666666669,
+    "new_seconds": 19.195735677083334,
+    "old_score": {
+      "mean": -0.0026638399555380253,
+      "se": 0.0015620031201755173,
+      "lanes": 1024
+    },
+    "rolling_score": {
+      "mean": -0.0018209355511639598,
+      "se": 0.0017668161519658009,
+      "lanes": 1024
+    },
+    "change": {
+      "mean": 0.0008429044043740591,
+      "se": 0.001219484557477498,
+      "lanes": 1024
+    }
+  },
+  "novel": {
+    "n": 2150,
+    "straight": 192,
+    "greedy": 0,
+    "old_seconds": 9.889860465116278,
+    "new_seconds": 19.200000000000003,
+    "old_score": {
+      "mean": 0.013304237400352638,
+      "se": 0.010752924864347127,
+      "lanes": 498
+    },
+    "rolling_score": {
+      "mean": 0.011262529183155841,
+      "se": 0.010423510280445305,
+      "lanes": 498
+    },
+    "change": {
+      "mean": -0.0020417082171968214,
+      "se": 0.008193412209281898,
+      "lanes": 498
+    }
+  },
+  "by_depth": {
+    "72": {
+      "n": 32640,
+      "straight": 2140,
+      "greedy": 0,
+      "old_seconds": 10,
+      "new_seconds": 19.200000000000003,
+      "old_score": {
+        "mean": -0.0026392078394048752,
+        "se": 0.0025872645455600482,
+        "lanes": 340
+      },
+      "rolling_score": {
+        "mean": -0.0010834919985440953,
+        "se": 0.0035705444669719166,
+        "lanes": 340
+      },
+      "change": {
+        "mean": 0.0015557158408607968,
+        "se": 0.002640113959586422,
+        "lanes": 340
+      }
+    },
+    "75": {
+      "n": 32832,
+      "straight": 2266,
+      "greedy": 0,
+      "old_seconds": 9.996881091617935,
+      "new_seconds": 19.19327485380117,
+      "old_score": {
+        "mean": -0.002898249592941145,
+        "se": 0.0027099517932805527,
+        "lanes": 342
+      },
+      "rolling_score": {
+        "mean": -0.0010747693171766384,
+        "se": 0.002665754919914062,
+        "lanes": 342
+      },
+      "change": {
+        "mean": 0.0018234802757644743,
+        "se": 0.0017895814375369966,
+        "lanes": 342
+      }
+    },
+    "80": {
+      "n": 32832,
+      "straight": 2302,
+      "greedy": 0,
+      "old_seconds": 9.996881091617935,
+      "new_seconds": 19.19395711500975,
+      "old_score": {
+        "mean": -0.002453918386805278,
+        "se": 0.002820636003219936,
+        "lanes": 342
+      },
+      "rolling_score": {
+        "mean": -0.0033002328023757346,
+        "se": 0.0028851699394027027,
+        "lanes": 342
+      },
+      "change": {
+        "mean": -0.0008463144155704471,
+        "se": 0.001803919049077815,
+        "lanes": 342
+      }
+    }
+  },
+  "by_practice": {
+    "moving": {
+      "n": 24576,
+      "straight": 1697,
+      "greedy": 0,
+      "old_seconds": 9.995833333333334,
+      "new_seconds": 19.191015625000002,
+      "old_score": {
+        "mean": -0.00016393044722206793,
+        "se": 0.0029851717238249514,
+        "lanes": 256
+      },
+      "rolling_score": {
+        "mean": -0.0004271362502888814,
+        "se": 0.0030036545187052768,
+        "lanes": 256
+      },
+      "change": {
+        "mean": -0.0002632058030668097,
+        "se": 0.002013475610077241,
+        "lanes": 256
+      }
+    },
+    "tangent": {
+      "n": 24576,
+      "straight": 1701,
+      "greedy": 0,
+      "old_seconds": 10,
+      "new_seconds": 19.200000000000003,
+      "old_score": {
+        "mean": -0.0058918069738999644,
+        "se": 0.0032562547772964096,
+        "lanes": 256
+      },
+      "rolling_score": {
+        "mean": -0.005367442204950636,
+        "se": 0.004370080328254196,
+        "lanes": 256
+      },
+      "change": {
+        "mean": 0.0005243647689493219,
+        "se": 0.0033351755824235978,
+        "lanes": 256
+      }
+    },
+    "interior": {
+      "n": 49152,
+      "straight": 3310,
+      "greedy": 0,
+      "old_seconds": 9.997916666666669,
+      "new_seconds": 19.195963541666668,
+      "old_score": {
+        "mean": -0.0022998112005150283,
+        "se": 0.0022098258616346433,
+        "lanes": 512
+      },
+      "rolling_score": {
+        "mean": -0.0007445818747081628,
+        "se": 0.002337984494081478,
+        "lanes": 512
+      },
+      "change": {
+        "mean": 0.0015552293258068492,
+        "se": 0.0014714471790164068,
+        "lanes": 512
+      }
+    }
+  },
+  "by_batch": [
+    {
+      "all": {
+        "n": 24576,
+        "straight": 1660,
+        "greedy": 0,
+        "old_seconds": 9.995833333333334,
+        "new_seconds": 19.188020833333336,
+        "old_score": {
+          "mean": 0.00041254572359511184,
+          "se": 0.0027525701363106604,
+          "lanes": 1024
+        },
+        "rolling_score": {
+          "mean": -0.0006568789459571071,
+          "se": 0.004102825831626914,
+          "lanes": 1024
+        },
+        "change": {
+          "mean": -0.0010694246695522284,
+          "se": 0.0033588436316529073,
+          "lanes": 1024
+        }
+      },
+      "novel": {
+        "n": 370,
+        "straight": 33,
+        "greedy": 0,
+        "old_seconds": 9.621621621621621,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": 0.016905259381487427,
+          "se": 0.021418396861807878,
+          "lanes": 148
+        },
+        "rolling_score": {
+          "mean": 0.019181466098038103,
+          "se": 0.02233018641145743,
+          "lanes": 148
+        },
+        "change": {
+          "mean": 0.0022762067165506537,
+          "se": 0.01925291345271514,
+          "lanes": 148
+        }
+      }
+    },
+    {
+      "all": {
+        "n": 24576,
+        "straight": 1743,
+        "greedy": 0,
+        "old_seconds": 9.995833333333334,
+        "new_seconds": 19.194921875000002,
+        "old_score": {
+          "mean": -0.006947509871904913,
+          "se": 0.0033020008458307924,
+          "lanes": 1024
+        },
+        "rolling_score": {
+          "mean": -0.004575839836705277,
+          "se": 0.003244061663069815,
+          "lanes": 1024
+        },
+        "change": {
+          "mean": 0.0023716700351995765,
+          "se": 0.0021839523716753757,
+          "lanes": 1024
+        }
+      },
+      "novel": {
+        "n": 409,
+        "straight": 48,
+        "greedy": 0,
+        "old_seconds": 9.641075794621027,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": 0.024208764781446776,
+          "se": 0.0345182463151519,
+          "lanes": 146
+        },
+        "rolling_score": {
+          "mean": -0.018388955127652297,
+          "se": 0.026861433501551103,
+          "lanes": 146
+        },
+        "change": {
+          "mean": -0.04259771990909913,
+          "se": 0.021667595263705264,
+          "lanes": 146
+        }
+      }
+    },
+    {
+      "all": {
+        "n": 24576,
+        "straight": 1586,
+        "greedy": 0,
+        "old_seconds": 10,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": -0.000917432906275494,
+          "se": 0.003116621678717952,
+          "lanes": 1024
+        },
+        "rolling_score": {
+          "mean": -0.001337972326988673,
+          "se": 0.0031758059958775114,
+          "lanes": 1024
+        },
+        "change": {
+          "mean": -0.0004205394207131838,
+          "se": 0.0019377032620336197,
+          "lanes": 1024
+        }
+      },
+      "novel": {
+        "n": 622,
+        "straight": 46,
+        "greedy": 0,
+        "old_seconds": 10.12218649517685,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": 0.026154072395899258,
+          "se": 0.02071330090308576,
+          "lanes": 197
+        },
+        "rolling_score": {
+          "mean": 0.03787892830233209,
+          "se": 0.020997568539365533,
+          "lanes": 197
+        },
+        "change": {
+          "mean": 0.011724855906432814,
+          "se": 0.012199925315507879,
+          "lanes": 197
+        }
+      }
+    },
+    {
+      "all": {
+        "n": 24576,
+        "straight": 1719,
+        "greedy": 0,
+        "old_seconds": 10,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": -0.0032029627675668154,
+          "se": 0.0032675489175981714,
+          "lanes": 1024
+        },
+        "rolling_score": {
+          "mean": -0.0007130510950047732,
+          "se": 0.0033296000087038613,
+          "lanes": 1024
+        },
+        "change": {
+          "mean": 0.002489911672562056,
+          "se": 0.002118750164099732,
+          "lanes": 1024
+        }
+      },
+      "novel": {
+        "n": 749,
+        "straight": 65,
+        "greedy": 0,
+        "old_seconds": 9.9652870493992,
+        "new_seconds": 19.200000000000003,
+        "old_score": {
+          "mean": -0.005100204788055058,
+          "se": 0.014048981516296412,
+          "lanes": 222
+        },
+        "rolling_score": {
+          "mean": 0.001438831149092424,
+          "se": 0.016638468417425927,
+          "lanes": 222
+        },
+        "change": {
+          "mean": 0.006539035937147477,
+          "se": 0.014235912663873803,
+          "lanes": 222
+        }
+      }
+    }
+  ],
+  "timing": {
+    "wall_s": 257.8631739,
+    "assess_s": 118.12449459999995,
+    "collection_s": 136.333,
+    "physics_s": 31.86382,
+    "inference_and_observations_s": 100.1517,
+    "simulated": 192512,
+    "terminals": 3,
+    "simulated_substeps": 123209180
+  },
+  "response": {
+    "design": "Mean probability at temperature 0.5, grouped by archived three-stream new-cell advantage. Outcomes use old policies. These are training states.",
+    "collecting": "Archived batch policy, steps 0,4,8,12",
+    "initial": "Split checkpoint 2",
+    "prior": "Long-memory step 16",
+    "originalSummary": "BEEAB17C398E54A430B6FCCF6680A190608678D09FA0AFE07EE595D649A492F3",
+    "scores": "1C28FD34A8B5CFCFAD400C5355FB6749AC1C9C998B92982FA93594282DE7FB69",
+    "all": {
+      "collecting": {
+        "n": 2115,
+        "straight": 0.0753656598630168,
+        "straight12": 0.058174560931454,
+        "preferred": 0.4187796904477068,
+        "greedyStraight": 0
+      },
+      "initial": {
+        "n": 2115,
+        "straight": 0.09220650974152249,
+        "straight12": 0.07116506780461541,
+        "preferred": 0.4111748969023172,
+        "greedyStraight": 0
+      },
+      "prior": {
+        "n": 2115,
+        "straight": 0.07551908752111995,
+        "straight12": 0.05828804260331163,
+        "preferred": 0.41866645011224524,
+        "greedyStraight": 0
+      },
+      "candidate": {
+        "n": 2115,
+        "straight": 0.1014532210650855,
+        "straight12": 0.07828874945108467,
+        "preferred": 0.40677537054940927,
+        "greedyStraight": 0
+      }
+    },
+    "straightGains": {
+      "collecting": {
+        "n": 718,
+        "straight": 0.07813593917378557,
+        "straight12": 0.060456952946137926,
+        "preferred": 0.41612960431378865,
+        "greedyStraight": 0
+      },
+      "initial": {
+        "n": 718,
+        "straight": 0.09535450080293464,
+        "straight12": 0.07376882494295685,
+        "preferred": 0.40835481047827277,
+        "greedyStraight": 0
+      },
+      "prior": {
+        "n": 718,
+        "straight": 0.07810278900291501,
+        "straight12": 0.06043021952897211,
+        "preferred": 0.4160976105057102,
+        "greedyStraight": 0
+      },
+      "candidate": {
+        "n": 718,
+        "straight": 0.10465562168128141,
+        "straight12": 0.08097383876815735,
+        "preferred": 0.4039277446575205,
+        "greedyStraight": 0
+      }
+    },
+    "turnGains": {
+      "collecting": {
+        "n": 731,
+        "straight": 0.07649406039116949,
+        "straight12": 0.05890065940642406,
+        "preferred": 0.41300385303720943,
+        "greedyStraight": 0
+      },
+      "initial": {
+        "n": 731,
+        "straight": 0.09356305979257652,
+        "straight12": 0.0720376047941583,
+        "preferred": 0.4053818941439126,
+        "greedyStraight": 0
+      },
+      "prior": {
+        "n": 731,
+        "straight": 0.07649023571545037,
+        "straight12": 0.05890009415983076,
+        "preferred": 0.4129806594511621,
+        "greedyStraight": 0
+      },
+      "candidate": {
+        "n": 731,
+        "straight": 0.10191395755795765,
+        "straight12": 0.07848803433100959,
+        "preferred": 0.40135510736689484,
+        "greedyStraight": 0
+      }
+    },
+    "ties": {
+      "collecting": {
+        "n": 666,
+        "straight": 0.0711405527590958,
+        "straight12": 0.05491700019309665,
+        "preferred": 0.42797623547958,
+        "greedyStraight": 0
+      },
+      "initial": {
+        "n": 666,
+        "straight": 0.08732378351117101,
+        "straight12": 0.06740031980959311,
+        "preferred": 0.4205735561648646,
+        "greedyStraight": 0
+      },
+      "prior": {
+        "n": 666,
+        "straight": 0.07166772566829027,
+        "straight12": 0.0553068223023512,
+        "preferred": 0.4276765699481979,
+        "greedyStraight": 0
+      },
+      "candidate": {
+        "n": 666,
+        "straight": 0.09749507989583912,
+        "straight12": 0.07517527891522423,
+        "preferred": 0.4157946014454958,
+        "greedyStraight": 0
+      }
+    },
+    "selectivity": {
+      "collecting": {
+        "straight": {
+          "winShift": 0.02651968250749583,
+          "lossShift": 0.025419897166788125,
+          "change": 0.001099785340707704,
+          "lanes": 440,
+          "ci95": [
+            -0.0005733436497089592,
+            0.002772914331124367
+          ]
+        },
+        "straight12": {
+          "winShift": 0.020516885822019486,
+          "lossShift": 0.019587374924585527,
+          "change": 0.0009295108974339585,
+          "lanes": 440,
+          "ci95": [
+            -0.00040720662440758707,
+            0.002266228419275504
+          ]
+        }
+      },
+      "initial": {
+        "straight": {
+          "winShift": 0.009301120878346798,
+          "lossShift": 0.008350897765380979,
+          "change": 0.000950223112965819,
+          "lanes": 440,
+          "ci95": [
+            -0.00025235412111828423,
+            0.0021528003470499225
+          ]
+        },
+        "straight12": {
+          "winShift": 0.007205013825200557,
+          "lossShift": 0.006450429536851303,
+          "change": 0.0007545842883492542,
+          "lanes": 440,
+          "ci95": [
+            -0.00015766673284816073,
+            0.001666835309546669
+          ]
+        }
+      },
+      "prior": {
+        "straight": {
+          "winShift": 0.02655283267836628,
+          "lossShift": 0.025423721842507265,
+          "change": 0.0011291108358590166,
+          "lanes": 440,
+          "ci95": [
+            0.000020318702419260416,
+            0.0022379029692987727
+          ]
+        },
+        "straight12": {
+          "winShift": 0.020543619239185233,
+          "lossShift": 0.019587940171178795,
+          "change": 0.0009556790680064382,
+          "lanes": 440,
+          "ci95": [
+            0.00001964826224852209,
+            0.0018917098737643544
+          ]
+        }
+      }
+    }
+  },
+  "long_swims": [
+    {
+      "case": "endurance_godot_rest",
+      "finished": false,
+      "floor": 185,
+      "cells": 215,
+      "previous": 185,
+      "stall_s": 5.32,
+      "straight": 1,
+      "decisions": 1888,
+      "same_motion_and_requests": false
+    },
+    {
+      "case": "endurance_northeast",
+      "finished": true,
+      "floor": 195,
+      "cells": 219,
+      "previous": 219,
+      "stall_s": 4.48,
+      "straight": 0,
+      "decisions": 2249,
+      "same_motion_and_requests": true
+    },
+    {
+      "case": "endurance_west",
+      "finished": true,
+      "floor": 218,
+      "cells": 187,
+      "previous": 187,
+      "stall_s": 1.82,
+      "straight": 0,
+      "decisions": 2249,
+      "same_motion_and_requests": true
+    },
+    {
+      "case": "endurance_southwest",
+      "finished": true,
+      "floor": 201,
+      "cells": 195,
+      "previous": 195,
+      "stall_s": 1.82,
+      "straight": 0,
+      "decisions": 2249,
+      "same_motion_and_requests": true
+    }
+  ],
+  "coverage": 0.591304347826087,
+  "blockers": [
+    "Short development eligibility",
+    "Sustained near-shore movement",
+    "endurance_godot_rest endurance",
+    "endurance_west coverage",
+    "endurance_southwest coverage"
+  ]
+}

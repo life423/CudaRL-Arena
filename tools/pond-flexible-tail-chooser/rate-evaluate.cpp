@@ -120,6 +120,10 @@ struct Models {
 
 };
 
+struct CellVisit {
+    int first_entry = -1, first_credit = -1, longest_stay = 0, entries = 0;
+};
+
 struct Case {
     Start start;
     int horizon_s;
@@ -133,6 +137,7 @@ struct Case {
     float max_tilt_deg = 0, max_depth_error_m = 0;
     std::set<Cell> visited;
     std::set<Cell> outside_reference;
+    std::map<Cell,CellVisit> coverage_detail;
     std::string outcome;
     bool pass = false;
 };
@@ -201,9 +206,18 @@ struct VisitTracker {
             entry_control = control;
             credited = false;
         }
+        // Keep exact cell crossings separate from the unmodified visit gate.
+        CellVisit* detail = nullptr;
+        if (row.horizon_s == 1800) {
+            detail = &row.coverage_detail[cell];
+            if (detail->first_entry < 0) detail->first_entry = entry_control;
+            if (control == entry_control || (entry_control == 0 && control == 1)) ++detail->entries;
+            detail->longest_stay = std::max(detail->longest_stay,control-entry_control);
+        }
         if (credited || control - entry_control < controls_per_second ||
             physics::norm(horizontal(com - entry)) < visit_displacement_m) return;
         credited = true;
+        if (detail && detail->first_credit < 0) detail->first_credit = control;
         if (reachable.count(cell)) {
             if (!row.visited.insert(cell).second) ++row.repeats;
         } else {
@@ -683,6 +697,12 @@ int evaluate_coverage(const Models& models, const fs::path& output, Clock::time_
     fs::create_directory(output / "traces");
     const auto cells = reachable_cells(models.starts.front());
     const auto cases = run_parallel(endurance, horizon, 0, models, cells, output, deadline);
+    std::ofstream detail(output / "cell-visits.csv");
+    detail.exceptions(std::ios::failbit|std::ios::badbit);
+    detail << "case,x_index,z_index,in_reference,first_entry_control,first_credit_control,longest_stay_controls,entries\n";
+    for(const auto& row:cases) for(const auto& [cell,v]:row.coverage_detail)
+        detail<<row.start.name<<','<<cell.first<<','<<cell.second<<','<<cells.count(cell)<<','
+              <<v.first_entry<<','<<v.first_credit<<','<<v.longest_stay<<','<<v.entries<<'\n';
     std::ofstream table(output / "cases.csv"), map(output / "coverage.csv"), summary(output / "summary.json");
     for (auto* file : {&table,&map,&summary}) {file->exceptions(std::ios::failbit|std::ios::badbit); *file<<std::setprecision(10);}
     table<<"case,simulated_s,physical_pass,fault,unique_cells,coverage_fraction,outside_reference_cells,min_clearance_mm,max_stall_s,mean_speed_mm_s,tilt_deg,depth_error_mm,keep,left,right,attempted_substeps,accepted_substeps,max_stall_controls\n";
@@ -860,7 +880,7 @@ int main(int argc, char** argv) {
 #endif
 #ifdef CUDARL_SPLIT_EVAL
         static_assert(chooser::inputs==65 && chooser::actions==15 && chooser::default_observation_mode==6);
-        if(!screen&&!reserve_parallel)throw std::runtime_error("Split chooser supports development screens only");
+        if(!screen&&!reserve_parallel&&!coverage)throw std::runtime_error("Unsupported split chooser evaluation");
         models.split_policy=cudarl::split::load(selector.u8string(),
             cudarl::checkpoint::checksum(cudarl::checkpoint::read(argv[2])),
             tail::distant_map::identity,tail::dual_forecast::identity);

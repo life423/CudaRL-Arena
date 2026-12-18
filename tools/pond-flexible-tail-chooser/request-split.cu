@@ -2,6 +2,7 @@
 #define CUDARL_SPLIT_TRAINER 1
 #include "request-early-checkpoints.cu"
 #include "split-chooser.h"
+#include <memory>
 
 namespace {
 namespace sp=cudarl::split;
@@ -57,13 +58,18 @@ struct Actor {
     }
 };
 
+#include "straight-credit.cuh"
+
 int run_split(int argc,char** argv){
-    if(argc!=9 || (std::string(argv[8])!="split" && std::string(argv[8])!="joint"))
+    const bool overlap=argc==11 && std::string(argv[8])=="--overlap";
+    const bool persistent=overlap || (argc==11 && std::string(argv[8])=="--long-memory");
+    const bool resume=persistent || (argc==10 && std::string(argv[8])=="--straight-credit");
+    if(!resume && (argc!=9 || (std::string(argv[8])!="split" && std::string(argv[8])!="joint")))
         throw std::runtime_error("Expected gait motor starts session one-step new-output source-task joint|split");
     const bool split=std::string(argv[8])=="split";
     const fs::path out=argv[6];
     if(!fs::create_directory(out))throw std::runtime_error("Output already exists");
-    const auto source=cp::read(argv[4]);
+    auto source=cp::read(argv[4]);
     const auto fitted=tail::read_navigation_weights(argv[1],tail::NavigationMode::Gait);
     const auto motor=tail::steering::read_model(argv[2]);auto packed=motor.weights;
     packed.insert(packed.end(),motor.frozen_skip.begin(),motor.frozen_skip.end());
@@ -80,9 +86,34 @@ int run_split(int argc,char** argv){
     nn::GpuMlp original(chooser::actor_spec(),worlds,seed),critic({{channels,32,1},{nn::Activation::Tanh,nn::Activation::Identity}},worlds,seed+1);
     nn::AdamConfig ac,cc;ac.lr=.0003f;cc.lr=.001f;ac.max_grad_norm=cc.max_grad_norm=1;
     nn::GpuAdam inherited(original.num_params(),ac),ca(critic.num_params(),cc);
+    if(persistent){
+        // The v1 step-16 world carrier counted 12 separate split updates
+        // against its inert legacy optimizers. Verify the entire non-world
+        // prefix against its original before restoring the two shell ages.
+        const auto base=cp::read(argv[10]);
+        cp::Writer header;rate_header(header,id,argv[7]);
+        constexpr size_t tail_size=3*sizeof(uint64_t)+worlds*(sizeof(Lane)+sizeof(Counts)+sizeof(EpisodeInfo));
+        if(source.size()!=base.size()||source.size()<tail_size+header.data.size()+3*sizeof(int))
+            throw std::runtime_error("Missing parent world carrier");
+        for(int i=1;i<=2;++i){
+            const auto offset=header.data.size()+i*sizeof(int);
+            int old_age,reported;
+            std::memcpy(&old_age,base.data()+offset,sizeof(int));
+            std::memcpy(&reported,source.data()+offset,sizeof(int));
+            // The archived history-7 carrier already has the corrected shell ages.
+            if(old_age!=10068||reported!=old_age+(overlap?0:12))throw std::runtime_error("Unexpected carrier ages");
+            std::memcpy(source.data()+offset,&old_age,sizeof(int));
+        }
+        if(!std::equal(base.begin(),base.end()-tail_size,source.begin()))
+            throw std::runtime_error("Carrier network or optimizer changed");
+        const int enabled=1;
+        CUDA_CHECK_THROW(cudaMemcpyToSymbol(continuous_practice,&enabled,sizeof(enabled)));
+    }
     rate_restore(source,r,original,critic,inherited,ca,ledger,id,s,argv[7]);
     if(ledger.completed!=0||rate_payload(r,original,critic,inherited,ca,ledger,id,s,argv[7])!=source)
         throw std::runtime_error("World restore mismatch");
+    if(resume)return straight::run(out,argv[9],argv[5],argv[7],r,original,critic,inherited,ca,
+                                   ledger,id,s,starts,gait,offset,batch,events,persistent,overlap);
     restore_partial(argv[5],original,critic,inherited,ca);
     ++ledger.actor_steps;++ledger.critic_steps;
     const auto parent=original.get_params();
