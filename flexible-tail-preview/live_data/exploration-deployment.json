@@ -44,11 +44,11 @@
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.gd",
-      "sha256": "F705B0304EED8AD6BA8576033CEBC2653857A62CE3A7892DD4F3A64F0C173D6B"
+      "sha256": "63EC6F7F69EABFC7235844CA46A98B41558848DE03A8C1EDCD1F2C25A7CBB352"
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.tscn",
-      "sha256": "EEC17294689C113FD7B6EBED3EA75D678E1665DFB08C53CA976E20435C6864DB"
+      "sha256": "1C792D738D7766EFF8D40F2F326882EB6FCF39CAC2862E0388E6B37F4F837D53"
     },
     {
       "path": "flexible-tail-preview/habitat.json",
@@ -79,15 +79,15 @@
   "viewer_files": [
     {
       "path": "flexible-tail-preview/project.godot",
-      "sha256": "DE9AD9F1C898029A9520338B137D7341BA02A9E199CA4F01E98EAFD7169DC70F"
+      "sha256": "87D21AC8388CDCDD2E05C4E1B679A82F6CB3C6132CE797D7E2B27725630C6692"
     },
     {
       "path": "flexible-tail-preview/pond_locator.gd",
-      "sha256": "F13BF466E8B852810227F80B7E97AC1C58505B2B57CDA6BACE2C931888817836"
+      "sha256": "49028603B23E4F3964FADF6A01CA101D997E138C32DD44D6B8613AA207EEF086"
     },
     {
       "path": "flexible-tail-preview/swim_recording.gd",
-      "sha256": "9CEF0241114CD368170AAC892DADD057C3BC09FB86A74781ADFB4C1529F6FB86"
+      "sha256": "E8FCF4653CB1DFAED40604D76BE62A71445F738965DF8E75B5B7C57D384A9D42"
     },
     {
       "path": "flexible-tail-preview/pond_landscape.gd",
@@ -103,7 +103,7 @@
     },
     {
       "path": "flexible-tail-preview/addons/flexible_tail_live/flexible_tail_live.gdextension",
-      "sha256": "F4F1F7FC5CEE0A48D1A202251B3A52B034739B692CE9BD7512043CF529862A83"
+      "sha256": "D29F8EE57E79512A7B843E67A71A1AC2F6E5812C19EE8C828ACFFF607C39DBE0"
     },
     {
       "path": "flexible-tail-preview/recordings/godot_rest.bin",
@@ -123,15 +123,15 @@
     },
     {
       "path": "flexible-tail-preview/recordings/swim.json",
-      "sha256": "6F656E137E5E0B2732386D2BC6BEEA8C0E4E26B8BDDB8BE39BFDB85805C355D8"
+      "sha256": "C5246D32E10B05D872FF343F4BBCB387DA207130566E5DC19E4BB71B69D99FAA"
     },
     {
       "path": "flexible-tail-preview/recordings/turn.json",
-      "sha256": "DA3EBD9D8B930D849F3AD5C3C218CB1BDFD377B90649C32A53C80C42DEAD36CB"
+      "sha256": "9EA55A9FAA01D28B95BBE200B1CF467DAF4D2BA1BEBB3CEAC0844EE7359A3D7C"
     },
     {
       "path": "flexible-tail-preview/recordings/hold.json",
-      "sha256": "88F7404481912F1D7366671C2A44F907C936B6D9875CB69CC33FB979A5905D61"
+      "sha256": "050697640DF8F7ECBBB1B7194ABFA898589012F56BA0D2CBDB19EBCAA3D63F97"
     }
   ]
 }
