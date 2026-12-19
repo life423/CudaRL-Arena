@@ -1,0 +1,3 @@
+motor,instant_cross,decision_cross,actual,sensed,sensed_cross,sensed_when_crossed,actual_when_sensed,stale_s,overspeed_decisions,above_12_all_fresh,torque_limit_steps,peak_torque_uNm,late_mean_course_rate
+88,0.73,0.8,13.1199769676,7.09606148303,1.28,12.650099583,16.313213855,0.24,101,true,0,3.68031533071,5.4137
+29,0.72875,0.8,13.3567955345,7.11714290082,1.2,12.0042366907,16.3666848093,0.24,101,true,0,3.62920309271,5.9766

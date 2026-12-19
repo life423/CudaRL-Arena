@@ -1,0 +1,87 @@
+{
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-request-duration-v1\\comparison\\learned\\chooser.duration",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-request-duration-v1\\comparison\\forks\\learned.csv",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_ccw-fork.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_cw-fork.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_ccw-fork.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_cw-fork.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_ccw-fork.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_cw-fork.bin"
+  ],
+  "inputs": [
+    {
+      "file": "build\\flexible-tail\\request-duration-v1\\native\\Release\\duration_forks.exe",
+      "sha256": "EFEA209674A464613E5DBE50A5A78CEB1BF087D2FB80E2A63ED1ECE04E686DFA"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-credit-window-v1\\data\\long\\actor.bin",
+      "sha256": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-duration-v1\\comparison\\learned\\chooser.duration",
+      "sha256": "1DB0B15C0E2B501B2315CC752A43E0383ECA1A0F804414EFFB8C94B9DB6956FC"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_ccw-fork.bin",
+      "sha256": "A3593C69BDF276499521E8F01F25D84B15294804138FF7F3B339C53DA975B474"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\72\\parallel_cw-fork.bin",
+      "sha256": "E26263EBD12F222876C85A745404839F669AB25752C133C6D2A7596B3EFEFB34"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_ccw-fork.bin",
+      "sha256": "3FF354B4CBBDECAE26EA1F18DA794A826EC4E04463C66A6583C996D8E530BAD2"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\75\\parallel_cw-fork.bin",
+      "sha256": "4767A1F5DEA835A3DCAE5A7EBA7233AB5B0D683C9E1A4126194286FACF4326E2"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_ccw-fork.bin",
+      "sha256": "7A8E46D4B940A106D11196A7107B8BB696A667337A31BE5315E2ACCACF630A69"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-shore-practice-v1\\release-diagnostic\\80\\parallel_cw-fork.bin",
+      "sha256": "5E6D90A04496DCD89A82D577D6E0B9543CD6B063FA7A67134EB55BA4437C2C01"
+    }
+  ],
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 5.5670422,
+  "greedy": {
+    "finishes": 6,
+    "total": 6,
+    "sustained": 0,
+    "slots": 120,
+    "issued_1_2_4": [
+      19,
+      0,
+      26
+    ],
+    "peak_s": 9.279999733
+  },
+  "sampled": {
+    "finishes": 96,
+    "total": 96,
+    "sustained": 0,
+    "slots": 1920,
+    "issued_1_2_4": [
+      293,
+      257,
+      298
+    ],
+    "peak_s": 9.279999733
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "kind": "split",
+  "scores": [
+    {
+      "step": 0,
+      "fixed": {
+        "name": "step-0",
+        "actor": "9BDB3D3995399C80F661D8F9E3121FC72795E92E927B3866B3E33E7AD64865B5",
+        "interior": 6,
+        "approach": 17,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 198,
+        "failures": [
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 11,
+      "losses": [],
+      "retained": false,
+      "eligible": false,
+      "trainer_wall_s": 0.4437042000000001,
+      "assessment_wall_s": 6.6546119000000035
+    },
+    {
+      "step": 1,
+      "fixed": {
+        "name": "step-1",
+        "actor": "22ED4C275C9FB3FB32B341352D56756A76FA7D4B545572498857982B6E5D5584",
+        "interior": 6,
+        "approach": 17,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 0.022372100000007777,
+      "assessment_wall_s": 6.0085818
+    },
+    {
+      "step": 2,
+      "fixed": {
+        "name": "step-2",
+        "actor": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 0.018675299999988057,
+      "assessment_wall_s": 5.961641000000003
+    },
+    {
+      "step": 3,
+      "fixed": {
+        "name": "step-3",
+        "actor": "6E147185C4D763A97A2CF1370B3EBB9DAE6808F24439DE8F88C999A204444E7D",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 200,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 0.023408999999999652,
+      "assessment_wall_s": 6.156116599999994
+    },
+    {
+      "step": 4,
+      "fixed": {
+        "name": "step-4",
+        "actor": "0EBF66636BCC988821304B8196019F45A1180EB96776AA47DD6ADF24D05EA53B",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 11,
+      "losses": [],
+      "retained": false,
+      "eligible": false,
+      "trainer_wall_s": 0.023261899999997695,
+      "assessment_wall_s": 5.9290823999999995
+    }
+  ],
+  "history": [
+    {
+      "step": "1",
+      "actor_adam_steps": "1",
+      "critic_adam_steps": "10069",
+      "exact_kl": "4.262734365e-05",
+      "speed_or_joint_l2": "0.002984920204",
+      "turn_l2": "0.003853478997"
+    },
+    {
+      "step": "2",
+      "actor_adam_steps": "2",
+      "critic_adam_steps": "10070",
+      "exact_kl": "0.0001707338379",
+      "speed_or_joint_l2": "0.005953352763",
+      "turn_l2": "0.007687395364"
+    },
+    {
+      "step": "3",
+      "actor_adam_steps": "3",
+      "critic_adam_steps": "10071",
+      "exact_kl": "0.0003847429762",
+      "speed_or_joint_l2": "0.008911017288",
+      "turn_l2": "0.01150635587"
+    },
+    {
+      "step": "4",
+      "actor_adam_steps": "4",
+      "critic_adam_steps": "10072",
+      "exact_kl": "0.0006850461359",
+      "speed_or_joint_l2": "0.0118708622",
+      "turn_l2": "0.01531286806"
+    }
+  ],
+  "elapsed_s": 71.2406698,
+  "files": [
+    {
+      "file": "actor-0.bin",
+      "sha256": "9BDB3D3995399C80F661D8F9E3121FC72795E92E927B3866B3E33E7AD64865B5"
+    },
+    {
+      "file": "actor-1.bin",
+      "sha256": "22ED4C275C9FB3FB32B341352D56756A76FA7D4B545572498857982B6E5D5584"
+    },
+    {
+      "file": "actor-2.bin",
+      "sha256": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0"
+    },
+    {
+      "file": "actor-3.bin",
+      "sha256": "6E147185C4D763A97A2CF1370B3EBB9DAE6808F24439DE8F88C999A204444E7D"
+    },
+    {
+      "file": "actor-4.bin",
+      "sha256": "0EBF66636BCC988821304B8196019F45A1180EB96776AA47DD6ADF24D05EA53B"
+    },
+    {
+      "file": "collection.csv",
+      "sha256": "A0F30A42399230BE4803AE8C8C5CFA0C895AC0F1F7C770B53324C7E7FD17F392"
+    },
+    {
+      "file": "optimizer-1.bin",
+      "sha256": "17AB2B0F917D70F56B7E1FA338E6E467C2ABCEC18C02F2850017FEEDB0284D9E"
+    },
+    {
+      "file": "optimizer-2.bin",
+      "sha256": "497093287FEED62232FEF6B5DC80D5CC7BB9A843F010DA1EA48FE3EB51116372"
+    },
+    {
+      "file": "optimizer-3.bin",
+      "sha256": "E7016DA17EAD39CF4BAD9BB0F4B33BD556678C0205BC9F51A0AED2824952ED19"
+    },
+    {
+      "file": "optimizer-4.bin",
+      "sha256": "FD317262E51B9B9BBC7D31537555FDE6823A2793CCA8D214704664AC3E0E9C26"
+    },
+    {
+      "file": "optimizer.csv",
+      "sha256": "C3143513605B262C2DF5FA938D8F98B82F0003F94DADC5D716DB880E75D09C1D"
+    },
+    {
+      "file": "pairs.csv",
+      "sha256": "538FCB5D866B3544C6456C9FF7758564D643DEE7D4E50680638E5A3250DF3ADC"
+    },
+    {
+      "file": "post-collection.bin",
+      "sha256": "DB34F89A777DA4D70E82743ABAEF92C9A28ED2BD7E76A0453B88768DC9BC9959"
+    },
+    {
+      "file": "rollout.csv",
+      "sha256": "9FE30CC3D1E3F03483539E0DBEE9E31FCBB126EE59D05F881CE83F63455FA2CB"
+    }
+  ]
+}

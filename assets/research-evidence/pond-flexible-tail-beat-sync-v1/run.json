@@ -1,0 +1,37 @@
+{
+  "wall_s": 1.0643475,
+  "receipts": [
+    {
+      "id": "72-approach-ccw_3_3_0",
+      "ok": true,
+      "seconds": 0.4828782,
+      "stdout": "accepted=8581 first_rejected=8582 complete_beat=7189..8137 last_extremum=8137\r\n"
+    },
+    {
+      "id": "72-approach-ccw_3_8_0",
+      "ok": true,
+      "seconds": 0.46697940000000004,
+      "stdout": "accepted=8462 first_rejected=8463 complete_beat=7138..8062 last_extremum=8062\r\n"
+    },
+    {
+      "id": "72-approach-ccw_3_13_0",
+      "ok": true,
+      "seconds": 0.502807,
+      "stdout": "accepted=8254 first_rejected=8255 complete_beat=6998..7893 last_extremum=7893\r\n"
+    },
+    {
+      "id": "80-approach-ccw_3_3_0",
+      "ok": true,
+      "seconds": 0.5525902,
+      "stdout": "accepted=10438 first_rejected=10439 complete_beat=9049..10004 last_extremum=10004\r\n"
+    },
+    {
+      "id": "80-approach-ccw_3_8_0",
+      "ok": true,
+      "seconds": 0.5722662000000001,
+      "stdout": "accepted=10308 first_rejected=10309 complete_beat=8970..9915 last_extremum=9915\r\n"
+    }
+  ],
+  "weights_verified": true,
+  "optimizer_updates": 0
+}

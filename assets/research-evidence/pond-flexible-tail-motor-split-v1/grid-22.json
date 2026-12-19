@@ -1,0 +1,14 @@
+{
+  "exe": "build/flexible-tail/motor-split-v1/native/Release/turn_speed_grid.exe",
+  "exeHash": "f76924dd199900c3c7184b3795b4774813f9e150145c9eb55a84687f646beabf",
+  "actor": "5d685031a0709e2e5a6f730b903775b58b0baa6c4396b24c1eee5ee00614b316",
+  "args": [
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "build/flexible-tail/motor-split-v1/study/training/actor-22.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/eval-turn-worlds.bin",
+    "build/flexible-tail/motor-split-v1/study/grid-22.csv"
+  ],
+  "exit": 0,
+  "seconds": 0.3744361999999992,
+  "stderr": ""
+}

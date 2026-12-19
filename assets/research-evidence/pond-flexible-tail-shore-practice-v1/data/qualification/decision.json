@@ -1,0 +1,14 @@
+{
+  "update": null,
+  "fixed": null,
+  "unseen": null,
+  "original_moving": null,
+  "navigation": null,
+  "continuous": null,
+  "hours": null,
+  "installed": false,
+  "eligible_for_native_playback": false,
+  "failures": [
+    "No checkpoint passed the sustained tangent and open-water screens together."
+  ]
+}

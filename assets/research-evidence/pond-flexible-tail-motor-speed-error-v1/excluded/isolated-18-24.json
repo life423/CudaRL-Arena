@@ -1,0 +1,17 @@
+{
+  "exe": "build/flexible-tail/motor-speed-error-v1/native/Release/turn_speed_replay.exe",
+  "exeHash": "4a42cf22fc7e5b3e04f0be8d9cf8e83df85db45dd2fe2cfda8d52480f3d0a490",
+  "args": [
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "flexible-tail-preview/live_data/exploration-motor-88.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/train-worlds.bin",
+    "build/flexible-tail/motor-speed-error-v1/study/training/checkpoints",
+    "18",
+    "24",
+    "build/flexible-tail/motor-speed-error-v1/study/isolated-18-24.csv"
+  ],
+  "exit": 2,
+  "seconds": 1.0014313,
+  "stderr": "state 0 byte 4 speed 0.0233375951648 vs 0.0241389125586\r\nstate 1 byte 4 speed 0.00512209814042 vs 0.00478572072461\r\nstate 2 byte 4 speed 0.0229809824377 vs 0.0227557420731\r\nchanged states=1024 counters=489 reward=0.116952076554\r\nCheckpoint outcome mismatch at 18\r\n",
+  "stdout": ""
+}

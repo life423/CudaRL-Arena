@@ -1,0 +1,3 @@
+suite,depth_mm,case,seed,fault,pass,accepted_substeps,attempted_substeps,simulated_s,min_clearance_mm,max_stall_controls,close_s,unique_cells,cw_arc_deg,ccw_arc_deg,first_exit_s,max_depth_error_mm,max_tilt_deg,longest_moving_near_s
+approach,72,approach_ccw,1964167947,0,1,96000,96000,120,1.457112564e-05,0,11.52,37,13.02147499,0,-1,0,0,11.04
+approach,72,approach_cw,1964167947,0,1,96000,96000,120,22.81883359,6,0,34,0,0,-1,0,0,0

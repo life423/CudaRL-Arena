@@ -1,0 +1,3 @@
+fixture,tick,action,pulse,valid,fault,accepted_substeps,min_guard_mm,near_seconds,current_mm,body_mm,persistence_mm,both_mm
+80-ccw,99,10,1,1,0,19200,8.190715306e-05,6.16,-10.443335399,0.031192255847,3.7023250479,0.11940825789
+80-ccw,101,13,0,1,0,19200,0.00031247566312,4.4,-82.170635462,-82.127593458,12.216549367,13.5499686

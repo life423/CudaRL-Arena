@@ -1,0 +1,13 @@
+{
+  "arm": "learned",
+  "actor": "1DB0B15C0E2B501B2315CC752A43E0383ECA1A0F804414EFFB8C94B9DB6956FC",
+  "request_selector": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+  "interior": 5,
+  "interior_cells": 183,
+  "approach": 16,
+  "tangent_finishes": 12,
+  "sustained": 0,
+  "peak_s": 12,
+  "sustained_depth_direction": [],
+  "eligible": false
+}

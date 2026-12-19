@@ -1,0 +1,19 @@
+{
+  "executable": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\motor-speed-error-v1\\verified-continuation\\native\\Release\\pond_flexible_tail_steering_ppo.exe",
+  "arguments": [
+    "resume-program",
+    "flexible-tail-preview/live_data/fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\motor-speed-error-v1\\study/training/actor-16.bin",
+    "build/flexible-tail/yaw-beat-v1/capture/train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\motor-speed-error-v1\\verified-continuation\\study\\training",
+    "16",
+    "80",
+    "speed-error",
+    "baseline",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\motor-speed-error-v1\\study/training/checkpoints/session-16.bin",
+    "9c949872326803456dff114e8f4c7ba2c9ba22ac90058747bd8ce1a53f489182"
+  ],
+  "wall_s": 6.723731,
+  "exit": 0,
+  "timeout": false
+}

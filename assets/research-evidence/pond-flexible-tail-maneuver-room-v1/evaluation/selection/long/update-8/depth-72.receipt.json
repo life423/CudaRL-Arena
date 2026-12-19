@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    {
+      "file": "build\\flexible-tail\\maneuver-room-v1\\selection-build\\Release\\maneuver_eval.exe",
+      "hash": "2FE97CF7F96781686B8388F132579F55D59A136D4FD422E680FB29EB7D1B06E1"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "hash": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "hash": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "build\\flexible-tail\\maneuver-room-v1\\training\\actor-8.bin",
+      "hash": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+      "hash": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689"
+    }
+  ],
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\maneuver-room-v1\\training\\actor-8.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\maneuver-room-v1\\selection\\long\\update-8\\depth-72",
+    "0",
+    "--seeded-bank",
+    "1833833067"
+  ],
+  "stdout": "",
+  "stderr": "",
+  "code": 0,
+  "signal": null,
+  "timeout": false,
+  "wall_s": 5.147419599999994
+}

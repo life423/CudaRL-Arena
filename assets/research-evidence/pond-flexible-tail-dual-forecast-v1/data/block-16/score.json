@@ -1,0 +1,14 @@
+{
+  "update": 16,
+  "actor_sha256": "FCC86D3A0B6001CFE7AC461C91F50E32A7D1396AAAC60B2053165656C37EE683",
+  "interior": 6,
+  "retained_interior": 6,
+  "cw": 9,
+  "ccw": 9,
+  "weaker": 9,
+  "shore": 18,
+  "exits": 7,
+  "worst_interior_ratio": 1,
+  "interior_cells": 208,
+  "discard": false
+}

@@ -1,0 +1,62 @@
+{
+  "fixtures": 36,
+  "decision_states": 101,
+  "counts": {
+    "windows": 2727,
+    "stops": 1322,
+    "current_caught": 1301,
+    "body_caught": 1285,
+    "lost": 17,
+    "gained": 1,
+    "safe": 1405,
+    "current_false": 24,
+    "body_false": 27,
+    "close_safe": 229,
+    "current_close_false": 15,
+    "body_close_false": 18,
+    "introduced_false": 4,
+    "removed_false": 1
+  },
+  "improved_starts": 1,
+  "worsened_starts": 3,
+  "tied_starts": 32,
+  "prefix_stops": [
+    [
+      "0x20261201-75-approach-cw",
+      7.15875,
+      2
+    ],
+    [
+      "0x20261201-80-approach-cw",
+      5.11375,
+      2
+    ],
+    [
+      "0x20261201-80-approach-ccw",
+      5.29875,
+      2
+    ],
+    [
+      "0x20261202-75-approach-cw",
+      5.775,
+      2
+    ],
+    [
+      "0x20261202-75-approach-ccw",
+      4.63125,
+      2
+    ],
+    [
+      "0x20261202-80-approach-cw",
+      5.9425,
+      2
+    ],
+    [
+      "0x20261202-80-approach-ccw",
+      7.40125,
+      2
+    ]
+  ],
+  "advance": false,
+  "wall_s": 52.0340778
+}

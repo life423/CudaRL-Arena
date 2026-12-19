@@ -1,0 +1,20 @@
+{
+  "exe": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\request-selection-v1\\native\\Release\\pond_flexible_tail_rate_chooser.exe",
+  "args": [
+    "fork",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-request-selection-v1\\data\\training",
+    "3",
+    "1080",
+    "0",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-request-selection-v1\\data\\parent-session.bin",
+    "ae8d0ac37b03c85c279bb2b778854b4bd3058a63e512a8d41b2951954ada9a50",
+    "65"
+  ],
+  "stdout": "",
+  "stderr": "",
+  "code": 0,
+  "wall_s": 201.66998519999999
+}

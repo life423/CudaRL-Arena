@@ -1,0 +1,13 @@
+owner,depth_mm,phase,decision_count,coordinate_matches,max_COM_error_m,accepted_substeps,expected_final_s,terminal_fault
+parent,72,8,5,56,0,3465,4.33125,2
+parent,72,9,4,48,0,3004,3.755,2
+parent,75,8,5,56,0,3465,4.33125,2
+parent,75,9,4,48,0,3005,3.75625,2
+parent,80,8,5,56,0,3467,4.33375,2
+parent,80,9,4,48,0,3007,3.75875,2
+candidate,72,8,5,56,0,3465,4.33125,2
+candidate,72,9,4,50,0,3108,3.885,2
+candidate,75,8,5,56,0,3465,4.33125,2
+candidate,75,9,4,50,0,3109,3.88625,2
+candidate,80,8,5,56,0,3467,4.33375,2
+candidate,80,9,4,50,0,3111,3.88875,2

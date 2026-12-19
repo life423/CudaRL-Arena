@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "controlled_geometry": true,
+  "physics_steps": 0,
+  "optimizer_updates": 0,
+  "horizon_s": 12,
+  "max_cost_per_s": 0.1,
+  "bounds_checked": true,
+  "straight_fallback_matches_legacy": true,
+  "stationary_cost_zero": true,
+  "fixtures": "fixtures.csv",
+  "source_sha256": "397DEE57B12D88DC5F725E2C7909FBA1D020FC8B712B975EF5BEA302455579EC",
+  "reward_header_sha256": "9C81D5743F835F62134B267657E2BC6A36325441EFFE86439E3A92A5F5516BAF",
+  "project_header_sha256": "8A30D9FC70E89E44373613E64C93BB2F99AEFC8E828DE170DB12FFF26E7FC0C0",
+  "chooser_header_sha256": "1DEEEF60F501C4744EEB4B8A1D2BF5D2BBBE18F399C8A9AA56C4458118A4FE18",
+  "binary_sha256": "80140C520E1DBA14556C4B6D514B6AFC99AA3F079B5C87D17DACB03FB4111EEC",
+  "wall_s": 0.0155393
+}

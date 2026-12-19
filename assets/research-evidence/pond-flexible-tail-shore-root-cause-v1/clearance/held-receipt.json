@@ -1,0 +1,35 @@
+{
+  "wall_s": 0.295014,
+  "accepted_substeps": 158994.0,
+  "attempted_substeps": 159021.0,
+  "censored": 27,
+  "matched_reference_rows": 30,
+  "max_native_gap_discrepancy_mm": 3.363000011802342E-08,
+  "optimizer_updates": 0,
+  "inputs": [
+    {
+      "path": "build/flexible-tail/shore-root-cause-v1/geometry-build/Release/shore_geometry_audit.exe",
+      "sha256": "ACBB0CF684682AB583711FDFDFADE2DA789514830988E1A4A3562F21752F5F7E"
+    },
+    {
+      "path": "flexible-tail-preview/live_data/fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "path": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "path": "tools/pond-flexible-tail-qualification/shore-geometry-audit.cpp",
+      "sha256": "3954592CF2464B320EEB5BEB3E9A1990F1712E968A8A5613BE9D639DE7FDE5B6"
+    },
+    {
+      "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-80/phase8-c160.bin",
+      "sha256": "9EF2B2A7D255C146EFF9FA96BCE3F772D380728E2C62C8AE8D5F481A726C46B4"
+    },
+    {
+      "path": "assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/clearance/states/candidate-80/phase9-c160.bin",
+      "sha256": "304E005E8821707883ACC819F08E7C36D32F8767ABF80CAFAA8810FB23D305BF"
+    }
+  ]
+}

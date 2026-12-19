@@ -1,0 +1,1 @@
+{"schema":1,"mode":"installed-chooser-mirrored-inference","chooser_actions":15,"chooser_inputs":35,"policy_selection":"argmax","sampling_seed":null,"depth_mm":80,"episodes":8,"episode_horizon_s":120,"max_attempted_substeps":768000,"attempted_substeps":397160,"accepted_substeps":397156,"optimizer_updates":0,"resets":0,"wall_s":3.48054}

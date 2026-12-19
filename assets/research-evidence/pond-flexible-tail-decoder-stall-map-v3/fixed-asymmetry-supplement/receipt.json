@@ -1,0 +1,15 @@
+{
+  "study": "fixed-asymmetry-supplement",
+  "backend": "C++ CPU",
+  "utc": "2026-12-16T22:17:29.9875460Z",
+  "diagnostic_input_substitution": true,
+  "completed": true,
+  "unchanged_hashes": true,
+  "wall_seconds": 1.5663143,
+  "process_seconds": 1.2820526,
+  "gains_scored": 3,
+  "fixed_trials": 264,
+  "ppo_updates": 0,
+  "optimizer_steps": 0,
+  "used_for_qualification": false
+}

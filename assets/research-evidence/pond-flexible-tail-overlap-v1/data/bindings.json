@@ -1,0 +1,185 @@
+{
+  "pins": [
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+      "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/yaw-offset-update-8.bin",
+      "sha256": "52BA55F110DD1227CBFEB1E47E6199E50DE74687E82E9DD651114CDA86FEC354"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-88.bin",
+      "sha256": "9CA99020979DB1AF2D4505499A142FFB552933321B73A7B8FE9EA60B03AF2C7C"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    },
+    {
+      "file": "flexible-tail-preview/addons/flexible_tail_live/bin/flexible_tail_live.dll",
+      "sha256": "FB9FE791A6F93C397BDA9C3A5B0E57ABD2B91E77C09B0108429B35A3F2E31F88"
+    },
+    {
+      "file": "flexible-tail-preview/flexible_tail_preview.gd",
+      "sha256": "F705B0304EED8AD6BA8576033CEBC2653857A62CE3A7892DD4F3A64F0C173D6B"
+    },
+    {
+      "file": "flexible-tail-preview/flexible_tail_preview.tscn",
+      "sha256": "EEC17294689C113FD7B6EBED3EA75D678E1665DFB08C53CA976E20435C6864DB"
+    },
+    {
+      "file": "flexible-tail-preview/habitat.json",
+      "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-coverage-80.bin",
+      "sha256": "DAC82FD96B2D37D984EFE13B02C6C31F8F0E3617EF6A79A2034936BE8466DE66"
+    },
+    {
+      "file": "flexible-tail-preview/live_data/exploration-chooser-appended-16.bin",
+      "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-split-chooser-v1\\split\\training\\post-collection.bin",
+      "sha256": "DB34F89A777DA4D70E82743ABAEF92C9A28ED2BD7E76A0453B88768DC9BC9959"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-split-chooser-v1\\split\\training\\optimizer-2.bin",
+      "sha256": "497093287FEED62232FEF6B5DC80D5CC7BB9A843F010DA1EA48FE3EB51116372"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-split-chooser-v1\\split\\training\\actor-2.bin",
+      "sha256": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0"
+    },
+    {
+      "file": "build\\flexible-tail\\overlap-v1\\native\\Release\\split_chooser_train.exe",
+      "sha256": "942E09B29A8E0847E44D2CCBC3625242E8C8A4421CDB86AB8CD01CD579585D8D"
+    },
+    {
+      "file": "build\\flexible-tail\\straight-credit-v1\\native\\Release\\split_chooser_eval.exe",
+      "sha256": "3342C77853DD26D7188542B4ED8A5AF57D6F485656DDB37BF283CC96166C51CF"
+    },
+    {
+      "file": "build\\flexible-tail\\straight-credit-v1\\native\\Release\\split_chooser_sampled.exe",
+      "sha256": "D91502AD2151DFF6CDA5D660F9FE01D5FB38134FAE2381C9EDC76C2CA7DD04A4"
+    },
+    {
+      "file": "build\\flexible-tail\\straight-credit-v1\\native\\Release\\split_policy_test.exe",
+      "sha256": "F6D6E5ABB87CA746B4BE6B67F3505DFB592C589EDB5C2A535E63812C74C50AA9"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\straight-credit-run.mjs",
+      "sha256": "33836EDFD2F4B7C0CE10ECA60C815D90B68BAD69631DF2B833E6CCBEC5EF0A59"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\protocol.md",
+      "sha256": "32C4C38896655069EBAD6563A5887E3DC23D1B3E2FB6A5127A567904DBCA58E5"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\straight-signal.mjs",
+      "sha256": "288AE36100BE56BA7184E89A36CDC0B00EE56D7BB701E1BA8CB253E01CB0A76F"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\straight-prior-audit.mjs",
+      "sha256": "A569A4E6720D2ED98268BE5CE081572F904BC45E80D69E07DA1415BB48AFE75E"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\request-selection-screen.mjs",
+      "sha256": "D058931092A27750775E597214F3A928894013A924619D7DA3A63E861A23DC9D"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\paired-frozen.mjs",
+      "sha256": "1B31AA83D42E83D061C09E8B279F08D79545155AECEC1803CE0FAAE12C93B040"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\overlap-credit.cuh",
+      "sha256": "1996BC44537336BD8E05F1A1F9D44C89BACD370856896F291794D31969B5B30D"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-split.cu",
+      "sha256": "066F2EAEBC6A815189C1051FB78F215F18C7BD44BEFE66225BDF1F981F73C300"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\straight-credit.cuh",
+      "sha256": "9305BC31CA18D8FA6D06B7597BA3B7712CB2BE29305F380D97DBD77AB6A90C52"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\split-chooser.h",
+      "sha256": "1018F287C764B375019AA73B1DDB0B02DC43ACECA6D734EB7FAECE709E061E0E"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-early-checkpoints.cu",
+      "sha256": "CD1DD4CCFEFB1C7B98E50231411F4D226F679E56C22EBC815A2972BB9D1A060E"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\train.cu",
+      "sha256": "9F77D005F5CD592CC3785FEDCFDF5914F7AB911F332B1039C64574EACD9FAFEA"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\rate-evaluate.cpp",
+      "sha256": "1C1AA29FAACCBC5FC8922594CB4D00793160EEA3FAD4493991234B605378F9BF"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\rate_session.cuh",
+      "sha256": "76E77BD10773EFD96865A0BCEA008F8CBC9650F3048152569D40ABE9EE4D2069"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\CMakeLists.txt",
+      "sha256": "5F09D71487BBE943C3EC0CFE067859FC88891604A7348588DD52A33778A06FB1"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\clearance-prefetch.cuh",
+      "sha256": "80F84E9E7AA44286762B4BF4C37A9C7E535B3C41399C96EA5920CB57E12D4726"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\post-collection.bin",
+      "sha256": "DB34F89A777DA4D70E82743ABAEF92C9A28ED2BD7E76A0453B88768DC9BC9959"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\optimizer-2.bin",
+      "sha256": "497093287FEED62232FEF6B5DC80D5CC7BB9A843F010DA1EA48FE3EB51116372"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\actor-2.bin",
+      "sha256": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-long-memory-v1\\data\\training\\history-7\\worlds.bin",
+      "sha256": "A1CA66949AF0267D9D2B6969E9CBBF065065C67D04AE2BCC31C68E3F11097C4F"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\inherited-worlds.bin",
+      "sha256": "A1CA66949AF0267D9D2B6969E9CBBF065065C67D04AE2BCC31C68E3F11097C4F"
+    }
+  ],
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\inherited-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\optimizer-2.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\training",
+    "ac4b5116e02ef7bca43454844bb786b1c575e0473bc1200bd7469a7ce5ebb341",
+    "--overlap",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\actor-2.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\post-collection.bin"
+  ],
+  "watchdog_s": 900
+}

@@ -1,0 +1,13 @@
+{
+  "arm": "fixed",
+  "actor": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+  "request_selector": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+  "interior": 6,
+  "interior_cells": 198,
+  "approach": 17,
+  "tangent_finishes": 12,
+  "sustained": 0,
+  "peak_s": 12,
+  "sustained_depth_direction": [],
+  "eligible": false
+}

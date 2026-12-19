@@ -1,0 +1,137 @@
+{
+  "kind": "joint",
+  "scores": [
+    {
+      "step": 0,
+      "fixed": {
+        "name": "step-0",
+        "actor": "E0A5FA627D0028832A42B510B0F515EE295AFE0D7C365BD7FFC95ABACB2F1DEF",
+        "interior": 6,
+        "approach": 17,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 198,
+        "failures": [
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "losses": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_wall_s": 2.8641831,
+      "assessment_wall_s": 6.788489299999999
+    },
+    {
+      "step": 1,
+      "fixed": {
+        "name": "step-1",
+        "actor": "E93499530FCA9E5DAA248A5BA97C265C6B667350A76F077C80AAB95E802927D4",
+        "interior": 6,
+        "approach": 16,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [
+          {
+            "suite": "approach",
+            "depth_mm": 75,
+            "case": "approach_ccw",
+            "fault": 2,
+            "time_s": 16.935,
+            "stall_controls": 0,
+            "cells": 5
+          },
+          {
+            "suite": "parallel",
+            "depth_mm": 80,
+            "case": "parallel_cw",
+            "fault": 0,
+            "time_s": 120,
+            "stall_controls": 410,
+            "cells": 31
+          }
+        ],
+        "retained": false,
+        "eligible": false
+      },
+      "sampled_bank": 34,
+      "sampled_interior": 12,
+      "losses": [
+        {
+          "suite": "approach",
+          "depth_mm": 75,
+          "case": "approach_ccw",
+          "fault": 2,
+          "time_s": 16.935,
+          "stall_controls": 0,
+          "cells": 5
+        }
+      ],
+      "retained": false,
+      "eligible": false,
+      "trainer_wall_s": 0.021916199999999664,
+      "assessment_wall_s": 6.001929900000003
+    }
+  ],
+  "history": [
+    {
+      "step": "1",
+      "actor_adam_steps": "1",
+      "critic_adam_steps": "10069",
+      "exact_kl": "3.290074892e-05",
+      "speed_or_joint_l2": "0.006674184068",
+      "turn_l2": "0"
+    }
+  ],
+  "elapsed_s": 55.233007400000005,
+  "files": [
+    {
+      "file": "actor-0.bin",
+      "sha256": "E0A5FA627D0028832A42B510B0F515EE295AFE0D7C365BD7FFC95ABACB2F1DEF"
+    },
+    {
+      "file": "actor-1.bin",
+      "sha256": "E93499530FCA9E5DAA248A5BA97C265C6B667350A76F077C80AAB95E802927D4"
+    },
+    {
+      "file": "collection.csv",
+      "sha256": "E5CE16D100C3C82AD8264EABDD8052DAE7FE3F56336E73FBBEC1E2235CFC6D31"
+    },
+    {
+      "file": "optimizer-1.bin",
+      "sha256": "68A928667098F6642BA3B804BFDC7A67DF55D53D0A3951E86DB1DD054F7BDAA8"
+    },
+    {
+      "file": "optimizer.csv",
+      "sha256": "29D0FAD9F1F4B45BC6D6311E83FAE0BB35648DB4D5068AF75BA245C2A34C702B"
+    },
+    {
+      "file": "pairs.csv",
+      "sha256": "89428E06B2ABFB6F8E33F21D3D5A9CB9B9E1634DF4B7D3AEF36C41C9C3A36E35"
+    },
+    {
+      "file": "post-collection.bin",
+      "sha256": "12F273730CD557CDD755493D312B511B8FED7898A74FE2EA6F083725ECB6992D"
+    },
+    {
+      "file": "rollout.csv",
+      "sha256": "29794AFEC80E4A75C55594CA5080DB7E70E8FF787A4EFB14C4CBD421FB2C3533"
+    }
+  ]
+}

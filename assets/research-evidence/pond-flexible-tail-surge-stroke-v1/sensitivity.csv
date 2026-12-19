@@ -1,0 +1,13 @@
+motor,window,group,n,mean_gain,above_1p9,power_uW,mean_absolute_gain_delta_9,mean_absolute_gain_delta_8,mean_absolute_gain_delta_17,gain_down_for_extra_1_mm_s
+88,rise,all,30,1.5237,13,5.476,0.3999,0.2014,,
+88,rise,negative9,16,1.9069,13,6.6656,0.3635,0.2015,,
+88,rise,nonnegative9,14,1.0858,0,4.1164,0.4416,0.2011,,
+88,sustained,all,80,1.5568,30,3.9437,0.2588,0.3002,,
+88,sustained,negative9,34,1.9446,29,6.3227,0.1355,0.2079,,
+88,sustained,nonnegative9,46,1.2701,1,2.1853,0.3499,0.3684,,
+29,rise,all,30,1.5258,12,5.2821,0.3787,0.2175,0.003,15
+29,rise,negative9,15,1.86,12,6.8124,0.315,0.1446,0.0014,8
+29,rise,nonnegative9,15,1.1917,0,3.7518,0.4424,0.2903,0.0046,7
+29,sustained,all,80,1.6178,30,3.9247,0.2131,0.3247,0.0053,38
+29,sustained,negative9,37,1.932,30,6.4606,0.1414,0.2293,0.001,20
+29,sustained,nonnegative9,43,1.3475,0,1.7427,0.2747,0.4068,0.009,18

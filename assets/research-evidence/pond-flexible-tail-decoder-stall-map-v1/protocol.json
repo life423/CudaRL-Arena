@@ -1,0 +1,79 @@
+{
+  "study": "pond-flexible-tail-decoder-stall-map-v1",
+  "version": 1,
+  "mode": "Frozen native C++ CPU replay. Held trim is a diagnostic input substitution. Never a controller or training example.",
+  "optimizer_steps": 0,
+  "ppo_updates": 0,
+  "adoption": false,
+  "protection": "Hash-check 88, +29, split 32, fitted gait, withheld starts and eval-32 controls before and after. No simulator changes, retries, extensions or replacement of existing output.",
+  "preflight": "All four moving fixtures and mirrors must be >0.08 rad in phase radius and >6 mm/s entry COM speed. At each starting decision also check the frequency-scaled decoder radius >0.08. Stop before main trials if invalid.",
+  "symmetry": {
+    "pairs": 8,
+    "substeps_max": 76800,
+    "commands": "Recorded split-32 left and right 30 degree yaw and pitch targets, first 300 controls for each phase, direct to native step_turn_control. Negate yaw for reflected twin. No decoder.",
+    "max_component_error": "abs(a-b)/max(1,abs(a),abs(b)) <= 1e-6 per reflected physical component, every substep",
+    "max_com_error_m": 0.000001,
+    "max_source_vs_archive_com_error_m": 0.000001,
+    "guards": "Native wet clearance >0, tilt <=10 degrees, depth error <=1 mm in both worlds. Fail closed."
+  },
+  "experiment": {
+    "trajectories": 1056,
+    "seconds": 6,
+    "steps_per_trial": 4800,
+    "max_substeps": 5068800,
+    "decisions": 79200,
+    "decision_ms": 80,
+    "phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reflection": [
+      0,
+      1
+    ],
+    "angles_deg": [
+      -30,
+      30
+    ],
+    "request_mm_s": 8,
+    "motors": [
+      "motor88",
+      "parent29",
+      "split32"
+    ],
+    "modes": [
+      "native",
+      "even"
+    ],
+    "trim_units": "requested additive offset before final tanh and before native 0.02 slew per decision",
+    "trim": [
+      -0.25,
+      -0.2,
+      -0.15,
+      -0.1,
+      -0.05,
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "projection": "Average the two raw propulsion logits on x and Mx. Odd inputs 0-12,14-16. Keep each native observer and input 17 contract. Measure amplitude and phase-scaling factor each decision. No clock or waveform substitution.",
+    "batch_size": 88,
+    "process_limit_s": 20
+  },
+  "measurements": {
+    "swing": "Radian peak-to-trough distribution of completed minima-to-minima beats using native complete_beats (rate reversal deadband 0.02 rad/s, no yaw sign requirement). Report mean, min, quartiles, max, count strictly >0.60 and every swing. Also report native 0.10-rad prominence MainStrokeTracker and inverted-root counts. Angle offset and unthresholded range measure one-sided motion independently.",
+    "time": "Full 0-6 s and settled 2-6 s. Use native midpoint convention on completed cycles, no closure extension. Time-mean actual root angle and requested-turn-side share use substep endpoints, not setpoints. Speed = mean nonoverlapping 0.5 s horizontal COM displacement/time, plus net heading-projected progress.",
+    "near_rest": "Measure raw phase radius at every physical substep and frequency-scaled radius at every decision. Report first entry below 0.08 rad separately and flag union. Only decoder entry invokes the near-rest term. Keep flagged trials in primary results and flag possible symmetry confounding."
+  },
+  "decision": {
+    "trial": "Settled median completed root swing <0.30 rad is collapsed. If there are no complete cycles the effective periodic swing is zero, separately flagged, with raw range retained. Full beat requires median >0.60 and observed angles on both sides of center. Other surviving trials are biased beat. Report low cycle count and endpoint caveats. Protective stops are failures outside all three classes.",
+    "threshold": "For each motor, mode and request side scan |trim| from zero to 0.25 in 0.05 steps. Left uses negative trim and right uses positive. First pooled median of the eight start-wise settled swing scores strictly below 0.30 rad is the collapse threshold. Also report each start and both counter-directional sweeps. Always show recoveries above threshold. Zero-trim collapse is preexisting, no crossing is censored (>0.25), never impute another step.",
+    "projection": "Within one step means absolute difference <=0.05 between two measured nonzero projected thresholds. Count as a fix only with an established pre-projection gap >0.05, including a censored side if the observed lower bound establishes this. Record any earlier loss of healthy beats separately. Report matching without improvement separately if already symmetric.",
+    "neither": "Neither explanation is established if no direction has a reproducible trim-induced collapse (at least 6/8 healthy zero controls collapse together at some nonzero aligned trim on that side) and projection does not meet the fix rule. Missing, stopped, zero-baseline or censored thresholds cannot establish a fix. If both sides survive all trims report this as survival, not an inferred threshold match. Persistent collapse without a fix supports trim sensitivity alone. Incomplete runs are inconclusive."
+  }
+}

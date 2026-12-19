@@ -47,7 +47,7 @@ void write_identity(cp::Writer& out, const InputIdentity& identity, bool parent 
     out.value(seed);
     out.value(host_feedback_mode);
     out.value(actor_kind());
-    out.value(tail::steering::feature_schema(actor_kind()));
+    out.value(tail::steering::feature_schema(actor_kind(),host_program_config.study));
     for (const float value : {gamma, lambda, target_kl, hard_kl, actor_lr, critic_lr, log_std,
                               coefficients.clip, coefficients.ent_coef, coefficients.vf_coef}) out.value(value);
     out.value(larger_pond);
@@ -118,8 +118,7 @@ ParentState read_parent(const std::vector<uint8_t>& bytes, const std::string& ex
     if (in.value<uint32_t>() != seed || in.value<fast::FeedbackMode>() != fast::FeedbackMode::PhaseAware)
         throw std::runtime_error("Parent seed or observer differs");
     source.kind = in.value<tail::steering::Kind>();
-    if (in.value<uint32_t>() != tail::steering::feature_schema(source.kind))
-        throw std::runtime_error("Parent feature schema differs");
+    const auto schema=in.value<uint32_t>();
     for (const float expected : {gamma, lambda, target_kl, hard_kl, actor_lr, critic_lr, log_std,
                                coefficients.clip, coefficients.ent_coef, coefficients.vf_coef})
         if (in.value<float>() != expected) throw std::runtime_error("Parent PPO settings differ");
@@ -131,15 +130,18 @@ ParentState read_parent(const std::vector<uint8_t>& bytes, const std::string& ex
         in.value<Practice>(); in.value<uint64_t>(); in.array<char>(64);
         in.value<int>();in.value<int>();in.value<int>();in.value<uint64_t>();
     }
+    auto study=tail::steering::Study::None;
     if (source.version >= 6) {
-        in.value<tail::steering::Study>();in.value<float>();in.value<float>();source.material=in.value<tail::Material>();
+        study=in.value<tail::steering::Study>();in.value<float>();in.value<float>();source.material=in.value<tail::Material>();
         source.frozen_skip=in.value<uint64_t>();in.value<int>();
     }
+    if (schema!=tail::steering::feature_schema(source.kind,study))
+        throw std::runtime_error("Parent feature schema differs");
     source.completed=in.value<int>();source.actor_steps=in.value<int>();source.critic_steps=in.value<int>();source.rng=in.value<uint64_t>();
     if(source.completed<(source.version>=6?0:1)||source.completed>max_updates||source.actor_steps<0||source.critic_steps<0||
         (source.version<6&&source.actor_steps!=source.critic_steps)||source.rng%decisions)
         throw std::runtime_error("Invalid parent optimizer or sampling progress");
-    source.actor=in.array<float>(563);source.critic=in.array<float>(1217);
+    source.actor=in.array<float>(tail::steering::spec(source.kind).num_params());source.critic=in.array<float>(1217);
     auto optimizer=[&](nn::AdamConfig& config,int expected_age,std::vector<float>& m,std::vector<float>& v){
         config=in.value<nn::AdamConfig>();if(in.value<int>()!=expected_age)throw std::runtime_error("Parent Adam age differs");
         m=in.array<float>(1217);v=in.array<float>(1217);
@@ -246,18 +248,24 @@ void import_program_parent(const std::vector<uint8_t>& bytes, Rollout& roll, nn:
     auto target_model=tail::steering::initial_program_model(source_model,host_program_config.study);
     target_model.material=host_program_config.material;
     const auto target_kind=actor_kind();
+    const bool split=target_kind==tail::steering::Kind::Split;
     auto mapped=[&](const std::vector<float>& values){
         std::vector<float> result(actor.num_params(),0.f);
+        // The old hidden moments mixed all three outputs. Start the newly
+        // separated actor optimizer at zero while preserving critic and RNG.
+        if (split) return result;
         if(source.kind==target_kind||values.size()==result.size())result=values;
         else if(values.size()==32&&target_kind==tail::steering::Kind::ProgramLinear){
             std::copy_n(values.data(),31,result.data());result[93]=values[31];
         }else if(source.kind!=tail::steering::Kind::ProgramLinear||target_kind!=tail::steering::Kind::ProgramNonlinear)
             throw std::runtime_error("Unsupported parent optimizer coordinate transfer");
+        if (target_model.study==tail::steering::Study::SpeedError&&source_model.study!=target_model.study)
+            tail::steering::clear_speed_error_column(result);
         return result;
     };
     const auto mapped_m=mapped(source.actor_m),mapped_v=mapped(source.actor_v);
-    const bool new_actor_coordinates=source.kind==tail::steering::Kind::ProgramLinear&&
-        target_kind==tail::steering::Kind::ProgramNonlinear;
+    const bool new_actor_coordinates=split || (source.kind==tail::steering::Kind::ProgramLinear&&
+        target_kind==tail::steering::Kind::ProgramNonlinear);
     const int actor_age=new_actor_coordinates?0:source.actor_steps;
     cp::Writer optimizer_bytes;
     optimizer_bytes.value(source.actor_cfg);optimizer_bytes.value(actor_age);
@@ -277,8 +285,28 @@ void import_program_parent(const std::vector<uint8_t>& bytes, Rollout& roll, nn:
         throw std::runtime_error("Zero-step parent transfer changed native worlds, mapped actor/Adam, or critic");
     // Prove deterministic controller means before collection. The new head's
     // added actions must be exactly zero at an architecture expansion.
-    for(int lane=0;lane<worlds;++lane){float observation[channels];fast::observe(source.lanes[lane].state,observation);
-        float previous[3],current[3];tail::steering::mean(source_model,observation,previous);tail::steering::mean(target_model,observation,current);
+    for(int lane=0;lane<worlds;++lane){
+        float observation[channels],before[channels];
+        const auto& initial=source.lanes[lane];
+        if(split || target_model.study==tail::steering::Study::SpeedError){
+            auto config=lane_program_config(initial,lane,host_program_config);
+            fast::observe_program(initial.state,config,observation);
+            config.study=source_model.study;
+            fast::observe_program(initial.state,config,before);
+            for(int i=0;i<channels;++i)if(i!=tail::steering::DirectSpeedError && observation[i]!=before[i])
+                throw std::runtime_error("Changed an inherited motor input");
+        }else{
+            fast::observe(initial.state,observation);
+            std::copy_n(observation,channels,before);
+        }
+        float previous[3],current[3];tail::steering::mean(source_model,before,previous);tail::steering::mean(target_model,observation,current);
+        if(split){
+            // The steering channel must reproduce +29 exactly. The two
+            // propulsion channels must reproduce it on the six retained inputs.
+            for(int i=0;i<channels;++i)if(!tail::steering::propulsion_input(i))before[i]=0;
+            float projected[3];tail::steering::mean(source_model,before,projected);
+            previous[1]=projected[1];previous[2]=projected[2];
+        }
         for(int action=0;action<3;++action)if(previous[action]!=current[action])
             throw std::runtime_error("Architecture transfer changes deterministic controller means");}
     ledger.completed=ledger.started=source.completed;ledger.actor_steps=actor_age;ledger.critic_steps=source.critic_steps;
@@ -393,10 +421,11 @@ void publish_session(const fs::path& output, Rollout& roll, nn::GpuMlp& actor, n
         std::ofstream metadata(actor_metadata);
         metadata.exceptions(std::ios::failbit | std::ios::badbit);
         metadata << std::setprecision(12) << "{\"schema\":3,\"weight_format\":\""
-            << (kind >= tail::steering::Kind::ProgramScalar ? "FTYO3" : kind == tail::steering::Kind::PhaseAware13 ? "FTYO2" : "FTYO1")
+            << (kind==tail::steering::Kind::Split ? "FTYO5" : host_program_config.study==tail::steering::Study::SpeedError ? "FTYO4" :
+                kind >= tail::steering::Kind::ProgramScalar ? "FTYO3" : kind == tail::steering::Kind::PhaseAware13 ? "FTYO2" : "FTYO1")
             << "\",\"policy_kind\":" << static_cast<uint32_t>(kind)
-            << ",\"feature_schema\":" << tail::steering::feature_schema(kind)
-            << ",\"feature_layout\":\"" << tail::steering::feature_layout_name(kind)
+            << ",\"feature_schema\":" << tail::steering::feature_schema(kind,host_program_config.study)
+            << ",\"feature_layout\":\"" << tail::steering::feature_layout_name(kind,host_program_config.study)
             << "\",\"trainable_parameters\":" << tail::steering::trainable_count(kind)
             << ",\"frozen_base_parameters\":" << (kind != tail::steering::Kind::Legacy4
                 ? tail::steering::base_parameters : 0)
@@ -461,6 +490,7 @@ double restore_budget(const fs::path& output, const std::vector<uint8_t>& checkp
 
 void write_result(const fs::path& output, const Ledger& ledger, int target, double wall_s,
                    const InputIdentity& identity, bool verify_resume) {
+    const int imported_actor_steps = actor_kind()==tail::steering::Kind::Split ? 0 : identity.parent_actor_steps;
     std::ofstream out(output / "result.json.tmp");
     out.exceptions(std::ios::failbit | std::ios::badbit);
     out << std::setprecision(12)
@@ -476,9 +506,9 @@ void write_result(const fs::path& output, const Ledger& ledger, int target, doub
         << ",\"practice\":\"" << practice_name(host_practice) << "\""
         << ",\"parent_payload_checksum\":" << identity.parent_payload
         << ",\"parent_update\":" << identity.parent_completed
-        << ",\"imported_actor_steps\":" << identity.parent_actor_steps
+        << ",\"imported_actor_steps\":" << imported_actor_steps
         << ",\"imported_critic_steps\":" << identity.parent_critic_steps
-        << ",\"study_actor_steps\":" << ledger.actor_steps - identity.parent_actor_steps
+        << ",\"study_actor_steps\":" << ledger.actor_steps - imported_actor_steps
         << ",\"study_critic_steps\":" << ledger.critic_steps - identity.parent_critic_steps
         << ",\"sampling_update_origin\":" << host_sampling_update_origin
         << ",\"logical_samples\":" << uint64_t(ledger.completed) * rows
@@ -512,13 +542,15 @@ void write_result(const fs::path& output, const Ledger& ledger, int target, doub
         << ",\"original_offset_payload_checksum\":" << identity.offset
         << ",\"initial_actor_weights_checksum\":" << identity.initial_actor_weights
         << ",\"policy_kind\":" << static_cast<uint32_t>(actor_kind())
-        << ",\"feature_schema\":" << tail::steering::feature_schema(actor_kind())
-        << ",\"feature_layout\":\"" << tail::steering::feature_layout_name(actor_kind()) << "\""
+        << ",\"feature_schema\":" << tail::steering::feature_schema(actor_kind(),host_program_config.study)
+        << ",\"feature_layout\":\"" << tail::steering::feature_layout_name(actor_kind(),host_program_config.study) << "\""
         << ",\"trainable_actor_parameters\":" << tail::steering::trainable_count(actor_kind())
         << ",\"study\":\"" << tail::steering::study_name(host_program_config.study) << "\""
         << ",\"material\":" << static_cast<uint32_t>(host_program_config.material)
         << ",\"frozen_skip_checksum\":" << identity.frozen_skip
-        << ",\"frozen_actor_parameters\":" << (actor_kind()!=tail::steering::Kind::ProgramNonlinear&&host_feedback_mode == fast::FeedbackMode::PhaseAware
+        << ",\"frozen_actor_parameters\":" << (actor_kind()==tail::steering::Kind::Split ?
+            tail::steering::split_parameters-tail::steering::trainable_count(actor_kind()) :
+            actor_kind()!=tail::steering::Kind::ProgramNonlinear&&host_feedback_mode == fast::FeedbackMode::PhaseAware
             ? tail::steering::base_parameters : 0)
         << ",\"course_error_scale_deg\":" << (host_feedback_mode == fast::FeedbackMode::WholeBeat90 ? 90 : 5)
         << ",\"training_starts_payload_checksum\":" << identity.starts << "}\n";
@@ -571,6 +603,18 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
     host_feedback_mode = feedback;
     host_program_config=program;
     host_source_actor_path=offset_path;
+#ifdef CUDARL_TURN_SPEED
+#ifdef CUDARL_SPLIT_MOTOR
+    constexpr auto required_study=tail::steering::Study::Split;
+#elif defined(CUDARL_SPEED_ERROR)
+    constexpr auto required_study=tail::steering::Study::SpeedError;
+#else
+    constexpr auto required_study=tail::steering::Study::RateResponse;
+#endif
+    if(program.study!=required_study || parent_path.empty() ||
+       program.material!=tail::Material::Baseline || target>32)
+        throw std::runtime_error("Turn-speed study requires a rate-response fork and at most 32 updates");
+#endif
     if(!tail::steering::valid_config(program))throw std::runtime_error("Invalid declared motor program configuration");
     host_policy_model=initial_policy(offset_path);
     host_practice = practice;
@@ -615,8 +659,21 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
     roll.frozen_actor_prefix.copy_from_host(identity.initial_coefficients.data(), identity.initial_coefficients.size());
     const float sigmas[]{log_std,log_std,log_std};
     roll.sigma.copy_from_host(sigmas,3);
-    zero(roll.frozen_skip.get(),roll.frozen_skip.size_bytes(),stream.value);
-    if(!host_policy_model.frozen_skip.empty())roll.frozen_skip.copy_from_host(host_policy_model.frozen_skip.data(),host_policy_model.frozen_skip.size());
+    // One writer on the collection stream. An asynchronous clear on a
+    // nonblocking stream can race a subsequent default-stream upload.
+    std::array<float,96> expected_skip{},observed_skip{};
+    const auto& skip=host_policy_model.frozen_skip;
+    if(!skip.empty()){
+        if(skip.size()!=expected_skip.size())throw std::runtime_error("Frozen motor dimensions differ");
+        std::copy(skip.begin(),skip.end(),expected_skip.begin());
+    }
+    CUDA_CHECK_THROW(cudaMemcpyAsync(roll.frozen_skip.get(),expected_skip.data(),sizeof(expected_skip),
+                                     cudaMemcpyHostToDevice,stream.value));
+    CUDA_CHECK_THROW(cudaMemcpyAsync(observed_skip.data(),roll.frozen_skip.get(),sizeof(observed_skip),
+                                     cudaMemcpyDeviceToHost,stream.value));
+    CUDA_CHECK_THROW(cudaStreamSynchronize(stream.value));
+    if(std::memcmp(observed_skip.data(),expected_skip.data(),sizeof(expected_skip)))
+        throw std::runtime_error("Frozen motor GPU upload mismatch");
     nn::GpuMlp actor(actor_spec(), batch_size, seed);
     nn::MlpSpec critic_spec{{critic_channels, 32, 1}, {nn::Activation::Tanh, nn::Activation::Identity}};
     nn::GpuMlp critic(critic_spec, batch_size, seed + 1);
@@ -648,8 +705,14 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
         std::ofstream receipt(output / "fork-equivalence.json");
         receipt.exceptions(std::ios::failbit | std::ios::badbit);
         receipt << "{\"pass\":true,\"physics_steps\":0,\"optimizer_updates\":0"
-            << ",\"native_worlds_bit_exact\":true,\"actor_parameter_transfer_exact\":true,\"critic_bit_exact\":true"
-            << ",\"deterministic_controller_means_exact\":true,\"optimizer_coordinate_transfer_exact\":true,\"worlds\":" << worlds
+            << ",\"native_worlds_bit_exact\":true,\"actor_parameter_transfer_exact\":"
+            << (program.study==tail::steering::Study::Split ? "false,\"split_projection_exact\":true" :
+                program.study==tail::steering::Study::SpeedError && preserved.study!=program.study ? "false,\"zeroed_actor_column\":17" : "true")
+            << ",\"critic_bit_exact\":true"
+            << (program.study==tail::steering::Study::Split
+                ? ",\"deterministic_controller_means_exact\":false,\"steering_mean_exact\":true,\"actor_adam_reset\":true,\"optimizer_coordinate_transfer_exact\":false"
+                : ",\"deterministic_controller_means_exact\":true,\"optimizer_coordinate_transfer_exact\":true")
+            << ",\"worlds\":" << worlds
             << ",\"parent_payload_checksum\":" << identity.parent_payload
             << ",\"parent_update\":" << identity.parent_completed
             << ",\"parent_actor_steps\":" << identity.parent_actor_steps
@@ -799,11 +862,26 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
             std::cout << "update=" << update << " samples=" << uint64_t(update) * rows
                 << " reward=" << reward << " kl=" << kl << " course_weight=" << weights[0]
                 << " wall_s=" << session_wall() << std::endl;
+#ifdef CUDARL_TURN_SPEED
+            // Resume only after the external native assessment gates the next block.
+            if (!verify_resume && update % 8 == 0 && update < target) {
+                ledger.stage = "assessment-pause";
+                break;
+            }
+#endif
         }
         if (verify_resume && !verification_completed) throw std::runtime_error("Resume verification did not reach its complete comparison");
         if (ledger.completed == target) ledger.stage = "complete";
         else publish_session(output, roll, actor, critic, actor_adam, critic_adam, ledger,
             identity, stream.value, target, wall_budget, session_wall());
+        roll.frozen_skip.copy_to_host(observed_skip.data(),observed_skip.size());
+        if(std::memcmp(observed_skip.data(),expected_skip.data(),sizeof(expected_skip)))
+            throw std::runtime_error("Frozen motor changed during the session");
+        std::ofstream check(output / ("gpu-skip-"+std::to_string(ledger.completed)+".json"));
+        check.exceptions(std::ios::failbit | std::ios::badbit);
+        check<<"{\"exact_before_and_after\":true,\"elements\":"<<expected_skip.size()
+             <<",\"update\":"<<ledger.completed<<",\"checksum\":"<<identity.frozen_skip<<"}\n";
+        check.close();
         // Confirm device-held fitted gait and preserved input files remain exact.
         std::vector<float> device_gait(fitted.size());
         gait.copy_to_host(device_gait.data(), device_gait.size());

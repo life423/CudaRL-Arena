@@ -1,0 +1,47 @@
+{
+  "step": 8,
+  "changed": 33,
+  "straight": 0,
+  "decisions": 3576,
+  "fixed": {
+    "name": "step-8",
+    "actor": "688227EFF4F9D31F665DB4E7743BC7CB6B977887B29505AC906C3D0FBD13E2B7",
+    "interior": 6,
+    "approach": 18,
+    "tangent": 12,
+    "sustained": 0,
+    "depthSigns": [],
+    "best_near_s": 12,
+    "interior_cells": 201,
+    "failures": [],
+    "retained": true,
+    "eligible": false
+  },
+  "sampled_bank": 35,
+  "sampled_interior": 12,
+  "failures": [
+    {
+      "suite": "approach",
+      "depth_mm": "72",
+      "case": "approach_ccw",
+      "seed": "1958547746",
+      "fault": "2",
+      "pass": "0",
+      "accepted_substeps": "62649",
+      "attempted_substeps": "62650",
+      "simulated_s": "78.31125",
+      "min_clearance_mm": "-8.479475975",
+      "max_stall_controls": "0",
+      "close_s": "14.24",
+      "unique_cells": "20",
+      "cw_arc_deg": "14.4294846",
+      "ccw_arc_deg": "0",
+      "first_exit_s": "-1",
+      "max_depth_error_mm": "0",
+      "max_tilt_deg": "0",
+      "longest_moving_near_s": "13.84"
+    }
+  ],
+  "retained": true,
+  "eligible": false
+}

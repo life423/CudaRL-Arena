@@ -1,5 +1,106 @@
 # Workspace instructions
 
+The 75 mm `approach_ccw` fixture from development seed `1833833067`, its saved states and its continuations are reserved for evaluation. Exclude them from future chooser training, reset pools and replay sampling. Similar independently generated approaches are suitable training examples. See [the fixture receipt](assets/research-evidence/pond-flexible-tail-step-two-bank-diagnostic-v1/held-out-receipt.json).
+
+## Episodic bank practice and learning-signal audit — November 25, 2026
+
+User authorized steps1/2/3: safe-vs-failed signal,repeated bank encounters and
+ordinary navigation retention. Read EPISODIC_BANK_PROTOCOL.md and episodic-bank-v3
+research README. Session CLOSED.62 counterfactuals show better safe reward-only
+returns;some safe phase9 early targets weak/negative. Reward unchanged. New60s
+TRAINING time limits use pre-reset final V and stop GAE across reset;physical
+failures bootstrap0. Fullformat4 stores per-world episode metadata while exact
+oldformat3 import remains.1024worlds/128updates/1048576transitions in178.147s;
+15234starts,13095timeouts,44705near decisions(4.2634%). CPU/CUDA bootstrap and
+3-update resume pass;final nonzero-timeout roundtrip passes with zero new steps.
+Finaloriginal1/12,close6/8;neither initial failure recovers.17fixed+17close saved;
+zero newlong/Godotparity. Godot remains appended16/motor88,all11 hashes intact.
+No fresh rest physical suite,mouse/keyboard input or active trainer. Preserve
+129 local full checkpoints and archived0/8/112/128. Critic-vs-greedy gap alone
+is NOT calibration proof:critic predicts stochastic policy. A preregistered
+68-case sampling supplement scores0/16 per state/model;actual returns~-4.4
+versus final V19.38/25.19,supporting poor empirical calibration on these held-out
+states. Not a global value diagnosis or sampling-based deployment qualification.
+Total727559703 attempted substeps includes all diagnostics. Do not extend this
+closed study or start actor updates implicitly. Next proposed correction is
+frozen-actor critic calibration on native on-policy returns. No such run yet.
+
+## Close-shore continuation — November 25, 2026
+
+Latest user authorized checking two failed starts,chooser GPU PPO,frozen motor,
+no scripted live avoidance,conditional Godot adoption and no mouse takeover.
+Read CLOSE_SHORE_PROTOCOL.md and close-shore-v2 research README. This session is
+CLOSED. Two failed prefixes replay exactly;186 branches/14.145s yield46 safe40s
+continuations,8/7 from the first two states. One128-update CUDA session on1024
+worlds/1048576 transitions takes131.419s. Only training initial-state exposure
+changes:512 randomclose tangent,256 olderapproach,256 interior;reward/39inputs/
+motor88/physics unchanged. Parent80 import,new4096placement parity and3-update
+exact resume pass. Phase8recovers from88onward,but phase9doesnot; final128close4/8
+andoriginal4/12. No trained checkpoint retains12+4. All17fixed+17close checks
+saved;zero newlongcoverage/Godotparity. Total718083153attempted substeps counts
+allwork. Godot remains appended16/motor88,all11 hashes intact. No fresh rest
+physical suite. All129full checkpoints preserved locally;0/8/88/128 archived.
+No trainer remains. Only154respawns follow1024initial worlds;do not assume the
+run supplied frequent meaningful close-shore practice. Next proposed learning
+audit is encounterfrequency,safe-action advantages andretention. Do not extend
+this finite session or adopt the regressed candidate. No mouse/keyboard input
+is authorized until the user explicitly allows it.
+
+## Curved-path bank feedback — November 25, 2026
+
+User authorized curved-bank feedback and one GPU PPO chooser study, preserving
+motor and conditional Godot adoption, with no mouse/keyboard takeover. Read
+CURVED_BANK_PROTOCOL.md under the chooser tool and the curved-bank-v1 research
+README. The session is CLOSED at128 updates/1,024 CUDA worlds/1,048,576 macro
+transitions in144.868s. Four zero-initialized curved inputs append to all35
+inherited observations; motor88 and physics stay frozen. Parent roundtrip,
+initial GPU equivalence, CPU/CUDA parity and3-update exact resume pass. All16
+original expanded0 traces match the preserved parent byte for byte.64/72/80
+pass12+4 original tests but all6/8 close-shore,zero15s near cases; final1282/12.
+Five close-shore and17 fixed assessments ran; zero new long coverage/Godot parity
+runs. Total712944309 attempted substeps includes diagnostics and all evaluations.
+Godot stays appended16/motor88,all11 hashes intact. No fresh rest physical suite
+ran. Preserve all129 local full checkpoints and archived selected states. Do not
+repeat/extend this closed study or adopt an unqualified39-input model. Forecast
+is a rigid constant-curvature sensory estimate,not guaranteed future dynamics.
+Next proposed investigation is exact-state escape at the two near-bank failures;
+do not assume contact or physical impossibility. No trainer is active. Continue
+to honor the user's ban on mouse/keyboard takeover until permission is given.
+
+## Same-state chooser diagnostic — November 25, 2026
+
+User authorized frozen-state sequence comparison only: no training, scripted
+avoidance in Godot or mouse takeover. Read COUNTERFACTUAL_PROTOCOL.md under
+tools/pond-shoreline-warning and the pond-chooser-counterfactual-v1 research README.
+Three rejected research-policy failures replay exactly:2522 COM samples,251
+actions,max error0m.9 predecision World captures preserve full body/filter/history/
+visit state.234 branches complete in19.143s,2989111 attempted substeps,zero Adam.
+29/216 diagnostic sequences escape for40s across5/9 states; installed chooser
+escapes2/9 off-distribution states; original research policy0/9. Some successful
+sequences use gentler turns and straightening, proving avoidable sequence errors
+with the same motor. None of the tested4s-before-failure sequences escapes;
+finite search does not prove impossibility. Lead labels are retrospective time
+before failure, not sensor TTC. Source requested8mm/s can actually travel23mm/s.
+Godot appended16/motor88 and all11 hashes remain unchanged. No follow-up training
+or publication is authorized by this diagnostic. Keep mouse/keyboard hands off.
+
+## Shoreline-warning audit — November 25, 2026
+
+User authorized checking warning room only, keeping motor safe and no mouse.
+Read tools/pond-shoreline-warning/PROTOCOL.md and the pond-shoreline-warning-v1
+research README. One shared-native CPU diagnostic completed12 outward prefixes,
+36 exact full-state forks and180 branches in24.179s;3794995 attempted substeps,
+zero training or desktop input. All24 qualified±4deg/s branches cued at12s reach
+the clearance guard before sustained inward motion.20/24s helps only some
+moderate turns; fast±8 remains unqualified despite stronger24s outcomes.
+Actual warning speed8.79–11.73mm/s; remaining range105–141mm; moderate90deg
+turns take22.24–23.76s with139–183mm effective radius. Curved-bank sweep and
+0–0.72s decision delay matter. Do not simply change12 to24 or script avoidance.
+Working appended16/motor88 and all11 Godot hashes remain intact; no trainer is
+active. This diagnostic does not invalidate the selected four30-minute runs,
+establish actual terrain contact, or authorize follow-up training/publication.
+Mouse/keyboard takeover still requires explicit permission.
+
 ## User stopping point and frontier reward — November 25, 2026
 
 STOP after the completed frontier-progress-v4 session. User explicitly forbids

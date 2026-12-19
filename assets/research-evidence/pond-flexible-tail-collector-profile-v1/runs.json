@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-15",
+  "source_before": [
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\request-early-checkpoints.cu",
+      "sha256": "69D8DDD510392E3FFD33F1227C50373C4116856BA459B6296A506759C7253BE1"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-qualification\\sequence-ppo-study.mjs",
+      "sha256": "BD0DEF954CB00240E7742294C5B90D43A24C7291021C7CAAD118AE497B19143B"
+    },
+    {
+      "file": "tools\\pond-flexible-tail-chooser\\train.cu",
+      "sha256": "64447D49A644CAEAAB52F9DFB7487AC70F1A3031FDC890F49255A13A3AC3B312"
+    }
+  ],
+  "device": "RTX 5070",
+  "compiler": "CUDA 13.2 sm_120 --fmad=false Release",
+  "inputs": [
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+      "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\post-collection.bin",
+      "sha256": "BAE0C5DF69AD2A9CE143647C77CA3327BE592DB0FA1118D266D9C574A54043FC"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-sequence-ppo-v1\\data\\optimizer-1.bin",
+      "sha256": "8FE397E60F501E809EFFE53AB7069F8748340E2A0F50B84F4241294E3D891D5C"
+    }
+  ],
+  "task": "ac4b5116e02ef7bca43454844bb786b1c575e0473bc1200bd7469a7ce5ebb341",
+  "temperature": "0.5",
+  "runs": [
+    {
+      "exe": "native",
+      "n": "baseline",
+      "collection_s": 177.236222,
+      "draft_substeps": 0,
+      "executable_sha256": "A77A01FA31BE8162B1DC3C942BD354662CB39797249D19BA9A6C57AC2CD8ED24",
+      "files": [
+        {
+          "file": "collection.csv",
+          "sha256": "E5CE16D100C3C82AD8264EABDD8052DAE7FE3F56336E73FBBEC1E2235CFC6D31"
+        },
+        {
+          "file": "pairs.csv",
+          "sha256": "89428E06B2ABFB6F8E33F21D3D5A9CB9B9E1634DF4B7D3AEF36C41C9C3A36E35"
+        },
+        {
+          "file": "post.bin",
+          "sha256": "12F273730CD557CDD755493D312B511B8FED7898A74FE2EA6F083725ECB6992D"
+        },
+        {
+          "file": "trace.bin",
+          "sha256": "9CA3E737EE0A4C36742DB9EE362E57ECC933DF7E32CC6BC6A52DFBBC2390D575"
+        },
+        {
+          "file": "waves.csv",
+          "sha256": "1182A36E8B41860A02B6A362DAEAE7D644C6D122CDD1FAB85EC00C4EA56C0786"
+        }
+      ]
+    },
+    {
+      "exe": "outlined",
+      "n": "outline-run",
+      "collection_s": null,
+      "draft_substeps": null,
+      "executable_sha256": "226EAA7DE47C5BC902DC7EB56A994ACAF0D72B46F428B9B299D4A997C1F24A06",
+      "files": [
+        {
+          "file": "waves.csv",
+          "sha256": "2DC4F542C3F7250672EC6CEC5FF1800249387998467C21055A321A9343ADC059"
+        }
+      ]
+    },
+    {
+      "exe": "count-build",
+      "n": "counts",
+      "collection_s": 7.1805407,
+      "draft_substeps": 0,
+      "executable_sha256": "73E04C3D0B75F9B1177E88D35AF608B0B15521D7AEBD02F41D000584ECEE8756",
+      "files": [
+        {
+          "file": "post.bin",
+          "sha256": "B99A394C9EF229B3FF00A2C6E114593D328B584F67D37098744ECD5E90FDE68A"
+        },
+        {
+          "file": "queries.csv",
+          "sha256": "25D7C69446E3E1B03A0B3803BEBC870FAC8F4F96CEC7928C0CE1184157616B7B"
+        },
+        {
+          "file": "trace.bin",
+          "sha256": "DB4006414920B08473FDB1DAFDE64FC1D9605613224E29F33F6EBF632C46BB09"
+        },
+        {
+          "file": "waves.csv",
+          "sha256": "119DADE98074011FC263851410BEDDBC8ADEE5A5C96362003864EE161D85CEF1"
+        }
+      ]
+    },
+    {
+      "exe": "cache",
+      "n": "cache-run",
+      "collection_s": 2.9195312,
+      "draft_substeps": null,
+      "executable_sha256": "E4C3C56B0B26A1AE7B11538CBCB196BBB3A31EE08D452548F6C62D61FC767840",
+      "files": [
+        {
+          "file": "post.bin",
+          "sha256": "B99A394C9EF229B3FF00A2C6E114593D328B584F67D37098744ECD5E90FDE68A"
+        },
+        {
+          "file": "trace.bin",
+          "sha256": "DB4006414920B08473FDB1DAFDE64FC1D9605613224E29F33F6EBF632C46BB09"
+        },
+        {
+          "file": "waves.csv",
+          "sha256": "79867D73EEE5C3E5F56B483753723DEFA82F5AAD15F3A268F2197ED0C069CEAE"
+        }
+      ]
+    },
+    {
+      "exe": "combo",
+      "n": "combined",
+      "collection_s": 59.9024838,
+      "draft_substeps": null,
+      "executable_sha256": "A0D1EB3528C5E1F97390BC88B68E689E9212B597782CBB0A2CEE436848807D74",
+      "files": [
+        {
+          "file": "collection.csv",
+          "sha256": "E5CE16D100C3C82AD8264EABDD8052DAE7FE3F56336E73FBBEC1E2235CFC6D31"
+        },
+        {
+          "file": "pairs.csv",
+          "sha256": "89428E06B2ABFB6F8E33F21D3D5A9CB9B9E1634DF4B7D3AEF36C41C9C3A36E35"
+        },
+        {
+          "file": "post.bin",
+          "sha256": "12F273730CD557CDD755493D312B511B8FED7898A74FE2EA6F083725ECB6992D"
+        },
+        {
+          "file": "trace.bin",
+          "sha256": "9CA3E737EE0A4C36742DB9EE362E57ECC933DF7E32CC6BC6A52DFBBC2390D575"
+        },
+        {
+          "file": "waves.csv",
+          "sha256": "CEBEC768F66F5D0C5593EE504B358B1FE1750A267043BDF65AE36E3695CC256F"
+        }
+      ]
+    },
+    {
+      "exe": "proof",
+      "n": "proof-run",
+      "collection_s": 38.2143821,
+      "draft_substeps": 2741120,
+      "executable_sha256": "24CD4EE26E3A34F480D9BF07F82F312D18E07E15EB8FE7D51FCE225F9111315D",
+      "files": [
+        {
+          "file": "collection.csv",
+          "sha256": "E5CE16D100C3C82AD8264EABDD8052DAE7FE3F56336E73FBBEC1E2235CFC6D31"
+        },
+        {
+          "file": "pairs.csv",
+          "sha256": "89428E06B2ABFB6F8E33F21D3D5A9CB9B9E1634DF4B7D3AEF36C41C9C3A36E35"
+        },
+        {
+          "file": "post.bin",
+          "sha256": "12F273730CD557CDD755493D312B511B8FED7898A74FE2EA6F083725ECB6992D"
+        },
+        {
+          "file": "trace.bin",
+          "sha256": "9CA3E737EE0A4C36742DB9EE362E57ECC933DF7E32CC6BC6A52DFBBC2390D575"
+        },
+        {
+          "file": "waves.csv",
+          "sha256": "3372A780AA0170487198336CBAF3C29F79D1D790D1175F56CB502D26338B0034"
+        }
+      ]
+    }
+  ]
+}

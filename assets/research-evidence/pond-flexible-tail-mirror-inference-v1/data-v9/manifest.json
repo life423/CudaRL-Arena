@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "mode": "installed-chooser-mirrored-inference",
+  "created_utc": "2026-12-18T22:06:08.5688554Z",
+  "chooser": "appended-coverage-v3/update-16",
+  "motor": "rate-response-v1/update-88",
+  "selection": "deterministic argmax",
+  "sampling_seed": null,
+  "fixture_pairs": 12,
+  "episodes": 24,
+  "episode_horizon_s": 120,
+  "stop_conditions": [
+    "120-second horizon",
+    "first native fault"
+  ],
+  "mirrored_axis": "z reflection; same oval habitat and physical equations",
+  "attempted_substeps": 1191462.0,
+  "accepted_substeps": 1191450.0,
+  "maximum_substeps": 2304000,
+  "optimizer_updates": 0,
+  "resets": 0,
+  "depth_runs": [
+    {
+      "depth_mm": 72,
+      "exit_code": 0,
+      "timeout": false,
+      "wall_s": 3.5126784,
+      "episodes": 8,
+      "attempted_substeps": 397150,
+      "accepted_substeps": 397146,
+      "optimizer_updates": 0
+    },
+    {
+      "depth_mm": 75,
+      "exit_code": 0,
+      "timeout": false,
+      "wall_s": 3.7331261,
+      "episodes": 8,
+      "attempted_substeps": 397152,
+      "accepted_substeps": 397148,
+      "optimizer_updates": 0
+    },
+    {
+      "depth_mm": 80,
+      "exit_code": 0,
+      "timeout": false,
+      "wall_s": 3.5221084,
+      "episodes": 8,
+      "attempted_substeps": 397160,
+      "accepted_substeps": 397156,
+      "optimizer_updates": 0
+    }
+  ],
+  "input_hashes": "bindings.json"
+}

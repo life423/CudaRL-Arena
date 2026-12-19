@@ -1,0 +1,25 @@
+{
+  "step": 14,
+  "changed": 33,
+  "straight": 0,
+  "decisions": 3576,
+  "fixed": {
+    "name": "step-14",
+    "actor": "9DD446DAAF94F7C97AD44C0A1C341FCD22E69FFB625075DEE56D969CECBFC3E6",
+    "interior": 6,
+    "approach": 18,
+    "tangent": 12,
+    "sustained": 0,
+    "depthSigns": [],
+    "best_near_s": 12,
+    "interior_cells": 201,
+    "failures": [],
+    "retained": true,
+    "eligible": false
+  },
+  "sampled_bank": 36,
+  "sampled_interior": 12,
+  "failures": [],
+  "retained": true,
+  "eligible": false
+}

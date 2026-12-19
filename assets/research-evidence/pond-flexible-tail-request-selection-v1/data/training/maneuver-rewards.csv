@@ -1,0 +1,4 @@
+update,depth_mm,decisions,valid_forecast_pairs,charged_decisions,total_cost,safe_near_uncharged,first_spawn,later_spawn,negative_rate,zero_rate,positive_rate
+1,80,8208,8207,0,0,1272,7515,693,4008,824,3376
+1,75,8208,8207,0,0,1220,7547,661,4103,817,3288
+1,72,8160,8160,0,0,1201,7550,610,3925,828,3407

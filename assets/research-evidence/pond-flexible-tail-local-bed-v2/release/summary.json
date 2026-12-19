@@ -1,0 +1,199 @@
+{
+  "elapsed_s": 10.6116135,
+  "states": 30,
+  "physical_forks": 810,
+  "zero_rate_reused": 90,
+  "optimizer_updates": 0,
+  "all": {
+    "held": {
+      "rows": 450,
+      "completed": 196,
+      "stopped": 254,
+      "published_held": {
+        "predicted_stop_on_completed": 26,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 196,
+        "mean_distance_to_physical_interval_mm": 16.578662763207525
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 6,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 196,
+        "mean_distance_to_physical_interval_mm": 4.334826566118169
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 109,
+        "positive_prediction_on_guard": 25,
+        "metric_completed": 196,
+        "mean_distance_to_physical_interval_mm": 55.574312758727324
+      },
+      "held_error_mm": {
+        "mean": 29.92811600809694,
+        "median": 24.93039053
+      },
+      "pulse_error_mm": {
+        "mean": 193.69373347051027,
+        "median": 186.81915105
+      }
+    },
+    "pulse": {
+      "rows": 450,
+      "completed": 124,
+      "stopped": 326,
+      "published_held": {
+        "predicted_stop_on_completed": 52,
+        "positive_prediction_on_guard": 98,
+        "metric_completed": 124,
+        "mean_distance_to_physical_interval_mm": 36.14172827681278
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 36,
+        "positive_prediction_on_guard": 102,
+        "metric_completed": 108,
+        "mean_distance_to_physical_interval_mm": 21.905362209409716
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 14,
+        "positive_prediction_on_guard": 2,
+        "metric_completed": 124,
+        "mean_distance_to_physical_interval_mm": 3.5307149707735976
+      },
+      "held_error_mm": {
+        "mean": 180.78900467854837,
+        "median": 175.4253283
+      },
+      "pulse_error_mm": {
+        "mean": 18.027635708040304,
+        "median": 6.756299641
+      }
+    }
+  },
+  "early": {
+    "held": {
+      "rows": 360,
+      "completed": 158,
+      "stopped": 202,
+      "published_held": {
+        "predicted_stop_on_completed": 16,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 158,
+        "mean_distance_to_physical_interval_mm": 15.889609485408009
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 3,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 158,
+        "mean_distance_to_physical_interval_mm": 3.3966808070010197
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 109,
+        "positive_prediction_on_guard": 9,
+        "metric_completed": 158,
+        "mean_distance_to_physical_interval_mm": 68.05956877772694
+      },
+      "held_error_mm": {
+        "mean": 24.77390714907594,
+        "median": 24.3566921
+      },
+      "pulse_error_mm": {
+        "mean": 205.9581154950064,
+        "median": 192.97277185000002
+      }
+    },
+    "pulse": {
+      "rows": 360,
+      "completed": 70,
+      "stopped": 290,
+      "published_held": {
+        "predicted_stop_on_completed": 26,
+        "positive_prediction_on_guard": 98,
+        "metric_completed": 70,
+        "mean_distance_to_physical_interval_mm": 29.88282974670824
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 17,
+        "positive_prediction_on_guard": 102,
+        "metric_completed": 63,
+        "mean_distance_to_physical_interval_mm": 21.405424588400795
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 14,
+        "positive_prediction_on_guard": 2,
+        "metric_completed": 70,
+        "mean_distance_to_physical_interval_mm": 3.681475175659657
+      },
+      "held_error_mm": {
+        "mean": 175.29009519872864,
+        "median": 174.8608351
+      },
+      "pulse_error_mm": {
+        "mean": 8.758179737228568,
+        "median": 6.7373586355
+      }
+    }
+  },
+  "late": {
+    "held": {
+      "rows": 90,
+      "completed": 38,
+      "stopped": 52,
+      "published_held": {
+        "predicted_stop_on_completed": 10,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 38,
+        "mean_distance_to_physical_interval_mm": 19.44367376037395
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 3,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 38,
+        "mean_distance_to_physical_interval_mm": 8.235537880342106
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 0,
+        "positive_prediction_on_guard": 16,
+        "metric_completed": 38,
+        "mean_distance_to_physical_interval_mm": 3.661932469202632
+      },
+      "held_error_mm": {
+        "mean": 51.35877389560525,
+        "median": 31.919674945
+      },
+      "pulse_error_mm": {
+        "mean": 142.69972400023684,
+        "median": 166.03883355
+      }
+    },
+    "pulse": {
+      "rows": 90,
+      "completed": 54,
+      "stopped": 36,
+      "published_held": {
+        "predicted_stop_on_completed": 26,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 54,
+        "mean_distance_to_physical_interval_mm": 44.25511526028166
+      },
+      "local_held": {
+        "predicted_stop_on_completed": 19,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 45,
+        "mean_distance_to_physical_interval_mm": 22.60527487882222
+      },
+      "local_pulse": {
+        "predicted_stop_on_completed": 0,
+        "positive_prediction_on_guard": 0,
+        "metric_completed": 54,
+        "mean_distance_to_physical_interval_mm": 3.335285075550926
+      },
+      "held_error_mm": {
+        "mean": 187.91722067090737,
+        "median": 190.9722462
+      },
+      "pulse_error_mm": {
+        "mean": 30.043597151685177,
+        "median": 6.78660837
+      }
+    }
+  }
+}

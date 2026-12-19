@@ -1,0 +1,102 @@
+{
+  "updates": 32,
+  "worlds": 1024,
+  "exposure": {
+    "count": 2097152,
+    "over30": 779984,
+    "over60": 567166,
+    "over90": 369295,
+    "positive90": 183309,
+    "over120": 198998,
+    "over150": 66001,
+    "zero_signal": 90735,
+    "changes": 54352,
+    "speed_changes": 37948,
+    "rate_changes": 48852,
+    "reversals": 21018,
+    "releases": 7130,
+    "launches": 1408
+  },
+  "commands": [
+    {
+      "rate": -8,
+      "decisions": 238514
+    },
+    {
+      "rate": -4,
+      "decisions": 232434
+    },
+    {
+      "rate": -2,
+      "decisions": 238710
+    },
+    {
+      "rate": 0,
+      "decisions": 677836
+    },
+    {
+      "rate": 2,
+      "decisions": 238710
+    },
+    {
+      "rate": 4,
+      "decisions": 232434
+    },
+    {
+      "rate": 8,
+      "decisions": 238514
+    }
+  ],
+  "maxError": 179.99876618,
+  "seconds": {
+    "training": 28.4467148,
+    "verification": 3.7320722,
+    "reconstruction": 25.9607805,
+    "skills": 31.697546900000003,
+    "grid": 13.899301599999998,
+    "transfer": 7.831213500000001,
+    "surge": 10.2764399,
+    "physics": 23.6380637746,
+    "network": 0.18243766376800002,
+    "ppo": 1.13265575219,
+    "timeline": 10.2095802
+  },
+  "task_identity": "c0a20130b88a6bc66e6d97cfd293def5c51dff625d10b8b7acf46d725af9aeeb",
+  "origin": 701,
+  "parent": {
+    "update": 29,
+    "local_update": 13,
+    "actor_sha256": "d735a2b0e61c6341426da6627b95dca5358460ef5951b26df1501e49257f6dee",
+    "session_sha256": "f7abdf2d291951be4ea1f849e0d8f66bbc4b1c234bc54408b8710d3637838357"
+  },
+  "motor88_sha256": "01b74a18e83933e41734a29e9b6fb9abdb9951dc2ab306d4f0cf4505015c561e",
+  "split_initial_sha256": "f103f0b10c9f2795f1212745c4b9835b8f0b9789bd2e7424f4e62e02e33cf5b6",
+  "skills": [
+    0,
+    8,
+    16,
+    24,
+    29,
+    32
+  ],
+  "surge": [
+    0,
+    8,
+    16,
+    24,
+    29,
+    32
+  ],
+  "grid_leader": 29,
+  "grid_leader_with_skills_and_surge": 29,
+  "archived": [
+    0,
+    8,
+    16,
+    24,
+    29,
+    32
+  ],
+  "protected": true,
+  "adopted": false
+}

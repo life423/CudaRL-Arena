@@ -1,21 +1,54 @@
 # Tadpole Pond
 
-**Mission: create an evolving reinforcement-learning creature that users can
-interact with, drawing on what it has learned and learning from new experiences
-to adapt and thrive.**
+## Project purpose
 
-Godot presents the flexible-tail creature in its own pond. Its saved motor
-starts swimming from rest and executes gentle left and right turn requests
-in native water physics. Learned whole-pond exploration is still under study.
+Build a technically credible native C++/CUDA reinforcement-learning simulator
+and portfolio project to help me get hired as an AI developer. The project must
+show real learning and sound engineering through reproducible experiments,
+honest evaluation, preserved checkpoints, and a physical creature people can
+interact with. A convincing reaction from a frozen policy is not evidence that
+the creature learned from the interaction.
+
+## Creature journey
+
+1. **Current foundation:** make the existing creature swim naturally around the
+   whole pond indefinitely without banking itself, and swim stably at different
+   depths. Measure open-water and bank-adjacent coverage, continued movement,
+   recoveries, and representative shallow, middle, and deep starts. A depth
+   change during one swim can come later.
+2. **Interactive adaptation:** let users surprise the creature with unexpected
+   actions, then demonstrate measurable real-time adaptation from experience
+   while preserving previously learned skills. Distinguish actual learning
+   updates from a fixed policy's immediate reaction.
+3. **A growing creature:** add physical growth and underwater legs, then teach
+   it to approach, climb out of the pond, crawl in shallow water, and move on
+   land.
+4. **Later abilities:** continue toward manipulation and richer interaction.
+
+No resets, teleports, scripted paths, artificial forces, or physics changes
+count as learned swimming competence. Keep the existing pond, motor 88,
+checkpoints, and research; this roadmap extends the work rather than replacing
+it.
+
+The flexible-tail pond, motor 88, checkpoints, and research history are retained.
+The separate [minimal foundation plan](docs/MINIMAL_FOUNDATION_PLAN.txt) describes
+a bounded native diagnostic as supporting work; it does not replace or reset the
+existing pond or research.
 
 Native C++/CUDA reinforcement learning with PPO and one Godot viewer. Physical
 motion comes from torque-limited internal joints and water forces. Godot supplies
 presentation and user controls. The flexible tail has an active root joint with
 yaw and pitch targets, and passive tail bending.
 
-Dependable movement is a foundation for that experience. Core aquatic abilities
-include swimming and steering in still water and currents, braking, holding a
-position against flow, and recovering while retaining previously learned skills.
+Godot presents the flexible-tail creature in its own pond. Its saved motor
+starts swimming from rest and executes gentle left and right turn requests
+in native water physics. Natural whole-pond exploration, safe bank handling,
+and stable swimming across depths are the current unfinished capability goals.
+
+Dependable movement is the foundation for that experience. Core aquatic abilities
+include sustained swimming, steering, bank recovery, changing and maintaining
+depth, braking, holding position against flow, and recovering while retaining
+previously learned skills.
 User interaction should lead to measurable adaptation, with actual RL updates
 distinguished from the use of existing training. The longer journey includes
 physical growth, underwater limbs, shallow crawling, land movement and eventually
@@ -26,13 +59,19 @@ build; current-capable swimming is not yet qualified.
 ## Current state
 
 **Open Tadpole Pond | Flexible Tail in Godot Project Manager and click Run.**
-Press **Explore pond** in the left column. The saved neural chooser selects its
-own turn rate and speed, with the frozen motor producing physical swimming.
-**P** plays or pauses. **Details** contains Restart, recordings, and the preserved
-**Original motor** mode with Q / E turns. **Pond view** frames the pond more
-closely; **Follow tadpole** returns to the swimmer. Zoom buttons, the mouse wheel,
-pinch gestures and + / − move continuously between close and wide views.
-All controls sit in the scrollable left column; there is no bottom dock.
+The qualified swimmer starts immediately with motor 88 and the installed
+appended-16 chooser. The locator shows the latest two minutes of travel.
+**P** pauses or resumes, **V** switches between **Full pond** and **Follow**,
+and **H** hides or restores the left controls. Zoom with the buttons, wheel,
+pinch or + / −. **Details** shows the live model and offers **Restart**.
+
+**Latest replay** pauses the live world. Select one of the four 30-minute
+long-memory study recordings or a short skill clip. The time slider seeks
+within a recording. Replays loop by default; **Loop replay** can be turned off
+for a finite review. **Back to live** restores the same live swim. Playback of a
+research checkpoint does not install it as the live policy or demonstrate new
+learning. Live mode has no playback timer, but physical guard faults still stop
+the swimmer and are not hidden or auto-reset.
 
 The live project now loads appended-feedback chooser16 and frozen rate-response
 motor88. It keeps all32 local inputs and adds three distant visitation inputs,
@@ -248,9 +287,9 @@ the GPU; frozen evaluation uses the same motor equations on the CPU.
 ./tools/view-live.ps1  # verify the shipped Windows library and open the viewer
 ```
 
-On Windows, import `live/project.godot` in Godot 4.4.1 Project Manager and click
-**Run**. The project includes the verified native Windows library and original
-motor. For native development, use CMake 3.24+, Visual Studio 2022 C++ tools,
+On Windows, import `flexible-tail-preview/project.godot` in Godot 4.4.1 Project Manager and click
+**Run**. The older `live/` project remains a fixture for the original motor
+and its regression tests. For native development, use CMake 3.24+, Visual Studio 2022 C++ tools,
 CUDA for learning and matching prebuilt Godot C++ bindings. Simulation, neural inference and learning are
 native. Offline Python utilities package evidence metadata; they are not part of
 the running creature or its learning system.

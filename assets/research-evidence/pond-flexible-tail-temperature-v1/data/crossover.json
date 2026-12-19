@@ -1,0 +1,1594 @@
+{
+  "sets": [
+    {
+      "train": 1,
+      "temp": 1,
+      "step": 1,
+      "bank": 29,
+      "interior": 12,
+      "protective_stops": 7,
+      "cases": [
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        }
+      ]
+    },
+    {
+      "train": 1,
+      "temp": 0.5,
+      "step": 1,
+      "bank": 35,
+      "interior": 12,
+      "protective_stops": 0,
+      "cases": [
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        }
+      ]
+    },
+    {
+      "train": 0.5,
+      "temp": 1,
+      "step": 1,
+      "bank": 29,
+      "interior": 12,
+      "protective_stops": 7,
+      "cases": [
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": false,
+          "fault": 2
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        }
+      ]
+    },
+    {
+      "train": 0.5,
+      "temp": 0.5,
+      "step": 1,
+      "bank": 35,
+      "interior": 12,
+      "protective_stops": 0,
+      "cases": [
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": false,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547745,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 72,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 75,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "approach_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "parallel_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_ccw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "inward_cw",
+          "interior": false,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_rest",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        },
+        {
+          "seed": 1958547746,
+          "mm": 80,
+          "name": "interior_moving",
+          "interior": true,
+          "safe": true,
+          "fault": 0
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "temp": 1,
+      "both": 29,
+      "only_warm": 0,
+      "only_cool": 0
+    },
+    {
+      "temp": 0.5,
+      "both": 35,
+      "only_warm": 0,
+      "only_cool": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "device": "NVIDIA GeForce RTX 5070",
+  "matched_cases": 144,
+  "no_course": 36,
+  "straight": 36,
+  "measured_curve": 72,
+  "normalized_tolerance": 0.0001,
+  "max_cost_per_s_difference": 0,
+  "max_forecast_time_difference_s": 0,
+  "CPU_measurement_ms": 0.1643,
+  "GPU_kernel_ms": 28.5491848,
+  "GPU_including_setup_and_transfers_ms": 100.0123,
+  "physics_steps": 0,
+  "optimizer_updates": 0,
+  "compilation_ms": 3793.0395,
+  "process_wall_ms": 204.5773,
+  "compiler_args": "--std=c++17 --fmad=false -arch=sm_120 -O3 -Xcompiler=/O2 -Xcompiler=/EHsc -I\"C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation/src\" -I\"C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation/src/nn\" -I\"C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation/build/flexible-tail/shore-boundary-v1/reward-audit/native-build\" \"C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation/tools/pond-flexible-tail-chooser/shore-boundary-parity.cu\" -o parity.exe",
+  "binary_sha256": "E8852FA3372970424CB3B991FF85E5EB36470D936EE4A7291C943FAEF68119FE",
+  "source_sha256": "39E1AF5BA7C6273938E3E02B70D639904AE225B852DB76DF562AF53ED7CFA8A6",
+  "initial_fixture_receipt_sha256": "29A2AAC8C1EADFC8026064B1577BAD9C26969151B6A89CFAC9A25AC4983539F1"
+}

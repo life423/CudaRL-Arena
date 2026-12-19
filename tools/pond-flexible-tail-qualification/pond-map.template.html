@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadpole Pond • Swimming coverage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#163734;font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:24px 32px 40px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(29px,3vw,42px);line-height:1.18;letter-spacing:-1.2px;font-weight:650}
+h2{font-size:24px;letter-spacing:-.55px;line-height:1.25}
+.eyebrow{color:#285c56;font-size:13px;letter-spacing:1.65px;text-transform:uppercase;font-weight:700;margin-bottom:7px}
+p{line-height:1.45;color:#385954;font-size:16px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.bar{display:flex;gap:12px 20px;justify-content:space-between;align-items:center;background:#e1eae3;padding:7px 10px;border-radius:13px;margin-bottom:16px;flex-wrap:wrap}
+[role=group]{display:flex;flex-wrap:wrap;gap:4px}
+button{font:600 15px 'Segoe UI',sans-serif;border:none;border-radius:8px;color:#284f49;min-height:44px;padding:8px 16px;background:none;cursor:pointer}
+button[aria-pressed=true]{background:#105548;color:white}
+button:hover{box-shadow:inset 0 0 0 2px #579a87}
+button:focus-visible,input:focus-visible{outline:3px solid #933d09;outline-offset:2px}
+.time{display:flex;gap:14px;align-items:center;min-width:280px;flex:1;max-width:440px;padding:0 8px;font-weight:600}
+input[type=range]{accent-color:#0c6959;min-width:44px;width:100%;height:40px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;color:#284745;font-size:15px;font-weight:500}
+.leg{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:17px;height:17px;border-radius:3px;display:inline-block;position:relative}
+.covered{background:#78cdb4;border:1px solid #3c917c}
+.brief{background:repeating-linear-gradient(-45deg, #fff7e9 0px 3px, #92521e 3px 5px);border:1px solid #d09a67}
+.miss{background:#ffd79b;border:1px solid #d09853}
+.miss:after{position:absolute;inset:5px;border-radius:50%;content:"";background:#8d490c}
+.out{background:#d9e8ed;border:1px solid #9cb9c2}
+.leg i.line{width:22px;height:3px;background:#153c56}
+.leg i.dash{width:24px;height:0;border-top:2px dashed #2a5848}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+figure{background:#fcfdf9;border:1px solid #d1dfd7;border-radius:16px;overflow:hidden}
+.head{display:flex;justify-content:space-between;gap:14px;padding:18px 22px 0;align-items:center}
+.head p{font-size:15px;margin-top:3px}
+.percent{text-align:right;font-size:34px;font-weight:650;letter-spacing:-1px;white-space:nowrap}
+#split .percent{color:#006456}
+canvas{display:block;width:100%;height:auto}
+.stats{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #dbe5e0;padding:12px 22px 15px;color:#415e59;font-size:16px}
+.stats b{color:#183934;font-size:20px;margin-right:4px}
+.stats span:last-child b{color:#8c460e}
+.note{text-align:center;font-size:15px;margin:4px 0}
+#summary{padding:6px 0 17px}
+#east{display:grid;grid-template-columns:minmax(300px,1fr) 1.07fr;align-items:center;gap:26px;background:#fcfdf9;border:1px solid #d1dfd7;border-radius:16px;overflow:hidden;padding:16px 30px 16px 15px}
+#east h2{font-size:clamp(23px,2vw,31px);margin-bottom:12px}
+#east p{font-size:17px;margin-bottom:10px}
+#east .sub{font-size:15px}
+#east canvas{max-width:600px;justify-self:center}
+.details{padding:25px 5px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #cbdad1}
+td:first-child,th:first-child{text-align:left}
+th{color:#41645d;font-weight:600}
+.scroll{overflow:auto}
+.details p+p{margin-top:10px}
+@media(max-width:1050px){main{padding:20px 18px}.head{padding:16px 12px 0}.stats{padding:10px 12px;font-size:14px;gap:7px}.stats b{font-size:17px}.time{max-width:none}.maps{gap:12px}.percent{font-size:27px}.head h2{font-size:20px}.head p{font-size:14px}}
+@media(max-width:780px){main{padding:15px 12px}.maps,#east{grid-template-columns:1fr}.bar{gap:5px}.legend{gap:6px 15px;justify-content:flex-start;font-size:13px}.time{min-width:0;flex-basis:100%;gap:7px}.eyebrow{font-size:11px}.top{gap:6px;margin-bottom:12px}.top p{font-size:14px}.stats{gap:6px}.stats b{font-size:16px}button{padding:6px 10px;font-size:14px}.note{text-align:left;font-size:14px}#east{gap:0;padding:8px 14px}#east p{font-size:15px}table{font-size:14px}td,th{padding:8px}.details{padding:18px 0 0}}
+@media(max-width:400px){.stats{font-size:12px}.head h2{font-size:18px}.head p{font-size:12px}.percent{font-size:24px}}
+@media(max-width:500px){[role=group]{width:100%;display:grid;grid-template-columns:1fr 1fr}[role=group] button:first-child{grid-column:span 2}.legend{display:grid;grid-template-columns:1fr 1fr}.time{gap:12px}}
+@media print{.bar{display:none}#east,.details{break-inside:avoid}}
+</style>
+<main>
+<div id="summary">
+<header class="top"><div><div class="eyebrow">Tadpole Pond &nbsp; / &nbsp; Frozen motor 88</div><h1>Where the tadpole swam</h1></div>
+<p id="context">Four starts · 30 minutes each · North is up</p></header>
+<div class="bar">
+<div role="group" aria-label="Starting position"><button aria-pressed="true">All four</button><button aria-pressed="false">Godot start</button><button aria-pressed="false">Northeast</button><button aria-pressed="false">West</button><button aria-pressed="false">Southwest</button></div>
+<label class="time">Time <input aria-label="Elapsed time in seconds" type="range" min="0" max="1800" value="1800" step="1"><output>30:00</output></label>
+</div>
+<div class="legend">
+<span class="leg"><i class="line"></i>Swim path</span>
+<span class="leg"><i class="covered"></i>Visited</span>
+<span class="leg"><i class="brief"></i>Brief crossing</span>
+<span class="leg"><i class="miss"></i>Never entered</span>
+<span class="leg"><i class="dash"></i>Flat bed edge</span>
+<span class="leg"><i class="out"></i>Unscored water</span>
+</div>
+<section class="maps"></section>
+<p class="note" id="note"></p>
+<p class="note">A visit requires 1 second in a 50 mm square and 6 mm of net travel. The 345 squares estimate navigable water.</p>
+</div>
+<section id="east">
+<canvas id="fork" width="1200" height="864" role="img" aria-label="The turn at the east side fell 5.1 mm short of the next cells. One straight request crossed the line and reached three new cells."></canvas>
+<div>
+<div class="eyebrow">One changed decision &nbsp; / &nbsp; Separate replay</div>
+<h2>One decision opened up three eastern cells</h2>
+<p>At 12 min 22.4 s into the Godot-start swim, the split chooser asked for a right turn at 8°/s. The swimmer curved back 5.1 mm short of the eastern strip.</p>
+<p>In a separate replay, we changed only that request to straight for 0.8 s at the same 12 mm/s target. The chooser then resumed control and reached three cells in that strip.</p>
+<p class="sub">Both paths finished 30 minutes safely. The replay covered 213 cells versus 185 originally. Later decisions also changed. All scores above exclude this replay.</p>
+</div>
+</section>
+<section class="details">
+<h2>Results after 30 minutes</h2>
+<div class="scroll"><table><thead><tr><th>Start</th><th>Depth</th><th>Godot</th><th>Split 2</th><th>Extra cells</th><th>Longest stall, split</th></tr></thead><tbody></tbody></table></div>
+<p>Across the four swims, split checkpoint 2 visited all 187 cells over the flat bed and 59 of 158 over rising terrain. The installed chooser visited 175 and 15 respectively. All eight swims finished with zero stops and resets.</p>
+<p>The split chooser requested 12 mm/s on all 8,996 decisions. It chose 8,162 right turns, 834 left turns and zero straight requests. It spent 91.1% of sampled time over the flat bed.</p>
+<p>The outlines use the Godot habitat. Paths follow horizontal center-of-mass positions sampled every 0.4 s for display. The native evaluator measured entries every 0.02 s. Blue shallows beyond the grid are unscored. A fixed body fit in at least one of eight orientations at each scored cell center at all three depths. A moving approach also needs room to turn.</p>
+</section>
+</main>
+<script id="data" type="application/json">__POND_DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),{grid,habitat:h,analysis:A}=D;
+const names=['Godot start','Northeast','West','Southwest'];
+const pct=n=>(100*n/345).toFixed(1)+'%';
+const $=s=>document.querySelector(s);
+const ids=['godot','split'];
+$('.maps').innerHTML=ids.map((id,i)=>'<figure id="'+id+'"><div class="head"><div><h2>'+['Godot · Appended 16','Split · Checkpoint 2'][i]+'</h2><p></p></div><div class="percent"></div></div><canvas width="1520" height="1050" role="img"></canvas><div class="stats"></div></figure>').join('');
+$('tbody').innerHTML=names.map((name,i)=>{
+ const g=A.godot.swims[i],s=A.split.swims[i];
+ return '<tr>'+[name,s.depth+' mm',pct(g.scored),pct(s.scored),'+'+(s.scored-g.scored),s.stall_s.toFixed(2)+' s'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+}).join('');
+let choice=-1;
+const slider=$('input'),buttons=Array.from(document.querySelectorAll('button'));
+function plot(id,t){
+ const f=$('#'+id),canvas=f.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const swims=choice===-1?D[id]:[D[id][choice]];
+ const per=swims.map(sw=>sw.times.filter(([,c])=>c>=0&&c<=t*50).length);
+ const stats=[0,0,0],state=grid.map(([x,z],i)=>{
+    let v=0;
+    for(const sw of swims){const [a,b]=sw.times[i];if(a>=0&&a<=t*50)v=Math.max(v,1);if(b>=0&&b<=t*50)v=2}
+    stats[v]++;return v;
+ });
+ f.querySelector('.percent').textContent=pct(per.reduce((a,b)=>a+b,0)/per.length);
+ f.querySelector('p').textContent=choice<0?'Average coverage per swim':'Coverage from this start';
+ f.querySelector('.stats').innerHTML=['visited','brief','never entered'].map((label,i)=>'<span><b>'+stats[2-i]+'</b> '+label+'</span>').join('');
+ canvas.setAttribute('aria-label',f.querySelector('h2').textContent+' map. '+stats[2]+' visited, '+stats[1]+' brief, '+stats[0]+' never entered.');
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.translate(760,535);ctx.scale(.76,.76);
+ ctx.beginPath();
+ for(let k=0;k<=120;k++){
+   const a=k*Math.PI/60,r=1+.022*Math.sin(a*3+.8)+.014*Math.cos(a*5-.4)+.009*Math.sin(a*7);
+   ctx.lineTo(1000*h.water_radius_x_m*r*Math.cos(a),1000*h.water_radius_z_m*r*Math.sin(a));
+ }
+ ctx.closePath();ctx.fillStyle='#d9e8ed';ctx.fill();ctx.strokeStyle='#719393';ctx.lineWidth=4;ctx.stroke();
+ for(const [j,[x,z]] of grid.entries()){
+   const c=state[j];ctx.fillStyle=['#ffd79b','#fff2d8','#78cdb4'][c];ctx.fillRect(x*50-24,z*50-24,48,48);
+   if(c===0){ctx.beginPath();ctx.arc(x*50,z*50,5,0,Math.PI*2);ctx.fillStyle='#a36226';ctx.fill()}
+   if(c===1){ctx.save();ctx.translate(x*50,z*50);ctx.beginPath();ctx.rect(-24,-24,48,48);ctx.clip();ctx.strokeStyle='#92521e';ctx.lineWidth=4;ctx.beginPath();for(let l=-40;l<80;l+=14){ctx.moveTo(l,24);ctx.lineTo(l+48,-24)}ctx.stroke();ctx.restore()}
+ }
+ ctx.save();ctx.setLineDash([16,11]);ctx.strokeStyle='#295849';ctx.lineWidth=3.5;ctx.beginPath();
+ ctx.ellipse(0,0,1000*h.flat_radius_x_m,1000*h.flat_radius_z_m,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const sw of swims){
+    ctx.beginPath();const p=sw.points,end=Math.floor(t/.4)*2;
+    for(let a=0;a<=end;a+=2)ctx.lineTo(p[a]/100,p[a+1]/100);
+    ctx.lineWidth=choice<0?2.5:4.3;ctx.strokeStyle=choice<0?'rgba(11,57,79,.56)':'#0f3b57';ctx.stroke();
+    if(choice>=0){
+      ctx.fillStyle='#fff';ctx.strokeStyle='#0b394f';ctx.lineWidth=5;ctx.beginPath();ctx.arc(p[0]/100,p[1]/100,14,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#122f44';ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(p[end]/100,p[end+1]/100,14,0,7);ctx.fill();ctx.stroke();
+    }
+ }
+ ctx.fillStyle=ctx.strokeStyle='#395857';ctx.lineWidth=4;ctx.font='600 37px Segoe UI, sans-serif';
+ ctx.fillText('200 mm',-907,613);ctx.beginPath();ctx.moveTo(-906,635);ctx.lineTo(-706,635);ctx.stroke();
+}
+function refresh(){
+ const t=+slider.value;
+ $('output').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ slider.setAttribute('aria-valuetext',Math.floor(t/60)+' minutes '+t%60+' seconds');
+ $('#context').textContent=(choice<0?'Four starts · 30 minutes each':names[choice]+' · '+D.split[choice].depth+' mm deep')+' · North is up';
+ $('#note').textContent=choice<0?'Each map combines four paths. A square counts once if any swimmer visited it. Percentages average the four individual swims.':'White circle = start. Dark circle = position at the selected time. Select All four to compare the combined paths.';
+ ids.forEach(id=>plot(id,t));
+}
+buttons.forEach((b,i)=>b.onclick=()=>{choice=i-1;buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));refresh()});
+slider.addEventListener('input',refresh);
+refresh();
+
+function eastern(){
+ const c=$('#fork').getContext('2d');
+ const x=v=>640+(v-525)*2.85,y=v=>480+v*2.85;
+ const text=(s,a,b,color='#19393b',size=29)=>{c.font='600 '+size+'px Segoe UI, sans-serif';c.fillStyle=color;c.fillText(s,a,b)};
+ const line=(a,b,u,v,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.stroke()};
+ const dot=(a,b,col)=>{c.beginPath();c.arc(a,b,10,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke()};
+ const colors=['#153d60','#a84b1d'];
+ text('East side',35,53,'#244e49',34);
+ text('20 seconds of travel',35,95,'#47675f',26);
+ for(let i=-1;i<=1;i++){
+    c.fillStyle='#ffe2ad';c.fillRect(x(525),y(i*50-25)+2,50*2.85,50*2.85-4);
+    text('+1',x(550),y(i*50)+17,'#834419',26);
+ }
+ c.setLineDash([10,8]);line(x(525),y(-125),x(525),y(120),'#977147',3);c.setLineDash([]);
+ text('Eastern strip',793,122,'#835628',30);
+ text('begins at 525 mm',793,158,'#835628',26);
+ line(646,138,781,138,'#977147',2);
+ for(const [j,s] of D.east.entries()){
+   c.lineWidth=7;c.lineJoin='round';c.lineCap='round';c.strokeStyle=colors[j];
+   c.beginPath();for(const v of s)c.lineTo(x(v[0]),y(v[1]));c.stroke();
+   const tip=s.reduce((a,b)=>a[0]>b[0]?a:b),u=x(tip[0]),v=y(tip[1]);
+   dot(u,v,colors[j]);line(u+(j?10:-10),v,j?817:392,v,colors[j],2.5);
+   text(j?'Straight request':'Original turn',j?829:90,v-12,colors[j],31);
+   text(tip[0].toFixed(1)+' mm east',j?829:90,v+30,colors[j],28);
+   const last=s.at(-1),prior=s.at(-12),rot=Math.atan2(last[1]-prior[1],last[0]-prior[0]);
+   c.save();c.translate(x(last[0]),y(last[1]));c.rotate(rot);c.fillStyle=colors[j];c.beginPath();c.moveTo(10,0);c.lineTo(-17,-12);c.lineTo(-17,12);c.closePath();c.fill();c.restore();
+ }
+ const [sx,sy]=D.east[0][0];dot(x(sx),y(sy),'#163734');text('Same start',x(sx)+21,y(sy)-7);
+ text('12 min 42.4 s',84,812,'#486961',26);
+ text('3 extra cells',831,678,'#834419',28);
+ text('in this strip',831,714,'#834419',28);
+}
+eastern();
+</script></html>

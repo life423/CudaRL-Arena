@@ -1,0 +1,3 @@
+step,epoch,actor_adam_steps,critic_adam_steps,exact_kl
+1,1,10069,10069,3.266912927e-06
+2,2,10070,10070,1.324500317e-05

@@ -1,0 +1,4 @@
+"k","total","target_rejected","map_accepted","native_aligned_completed","native_aligned_collapses","course_losses","native_zero_completed","native_zero_collapses","zero_speed_violations","native_pass","asymmetry_trigger"
+"0","1056","143","4508224","152","0","120","34","0","18","False","False"
+"0.5","1056","127","4556224","159","0","131","40","0","24","False","False"
+"2","1056","142","4522176","160","0","140","40","0","24","False","False"

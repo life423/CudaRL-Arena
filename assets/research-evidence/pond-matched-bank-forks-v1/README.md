@@ -1,0 +1,19 @@
+# Matched-state bank continuations
+
+## Method and limits
+
+Reconstructed 12 installed appended-16/motor-88 approaches from the same archived fixture inputs and exact mirror initialization as the original data-v9 capture. At every pre-stop decision, position and argmax action were compared to the saved CSV. All 54 rows matched: maximum coordinate error 4.97e-13 m (CSV serialization precision), all 54 actions identical. This validates the logged position and action, but the original CSV did not store the complete body, actuator and history state, so byte-for-byte full-state identity cannot be established independently.
+
+At each available decision at 2.4, 3.2 and 4.0 seconds, copy the complete reconstructed world. Try all 15 existing speed/rate requests for one 0.8-second decision interval, then return to the installed deterministic chooser through 20 seconds after the fork, or stop on the existing native fault. No motor weights, observations, physics, clearance thresholds, or saved checkpoints changed. These are deliberate offline interventions for causal diagnosis, not deployed steering or autonomous policy qualifications. Six approaches stop before their 4.0-second decision, leaving 30 states and 450 branches total. `depth-*/prefix.csv` and `depth-*/branches.csv` contain each state and branch. Three depth manifests show 1,528,668 attempted substeps combined and optimizer_updates=0. `input-hashes.json` is a post-run inventory; it does not independently prove inputs were unchanged during execution.
+
+## Results
+
+At 3.2 seconds, all 12 states have at least one alternative first request which finishes the 20-second continuation with the same frozen motor and chooser. The original argmax action stops in every one of these 12 corresponding branches. This establishes that at those reconstructed states motor 88 can execute at least one short recovery under the current guard; the installed chooser did not choose it. It does not establish 30-minute survival, whole-pond coverage, a trained improvement, or that the motor is optimal.
+
+At 2.4 s, all six +8 original-action states have three successful alternatives: -8 at 6, 8 or 12 mm/s. All six -8 original-action states have zero successful one-request alternatives under this specific 20-second protocol; a different second decision, later intervention or earlier intervention is not excluded. At 3.2 s the +8 states have six successful alternatives: -8 or -4 at all three speeds. The -8 states have one to three successful alternatives, all +8 at various speeds. At 4.0 s all 15 single-request alternatives fail for the six -8 states. This is not an exhaustive multi-step search: a different second action could still succeed.
+
+The native loss-of-certificate stop is not proof of contact. The current captured continuations do not independently certify the physical body clearance at the rejected substep, and `local_shore_gap_mm` in prefix.csv is an existing conservative query, not an independent ground-truth certificate. Earlier evidence of positive true clearance at 26 other approaches cannot be transferred automatically to these states. The present results answer availability of short continuations under the current guard; they do not resolve guard conservatism at these particular rejections.
+
+## Interpretation
+
+The strongest direct finding is a chooser decision shortfall at 3.2 s: a different legal request avoids the immediate stop for 20 seconds without changing motor 88. Previously measured fast-turn motor asymmetry may still affect how much margin the chooser has; these forks do not isolate its contribution. The straight-translation bank observations also cannot independently predict the turning body's future envelope. These results do not prove whether PPO reward, observations, motor tracking or the conservative guard is the root cause of the chooser's selection. No training follows from this diagnostic alone.

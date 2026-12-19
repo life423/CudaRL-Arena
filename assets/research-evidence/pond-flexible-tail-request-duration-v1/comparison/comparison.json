@@ -1,0 +1,217 @@
+{
+  "arms": {
+    "fixed": {
+      "train": {
+        "arm": "fixed",
+        "updates": 1,
+        "worlds": 1024,
+        "physical_ticks": 24576,
+        "credit_s": 19.2,
+        "issued_1_2_4": [
+          24576,
+          0,
+          0
+        ],
+        "locked_ticks": 0,
+        "depth_ticks": [
+          8208,
+          8208,
+          8160
+        ],
+        "actor_steps": 0,
+        "critic_steps": 96,
+        "kl": 0,
+        "collection_s": 156.548168,
+        "move_kernel_s": 94.32225195,
+        "wall_s": 156.5928864,
+        "clearance_stops": 160,
+        "attempted_motion_substeps": 15677053
+      },
+      "score": {
+        "arm": "fixed",
+        "actor": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+        "request_selector": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+        "interior": 6,
+        "interior_cells": 198,
+        "approach": 17,
+        "tangent_finishes": 12,
+        "sustained": 0,
+        "peak_s": 12,
+        "sustained_depth_direction": [],
+        "eligible": false
+      },
+      "byDepth": [
+        {
+          "mm": 72,
+          "interior": 2,
+          "approaches": 6,
+          "sustained": 0,
+          "best_near_s": 11.76,
+          "failures": []
+        },
+        {
+          "mm": 75,
+          "interior": 2,
+          "approaches": 6,
+          "sustained": 0,
+          "best_near_s": 11.36,
+          "failures": []
+        },
+        {
+          "mm": 80,
+          "interior": 2,
+          "approaches": 5,
+          "sustained": 0,
+          "best_near_s": 12,
+          "failures": [
+            {
+              "case": "parallel_cw",
+              "suite": "parallel",
+              "fault": "0",
+              "seconds": 120
+            }
+          ]
+        }
+      ],
+      "forks": {
+        "finishes": 6,
+        "total": 6,
+        "sustained": 0,
+        "slots": 120,
+        "issued_1_2_4": [
+          120,
+          0,
+          0
+        ],
+        "peak_s": 9.279999733
+      }
+    },
+    "learned": {
+      "train": {
+        "arm": "learned",
+        "updates": 1,
+        "worlds": 1024,
+        "physical_ticks": 24576,
+        "credit_s": 19.2,
+        "issued_1_2_4": [
+          3720,
+          3662,
+          3735
+        ],
+        "locked_ticks": 13459,
+        "depth_ticks": [
+          8208,
+          8208,
+          8160
+        ],
+        "actor_steps": 96,
+        "critic_steps": 96,
+        "kl": 0.000912529882,
+        "collection_s": 162.0734203,
+        "move_kernel_s": 98.93729785,
+        "wall_s": 162.1652077,
+        "clearance_stops": 165,
+        "attempted_motion_substeps": 15676779
+      },
+      "score": {
+        "arm": "learned",
+        "actor": "1DB0B15C0E2B501B2315CC752A43E0383ECA1A0F804414EFFB8C94B9DB6956FC",
+        "request_selector": "36196D74BF458D5D3275139DA6D8D61EB0F3B20E5CCC77041FF90B52B673D909",
+        "interior": 5,
+        "interior_cells": 183,
+        "approach": 16,
+        "tangent_finishes": 12,
+        "sustained": 0,
+        "peak_s": 12,
+        "sustained_depth_direction": [],
+        "eligible": false
+      },
+      "byDepth": [
+        {
+          "mm": 72,
+          "interior": 2,
+          "approaches": 4,
+          "sustained": 0,
+          "best_near_s": 11.76,
+          "failures": [
+            {
+              "case": "approach_ccw",
+              "suite": "approach",
+              "fault": "2",
+              "seconds": 79.1325
+            },
+            {
+              "case": "inward_cw",
+              "suite": "inward",
+              "fault": "0",
+              "seconds": 120
+            }
+          ]
+        },
+        {
+          "mm": 75,
+          "interior": 2,
+          "approaches": 6,
+          "sustained": 0,
+          "best_near_s": 11.44,
+          "failures": []
+        },
+        {
+          "mm": 80,
+          "interior": 1,
+          "approaches": 6,
+          "sustained": 0,
+          "best_near_s": 12,
+          "failures": [
+            {
+              "case": "interior_moving",
+              "suite": "interior",
+              "fault": "0",
+              "seconds": 120
+            }
+          ]
+        }
+      ],
+      "forks": {
+        "finishes": 6,
+        "total": 6,
+        "sustained": 0,
+        "slots": 120,
+        "issued_1_2_4": [
+          19,
+          0,
+          26
+        ],
+        "peak_s": 9.279999733
+      }
+    }
+  },
+  "uniform_timing": {
+    "finishes": 96,
+    "total": 96,
+    "sustained": 0,
+    "slots": 1920,
+    "issued_1_2_4": [
+      313,
+      279,
+      282
+    ],
+    "peak_s": 9.279999733
+  },
+  "learned_sampled": {
+    "finishes": 96,
+    "total": 96,
+    "sustained": 0,
+    "slots": 1920,
+    "issued_1_2_4": [
+      293,
+      257,
+      298
+    ],
+    "peak_s": 9.279999733
+  },
+  "eligible_for_full_qualification": false,
+  "installed": 16,
+  "fixed_screen_matches_archived_36_cases": true,
+  "protected_file_hashes_verified": true
+}

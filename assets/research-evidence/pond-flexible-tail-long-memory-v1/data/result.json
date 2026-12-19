@@ -1,0 +1,1372 @@
+{
+  "steps": 16,
+  "history": [
+    {
+      "wall_s": 33.508977800000004,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "144",
+      "attempted_substeps": "15783641",
+      "accepted_substeps": "15783497",
+      "collection_s": "33.4289",
+      "physics_ms": "17187.2",
+      "observation_inference_ms": "15794.3",
+      "rows": "24576",
+      "entropy": "1.91574",
+      "mean_reward": "0.201086",
+      "endings": "144",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 492,
+      "ahead": 15,
+      "sector_ahead": 4656,
+      "mean_cells": 24.7294921875
+    },
+    {
+      "wall_s": 26.575472799999996,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "168",
+      "attempted_substeps": "15747156",
+      "accepted_substeps": "15747112",
+      "collection_s": "26.5152",
+      "physics_ms": "12871.3",
+      "observation_inference_ms": "13059.8",
+      "rows": "24576",
+      "entropy": "1.97188",
+      "mean_reward": "0.227901",
+      "endings": "44",
+      "max_logit_error": "4.29153e-06",
+      "over_2min": 501,
+      "ahead": 52,
+      "sector_ahead": 3738,
+      "mean_cells": 30.103515625
+    },
+    {
+      "wall_s": 21.90577429999999,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "192",
+      "attempted_substeps": "15737275",
+      "accepted_substeps": "15737254",
+      "collection_s": "21.8282",
+      "physics_ms": "9720.01",
+      "observation_inference_ms": "11588.5",
+      "rows": "24576",
+      "entropy": "1.94451",
+      "mean_reward": "0.219977",
+      "endings": "21",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 504,
+      "ahead": 107,
+      "sector_ahead": 4035,
+      "mean_cells": 35.3154296875
+    },
+    {
+      "wall_s": 21.327324900000008,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "216",
+      "attempted_substeps": "15729747",
+      "accepted_substeps": "15729742",
+      "collection_s": "21.2607",
+      "physics_ms": "6767.07",
+      "observation_inference_ms": "13803.3",
+      "rows": "24576",
+      "entropy": "1.89723",
+      "mean_reward": "0.216414",
+      "endings": "5",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 526,
+      "ahead": 160,
+      "sector_ahead": 4120,
+      "mean_cells": 40.5478515625
+    },
+    {
+      "wall_s": 19.0320956,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "240",
+      "attempted_substeps": "15728642",
+      "accepted_substeps": "15728641",
+      "collection_s": "18.9612",
+      "physics_ms": "5389.95",
+      "observation_inference_ms": "13043.2",
+      "rows": "24576",
+      "entropy": "1.88273",
+      "mean_reward": "0.210585",
+      "endings": "1",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 551,
+      "ahead": 184,
+      "sector_ahead": 4305,
+      "mean_cells": 45.69921875
+    },
+    {
+      "wall_s": 18.976566699999996,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "264",
+      "attempted_substeps": "15728333",
+      "accepted_substeps": "15728332",
+      "collection_s": "18.9102",
+      "physics_ms": "5315.61",
+      "observation_inference_ms": "13075.6",
+      "rows": "24576",
+      "entropy": "1.91754",
+      "mean_reward": "0.206086",
+      "endings": "1",
+      "max_logit_error": "4.29153e-06",
+      "over_2min": 921,
+      "ahead": 268,
+      "sector_ahead": 5206,
+      "mean_cells": 50.767578125
+    },
+    {
+      "wall_s": 19.3562163,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "288",
+      "attempted_substeps": "15729540",
+      "accepted_substeps": "15729538",
+      "collection_s": "19.2831",
+      "physics_ms": "5714.55",
+      "observation_inference_ms": "13075",
+      "rows": "24576",
+      "entropy": "1.92464",
+      "mean_reward": "0.203714",
+      "endings": "2",
+      "max_logit_error": "4.76837e-06",
+      "over_2min": 996,
+      "ahead": 309,
+      "sector_ahead": 5422,
+      "mean_cells": 55.7333984375
+    }
+  ],
+  "batches": [
+    {
+      "wall_s": 17.829438499999988,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "312",
+      "attempted_substeps": "15729176",
+      "accepted_substeps": "15729175",
+      "collection_s": "17.7559",
+      "physics_ms": "4486.58",
+      "observation_inference_ms": "12547.7",
+      "rows": "24576",
+      "entropy": "1.89574",
+      "mean_reward": "0.19135",
+      "endings": "1",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 1010,
+      "ahead": 371,
+      "sector_ahead": 7140,
+      "mean_cells": 60.6533203125
+    },
+    {
+      "wall_s": 19.338957000000025,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "336",
+      "attempted_substeps": "15729207",
+      "accepted_substeps": "15729206",
+      "collection_s": "19.2792",
+      "physics_ms": "5096.64",
+      "observation_inference_ms": "13781.3",
+      "rows": "24576",
+      "entropy": "1.85714",
+      "mean_reward": "0.184488",
+      "endings": "1",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 1015,
+      "ahead": 414,
+      "sector_ahead": 6632,
+      "mean_cells": 65.470703125
+    },
+    {
+      "wall_s": 18.812064499999977,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "360",
+      "attempted_substeps": "15728640",
+      "accepted_substeps": "15728640",
+      "collection_s": "18.7458",
+      "physics_ms": "4688.24",
+      "observation_inference_ms": "13578.7",
+      "rows": "24576",
+      "entropy": "1.86342",
+      "mean_reward": "0.180223",
+      "endings": "0",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 1019,
+      "ahead": 613,
+      "sector_ahead": 5578,
+      "mean_cells": 70.322265625
+    },
+    {
+      "wall_s": 18.29795199999999,
+      "worlds": "1024",
+      "decisions": "24576",
+      "first_draw": "384",
+      "attempted_substeps": "15729272",
+      "accepted_substeps": "15729271",
+      "collection_s": "18.2386",
+      "physics_ms": "3705.82",
+      "observation_inference_ms": "14062.4",
+      "rows": "24576",
+      "entropy": "1.86718",
+      "mean_reward": "0.168808",
+      "endings": "1",
+      "max_logit_error": "3.8147e-06",
+      "over_2min": 1019,
+      "ahead": 736,
+      "sector_ahead": 5349,
+      "mean_cells": 74.8876953125
+    }
+  ],
+  "scores": [
+    {
+      "step": 0,
+      "changed": 0,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-0",
+        "actor": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "failures": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 2.5582257,
+      "assessment_s": 5.9052364
+    },
+    {
+      "step": 1,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-1",
+        "actor": "069BCAE7208ADF4FF2CAE76AC73DCEBC8CFF466B4BBC5841EC116D65188809B2",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "57826",
+          "attempted_substeps": "57827",
+          "simulated_s": "72.2825",
+          "min_clearance_mm": "-7.432064507",
+          "max_stall_controls": "0",
+          "close_s": "8.16",
+          "unique_cells": "19",
+          "cw_arc_deg": "9.182658014",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "8.16"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.21226819999999133,
+      "assessment_s": 8.013404899999994
+    },
+    {
+      "step": 2,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-2",
+        "actor": "EF091B703BB9A9B60DA5D5FB9E50467C7AAA28EA73AA8DCDDB803B8397F51740",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "54716",
+          "attempted_substeps": "54717",
+          "simulated_s": "68.395",
+          "min_clearance_mm": "-7.879595272",
+          "max_stall_controls": "0",
+          "close_s": "5.36",
+          "unique_cells": "17",
+          "cw_arc_deg": "6.055131223",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "5.36"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.025820999999996274,
+      "assessment_s": 7.552081399999995
+    },
+    {
+      "step": 3,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-3",
+        "actor": "E4814F33953475429D01E1A799AB06BADD61486B71F550C0744FD9D925D9D63E",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "failures": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02812179999999353,
+      "assessment_s": 6.664457900000008
+    },
+    {
+      "step": 4,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-4",
+        "actor": "FD86C3AFE5A559B12C4483C6FB32F8BB762014FBE3C95C553BEC800B7F95F3F0",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 36,
+      "sampled_interior": 12,
+      "failures": [],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.024243700000020907,
+      "assessment_s": 6.608458599999984
+    },
+    {
+      "step": 5,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-5",
+        "actor": "1E0F803A392E301A3B1B4343A4222F40B9B6CE2304F30052FA8B643F51B63A2C",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.16717069999998785,
+      "assessment_s": 6.2784130000000005
+    },
+    {
+      "step": 6,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-6",
+        "actor": "274C8990ED4D3E942038100A69729B485DBCABA268A6CDD3741EB363A6F8C002",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02905999999999767,
+      "assessment_s": 6.433804399999993
+    },
+    {
+      "step": 7,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-7",
+        "actor": "9FE9567F15FDEB5DB4A0A6BE5420EF3182642615E9469B5B3A370951696E829A",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.038097000000008846,
+      "assessment_s": 5.9146832
+    },
+    {
+      "step": 8,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-8",
+        "actor": "12A6D72D58ECBE8821E8D484F69E795C0EF55C10C99EF207495900C3232CF8EE",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.029083600000012665,
+      "assessment_s": 5.960617700000003
+    },
+    {
+      "step": 9,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-9",
+        "actor": "3808BB417AA599B4B95C29D955DC55A34226ED0597F5E298E248218F684C3ECD",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.16757579999999142,
+      "assessment_s": 7.277071300000011
+    },
+    {
+      "step": 10,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-10",
+        "actor": "FD868753B37DB394ABD1F717B734BB4074E69ECBE81A4419F2A569984BFF7CF8",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02820489999995334,
+      "assessment_s": 7.01141320000001
+    },
+    {
+      "step": 11,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-11",
+        "actor": "7722E39D8CC5BAFC735A31C9468A73642ED0F00721B6EA642E2A9868BC3FBB45",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.03679629999998724,
+      "assessment_s": 7.126902100000007
+    },
+    {
+      "step": 12,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-12",
+        "actor": "893AF5E1DBBF07EDFC3BF642F479A6541856AFE7783291013A87EC7D898F523D",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.0289493000000366,
+      "assessment_s": 7.358889399999986
+    },
+    {
+      "step": 13,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-13",
+        "actor": "33CAD41C95ED0466A4AECE1E74487A407085441460A66BD6EBBD93AFCB6142DD",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.1609246999999741,
+      "assessment_s": 6.004538
+    },
+    {
+      "step": 14,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-14",
+        "actor": "A6C750530053FBB555B963CC404E163A98B394DA262EA43C8B63CCE4A386A3A6",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02584309999999823,
+      "assessment_s": 6.041332200000005
+    },
+    {
+      "step": 15,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-15",
+        "actor": "79C981AA160013774F4F2046182BC678E0667709C6C176EC8BE1400F94CBA6DD",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02490729999996256,
+      "assessment_s": 6.206054500000027
+    },
+    {
+      "step": 16,
+      "changed": 33,
+      "straight": 0,
+      "decisions": 3576,
+      "fixed": {
+        "name": "step-16",
+        "actor": "D3193D2AA689655B1EF72FFEDFC5E5E75CEDF1F94E05447E98E2E33BE7E6BD24",
+        "interior": 6,
+        "approach": 18,
+        "tangent": 12,
+        "sustained": 0,
+        "depthSigns": [],
+        "best_near_s": 12,
+        "interior_cells": 201,
+        "failures": [],
+        "retained": true,
+        "eligible": false
+      },
+      "sampled_bank": 35,
+      "sampled_interior": 12,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": "72",
+          "case": "approach_ccw",
+          "seed": "1958547746",
+          "fault": "2",
+          "pass": "0",
+          "accepted_substeps": "62649",
+          "attempted_substeps": "62650",
+          "simulated_s": "78.31125",
+          "min_clearance_mm": "-8.479475975",
+          "max_stall_controls": "0",
+          "close_s": "14.24",
+          "unique_cells": "20",
+          "cw_arc_deg": "14.4294846",
+          "ccw_arc_deg": "0",
+          "first_exit_s": "-1",
+          "max_depth_error_mm": "0",
+          "max_tilt_deg": "0",
+          "longest_moving_near_s": "13.84"
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "trainer_s": 0.02740499999996973,
+      "assessment_s": 6.401500300000015
+    }
+  ],
+  "elapsed_s": 352.30976129999993,
+  "selected": 16,
+  "hashes": [
+    {
+      "file": "actor-0.bin",
+      "sha256": "E928F695ED69E48EE1F1C0FF57F5A12551F3A70F59E61E158DB503125052B0A0"
+    },
+    {
+      "file": "actor-1.bin",
+      "sha256": "069BCAE7208ADF4FF2CAE76AC73DCEBC8CFF466B4BBC5841EC116D65188809B2"
+    },
+    {
+      "file": "actor-10.bin",
+      "sha256": "FD868753B37DB394ABD1F717B734BB4074E69ECBE81A4419F2A569984BFF7CF8"
+    },
+    {
+      "file": "actor-11.bin",
+      "sha256": "7722E39D8CC5BAFC735A31C9468A73642ED0F00721B6EA642E2A9868BC3FBB45"
+    },
+    {
+      "file": "actor-12.bin",
+      "sha256": "893AF5E1DBBF07EDFC3BF642F479A6541856AFE7783291013A87EC7D898F523D"
+    },
+    {
+      "file": "actor-13.bin",
+      "sha256": "33CAD41C95ED0466A4AECE1E74487A407085441460A66BD6EBBD93AFCB6142DD"
+    },
+    {
+      "file": "actor-14.bin",
+      "sha256": "A6C750530053FBB555B963CC404E163A98B394DA262EA43C8B63CCE4A386A3A6"
+    },
+    {
+      "file": "actor-15.bin",
+      "sha256": "79C981AA160013774F4F2046182BC678E0667709C6C176EC8BE1400F94CBA6DD"
+    },
+    {
+      "file": "actor-16.bin",
+      "sha256": "D3193D2AA689655B1EF72FFEDFC5E5E75CEDF1F94E05447E98E2E33BE7E6BD24"
+    },
+    {
+      "file": "actor-2.bin",
+      "sha256": "EF091B703BB9A9B60DA5D5FB9E50467C7AAA28EA73AA8DCDDB803B8397F51740"
+    },
+    {
+      "file": "actor-3.bin",
+      "sha256": "E4814F33953475429D01E1A799AB06BADD61486B71F550C0744FD9D925D9D63E"
+    },
+    {
+      "file": "actor-4.bin",
+      "sha256": "FD86C3AFE5A559B12C4483C6FB32F8BB762014FBE3C95C553BEC800B7F95F3F0"
+    },
+    {
+      "file": "actor-5.bin",
+      "sha256": "1E0F803A392E301A3B1B4343A4222F40B9B6CE2304F30052FA8B643F51B63A2C"
+    },
+    {
+      "file": "actor-6.bin",
+      "sha256": "274C8990ED4D3E942038100A69729B485DBCABA268A6CDD3741EB363A6F8C002"
+    },
+    {
+      "file": "actor-7.bin",
+      "sha256": "9FE9567F15FDEB5DB4A0A6BE5420EF3182642615E9469B5B3A370951696E829A"
+    },
+    {
+      "file": "actor-8.bin",
+      "sha256": "12A6D72D58ECBE8821E8D484F69E795C0EF55C10C99EF207495900C3232CF8EE"
+    },
+    {
+      "file": "actor-9.bin",
+      "sha256": "3808BB417AA599B4B95C29D955DC55A34226ED0597F5E298E248218F684C3ECD"
+    },
+    {
+      "file": "optimizer-1.bin",
+      "sha256": "B6ACE0EDB178837E79F6318E50D85955319962AEB457432C1F16D821A842E348"
+    },
+    {
+      "file": "optimizer-10.bin",
+      "sha256": "D59BEBF16A8CB86064EAD72CD5C1C5F11E96B3D4993B5D8003AD61099F2BA5B5"
+    },
+    {
+      "file": "optimizer-11.bin",
+      "sha256": "4D76901776E63DB8642F8A424D2380CAB8F82E3153870D79E304E7A30F2D4A7D"
+    },
+    {
+      "file": "optimizer-12.bin",
+      "sha256": "435E99A25DA7B7790115F9146348DE9533DF2B2C6236CA18039F771D374FAA70"
+    },
+    {
+      "file": "optimizer-13.bin",
+      "sha256": "5041F4F3B4158DC65E9E7541CEC86C7F06B2FB4AFE358D60FF995635630F8BF4"
+    },
+    {
+      "file": "optimizer-14.bin",
+      "sha256": "DBEA68BE984AB98E51BAE0BB9DE492BF76A7B1BD5E857AF6DB1D3B8DF4828A0C"
+    },
+    {
+      "file": "optimizer-15.bin",
+      "sha256": "50D376A420F4D27CDE9C354DD47DDD259BA59D140398564E525D422A07A2AD11"
+    },
+    {
+      "file": "optimizer-16.bin",
+      "sha256": "E1E900CE0B37918A4EF342C8007EF53B8AE65861A23540E5917F431DEB46A712"
+    },
+    {
+      "file": "optimizer-2.bin",
+      "sha256": "246B93BE85A03059E6C5F558A83F7F3A52CD3FD2CCD40CDE53A5F335F9B2E26B"
+    },
+    {
+      "file": "optimizer-3.bin",
+      "sha256": "A7916A0A463D7003E8AD0DE968BDFB5E044F92E7D90622B6DB57530E7C58AB7D"
+    },
+    {
+      "file": "optimizer-4.bin",
+      "sha256": "3295D63D5D3C902216662A7BD2D0DF9CEC24B90683CBD5D976579AE58B5D9929"
+    },
+    {
+      "file": "optimizer-5.bin",
+      "sha256": "6D3F43995CFBA733435D4C007343BEDA53D282232F07C25CEAD68C4B6BF3413C"
+    },
+    {
+      "file": "optimizer-6.bin",
+      "sha256": "456EEEA468E2B1BE94DC0F5A52E85BFC0DEB59F8C81514711F8E94FA4CC21917"
+    },
+    {
+      "file": "optimizer-7.bin",
+      "sha256": "8E5865613F8DA439D6DA49E6795AE24E984F1926E761A2F82AEA459208D0575E"
+    },
+    {
+      "file": "optimizer-8.bin",
+      "sha256": "D5D38974FA2A7496AE9AE2170402A073B9F3EAE37C8E5F451775EC44F85310CA"
+    },
+    {
+      "file": "optimizer-9.bin",
+      "sha256": "58FBC29E733E458E7F144B30FB99E05DC304E2EB583A33B03C99F3FD93493E64"
+    },
+    {
+      "file": "optimizer.csv",
+      "sha256": "8B1797B3E3EE0717F9C94092E96521410F448716C32FE30CADF7A870F01C2A04"
+    },
+    {
+      "file": "batch-1\\collection.csv",
+      "sha256": "1949829857F7976E346A7AE7AE6ADCB575F0CAB9769300DA218622F2F142E0CC"
+    },
+    {
+      "file": "batch-1\\memory.csv",
+      "sha256": "DAFBFAA75D57EC2DA99A7D0B31FC4008F8B81D31B7D2465EEBA6A2CFBFEB0A6E"
+    },
+    {
+      "file": "batch-1\\pairs.csv",
+      "sha256": "EB185E158741FE73C724B99C30E8E28E0D95AD714B0CD609E10E063FD00C7934"
+    },
+    {
+      "file": "batch-1\\rollout.csv",
+      "sha256": "433292EDEBB2C8980C4B5CCEF73D828ACC711B6194679066588573F0F705393E"
+    },
+    {
+      "file": "batch-1\\signal.csv",
+      "sha256": "EC6D00F97C596BC6B64E42E32D15898C002186934E05B8FEF50AE21670F11468"
+    },
+    {
+      "file": "batch-1\\worlds.bin",
+      "sha256": "3C6271314F4905BDE546F6EF88112AA3948D3B585F697EFC6FCB6B6CBB96AD49"
+    },
+    {
+      "file": "batch-2\\collection.csv",
+      "sha256": "F587D766703FC5DA7A578BAF43B9AAB210DF561F74236A21B296E817941C8660"
+    },
+    {
+      "file": "batch-2\\memory.csv",
+      "sha256": "D366253AFAA38B2F0B485690475C46B971A31917F9D916648E077368B43360D9"
+    },
+    {
+      "file": "batch-2\\pairs.csv",
+      "sha256": "31CE3754ACA9CBCCDA7FFB493162AB8F55C26442449ED0BAD2AF8AF7D52B8DC2"
+    },
+    {
+      "file": "batch-2\\rollout.csv",
+      "sha256": "CBB80584DB1A0612D01E210D490634D390B078481A702186D1B71773E98BAF6B"
+    },
+    {
+      "file": "batch-2\\signal.csv",
+      "sha256": "1B9CC6B8D95E7981210456B40FFAEB0AAA0E9CD3BD75FF8D62B3CDC35477B768"
+    },
+    {
+      "file": "batch-2\\worlds.bin",
+      "sha256": "AF6EB77BE770B8A21F9E1120A36C3B4D26A49F22704A9462940C0B758C08CE31"
+    },
+    {
+      "file": "batch-3\\collection.csv",
+      "sha256": "A0B4F1AF2F5964A162D896C4CB4E55D0C301A98CA3B536649E64E53994F47B77"
+    },
+    {
+      "file": "batch-3\\memory.csv",
+      "sha256": "55F8B952892DE8B82D4BBBF37D7653913F08D480D927EFD6DBD7C1151F3803C4"
+    },
+    {
+      "file": "batch-3\\pairs.csv",
+      "sha256": "AD3659097964B282F734523FB0921D95265304392A79C1F1F69C7B052E8FF896"
+    },
+    {
+      "file": "batch-3\\rollout.csv",
+      "sha256": "4F7755D15A022BE9F0D08550AD866AE8AC87F1DAE604BED72432DFEE72BAC6AB"
+    },
+    {
+      "file": "batch-3\\signal.csv",
+      "sha256": "25E49180871F41E1F7ADBE644C3D976EF8E116BE726C223EA953230E96160CEE"
+    },
+    {
+      "file": "batch-3\\worlds.bin",
+      "sha256": "15AE6FFD64526C1FF603255BDBCA51E87EA36C7B3CE6A73884257C62BD20D5B9"
+    },
+    {
+      "file": "batch-4\\collection.csv",
+      "sha256": "FA1FD3AE3DFBC41C3F5906D57EDCCDE125A20C82C430803CF971BCD036B7AF15"
+    },
+    {
+      "file": "batch-4\\memory.csv",
+      "sha256": "FF8E7CA102EFA25BBA652B8DEEB6418D04815717F7F1B50F189813154A982ECB"
+    },
+    {
+      "file": "batch-4\\pairs.csv",
+      "sha256": "B5040F5C1484192E5ECEAC805A4ED152AED7BE980919DA808CA826134D5DA8A1"
+    },
+    {
+      "file": "batch-4\\rollout.csv",
+      "sha256": "90A18FC60F63A60937A774EC6854FF8D8A3312707E789CE82FE95F33D8A35086"
+    },
+    {
+      "file": "batch-4\\signal.csv",
+      "sha256": "AAB3EB9D2C1C3EB54217619DC534A3CBD2B6B1DFC905A3DCC86396A39B546550"
+    },
+    {
+      "file": "batch-4\\worlds.bin",
+      "sha256": "9E7D0EBAAC46CDDA99602A0CE32B8F7CDC8A074596444F511FF7622841E05360"
+    },
+    {
+      "file": "history-1\\collection.csv",
+      "sha256": "67600DDFAFB241778D63AB81EA2FA0A37CC9328F6AFD6EC7886E02E66962A1F7"
+    },
+    {
+      "file": "history-1\\memory.csv",
+      "sha256": "2171FEB716A666CCAD3B37B45E31E70D78BB1B6DCB46CF2663F0005A0B8CACCB"
+    },
+    {
+      "file": "history-1\\pairs.csv",
+      "sha256": "E94879DACF61720E0560E808C1F1167BBC9DBFDBCA3363082FE3A01680D32BBC"
+    },
+    {
+      "file": "history-1\\rollout.csv",
+      "sha256": "5B2EA95E1225518D01E1178DB02FBABB8969925B558EB475D893589DBCE1962B"
+    },
+    {
+      "file": "history-1\\worlds.bin",
+      "sha256": "288C21B2201C366169703BAA01DD356A12AB447C63EF41F91BC7DCEBC955280F"
+    },
+    {
+      "file": "history-2\\collection.csv",
+      "sha256": "113210518A5720CD5E54C4AA6740115CBAD01DE988769BD5648AC17117A84C5A"
+    },
+    {
+      "file": "history-2\\memory.csv",
+      "sha256": "728D21F9E01295D68AEAD4490CB0D4546F03E9AF0A91FAF95C0F8A7E1516A624"
+    },
+    {
+      "file": "history-2\\pairs.csv",
+      "sha256": "C65ABDF84976857C6E7EFD09F9ED1597AAE874DED78F3AEF0E1A710270827876"
+    },
+    {
+      "file": "history-2\\rollout.csv",
+      "sha256": "32778353E216E6BB2C47BAB11EF8B32ED82021BC0EC113846E3A0B626DEF8E51"
+    },
+    {
+      "file": "history-2\\worlds.bin",
+      "sha256": "65114FD19A4F5A8E62E8AA0DC00A9BBF3D4F68D4D2DBAE69B586FF81B4A39199"
+    },
+    {
+      "file": "history-3\\collection.csv",
+      "sha256": "0118BE140F542D450626A111D5C21FCE270B8C19B6111EE1B5A56D18B98A7F72"
+    },
+    {
+      "file": "history-3\\memory.csv",
+      "sha256": "134B923C9033905161B7C237E111AC8036D4A9603AE1C1CB590F1D9F831F05EF"
+    },
+    {
+      "file": "history-3\\pairs.csv",
+      "sha256": "11374F5DAD6849CB9EFA75F2A6BDB1608EE1A2D5D830EB7532229C648F82EB2B"
+    },
+    {
+      "file": "history-3\\rollout.csv",
+      "sha256": "9FCF8EC63EE9CCEAFE93EF62BCB7FDBC56636FDDF95A38B6621071BC701CCEAE"
+    },
+    {
+      "file": "history-3\\worlds.bin",
+      "sha256": "5D50FD8A8CF90284D231391FE35E1D995BB22DCD32D490F2594BA8BBE465D422"
+    },
+    {
+      "file": "history-4\\collection.csv",
+      "sha256": "876EA325A44EB83A10FA424AAF964044745A78954A6A2889A38A637636388E69"
+    },
+    {
+      "file": "history-4\\memory.csv",
+      "sha256": "DF2AEEDF47F691A9989E61E8D4BCAAB97AC74EE4DE8288031FB6D63B7997D55A"
+    },
+    {
+      "file": "history-4\\pairs.csv",
+      "sha256": "23C6492FEF261F41D63FBC0E897AF9277CAC1319FEBCF2CDFF783F57626E27CC"
+    },
+    {
+      "file": "history-4\\rollout.csv",
+      "sha256": "33E651A71B47A455FA7363BE573FF76A2246343FEA52271A2C554580CECD147B"
+    },
+    {
+      "file": "history-4\\worlds.bin",
+      "sha256": "1C2F699FB4C9931EF44308DD69FFECC5ACAB8E18EF88044E992048E2FF524DD8"
+    },
+    {
+      "file": "history-5\\collection.csv",
+      "sha256": "FB51E6DA4A2B7D5252B1FD1610B317C2BC45533961CA2867CD611079C60B0DC3"
+    },
+    {
+      "file": "history-5\\memory.csv",
+      "sha256": "EDAF0912A46F39152DC61FD5C9EB9B5E01DEF5F0DB75DC6B132ADF39A34DC5CD"
+    },
+    {
+      "file": "history-5\\pairs.csv",
+      "sha256": "05F05645528811EDFEB58707B23494F87FBC7E6C26A8B822CAEE4EED2456E866"
+    },
+    {
+      "file": "history-5\\rollout.csv",
+      "sha256": "E3B45D7ACCCC39614BAB9CF4009FD304961DD2FC5AF0DD72E86ADC21A8BBA444"
+    },
+    {
+      "file": "history-5\\worlds.bin",
+      "sha256": "6158785AA92A3123C7A65AF01BE184CB8E7D0553F5BFEC19A8D8F1934474BCEB"
+    },
+    {
+      "file": "history-6\\collection.csv",
+      "sha256": "2B335C64F123DC6B430A42A3BDEDCE9BF0BE75F82F1B7AE13F7DE55F2C0FA187"
+    },
+    {
+      "file": "history-6\\memory.csv",
+      "sha256": "8CFFBAF68488CBEFE054F6F42DB79B876BE6033067EE6C728B7523E40D3CAD0A"
+    },
+    {
+      "file": "history-6\\pairs.csv",
+      "sha256": "6A0648F23F47DD0AC6E14B21B23DE2150E2A5584BF09E28A4FC66669B9BC9D98"
+    },
+    {
+      "file": "history-6\\rollout.csv",
+      "sha256": "36D760163CC7500845D3B93882C94F207F29A0F0C2F310E9B53F6104A469CEB7"
+    },
+    {
+      "file": "history-6\\worlds.bin",
+      "sha256": "516F38C42B0B6EE0DFF5D0B821BB905B42FED17F3A3E5711D1FBC26470A97678"
+    },
+    {
+      "file": "history-7\\collection.csv",
+      "sha256": "BEFA28DC4D36E5AD3A0542B2AE7A74A6EFEE900C712925DB26AF9F3F7E9F67A9"
+    },
+    {
+      "file": "history-7\\memory.csv",
+      "sha256": "F17BAC00F68F8359CECBFD8E56EE074AE0310D57653D0E20BA4791B51780866B"
+    },
+    {
+      "file": "history-7\\pairs.csv",
+      "sha256": "EF385BFA43908998FE4A3312E025CBDE05A5E61F767AFE0E36787CEAAD80F9DB"
+    },
+    {
+      "file": "history-7\\rollout.csv",
+      "sha256": "FB7FB27754685B7EEF0B5E2B9C1FFBFEDBC1E434F152B60B7BDD8668F6BD4D77"
+    },
+    {
+      "file": "history-7\\worlds.bin",
+      "sha256": "A1CA66949AF0267D9D2B6969E9CBBF065065C67D04AE2BCC31C68E3F11097C4F"
+    }
+  ]
+}

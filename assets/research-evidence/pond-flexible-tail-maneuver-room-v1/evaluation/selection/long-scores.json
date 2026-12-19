@@ -1,0 +1,41 @@
+[
+  {
+    "update": 8,
+    "actor_sha256": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+    "interior": 6,
+    "retained_interior": 6,
+    "cw": 8,
+    "ccw": 6,
+    "weaker": 6,
+    "shore": 14,
+    "exits": 10,
+    "worst_interior_ratio": 1.1349693251533743,
+    "interior_cells": 1177
+  },
+  {
+    "update": 96,
+    "actor_sha256": "CAC0D59CEABEA191B1B69C15C04DF290A59B0D8C10F8E014E37049501E2FFE48",
+    "interior": 6,
+    "retained_interior": 2,
+    "cw": 7,
+    "ccw": 6,
+    "weaker": 6,
+    "shore": 13,
+    "exits": 8,
+    "worst_interior_ratio": 0.7843137254901961,
+    "interior_cells": 921
+  },
+  {
+    "update": 104,
+    "actor_sha256": "063A2DE97FB3EAD2F4EEBB4D712103E2E315FD772A60B2911CBBE01A41405FF4",
+    "interior": 2,
+    "retained_interior": 0,
+    "cw": 5,
+    "ccw": 7,
+    "weaker": 5,
+    "shore": 12,
+    "exits": 7,
+    "worst_interior_ratio": 0,
+    "interior_cells": 147
+  }
+]

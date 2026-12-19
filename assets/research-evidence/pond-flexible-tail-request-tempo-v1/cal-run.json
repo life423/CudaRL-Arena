@@ -1,0 +1,79 @@
+{
+  "receipts": [
+    {
+      "id": "cal-0-75--1",
+      "ok": true,
+      "wall_s": 3.3763218999999998,
+      "stdout": ""
+    },
+    {
+      "id": "cal-0-75-1",
+      "ok": true,
+      "wall_s": 3.3769413,
+      "stdout": ""
+    },
+    {
+      "id": "cal-0-72--1",
+      "ok": true,
+      "wall_s": 3.4109845,
+      "stdout": ""
+    },
+    {
+      "id": "cal-0-72-1",
+      "ok": true,
+      "wall_s": 3.3927191,
+      "stdout": ""
+    },
+    {
+      "id": "cal-0-80--1",
+      "ok": true,
+      "wall_s": 3.3742256000000004,
+      "stdout": ""
+    },
+    {
+      "id": "cal-0-80-1",
+      "ok": true,
+      "wall_s": 3.374236,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-72-1",
+      "ok": true,
+      "wall_s": 3.3861708,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-72--1",
+      "ok": true,
+      "wall_s": 3.3977311000000006,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-75-1",
+      "ok": true,
+      "wall_s": 3.6523056000000005,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-80-1",
+      "ok": true,
+      "wall_s": 3.6376935999999995,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-80--1",
+      "ok": true,
+      "wall_s": 3.6531916999999994,
+      "stdout": ""
+    },
+    {
+      "id": "cal-1-75--1",
+      "ok": true,
+      "wall_s": 3.677669,
+      "stdout": ""
+    }
+  ],
+  "elapsed_s": 10.457707899999999,
+  "optimizer_updates": 0,
+  "weights_verified": true
+}

@@ -1,0 +1,4 @@
+depth,decisions,close,linearToSafe,linearToSafeWith12sObserved,linearToSafeWithStop12s,safeToHazard,safeToHazardWithStop12s,failedWithin12s,failedWithin12sWithEither,failedWithin12sWithBoth,failedWithin12sWithNeither,shorterRemaining
+72,1353,54,10,6,1,38,5,9,7,1,2,84
+75,1353,54,20,18,1,38,5,9,7,1,2,84
+80,1353,55,16,6,1,36,5,9,7,1,2,84

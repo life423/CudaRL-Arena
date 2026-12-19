@@ -1,0 +1,162 @@
+# Supporting diagnostic for the RL simulator mission
+
+The larger project goal is a portfolio-quality native C++/CUDA reinforcement-
+learning simulator that demonstrates an evolving creature adapting in real
+time to unexpected user actions. The creature is ultimately meant to grow
+underwater legs, climb out of the pond, move on land, and gain richer abilities.
+This document specifies a bounded diagnostic only; it is not the whole product
+plan and does not authorize replacing the existing pond, policies, or saves.
+
+## Current creature milestone
+
+The creature should swim naturally around the pond for sustained periods,
+explore the whole pond when it chooses, handle banks without trapping or
+repeatedly circling into them, and swim at different depths. Treat this as the
+product goal; research tools, architecture and cleanup are supporting work.
+
+“At different depths” means the creature can swim stably from representative
+shallow, middle and deep starts. A within-run depth transition is a useful later
+capability, but is not assumed as a requirement by this wording. “Explore the
+whole pond” means
+measurable coverage of open water and bank-adjacent regions over a long run, not
+merely completing a route or collecting food. Qualification should report
+coverage, time spent moving, stall intervals, bank approaches/recoveries, depth
+occupancy, guard stops and resets separately. Do not hide failures
+by resetting or moving the creature.
+
+Current evidence is useful but incomplete: the installed motor-88/appended-16
+pair has four archived 30-minute swims with no guard stops or resets, but its
+mean individual coverage is 43.91%, and later whole-pond and shoreline studies
+remain mixed. See [README](../README.md) and [AI status](AI_STATUS.md). Existing
+72/75/80 mm separate fixed-depth evaluations provide evidence of swimming at
+those depths, but do not establish broad depth reliability or within-run depth
+transitions. Treat whole-pond exploration and robust multi-depth swimming as
+open product acceptance goals; measure transitions only if they become an
+explicit requirement.
+
+## Preserve what exists; build understanding incrementally
+
+## Current scope
+
+This worktree is no longer a minimal copy of the October 30 baseline. It has 85
+commits beyond `baseline/pre-minimal-foundation-2026-10-30` and contains a
+substantial flexible-tail pond, saved motor 88, chooser research, and extensive
+uncommitted research material. Keep those results and the original pond as
+valuable work. This milestone adds a small, separate native diagnostic; it does
+not restart the product or replace the existing project.
+
+The current diagnostic subject is the flexible-tail body already used by this
+worktree. This is a scope choice for inspection and does not establish that the
+flexible-tail direction is the final product architecture. The October contact-v2
+study used a separate body/contact path. Its failure is relevant historical
+evidence for that study only, not a diagnosis of flexible-tail physics.
+
+## Contact-v2 study: stopped
+
+The October 30 contact-v2 study is closed at its physical readiness gate. Do not
+resume it, loosen its criteria, or infer that its result applies to the current
+flexible-tail body. The authoritative report is
+[`MOTOR_V2_RESULTS.md`](MOTOR_V2_RESULTS.md); the immutable execution evidence is
+under `build/motor-v2/2026-10-30-v1/`.
+
+### Measured facts
+
+- Contact-v2 allowed at most 0.5 mm compliant overlap. Its rolled fixture 5
+  began at 90 degrees with zero actuator commands and the declared 1% negative-
+  buoyancy load (`MOTOR_V2_RESULTS.md:50-54,91-103`).
+- The head ellipsoid exceeded the limit at all tested substeps: 0.588119 mm at
+  0.185 s for 5 ms; approximately 0.506610 mm at 0.185 s for 2.5 ms; and
+  0.513539 mm at 0.18625 s for 1.25 ms. CPU and CUDA both hit the gate at each
+  timestep (`MOTOR_V2_RESULTS.md:89-103`; raw aggregate at
+  `build/motor-v2/2026-10-30-v1/contact-run.log:1`).
+- At the 5 ms breach, the head center rose at about 0.97 mm/s while the lowest
+  rotating surface point moved down at about 20.94 mm/s. Recorded values were
+  finite and escape was not reported (`MOTOR_V2_RESULTS.md:102-117`; detailed
+  states in `build/motor-v2/2026-10-30-v1/contact-inspection/summary.json:1`).
+- The executed prefix totaled 4,440 contact substeps, split evenly between CPU
+  and CUDA; 2,400 CPU/CUDA numeric comparisons were within the registered
+  tolerance (`MOTOR_V2_RESULTS.md:64-82`).
+- The full five-second trajectories, required final support window, free-water
+  old/new comparison, motor readiness, PPO and final policy evaluation did not
+  run (`MOTOR_V2_RESULTS.md:72-82`). No contact threshold adjustment or repeat
+  followed (`MOTOR_V2_RESULTS.md:102-103`).
+
+### Hypotheses, not findings
+
+- The recorded states are consistent with passive righting, roll overshoot,
+  loss of floor contact and head recontact. The inspection did not preserve the
+  complete intermediate trajectory or per-point damping impulses, so it does
+  not establish a unique cause or solver remedy
+  (`MOTOR_V2_RESULTS.md:105-129`).
+- Similar breach times at three substeps suggest timestep reduction alone may
+  not be sufficient; they do not prove a general contact-model defect
+  (`MOTOR_V2_RESULTS.md:119-129`).
+
+### Open decision
+
+Any contact change requires a new, explicit decision on a bounded contact-only
+normal-response investigation, with the 0.5 mm limit and body/actuator bounds
+unchanged. It is outside this diagnostic milestone. No PPO, training, optimizer,
+physics equation, collision protection, or contact threshold change is in scope.
+
+## Diagnostic specification
+
+- **Entry point:** separate native console program in
+  `tools/diagnostic-foundation/`. It does not change either Godot main scene or
+  project entry point.
+- **Simulation:** call the existing flexible-tail native step function with a
+  maximum 5 ms substep. No CUDA is needed for this single-world inspection
+  utility. There is no learner, policy inference, food, reward, external force,
+  or contact solver added. Existing physics and collision/contact protections
+  are not edited.
+- **Bounded actions:** `hold` (null root target), `yaw <radians>`, and
+  `pitch <radians>`. One command advances exactly one 5 ms native step. Targets
+  must be finite and within the existing ±1 radian joint limit; invalid input
+  is rejected without advancing. No action is repeated or scheduled in the
+  background. `reset` returns to the fixed default body state.
+- **Displayed native state:** simulation step/time; body position and
+  quaternion; center-of-mass position/velocity, tilt, six spine points; four
+  joint angles and rates; two actual root torques; work/travel; step success or
+  numerical fault. These are computed/read directly from the native body and
+  flexible-tail snapshot, not estimated from the UI.
+- **Separate state save:** `DiagnosticFoundationStateV1`, stored only at
+  `%LOCALAPPDATA%/CudaRL-Arena/diagnostic-foundation/state-v1.bin`. The record uses a fixed magic,
+  schema version 1, a physics/body fingerprint, step count, simulation time,
+  position, quaternion, four joint angles, ten generalized velocities, work,
+  travel, and a checksum. Save through a temporary sibling file and atomic
+  rename. Load into a candidate, validate length/magic/version/fingerprint,
+  checksum, finite values and existing joint limits, then replace live state;
+  invalid files leave the running state untouched. No policy or optimizer
+  fields are serialized. Existing save paths and formats are not read or
+  migrated.
+- **Acceptance:** build the diagnostic target; show that a fresh launch uses no
+  policy and starts at step zero; verify invalid action rejection leaves state
+  unchanged; issue hold/yaw/pitch and observe exactly one 5 ms step each; verify
+  the torque and angle limits; save, restart, load and compare every state field;
+  reject truncated, corrupt, unknown-version and mismatched-fingerprint files
+  without changing the current state. Confirm the existing project entry,
+  motor-88 files, deployment manifest and saved-pond formats were not edited.
+- **Out of scope:** training or optimizer execution, motor-88 changes, contact
+  tuning, changing physics equations or collision protections, scripted
+  steering, external forces, food, changing the main pond entry/save format,
+  migrating or overwriting existing checkpoints, and claims of learned or
+  dependable swimming.
+
+## Intended implementation and commit boundaries
+
+1. Documentation only: this plan, plus a short README pointer clarifying that
+   this is an isolated diagnostic and the existing pond/research are retained.
+2. Native utility: `tools/diagnostic-foundation/CMakeLists.txt` and
+   `main.cpp`, plus focused native tests for bounds, stepping and state-file
+   validation. Link the existing flexible-tail physics; do not modify its
+   equations.
+3. Only if console inspection proves inadequate, propose a separate Godot
+   presentation target with isolated build output. Do not reuse the existing
+   stage target, which writes into `flexible-tail-preview/addons/`.
+
+Keep each commit limited to its listed files. Do not commit, reset, stage, or
+rewrite the worktree's pre-existing changes or research evidence. The strongest
+counterargument is that a diagnostic console does not improve the swimmer and
+could distract from product behavior; its value is limited to safe, reproducible
+inspection and persistence of native state. Stop after this compact milestone
+and reassess from the observed output before adding another system.

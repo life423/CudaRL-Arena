@@ -1,0 +1,27 @@
+group,signal,speed,power
+incident,0 course clipped,1.987,0.7
+incident,4 course wide,-0.525,0.36
+incident,8 course x speed,4.191,1.022
+incident,9 course x cos(2 phase),8.673,2.991
+incident,10 course x sin(2 phase),-0.423,0.346
+right,0 course clipped,2.698,0.882
+right,4 course wide,-0.831,-0.225
+right,8 course x speed,2.741,0.517
+right,9 course x cos(2 phase),6.626,2.63
+right,10 course x sin(2 phase),-0.58,-0.144
+right,1 facing,0.828,0.552
+right,11-12 squared course x phase,-0.477,-0.043
+left,0 course clipped,1.746,0.625
+left,4 course wide,-0.398,-0.284
+left,8 course x speed,0.617,0.441
+left,9 course x cos(2 phase),9.085,3.013
+left,10 course x sin(2 phase),-0.522,-0.112
+left,1 facing,1.802,0.703
+left,11-12 squared course x phase,0.459,0.02
+pooled,0 course clipped,2.222,0.754
+pooled,4 course wide,-0.615,-0.255
+pooled,8 course x speed,1.679,0.479
+pooled,9 course x cos(2 phase),7.856,2.821
+pooled,10 course x sin(2 phase),-0.551,-0.128
+pooled,1 facing,1.315,0.627
+pooled,11-12 squared course x phase,-0.009,-0.011

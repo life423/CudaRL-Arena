@@ -1,0 +1,86 @@
+{
+  "update": 8,
+  "actor_sha256": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+  "fixed": {
+    "passes": 18,
+    "total": 24,
+    "by_depth": [
+      {
+        "mm": 72,
+        "finishes": 6,
+        "parent": 6,
+        "sustained": 0,
+        "mean_close_s": 5.84,
+        "arc_deg": null
+      },
+      {
+        "mm": 75,
+        "finishes": 6,
+        "parent": 6,
+        "sustained": 0,
+        "mean_close_s": 5.84,
+        "arc_deg": null
+      },
+      {
+        "mm": 80,
+        "finishes": 6,
+        "parent": 6,
+        "sustained": 0,
+        "mean_close_s": 5.880000000000001,
+        "arc_deg": 11.810464564527171
+      }
+    ],
+    "research_pass": false
+  },
+  "unseen": {
+    "passes": 27,
+    "total": 36,
+    "parent": 29,
+    "by_depth": [
+      {
+        "mm": 72,
+        "ccw": 4,
+        "cw": 5
+      },
+      {
+        "mm": 75,
+        "ccw": 5,
+        "cw": 4
+      },
+      {
+        "mm": 80,
+        "ccw": 5,
+        "cw": 4
+      }
+    ]
+  },
+  "original_moving": null,
+  "navigation": null,
+  "continuous": null,
+  "hours": null,
+  "installed": false,
+  "eligible_for_native_playback": false,
+  "failures": [
+    "72 mm phase8-bank1-direction-1 failed at 4.33125 s (fault 2, stall 0 controls).",
+    "72 mm phase9-bank1-direction1 failed at 3.885 s (fault 2, stall 0 controls).",
+    "72 mm has 0/8 safe sustained shore swims; four required.",
+    "72 mm mean close time 5.840 s is below 10.96 s.",
+    "75 mm phase8-bank1-direction-1 failed at 4.33125 s (fault 2, stall 0 controls).",
+    "75 mm phase9-bank1-direction1 failed at 3.88625 s (fault 2, stall 0 controls).",
+    "75 mm has 0/8 safe sustained shore swims; four required.",
+    "75 mm mean close time 5.840 s is below 10.96 s.",
+    "80 mm phase8-bank1-direction-1 failed at 4.33375 s (fault 2, stall 0 controls).",
+    "80 mm phase9-bank1-direction1 failed at 3.88875 s (fault 2, stall 0 controls).",
+    "80 mm has 0/8 safe sustained shore swims; four required.",
+    "80 mm mean close time 5.880 s is below 10.96 s.",
+    "Fixed-shore improvement requires 19/24, scored 18.",
+    "Unseen bank approaches 27/36, 29 required.",
+    "Lost reserved finish 2956795942/72/approach_ccw",
+    "Lost reserved finish 2956795942/80/approach_ccw",
+    "Lost reserved finish 745152550/72/parallel_ccw",
+    "Lost reserved exit 745152550/72/parallel_ccw",
+    "Lost reserved finish 745152550/75/approach_ccw",
+    "75 mm has no safe open-water exit after parallel_cw.",
+    "80 mm has no safe open-water exit after parallel_cw."
+  ]
+}

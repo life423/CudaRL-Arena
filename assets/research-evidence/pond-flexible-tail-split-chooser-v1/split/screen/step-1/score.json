@@ -1,0 +1,24 @@
+{
+  "name": "step-1",
+  "actor": "22ED4C275C9FB3FB32B341352D56756A76FA7D4B545572498857982B6E5D5584",
+  "interior": 6,
+  "approach": 17,
+  "tangent": 12,
+  "sustained": 0,
+  "depthSigns": [],
+  "best_near_s": 12,
+  "interior_cells": 201,
+  "failures": [
+    {
+      "suite": "parallel",
+      "depth_mm": 80,
+      "case": "parallel_cw",
+      "fault": 0,
+      "time_s": 120,
+      "stall_controls": 410,
+      "cells": 31
+    }
+  ],
+  "retained": true,
+  "eligible": false
+}

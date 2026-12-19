@@ -1,0 +1,38 @@
+[
+  {
+    "file": "build\\flexible-tail\\shore-boundary-v1\\selection-build\\Release\\depth_eval.exe",
+    "sha256": "6A17981A5030A27AAF445E17AE0F4807A339EE085DCE61168D9A74F98BCA960D"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-shore-boundary-v1\\selection-protocol.md",
+    "sha256": "CEBB5F4747B8FFD46CDBC7BDBA9E9DACAD6E448FFDC1C66BEDEA02BF8BD62415"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+    "sha256": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689"
+  },
+  {
+    "file": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin",
+    "sha256": "31ECBEDFB9B4F6752044171EADF59AB934DD8EFB407140170C6A961EB15355C4"
+  },
+  {
+    "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+  },
+  {
+    "file": "tools\\pond-flexible-tail-chooser\\shore-boundary-validation.h",
+    "sha256": "8B8367385E926846678CF3D8CF4AE6E7D0FE7917BA3E8CC97996986EB80A970B"
+  },
+  {
+    "file": "tools\\pond-flexible-tail-chooser\\rate-evaluate.cpp",
+    "sha256": "861246BDED8F8891BDA2597C69D80F0F8E353AEFF3B935DCA0779334177FAEB8"
+  }
+]

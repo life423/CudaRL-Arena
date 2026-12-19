@@ -1,0 +1,46 @@
+{
+  "wall_s": 59.2832077,
+  "branch_count": 77,
+  "attempted_substeps": 11088000,
+  "binary_sha256": "8A5D73C98759A660CE7AC5D6EA0E2437A51F4266A48BD37E69914DDC9F322364",
+  "motor_sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E",
+  "gait_sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6",
+  "chooser_sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+  "candidate_updates": 0,
+  "results": [
+    {
+      "case_id": "parent-2956795942-80",
+      "case": "approach_cw",
+      "first_slow_s": 123.06,
+      "first_disqualified_s": 131.2,
+      "max_stall_s": 8.38,
+      "latest_tested_control": 6520,
+      "latest_recovered_control": 6480,
+      "dominated_longer_holds": 30,
+      "winning_action": 10,
+      "hold_decisions": 1,
+      "natural_action": 14,
+      "inherited_controls": 328,
+      "maximum_stall_controls": 370,
+      "minimum_gap_mm": 50.129450858,
+      "unique_cells": 49
+    },
+    {
+      "case_id": "parent-745152550-75",
+      "case": "approach_cw",
+      "first_slow_s": 137.52,
+      "first_disqualified_s": 145.66,
+      "max_stall_s": 8.52,
+      "latest_tested_control": 7280,
+      "latest_recovered_control": 7200,
+      "dominated_longer_holds": 30,
+      "winning_action": 4,
+      "hold_decisions": 1,
+      "natural_action": 11,
+      "inherited_controls": 325,
+      "maximum_stall_controls": 389,
+      "minimum_gap_mm": 28.337717056,
+      "unique_cells": 46
+    }
+  ]
+}

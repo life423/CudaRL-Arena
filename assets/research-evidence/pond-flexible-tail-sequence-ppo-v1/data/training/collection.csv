@@ -1,0 +1,2 @@
+rows,entropy,mean_reward,endings,max_logit_error
+24576,1.71142,0.172088,442,1.90735e-06

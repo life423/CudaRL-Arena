@@ -1,0 +1,27 @@
+# Shoreline navigation with the frozen swimming motor
+
+Fork the full three-depth chooser session at update 128. Run one native CUDA PPO continuation on a separate chooser. The parent explored 799 credited cells across four 30-minute starts and completed 18 of 24 dedicated shoreline starts. Use the same scoring denominator of 345 cells per swimmer. The installed Godot chooser is appended-16. Keep both checkpoints, motor 88, the fitted stroke and the native pond intact.
+
+## Observation and action audit
+
+The parent's 35 inputs include whole-body clearance, the local terrain normal, body-relative directions and speeds, forward and diagonal terrain probes, constant-velocity time to clearance loss, recent and distant water visitation, current speed and turn requests, course error, hinge angle and stall history. Its 15 actions select a requested speed of 6, 8 or 12 mm/s and a requested course rate of −8, −4, 0, +4 or +8 degrees/s every 0.8 simulated seconds. Motor 88 executes these requests using the actual body and water. Achieved turning rate, momentum through a changing stroke and the outcome of each possible maneuver are only partially observable. The actor gets the same input vector in this study.
+
+The parent loses up to 0.10 reward/s when extrapolating the current velocity in a straight line predicts a clearance loss within 12 s. This can charge a swimmer bending away and miss a swimmer bending into the bank. The previous warning study measured 8.79–11.73 mm/s, 105–141 mm of runway at the warning and 139–183 mm effective radii on 90° moderate turns. Those turns took 22.24–23.76 s. At the original late moving starts, none of 1,044 tested continuations survived. Motor 88 and the parent completed all twelve when placed 120 mm farther upstream. A demonstrated successful continuation establishes recoverability for that state. A failed search leaves other actions untested.
+
+## One change to the reward
+
+Use a whole-body clearance forecast along the course that successive whole-beat COM velocities imply. Apply the existing bounded rate of up to −0.10/s over the existing 12-second horizon. Fall back to straight transport while velocity is measured and curvature history is insufficient. A safe forecast receives zero shoreline shaping at every distance. There is no payment for spending time beside the bank. Preserve speed-gated transport, dwell-and-displacement cell credit, regional exploration, stall and terminal costs. The native clearance guard detects loss of certified wet clearance. The simulation ends there, so it cannot measure an impact force or post-grounding recovery.
+
+## Training and stopping
+
+Use 1,024 CUDA worlds, eight decisions per world per PPO update, up to four optimization passes and 128 updates (1,048,576 decisions). Set a 1,200 s training process limit. Stop on invalid observations, physics faults outside the declared episode outcomes, nonfinite optimization or build/checkpoint mismatches. Save every eighth candidate for selection. Record elapsed time, timing components and actual depth and scenario exposure. Keep all attempts. Use the existing PPO sampler, motor limits and physical integration.
+
+Assign 640 lanes to uninterrupted interior exploration, 128 to near-parallel swimming with both directions, and 256 to already-moving oblique approaches including opportunities to correct earlier drift. Balance 72, 75 and 80 mm. Use directions 40–83° from the tangent and measured forward runway bands of 100–125, 125–158 and 158–205 mm for the oblique starts. The training salts are 26112611, 26112612 and 26112613 for moving, tangent and interior/source sampling. Keep rows 0–11 of the starting pool out of the training selections. Reinitialize these training episodes only at their declared boundaries and preserve continuous swimming within each episode.
+
+## Independent evaluation and release
+
+Choose among the sixteen new checkpoints using independent starts. Prioritize surviving uninterrupted 15-minute interior exploration, then consider varied bank approaches, tangential swimming in both directions, safe exits and coverage. Bind the selection rule and disjoint seeds before looking at candidate outcomes. Freeze one actor hash before the final evaluations. Use the same motor, evaluation physics and fixtures when comparing policies.
+
+Report the original 24 bank starts, the independent final seeded fixtures, the original 12 navigation and conditional four five-minute cases, and all four standard 30-minute swims. Improvement in dedicated shore finishes means more than 18/24. Publication requires 24/24, the existing sustained near-shore and arc requirements, all navigation gates, and all four long swims with positive clearance, zero stops or resets and at most 407 consecutive low-speed 20-ms controls per swimmer. Preserve at least 185, 195, 218 and 201 cells respectively. These sum to 799, the exact floor behind the rounded 57.9% average. Retain the moving-start qualification and the previous playback checks for adoption. Score late starts separately from starts with demonstrated runway.
+
+Extend physically successful swimming trajectories to one hour and then two hours with continuous body, actuator and visitation state. Record individual stopping times and coverage. Lengthening a test provides a finite reliability measurement. A candidate needs to retain the established capabilities and pass the independent and extended tests before staging the same actor in Godot. A failure leaves the installed chooser in place.

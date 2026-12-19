@@ -1,0 +1,12 @@
+{
+  "name": "short",
+  "actor_hash": "FECC507686575C26E6412076464819988B722E5FB9EC04B064B501AD08AA51D3",
+  "interior": 5,
+  "interior_cells": 196,
+  "approaches": 15,
+  "tangent": 12,
+  "sustained": 0,
+  "depth_count": 0,
+  "directions": 0,
+  "longest_near_s": 12
+}

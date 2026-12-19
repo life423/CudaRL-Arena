@@ -1,4 +1,251 @@
-# AI status — November 25, 2026
+# AI status — December 16, 2026
+
+## Overall project mission
+
+Build a technically credible native C++/CUDA reinforcement-learning simulator
+and portfolio project to help the user get hired as an AI developer. Its
+central demonstration is an evolving physical creature that can be surprised
+by user actions and measurably adapt in real time from experience. Reproducible
+experiments, preserved checkpoints, clear separation of frozen inference from
+real learning updates, and honest limits are part of the engineering evidence.
+
+The creature's longer journey is dependable aquatic movement, interaction-driven
+adaptation that retains earlier skills, physical growth and underwater legs,
+climbing out of the pond, shallow crawling and land movement, then eventual
+manipulation. These later abilities are roadmap goals, not claims about the
+current implementation.
+
+## Current creature milestone
+
+The first physical capability milestone is for the creature to swim naturally
+around the pond for sustained periods,
+explore the whole pond when it chooses, handle banks without trapping or
+repeatedly circling into them, and swim at different depths. This goal takes
+priority over foundation tooling and architecture cleanup. Assess open-water and
+bank-adjacent coverage, time moving, stalls, bank approaches/recoveries, and
+stable swimming from representative depths, guard stops and resets separately.
+Do not count
+teleports, scripted paths or resets as competence.
+
+The installed motor-88/appended-16 pair completed four archived 30-minute swims
+without guard stops or resets, with 43.91% mean individual coverage. This is
+useful baseline evidence, not whole-pond qualification. Separate 72/75/80 mm
+evaluations are evidence for fixed-depth swimming at those starts, not broad
+depth qualification. Within-run depth transitions are not assumed by the current
+product goal. Whole-pond exploration, robust bank handling and multi-depth
+swimming remain open acceptance goals. The bounded
+native diagnostic is supporting work only; see
+[`MINIMAL_FOUNDATION_PLAN.txt`](MINIMAL_FOUNDATION_PLAN.txt).
+
+**[Overlapping returns](../assets/research-evidence/pond-flexible-tail-overlap-v1/README.md)** · Closed without promotion. The separate split-2 chooser ran four CUDA PPO batches on 1,024 worlds with 23 continuation decisions per world, 98,304 optimizer samples and 16 steps. Step 16 passed 84/84 short finishes but missed sustained proximity, west and southwest floors, and 4/4 long swims. Coverage 59.13% includes a clearance stop at 1,510.995 s on the Godot start. One straight request in 8,635 long-swim decisions. The final 51 requests were 12 mm/s at −8°/s. Diagnose that approach before further training. The logged old-window comparison was reconstructed separately. No training is active. Motor 88 and the installed chooser are unchanged.
+
+**Viewer** · The registered `flexible-tail-preview` project now starts autonomous live swimming on Run. The deployed policy is still appended-16 with motor 88. Latest replay shows the four archived long-memory step 16 swims. The native pose exporter reproduced all four traces byte for byte. Replays pause the live world and never supply commands to it. The camera, controls and playback share one main scene. Old manual steering UI and launcher script were removed. The separate `live/` project remains a regression fixture.
+
+Latest [longer-lived world study](../assets/research-evidence/pond-flexible-tail-long-memory-v1/README.md) is closed. The copied split-2 chooser saw 2,134 ahead-newer decisions in 98,304 PPO samples and tried zero turn rate 160 times there. It still repeated the same four half-hour routes. Step 16 completed 83/84 short tests, failed the sampled 72 mm counterclockwise approach, and missed the sustained shoreline and coverage gates. The study preserves 1,024 lane histories with no new timed resets. The saved motor and installed chooser remain unchanged. No training is running.
+
+The [paired pond maps](../assets/research-evidence/pond-flexible-tail-pond-map-v1/README.md) show split checkpoint 2 averaged 56.96% per swim versus 43.9% for installed appended-16. It never chose zero turn rate across 8,996 decisions. All eight half-hour swims finished safely.
+
+The [straightening continuation](../assets/research-evidence/pond-flexible-tail-straight-credit-v1/README.md) is closed. Native CUDA PPO on a copy of split 2 completed 98,304 decisions in 1,024 worlds and 16 optimizer steps. The retained checkpoint finished all 84 short swims and four half-hours but repeated the same paths. Sustained near-bank movement, mean coverage, west and southwest floors failed. Motor 88 and Godot remain unchanged. Before another run, address the training histories. Ahead looked newer than both sides at either point-probe distance on only 15 training decisions versus 892 in the long swims. No extra training is pending.
+
+## Agreed chooser work, in order
+
+1. Measure the CUDA collector on identical saved worlds, then optimize its costliest operation. Target a 10× speedup. Require equivalent observations, sampled actions, rewards, physical state and stop outcomes.
+2. Compare frozen checkpoints on matched fixtures and paired random seeds. Separate deterministic failures, sampled outcomes and sustained near-bank movement from final publication.
+3. Experiment with separating turn and speed selection. Keep the existing 15 requests as the control. Check the effect of each change independently.
+4. Test feedback for sustained useful movement and exploration, including safe shoreline swimming and exits. Avoid incentives for permanent shoreline following or steering by rule.
+5. Run sustained native CUDA PPO on a separate chooser in 1,024 worlds with intermediate checks, protected checkpoints and independent qualification. Never feed held-out approaches into training.
+
+The goal is food-free exploration throughout the navigable pond. Freeze motor 88 and the installed appended-16 chooser. The [qualification requirements](../assets/research-evidence/pond-flexible-tail-sequence-ppo-v1/protocol.md) apply to a single checkpoint before Godot changes.
+
+**Progress.** [CUDA profiling](../assets/research-evidence/pond-flexible-tail-collector-profile-v1/README.md) reduced matched collection time from 177.24 to 38.21 s (4.64×). Paired checks now compare fixed and sampled outcomes by fixture and seed. The [moving approach credit pilot](../assets/research-evidence/pond-flexible-tail-approach-credit-v1/README.md) stopped on the same 75 mm regression at step two. No promotion. Neither this pilot nor the [earlier sequence study](../assets/research-evidence/pond-flexible-tail-sequence-ppo-v1/README.md) is pending continuation.
+
+**December 15 update.** The [split chooser study](../assets/research-evidence/pond-flexible-tail-split-chooser-v1/README.md) finished. Separate speed and turn scores retained the 75 mm approach that the combined control lost. Steps 2 and 3 passed all 84 short finishes, but 0/12 sustained 15 seconds of useful near-bank movement. Step 4 lost a sampled interior swim. Preserve step 2 for research. No publication or pending continuation.
+
+**Stopping point.** The [offline momentum audit](../assets/research-evidence/pond-flexible-tail-parent-momentum-v1/README.md) reproduced both older pilots. Inherited actor momentum alone reproduced 128 of 164 changed choices. Removing only the inherited first moment from the recorded second update restored the 120 s swim at 75 mm. Both split-study arms already had fresh actor moments. No training is running or pending. Keep motor 88 and the installed chooser unchanged.
+
+**Next.** Preserve split step 2 and examine why the swimmer leaves the band early. All 12 tangent swims returned to open water without stalling. Compare the existing reward and time spent moving along the bank versus exiting safely on independent training starts. Preserve useful exploration without paying for proximity or scripted behavior. Sustained training, independent qualification and the 10× target remain open.
+
+**December 18 chooser diagnosis.** The installed appended-16 chooser with frozen
+motor 88 was captured in 24 deterministic 120-second mirrored bank/approach
+episodes at 72/75/80 mm. It selected `+4°/s` zero times in 1,842 decisions;
+that action's logit was below the same-speed `−4°/s` logit in 74–84% of
+sampled states. The action mapping is reachable. Existing motor-88 probes
+passed both `±4°/s` cases in two phases, with only a small mixed-sign difference
+in achieved rate. Reflected pond starts have different local bank-normal
+observations because the shoreline outline is asymmetric, so physical mirror
+pairs do not isolate chooser symmetry. The corrected results and exact limits
+are in [the inference analysis](../assets/research-evidence/pond-flexible-tail-mirror-inference-v1/data-v9/ANALYSIS.md);
+the full capture records zero optimizer updates and preserves every input hash.
+
+**Training is NOT authorized** (user direction, December 18). No PPO,
+optimizer or training run may start until the local bank-clearance safety
+question is understood: why the swimmer reaches the clearance guard, whether
+clearance between physics substeps is covered, and how the chooser behaves on
+bank inputs outside its training distribution. Even then, do not train merely
+to increase `+4` counts, and any later study needs its own preregistered finite
+protocol with retention and physical failure gates and the user's explicit
+approval. The installed chooser, motor 88 and all checkpoints remain unchanged.
+
+**Local clearance investigation.** In an isolated native build, the existing
+local capsule certificate passed 156/156 new CPU/CUDA geometry and timestep
+checks for the 12 newly identified rejected states, including overlap and
+surface-pad cases. All 12 formerly stopped approaches completed 120 seconds;
+all four archived 30-minute traces were byte-identical to the original guard
+and coverage stayed 43.91%. This does not qualify whole-pond exploration or
+establish safety for every state. The installed runtime is unchanged; inspect
+the CUDA build warning and complete grazing, transition and Godot-path checks
+before considering integration. No training ran. [Results and evidence](../assets/research-evidence/pond-local-certificate-investigation-v1/README.md)
+
+## Earlier status — December 1, 2026
+
+**Stopping point.** The offline body-orientation forecast reduced false shoreline warnings from 73 to 58 across 1,423 safe command replays. It caught 459 of 467 protective stops and retained all 458 stops the current forecast caught. Fourteen of the 15 net false warnings removed came from the 80 mm clockwise approach. The next check is the same comparison on fresh shoreline starts. The installed Godot chooser and motor 88 remain frozen. [Forecast comparison and replay evidence](../assets/research-evidence/pond-flexible-tail-forecast-ablation-v1/README.md)
+
+**Dual-forecast chooser +8 finished 24/24 fixed and 34/36 unseen bank cases.** The separate CUDA run completed 32 updates from three-depth chooser 128 with motor 88 frozen. The selected actor continued the same turn at all 54 successive decisions in the near-bank band. Its longest uninterrupted near-bank swim was 1.04 seconds and the 15-second gate failed at every depth. The study stopped before 30-minute qualification. Godot retains appended-16. An offline geometry check traced all four prior protective-envelope stops to the head certificate's work limit. [Experiment, checkpoints and decision evidence](../assets/research-evidence/pond-flexible-tail-dual-forecast-v1/README.md)
+
+**Frozen chooser +8 passed 24/24 fixed shore starts with corrected clearance, but only 1/4 long swims.** The parent at update 128 passed 4/4 with 57.90% coverage. Both scored 34/36 unseen starts. The candidate averaged 41.38% coverage, exceeded the northeast stall limit and stopped on west and southwest approaches. Independent checks confirmed that the body was still clear at the four final refusals. A one-decision turn-and-release forecast reduced mean endpoint error from 187.37 to 16.61 mm on 150 completed matching continuations. All 442 CPU/CUDA geometry checks passed. Training stayed paused. The registered Godot project uses appended-16 and motor 88. [Study, per-swimmer outcomes and evidence](../assets/research-evidence/pond-flexible-tail-local-bed-v3/README.md)
+
+**Frozen replay found premature clearance stops in both shoreline choosers.** Independent whole-body geometry certified positive clearance at all 26 first rejected substeps. All 26 cases had an alternative request sequence that completed the original 180-second individual swim with motor 88. The two additional update-128 stall-limit misses also had recoveries. A two-request intervention extended the latest verified recovery on the mirrored fixed approach to 4.0 s. The first correction to evaluate is a conservative local bed check when the broad clearance check is inconclusive. PPO remains paused and Godot uses appended-16. [Shoreline diagnosis and exact-state evidence](../assets/research-evidence/pond-flexible-tail-shore-root-cause-v1/README.md)
+
+**The chooser with 24-second forecasts improved on the interior selection swims and failed shoreline qualification.** A separate native CUDA policy trained for 128 updates from three-depth update 128 with motor 88 frozen. Independent selection chose +8. It completed 6/6 15-minute interior swims versus 5/6, finished 18/24 fixed shoreline starts versus 18/24, and finished 27/36 unseen approaches versus 29/36. Six fixed north-bank starts repeated a sharp turn until the native clearance guard stopped the swimmer. The early rejection skipped this candidate's four 30-minute swims, multi-hour trials and Godot staging. The live package retains appended-16. [Maneuver study and evidence](../assets/research-evidence/pond-flexible-tail-maneuver-room-v1/README.md)
+
+**Shoreline PPO improved the fixed shore score and regressed on long swims.** One
+128-update CUDA run forked the three-depth update-128 chooser with motor 88 frozen.
+The selected +88 finished 20/24 fixed shore cases versus 18/24, 25/36 unseen
+approaches versus 29/36, and 1/4 standard 30-minute swims versus 4/4. Coverage
+fell from 57.90% to 38.04%. Both parent and candidate failed the one-hour
+qualification. Godot retains appended-16. Matched frozen trajectories explain
+why lookahead length and penalty length need separate tests. A 24-second forecast
+flagged 21/24 sustained outward decisions where a straight continuation stopped
+12–24 seconds later, versus 1/24 for the inherited 12-second horizon. On ordinary
+shore trajectories the same extension increased warnings during subsequently
+safe swims from 115 to 432 of 3,510 decisions.
+[Study, independent tests, recovery and horizon comparisons](../assets/research-evidence/pond-flexible-tail-shore-boundary-v1/README.md)
+
+**Motor 88 recovered all twelve moving approaches when given 120 mm more room.**
+The frozen diagnostic reproduced all twelve original clearance stops. None of
+1,044 tested original continuations escaped; moving the starts 60 mm upstream
+gave six recoveries. One 128-update CUDA PPO continuation from north-bank +112
+improved independent moving approaches from 4/18 to 6/18. Its selected chooser
+passed all six 125–150 mm approaches and all 24 dedicated shoreline finishes.
+It still failed the twelve original moving starts and all four 30-minute swims.
+Mean individual coverage was 39.93%, below the three-depth parent's 57.90%.
+Godot keeps appended-16 with frozen motor 88.
+[Matched approaches, training and per-swimmer qualification](../assets/research-evidence/pond-flexible-tail-moving-start-chooser-v1/README.md)
+
+**Open-water replay and one conditional GPU PPO continuation completed.** At
+27.2 s, changing only +112’s requested turn from +8°/s to −4°/s for 0.8 s
+allowed another 30 minutes of autonomous swimming. A continuous transfer to
+the three-depth parent also succeeded at 28.8 s. Motor 88 stayed frozen.
+The new chooser (+104, selected among 128 new updates) finished 24/24 shoreline
+swims and extended the Godot start to 850.78 s. It finished only 1/4 long swims
+and 3/12 ordinary tests. At each depth, zero shoreline swimmers accumulated
+the required 15 seconds near the bank. Mean coverage was 37.39%. Godot keeps
+appended-16. [Recovery, selection and per-swimmer evidence](../assets/research-evidence/pond-flexible-tail-open-water-chooser-v1/README.md)
+
+**The new chooser cleared both north-bank failures at all three depths.** A separate
+CUDA PPO session continued the three-depth update-128 checkpoint for 128 updates
+with motor 88 frozen. The selected checkpoint (+112) finished all 24 shoreline
+swims. It stopped on the normal Godot start after 42.47 seconds and lost coverage
+on the west swim. Three of four swimmers completed 30 minutes. Mean coverage fell
+from the parent's 57.90% to 49.78%. Godot keeps its installed appended-16 chooser.
+[Per-swimmer results, training counts and publication decision](../assets/research-evidence/pond-flexible-tail-north-bank-three-depth-v1/README.md)
+
+**Three-depth exploration PPO completed.** With motor 88 frozen, the separate
+chooser trained on 348,160 actual decisions at 72 mm, 350,208 at 75 mm and
+350,208 at 80 mm. Update 128 improved all four 30-minute swims, raising mean
+coverage from 43.91% to 57.90% with zero stops or resets and at most 4.76 s
+stalled. Two north-bank starts still triggered clearance stops at every depth.
+Godot retains appended-16. Its publication check uses each swimmer's native
+stall count and rejected the historical 41.42 s stall.
+[Training, paired banks and publication decision](../assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/README.md)
+
+**Regional exploration PPO completed.** The chooser trained for 128 updates on
+1,024 CUDA worlds with motor 88 frozen. At update 8 each swimmer reached more
+cells, lifting mean coverage from 43.91% to 50.00%. The west swim stopped at
+23 min 58 s and both held-out north-bank approaches still failed. By update 128
+one of those approaches passed, but only 1/12 ordinary starts passed. Godot
+continues to use appended-16. The distant-water inputs read zero at three of the
+four long-swim starts. [Results, checkpoint comparisons and measured inputs](../assets/research-evidence/pond-flexible-tail-regional-exploration-v1/README.md)
+
+**Exploration and turn-exit diagnostic.** The installed appended-16 chooser entered
+45.58% of the reference cells per 30-minute swim on average and earned credit for
+43.91%. Each track missed 83–98 open-water cells with more than 20 mm clearance
+at all eight tested headings. Separately, the experimental episodic-128 chooser
+returned to +8°/s immediately after one straight decision at the 3.2 s north-bank
+exit. Eight seconds straight or one opposite-turn decision preserved swimming
+for 40 s there. The opposite approach required different timing. The diagnostic
+ran 134 frozen forks with zero optimizer updates. Godot uses appended-16 and motor 88.
+[Four path maps, matched outcomes and critic measurements](../assets/research-evidence/pond-flexible-tail-turn-exit-v1/README.md)
+
+**Learning-signal audit and repeated practice complete; no qualified chooser.**
+The62 matched-continuation audit finds safe reward-only returns positive versus
+failed~-4.4,so reward stays unchanged. Some safe phase9 early GAE-style targets
+remain weak/negative. Native CUDA PPO128 updates/1024worlds/1048576 transitions
+takes178.147s. Correctly bootstrapped60s training time limits raise starts1178→
+15234,with13095 time limits and44705 near decisions(4.2634%). Fullformat4 clock/
+counters,CPU/CUDA bootstrap,three-update exact resume and final nonzero-counter
+roundtrip pass. Neither original failure recovers; finalclose6/8,original1/12.
+All17fixed+17close checks preserved,no long/Godot parity cases. Godot remains
+appended16/motor88,all11 hashes intact,no mouse input or new rest physical test.
+Critic interpretation corrected: V predicts stochastic policy,not greedy.
+A separate68-case read-only sampling supplement finds0/16 survivors per state
+for both initial/final policies,empirical returns~-4.4 versus final V19.38/25.19.
+This supports poor calibration on those held-out states,not a global critic
+diagnosis. No sampling-based Godot replacement. Session CLOSED,no trainer active;
+next proposed step is frozen-actor critic calibration,not another blind PPO run.
+[Audit, protocol, all results and limitations](../assets/research-evidence/pond-flexible-tail-episodic-bank-v3/README.md)
+
+**Close-shore diagnostic proves safe alternatives; PPO recovers one start but regresses overall.**
+The two original failed prefixes replay exactly.186 frozen-motor branches yield
+46 qualifying40s continuations,with8/7 witnesses from the first two decisions.
+One new1,024-world CUDA PPO session adds varied15–30mm tangent starts while
+preserving39 inputs,reward,motor and physical limits. Parent80 roundtrip and
+three-update resume pass; new geometry4096 checks agree within0.246um.
+128 updates/1048576 transitions finish in131.419s. Phase8 first recovers at88
+and final128 swims180s,but phase9 still fails; final overallclose4/8,original
+short4/12. No trained candidate retains12+4. All17 fixed+17 close checks remain;
+zero long or Godot parity tests. Godot remains appended16/motor88,all11 hashes
+intact,no mouse input. This session is CLOSED; no trainer remains. Only154
+additional respawns followed the1024 initial worlds,so encounter frequency and
+safe-action advantages need evidence before another run. Rest motor unchanged,
+no fresh standalone rest test. Do not mistake one recovery for a qualified fix.
+[Results, exact-state witnesses and limitations](../assets/research-evidence/pond-flexible-tail-close-shore-v2/README.md)
+
+**Curved bank feedback is implemented; close-shore learning did not qualify.**
+One native CUDA PPO chooser session completes128 updates on1,024 worlds,
+1,048,576 transitions in144.868s. All35 inherited inputs stay intact; four curved
+forecast inputs start with zero columns and independent fresh Adam ages.
+Parent roundtrip, initial GPU equivalence, CPU/CUDA feedback and three-update
+exact resume pass. Expanded0 reproduces all16 original traces byte for byte.
+Checkpoints64/72/80 retain12/12 short+4/4 five-minute navigation gates, but all
+score6/8 close-shore and zero cases reach15s near shore. Final128 regresses2/12.
+No30-minute coverage or Godot adoption follows. All11 active Godot hashes and
+motor88 remain unchanged; no mouse/keyboard input ran. The finite session is
+closed, with all attempts counted and no trainer active. No new rest physical
+suite ran; the frozen motor and previous retention evidence are preserved.
+[Full results, limitations and evidence](../assets/research-evidence/pond-flexible-tail-curved-bank-v1/README.md)
+
+**Same-state comparison finds avoidable chooser sequence failures.**
+Three rejected research-policy prefixes replay exactly (2522 COM samples,251
+actions). From9 exact captured states,the unchanged motor executes29 successful
+40s diagnostic sequences across5 states. Original choosers0/9,installed chooser
+2/9 from those off-distribution states. A gentler turn followed by straightening
+can succeed where continuing+8deg/s fails; some safe sequences even share the
+original first action. No tested sequence escapes the three4s-before-failure
+states,which does not prove no sequence exists. Native execution19.143s,zero
+training,Godot changes or mouse input. All11 active bundle hashes remain intact.
+[Comparison, raw forks and next learning target](../assets/research-evidence/pond-chooser-counterfactual-v1/README.md)
+
+**Warning-room audit:12s is late for the tested outward moderate turns.**
+A frozen native diagnostic completes12 prefixes/36 full-state captures/180
+branches, zero training. At the12s cue, all24±4deg/s branches lose certified
+clearance before sustained inward motion. Earlier20/24s cues help some branches
+but do not qualify both moderate directions. Actual warning speeds8.79–11.73mm/s
+leave105–141mm straight runway; measured90deg turns take22.24–23.76s with139–183mm
+effective path radius. Bank curvature, changed speed during turns and chooser
+delay matter. Working Godot appended16/motor88 remains unchanged, all11 hashes
+intact. No mouse/keyboard input, new training or sensor change was performed.
+[Measured room, limitations and recommendation](../assets/research-evidence/pond-shoreline-warning-v1/README.md)
 
 **Stopping point: frontier reward did not qualify; working Godot stays unchanged.**
 The separate1024-world CUDA PPO chooser run completes128 updates/1048576 main
@@ -974,3 +1221,27 @@ calm holding from rest in the declared cases. It does not prove arbitrary
 arrival/braking, exact target recovery, currents or indefinite stability.
 The saved qualified candidate may be inspected in the native research viewer;
 frozen playback is not ongoing learning. Viewer validation is separate.
+# Isolated native diagnostic foundation
+
+The minimal-foundation branch/worktree has grown into substantial flexible-tail
+pond and chooser research. Preserve that work, motor 88, all checkpoints and the
+original pond. A new bounded native diagnostic is being added alongside it; it
+is not a third restart or a replacement product. Current source, not the October
+plan wording, defines the diagnostic subject: the flexible-tail body already
+used here. The October contact-v2 study used another body/contact path, so its
+failure does not diagnose flexible-tail behavior.
+
+Contact-v2 is stopped. Its 0.5 mm overlap gate failed on rolled fixture 5 at all
+three tested substeps: head overlap was 0.588119 mm at 0.185 s (5 ms), about
+0.506610 mm at 0.185 s (2.5 ms), and 0.513539 mm at 0.18625 s (1.25 ms). CPU
+and CUDA both failed; 4,440 substeps ran, while full five-second trajectories,
+support-window acceptance, free-water comparison and all new motor training or
+evaluation remained unrun. These are measured results for the stopped study,
+not a conclusion about the flexible-tail model. See `MOTOR_V2_RESULTS.md:64-82`
+and `:89-129`, plus `build/motor-v2/2026-10-30-v1/contact-run.log:1`.
+
+The proposed utility lives under `tools/diagnostic-foundation/`, steps only
+explicit bounded native hold/yaw/pitch commands, and saves a versioned physical
+state separately under the user's local application data. It does not call PPO,
+alter physics/contact limits, use motor 88, or change a pond entry/save format.
+The full field list, acceptance criteria, stop boundary and counterargument are

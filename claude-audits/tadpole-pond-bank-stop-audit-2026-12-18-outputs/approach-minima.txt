@@ -1,0 +1,14 @@
+# Per-approach minimum certified gaps, pond-local-certificate-investigation-v1 (gap values as stored: bound minus 1 um pad)
+# columns: depth, fixture, min_local_gap_um, min_broad_gap_mm, decisions
+depth-72, d72_phase8_north_tangent_west_original_north, 7.8093, -2.864, 149
+depth-72, d72_phase8_north_tangent_west_mirror_south, 1.5371, -3.097, 149
+depth-72, d72_phase9_north_tangent_east_original_north, 1.1895, -3.097, 149
+depth-72, d72_phase9_north_tangent_east_mirror_south, 7.7724, -2.865, 149
+depth-75, d75_phase8_north_tangent_west_original_north, 2.6654, -2.853, 149
+depth-75, d75_phase8_north_tangent_west_mirror_south, 13.1807, -3.085, 149
+depth-75, d75_phase9_north_tangent_east_original_north, 13.0573, -3.085, 149
+depth-75, d75_phase9_north_tangent_east_mirror_south, 2.4725, -2.853, 149
+depth-80, d80_phase8_north_tangent_west_original_north, 13.1139, -2.782, 149
+depth-80, d80_phase8_north_tangent_west_mirror_south, 0.0407, -3.014, 149
+depth-80, d80_phase9_north_tangent_east_original_north, 4.5634, -3.014, 149
+depth-80, d80_phase9_north_tangent_east_mirror_south, 12.8698, -2.782, 149

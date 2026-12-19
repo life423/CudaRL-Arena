@@ -1,0 +1,26 @@
+[
+  {
+    "path": "build\\flexible-tail\\maneuver-room-v1\\selection-build\\Release\\maneuver_eval.exe",
+    "sha256": "2FE97CF7F96781686B8388F132579F55D59A136D4FD422E680FB29EB7D1B06E1"
+  },
+  {
+    "path": "assets\\research-evidence\\pond-flexible-tail-maneuver-room-v1\\selection-protocol.md",
+    "sha256": "5F057CED46BC7E93872020269ACDE670C3C9A0807A45BF3EA352E1FE4519AAD6"
+  },
+  {
+    "path": "src\\rl\\flexible_tail_maneuver_room.h",
+    "sha256": "69CEA130170DEF680A43E1E21C28FBA5E388DB6851BEE991C4F30FCF9F9D49E4"
+  },
+  {
+    "path": "src\\rl\\flexible_tail_rate_chooser.h",
+    "sha256": "2696461F8A71FADEEC901C3BF4FA51FF5467FFB2974A771A3D74CC80BC66525B"
+  },
+  {
+    "path": "tools\\pond-flexible-tail-chooser\\rate-evaluate.cpp",
+    "sha256": "587BC51F57F205D976A3FFE99B0463E206AAFDED151CEFC4DBAC1892944FA2DF"
+  },
+  {
+    "path": "tools\\pond-flexible-tail-chooser\\shore-boundary-validation.h",
+    "sha256": "A8392783A96FA1DCC4446F7421E92ADF180D17173F2D7426E4774DD8753D2F30"
+  }
+]

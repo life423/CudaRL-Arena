@@ -1,0 +1,34 @@
+[
+  {
+    "path": "build\\flexible-tail\\dual-forecast-v1\\native\\Release\\pond_flexible_tail_rate_evaluate.exe",
+    "sha256": "7621DD4DE993B9E256483EDD76932D0F5A3FCF3255FBCC1C38106FFD01F12BDE"
+  },
+  {
+    "path": "build\\flexible-tail\\dual-forecast-v1\\native\\Release\\pond_flexible_tail_rate_chooser.exe",
+    "sha256": "013B9C40BB95D015B8F7BA263292F97BCB6AD37202B54A5BE96AC86B5E9D102F"
+  },
+  {
+    "path": "build\\flexible-tail\\dual-forecast-v1\\parent\\session-128.bin",
+    "sha256": "6362831E113966B6B63A036B4219ED0DCFA89C0350988485504CC5C9AB87D8CC"
+  },
+  {
+    "path": "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "path": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "path": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "path": "assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+  },
+  {
+    "path": "assets\\research-evidence\\pond-flexible-tail-dual-forecast-v1\\selection-protocol.md",
+    "sha256": "0BA82062F9A3604E194E4817956D81D614A120BBAA323941BF2DADE986AF3DC8"
+  }
+]

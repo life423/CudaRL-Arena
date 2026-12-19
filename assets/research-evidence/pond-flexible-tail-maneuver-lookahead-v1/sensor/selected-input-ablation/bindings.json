@@ -1,0 +1,30 @@
+[
+  {
+    "path": "build/flexible-tail/maneuver-room-v1/training/actor-8.bin",
+    "sha256": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/data/training/actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "path": "build/flexible-tail/maneuver-room-v1/training/checkpoints/session-8.bin",
+    "sha256": "FEAFC9AD052E0BBC43CA80A3928242D383B9D479D4BCF92F51B33DAFC77AC199"
+  },
+  {
+    "path": "build/flexible-tail/maneuver-room-v1/selection/selected.json",
+    "sha256": "177A7C2FE75F056A917EB888E0F0809F21A8C9FCA9A48AFBCCD4526A7D7A9D53"
+  },
+  {
+    "path": "src/rl/flexible_tail_maneuver_room.h",
+    "sha256": "69CEA130170DEF680A43E1E21C28FBA5E388DB6851BEE991C4F30FCF9F9D49E4"
+  },
+  {
+    "path": "tools/pond-maneuver-sensor/ablate.cpp",
+    "sha256": "BC1992B81BB5BDF978782268A06026484CB385301530DC341A59E11882ABB61E"
+  },
+  {
+    "path": "build/flexible-tail/maneuver-sensor-v1/Release/maneuver_ablate.exe",
+    "sha256": "09949537672E1A2C6992F2E8205B88C8372EBB4E1D4856D946B57ED7ED5542F2"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "exe": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\decision-horizon\\build\\horizon.exe",
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-misses-v1\\decision-horizon\\causal\\fresh-75-approach-ccw-t1-s0",
+    "0x20261223",
+    "75",
+    "0",
+    "1"
+  ],
+  "env": {
+    "MODE": "causal",
+    "ACTION": "0",
+    "PULSE": "0",
+    "STOP_STEP": "0",
+    "INDEX": "0"
+  },
+  "timeout_ms": 20000,
+  "elapsed_s": 1.1947769000000001,
+  "stdout": ""
+}

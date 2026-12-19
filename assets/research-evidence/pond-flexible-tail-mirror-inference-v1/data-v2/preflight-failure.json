@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "status": "preflight_failed_before_simulation",
+  "reason": "Capture harness assumed the first policy decision was available at control zero; installed chooser has a 40-control warmup before its first decision.",
+  "physics_substeps": 0,
+  "optimizer_updates": 0,
+  "preserved_inputs": "bindings.json"
+}

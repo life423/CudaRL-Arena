@@ -1,0 +1,16 @@
+id,layers_explored,expanded_action_edges,physically_stopped,unexpanded_at_cap,all_options_exhausted,longest_survival_s,longest_sequence,unexpanded_sequence
+parent-72-p8-c200,5,2490,30,2295,0,4,4.0.0.0.0,4.0.0.4
+candidate-72-p8-c200,5,2490,30,2295,0,4,4.0.0.0.0,4.0.0.4
+parent-75-p8-c200,5,2490,30,2295,0,4,4.0.0.0.0,4.0.0.4
+candidate-75-p8-c200,5,2490,30,2295,0,4,4.0.0.0.0,4.0.0.4
+parent-80-p8-c200,5,2490,24,2301,0,4,4.0.0.0.0,4.0.0.4
+candidate-80-p8-c200,5,2490,24,2301,0,4,4.0.0.0.0,4.0.0.4
+parent-2956795942-72-parallel_cw-c200,1,15,15,0,1,0.3475,3,
+candidate-2956795942-72-approach_ccw-c4000,1,15,15,0,1,0.7425,5,
+candidate-2956795942-72-parallel_cw-c200,1,15,15,0,1,0.3475,3,
+candidate-2956795942-80-approach_ccw-c6280,3,2490,2250,75,0,2.2375,4.4.4,10.0
+candidate-2956795942-80-approach_ccw-c6320,2,240,225,0,1,1.43625,4.4,
+candidate-2956795942-80-approach_ccw-c6360,1,15,15,0,1,0.63625,4,
+candidate-745152550-75-approach_ccw-c3040,3,2490,2250,75,0,1.84375,0.10.2,10.0
+candidate-745152550-75-approach_ccw-c3080,2,240,225,0,1,0.97875,14.4,
+candidate-745152550-75-approach_ccw-c3120,1,15,15,0,1,0.1775,3,

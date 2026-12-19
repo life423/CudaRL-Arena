@@ -1,0 +1,29 @@
+{
+  "batch": 1,
+  "inputs": [
+    {
+      "file": "build\\flexible-tail\\straight-credit-v1\\native\\Release\\split_chooser_eval.exe",
+      "sha256": "3342C77853DD26D7188542B4ED8A5AF57D6F485656DDB37BF283CC96166C51CF"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-overlap-v1\\data\\training\\actor-16.bin",
+      "sha256": "46E561E071BE11D50A99900E7486352BF961B0034606D5D2E7CD6159B41ACA13"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    }
+  ],
+  "executable": "3065E354FFD5191B7D8774E47F06616B9AAD064C6949B8265EDAE145BDF87F8E",
+  "source": "4E4200DF6DE938C31F7553FD322B56D9D22153550E91DAF2E26F31239F98AF84",
+  "wall_s": 3.3731824,
+  "optimizer_steps": 0
+}

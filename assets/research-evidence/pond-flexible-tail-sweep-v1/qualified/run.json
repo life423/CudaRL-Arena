@@ -1,0 +1,122 @@
+{
+  "wall_s": 17.1415704,
+  "receipts": [
+    {
+      "name": "calibration",
+      "wall_s": 0.39705399999999996,
+      "stdout": "",
+      "ok": true
+    },
+    {
+      "name": "72-parallel-cw",
+      "wall_s": 2.410669,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "72-departure-cw",
+      "wall_s": 0.6499564,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "72-departure-ccw",
+      "wall_s": 0.31932110000000014,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "72-parallel-ccw",
+      "wall_s": 3.4508728,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "72-approach-ccw",
+      "wall_s": 4.315252299999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "72-approach-cw",
+      "wall_s": 5.4895959,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-parallel-cw",
+      "wall_s": 3.4839960000000003,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-approach-cw",
+      "wall_s": 5.2653856999999995,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-departure-cw",
+      "wall_s": 1.0316599000000006,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-departure-ccw",
+      "wall_s": 0.4141151000000009,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-parallel-ccw",
+      "wall_s": 3.9113953,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "75-approach-ccw",
+      "wall_s": 8.0185485,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-approach-ccw",
+      "wall_s": 4.1232116,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-departure-cw",
+      "wall_s": 0.7387983999999996,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-parallel-ccw",
+      "wall_s": 2.7397772999999996,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-departure-ccw",
+      "wall_s": 0.6889530000000014,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-parallel-cw",
+      "wall_s": 6.458663500000001,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    },
+    {
+      "name": "80-approach-cw",
+      "wall_s": 8.3026559,
+      "stdout": "prefix_substeps=1920 fault=0\r\n",
+      "ok": true
+    }
+  ],
+  "calibrationHash": "2C95D5071FD7C03B49C1BAF545CBB87022B41DFE86D89FBC0BD099671B7B31FB",
+  "protected_inputs_verified": true,
+  "optimizer_updates": 0
+}

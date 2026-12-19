@@ -1,0 +1,35 @@
+{
+  "wall_s": 0.3067271,
+  "physics_substeps": 0,
+  "optimizer_updates": 0,
+  "terminal_worlds": 26,
+  "terrain_vertical_interval_width_limit_mm": 0.08,
+  "analytic_checks": 5,
+  "inputs": [
+    {
+      "path": "tools/pond-flexible-tail-qualification/shore-geometry-audit.cpp",
+      "sha256": "3954592CF2464B320EEB5BEB3E9A1990F1712E968A8A5613BE9D639DE7FDE5B6"
+    },
+    {
+      "path": "src/environment/pond_geometry_v1.h",
+      "sha256": "695A985B8C72C347925D5425882B795E8D7AD4B4BA5F47D7B35FABC21F613AF3"
+    },
+    {
+      "path": "src/environment/flexible_tail_clearance.h",
+      "sha256": "F2D9D3AC2CD082DECEFD4FE7494972C543E896A2A22FAEBB87C4B50ABE31142D"
+    },
+    {
+      "path": "src/physics/flexible_tail.h",
+      "sha256": "4FC5CBD001A34E99AB7F5B7EC2EA060F18F807CC7DD39FB7A8EFB48B4D8B7041"
+    },
+    {
+      "path": "flexible-tail-preview/habitat.json",
+      "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+    },
+    {
+      "path": "build/flexible-tail/shore-root-cause-v1/geometry-build/Release/shore_geometry_audit.exe",
+      "sha256": "ACBB0CF684682AB583711FDFDFADE2DA789514830988E1A4A3562F21752F5F7E"
+    }
+  ],
+  "synthetic_irregular_slope_overlaps": 26
+}

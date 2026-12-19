@@ -1,0 +1,62 @@
+[
+  {
+    "depth": 72,
+    "case": "parallel_cw",
+    "time": 8,
+    "control": 400,
+    "parent": 11,
+    "candidate": 10,
+    "entry_speed": 13.1542319,
+    "entry_gap": 33.4767782,
+    "prior_fault": 0,
+    "prior_stall": 606,
+    "new_fault": 0,
+    "new_stall": 0,
+    "new_simulated_s": 120
+  },
+  {
+    "depth": 72,
+    "case": "inward_cw",
+    "time": 1.6,
+    "control": 80,
+    "parent": 11,
+    "candidate": 10,
+    "entry_speed": 11.1834854,
+    "entry_gap": 26.7964966,
+    "prior_fault": 0,
+    "prior_stall": 525,
+    "new_fault": 0,
+    "new_stall": 89,
+    "new_simulated_s": 120
+  },
+  {
+    "depth": 75,
+    "case": "approach_ccw",
+    "time": 0.8,
+    "control": 40,
+    "parent": 9,
+    "candidate": 4,
+    "entry_speed": 10.1299267,
+    "entry_gap": 62.9989881,
+    "prior_fault": 2,
+    "prior_stall": 0,
+    "new_fault": 0,
+    "new_stall": 97,
+    "new_simulated_s": 120
+  },
+  {
+    "depth": 80,
+    "case": "interior_moving",
+    "time": 1.6,
+    "control": 80,
+    "parent": 11,
+    "candidate": 10,
+    "entry_speed": 10.1441182,
+    "entry_gap": 67.9989982,
+    "prior_fault": 0,
+    "prior_stall": 414,
+    "new_fault": 0,
+    "new_stall": 106,
+    "new_simulated_s": 120
+  }
+]

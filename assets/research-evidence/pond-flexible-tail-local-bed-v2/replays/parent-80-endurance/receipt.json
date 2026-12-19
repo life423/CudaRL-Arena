@@ -1,0 +1,41 @@
+{
+  "id": "parent-80-endurance",
+  "owner": "parent",
+  "mode": "endurance",
+  "mm": 80,
+  "exit": 1,
+  "wall_s": 13.2912126,
+  "actor": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+  "fixture_sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\actor-128.bin",
+    "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "build\\flexible-tail\\local-bed-v2\\replays\\parent-80-endurance",
+    "0",
+    "--continuous-coverage"
+  ],
+  "cases_sha256": "D024D8F61AD9F9811DB52AFC26D85AF0F632EB4C6F9960A6D855BFCBADAAE9FE",
+  "prior": 4,
+  "pass": 4,
+  "count": 4,
+  "stops": 0,
+  "lost": [],
+  "gained": [],
+  "coverage": [
+    185,
+    195,
+    218,
+    201
+  ],
+  "coverage_mean": 0.578985507275,
+  "stall_s": [
+    0,
+    2.58,
+    0,
+    4.76
+  ],
+  "individual_floors": true,
+  "stdout": "individual coverage min=0.536232 mean=0.578986 physical=4/4 coverage80=0/4\r\n"
+}

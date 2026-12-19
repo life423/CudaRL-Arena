@@ -1,5 +1,35 @@
 # Continuous swimming: combined plan and starting point
 
+## Current milestone within the larger project
+
+This plan covers the movement foundation for the larger portfolio goal: a
+native C++/CUDA RL simulator that demonstrates a physical creature learning and
+adapting in real time to unexpected user actions. The planned creature journey
+continues through measurable retention of learned skills, growth, underwater
+legs, climbing out of the pond, shallow crawling, land movement, and eventually
+manipulation. Those later stages remain future work; this plan focuses on
+dependable swimming without replacing the existing project.
+
+## Swimming milestone
+
+The creature should swim naturally around the pond for sustained periods,
+explore the whole pond when it chooses, handle banks without trapping itself,
+and swim at different depths. This product outcome takes priority over the
+historical sequence and recommendations below. They are evidence and candidate
+methods, not immutable plans or authorization to run a study.
+
+Qualification must separately measure open-water and bank-adjacent coverage,
+continuous movement and stalls, bank approaches and recoveries, and stable
+swimming from representative shallow, middle and deep starts. A within-run depth
+transition is optional until explicitly required. No reset,
+teleport, scripted path, artificial propulsion or physics change counts as
+learned swimming. Preserve existing swimmers, motor 88, checkpoints and saved
+research while choosing the smallest next step that improves these measured
+behaviors. The current installed pair's four archived 30-minute swims and
+43.91% mean individual coverage are a baseline, not whole-pond qualification;
+the existing 72/75/80 mm start-depth checks are partial evidence of fixed-depth
+swimming, not broad depth qualification.
+
 Latest update: [v2 is closed before physics](FROZEN_INTERFACE_COMPARISON_V2_RESULTS_2026-11-23.md).
 The fixed-input arithmetic repair passes, but nested evidence paths prevented
 the one-shot native launch.0/88 interface cases and no corrected-runtime

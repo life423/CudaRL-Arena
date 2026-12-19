@@ -1,0 +1,223 @@
+{
+  "receipts": [
+    {
+      "id": "prior-72-approach-ccw",
+      "ok": true,
+      "wall_s": 10.0038529,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-approach-cw",
+      "ok": true,
+      "wall_s": 12.0055566,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-parallel-cw",
+      "ok": true,
+      "wall_s": 4.796682699999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-approach-cw",
+      "ok": true,
+      "wall_s": 15.955389599999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-approach-ccw",
+      "ok": false,
+      "wall_s": 20.012857,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-72-approach-ccw 0x20261223 72 0 1\n"
+    },
+    {
+      "id": "prior-72-departure-cw",
+      "ok": true,
+      "wall_s": 1.3524108999999989,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-parallel-ccw",
+      "ok": true,
+      "wall_s": 7.393245000000001,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-72-departure-ccw",
+      "ok": true,
+      "wall_s": 0.6603171000000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-parallel-cw",
+      "ok": true,
+      "wall_s": 14.542756899999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-departure-cw",
+      "ok": true,
+      "wall_s": 11.284123099999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-departure-ccw",
+      "ok": true,
+      "wall_s": 11.457123499999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-72-parallel-ccw",
+      "ok": true,
+      "wall_s": 19.982101799999995,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-approach-cw",
+      "ok": true,
+      "wall_s": 11.034540800000002,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-parallel-cw",
+      "ok": true,
+      "wall_s": 7.271166599999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-approach-cw",
+      "ok": true,
+      "wall_s": 15.590769499999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-approach-ccw",
+      "ok": true,
+      "wall_s": 17.282022899999998,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-approach-ccw",
+      "ok": false,
+      "wall_s": 20.021783299999996,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-75-approach-ccw 0x20261223 75 0 1\n"
+    },
+    {
+      "id": "prior-75-parallel-ccw",
+      "ok": true,
+      "wall_s": 8.7523525,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-departure-cw",
+      "ok": true,
+      "wall_s": 2.132025099999999,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-75-departure-ccw",
+      "ok": true,
+      "wall_s": 0.8774732000000004,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-parallel-cw",
+      "ok": false,
+      "wall_s": 20.013731,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-75-parallel-cw 0x20261223 75 1 -1\n"
+    },
+    {
+      "id": "fresh-75-departure-cw",
+      "ok": true,
+      "wall_s": 12.245163299999993,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-departure-ccw",
+      "ok": true,
+      "wall_s": 12.137905699999996,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-75-parallel-ccw",
+      "ok": false,
+      "wall_s": 20.013996099999996,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-75.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-75-parallel-ccw 0x20261223 75 1 1\n"
+    },
+    {
+      "id": "prior-80-approach-ccw",
+      "ok": true,
+      "wall_s": 8.862518800000005,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-approach-cw",
+      "ok": true,
+      "wall_s": 18.785372500000005,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-approach-cw",
+      "ok": false,
+      "wall_s": 20.01523569999999,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-80-approach-cw 0x20261223 80 0 -1\n"
+    },
+    {
+      "id": "fresh-80-approach-ccw",
+      "ok": true,
+      "wall_s": 18.191350000000007,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-parallel-cw",
+      "ok": true,
+      "wall_s": 13.3909369,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-parallel-ccw",
+      "ok": true,
+      "wall_s": 5.525459500000012,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-departure-cw",
+      "ok": true,
+      "wall_s": 1.5966575999999915,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "prior-80-departure-ccw",
+      "ok": true,
+      "wall_s": 1.4075375000000059,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-parallel-cw",
+      "ok": true,
+      "wall_s": 19.39923090000001,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-departure-cw",
+      "ok": true,
+      "wall_s": 11.633884299999991,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-departure-ccw",
+      "ok": true,
+      "wall_s": 11.639970199999997,
+      "stdout": "prefix_substeps=1920 fault=0\r\n"
+    },
+    {
+      "id": "fresh-80-parallel-ccw",
+      "ok": false,
+      "wall_s": 20.01851019999999,
+      "error": "Command failed: build/flexible-tail/request-tempo-v1/tempo.exe C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin assets\\research-evidence\\pond-flexible-tail-request-tempo-v1\\fresh-80-parallel-ccw 0x20261223 80 1 1\n"
+    }
+  ],
+  "elapsed_s": 109.83207610000001,
+  "optimizer_updates": 0,
+  "weights_verified": true
+}

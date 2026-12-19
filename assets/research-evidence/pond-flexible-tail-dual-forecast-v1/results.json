@@ -1,0 +1,471 @@
+{
+  "selected": {
+    "update": 8,
+    "actor_sha256": "DC0611DAE7E94604680B13A207527D9B8C057906386B05CD651E9C4A9C437B1B",
+    "interior": 5,
+    "retained_interior": 4,
+    "cw": 9,
+    "ccw": 8,
+    "weaker": 8,
+    "shore": 17,
+    "exits": 7,
+    "worst_interior_ratio": 0,
+    "interior_cells": 867,
+    "discard": false
+  },
+  "last": 32,
+  "decisions": {
+    "schema": 1,
+    "task": "ee8c1f61b9e0f1d4a50cc23efd933b4bb0b3c94e11df4cebabd75d25fc6dc8f0",
+    "worlds": 1024,
+    "inputs": 65,
+    "observation_mode": 5,
+    "updates_completed": 32,
+    "samples": 262144,
+    "executed_samples": 65536,
+    "attempted_substeps": 170401469,
+    "accepted_substeps": 170401300,
+    "executed_attempted_substeps": 42444738,
+    "executed_accepted_substeps": 42444704,
+    "actor_steps": 10995,
+    "critic_steps": 10995,
+    "executed_actor_steps": 256,
+    "executed_critic_steps": 256,
+    "clearance_stops": 169,
+    "posture_stops": 0,
+    "starts": 4193,
+    "gpu_physics_ms": 106714.780156,
+    "gpu_inference_ms": 82.3740159273,
+    "gpu_ppo_ms": 93.6414728165,
+    "transfers_wait_ms": 106703.0065,
+    "evidence_ms": 218.7863,
+    "wall_s": 391.0431214,
+    "stage": "complete",
+    "verification": false,
+    "action_counts": [
+      5136,
+      4533,
+      1085,
+      3183,
+      11741,
+      25341,
+      6137,
+      1997,
+      3701,
+      22473,
+      70184,
+      28719,
+      7626,
+      11040,
+      59248
+    ],
+    "depth_samples": [
+      {
+        "mm": 80,
+        "transitions": 87552
+      },
+      {
+        "mm": 75,
+        "transitions": 87552
+      },
+      {
+        "mm": 72,
+        "transitions": 87040
+      }
+    ],
+    "decisions_by_depth_and_practice": [
+      {
+        "mm": 80,
+        "short_moving": 7680,
+        "medium_moving": 7168,
+        "long_moving": 7168,
+        "tangent": 22016,
+        "interior": 43520
+      },
+      {
+        "mm": 75,
+        "short_moving": 7680,
+        "medium_moving": 7168,
+        "long_moving": 7168,
+        "tangent": 21504,
+        "interior": 44032
+      },
+      {
+        "mm": 72,
+        "short_moving": 7168,
+        "medium_moving": 7168,
+        "long_moving": 7168,
+        "tangent": 22016,
+        "interior": 43520
+      }
+    ],
+    "moving_limit_s": 48,
+    "tangent_limit_s": 24,
+    "interior_time_limit": false,
+    "training_episode_s": 24,
+    "training_time_limits": 3004,
+    "near_decisions": 20967,
+    "episode_decisions": 262144,
+    "curriculum_starts": [
+      41,
+      159,
+      3993
+    ],
+    "curriculum_promotions": 0,
+    "curriculum_demotions": 65
+  },
+  "depth": {
+    "72": {
+      "samples": 87040,
+      "first_spawn": 50664,
+      "respawn": 36376,
+      "valid": 87027
+    },
+    "75": {
+      "samples": 87552,
+      "first_spawn": 50714,
+      "respawn": 36838,
+      "valid": 87536
+    },
+    "80": {
+      "samples": 87552,
+      "first_spawn": 50695,
+      "respawn": 36857,
+      "valid": 87546
+    }
+  },
+  "calibration": {
+    "held": {
+      "completed": 201,
+      "stopped": 249,
+      "negative_for_completed": 5,
+      "positive_for_stop": 4,
+      "mean_error_outside_certified_interval_mm": 1.7777614479621795
+    },
+    "pulse": {
+      "completed": 150,
+      "stopped": 300,
+      "negative_for_completed": 16,
+      "positive_for_stop": 5,
+      "mean_error_outside_certified_interval_mm": 0.8946061377273391
+    }
+  },
+  "discriminated": {
+    "only_held": {
+      "observed": 93,
+      "both_signs_correct": 92
+    },
+    "only_release": {
+      "observed": 42,
+      "both_signs_correct": 30
+    }
+  },
+  "geometry": [
+    {
+      "state": "assets/research-evidence/pond-flexible-tail-local-bed-v3/states/candidate-75-unseen-745152550-approach_ccw-stop.bin",
+      "link": "0",
+      "reason": "4",
+      "visits": "8192",
+      "extended_reason": "0",
+      "extended_visits": "13501",
+      "extended_lower_mm": "2.043839821e-06"
+    },
+    {
+      "state": "assets/research-evidence/pond-flexible-tail-local-bed-v3/states/candidate-80-endurance-endurance_southwest-stop.bin",
+      "link": "0",
+      "reason": "4",
+      "visits": "8192",
+      "extended_reason": "0",
+      "extended_visits": "9013",
+      "extended_lower_mm": "1.64613749e-05"
+    },
+    {
+      "state": "assets/research-evidence/pond-flexible-tail-local-bed-v3/states/candidate-80-endurance-endurance_west-stop.bin",
+      "link": "0",
+      "reason": "4",
+      "visits": "8192",
+      "extended_reason": "0",
+      "extended_visits": "9715",
+      "extended_lower_mm": "9.286084375e-06"
+    },
+    {
+      "state": "assets/research-evidence/pond-flexible-tail-local-bed-v3/states/candidate-80-unseen-2956795942-approach_ccw-stop.bin",
+      "link": "0",
+      "reason": "4",
+      "visits": "8192",
+      "extended_reason": "0",
+      "extended_visits": "11793",
+      "extended_lower_mm": "1.16732458e-07"
+    }
+  ],
+  "final": {
+    "update": 8,
+    "actor_sha256": "DC0611DAE7E94604680B13A207527D9B8C057906386B05CD651E9C4A9C437B1B",
+    "fixed": {
+      "passes": 24,
+      "total": 24,
+      "by_depth": [
+        {
+          "mm": 72,
+          "finishes": 8,
+          "parent": 7,
+          "sustained": 0,
+          "mean_close_s": 1.74,
+          "arc_deg": null
+        },
+        {
+          "mm": 75,
+          "finishes": 8,
+          "parent": 7,
+          "sustained": 0,
+          "mean_close_s": 1.78,
+          "arc_deg": null
+        },
+        {
+          "mm": 80,
+          "finishes": 8,
+          "parent": 7,
+          "sustained": 0,
+          "mean_close_s": 1.88,
+          "arc_deg": 1.6133048210030427
+        }
+      ],
+      "research_pass": true
+    },
+    "unseen": {
+      "passes": 34,
+      "total": 36,
+      "parent": 34,
+      "by_depth": [
+        {
+          "mm": 72,
+          "ccw": 6,
+          "cw": 6
+        },
+        {
+          "mm": 75,
+          "ccw": 5,
+          "cw": 6
+        },
+        {
+          "mm": 80,
+          "ccw": 5,
+          "cw": 6
+        }
+      ]
+    },
+    "original_moving": null,
+    "navigation": null,
+    "continuous": null,
+    "hours": null,
+    "installed": false,
+    "eligible_for_native_playback": false,
+    "failures": [
+      "72 mm has 0/8 safe sustained shore swims; four required.",
+      "72 mm mean close time 1.740 s is below 10.96 s.",
+      "75 mm has 0/8 safe sustained shore swims; four required.",
+      "75 mm mean close time 1.780 s is below 10.96 s.",
+      "80 mm has 0/8 safe sustained shore swims; four required.",
+      "80 mm mean close time 1.880 s is below 10.96 s.",
+      "80 mm arc 1.613 degrees is below 11.81.",
+      "Lost reserved finish 745152550/75/approach_ccw",
+      "Lost reserved finish 745152550/80/approach_ccw"
+    ]
+  },
+  "protected_files_verified": 24,
+  "trainer_sha256": "013B9C40BB95D015B8F7BA263292F97BCB6AD37202B54A5BE96AC86B5E9D102F",
+  "evaluator_sha256": "7621DD4DE993B9E256483EDD76932D0F5A3FCF3255FBCC1C38106FFD01F12BDE",
+  "audit_sha256": "A99CFCAEEF1FCA6E2AFCB60BA905191DF2795C03BC38C6E54AB3BB90A02E1EDC",
+  "fixed_decisions": {
+    "successive_decisions": 5352,
+    "all": {
+      "continued_turn": 5035,
+      "reversed": 317,
+      "straightened": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    },
+    "in_near_band": 54,
+    "near": {
+      "continued_turn": 54,
+      "reversed": 0,
+      "straightened": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    }
+  },
+  "policy_diagnostic": {
+    "checkpoint": 8,
+    "candidate_sha256": "DC0611DAE7E94604680B13A207527D9B8C057906386B05CD651E9C4A9C437B1B",
+    "parent_sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4",
+    "states": 30,
+    "changed_actions": 4,
+    "changed_by_zeroing_forecasts": 0,
+    "parent": {
+      "continued_turn": 30,
+      "reversed": 0,
+      "straightened": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    },
+    "candidate": {
+      "continued_turn": 30,
+      "reversed": 0,
+      "straightened": 0,
+      "started_turn": 0,
+      "continued_straight": 0
+    }
+  },
+  "timing": {
+    "process_wall_s": 393.45048610000003,
+    "rollout_physics_s": 388.7806360346,
+    "gpu_inference_s": 0.2678902075216,
+    "gpu_ppo_s": 0.4101740798945
+  },
+  "shoreWindows": [
+    {
+      "mm": 72,
+      "swimmer": "phase8-bank0-direction-1",
+      "start_gap_mm": 33.2012621,
+      "longest_s": 0
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase8-bank0-direction1",
+      "start_gap_mm": 38.387555,
+      "longest_s": 0
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase8-bank1-direction-1",
+      "start_gap_mm": 21.7123934,
+      "longest_s": 0.88
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase8-bank1-direction1",
+      "start_gap_mm": 21.6512641,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase9-bank0-direction-1",
+      "start_gap_mm": 29.9205779,
+      "longest_s": 0
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase9-bank0-direction1",
+      "start_gap_mm": 36.2071804,
+      "longest_s": 0
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase9-bank1-direction-1",
+      "start_gap_mm": 22.5431858,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 72,
+      "swimmer": "phase9-bank1-direction1",
+      "start_gap_mm": 21.5016933,
+      "longest_s": 0.8
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase8-bank0-direction-1",
+      "start_gap_mm": 32.7167689,
+      "longest_s": 0
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase8-bank0-direction1",
+      "start_gap_mm": 37.7402846,
+      "longest_s": 0
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase8-bank1-direction-1",
+      "start_gap_mm": 21.5354077,
+      "longest_s": 1.04
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase8-bank1-direction1",
+      "start_gap_mm": 21.4785011,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase9-bank0-direction-1",
+      "start_gap_mm": 29.4866725,
+      "longest_s": 0
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase9-bank0-direction1",
+      "start_gap_mm": 35.6241795,
+      "longest_s": 0
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase9-bank1-direction-1",
+      "start_gap_mm": 22.3513394,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 75,
+      "swimmer": "phase9-bank1-direction1",
+      "start_gap_mm": 21.3289995,
+      "longest_s": 0.8
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase8-bank0-direction-1",
+      "start_gap_mm": 31.8746678,
+      "longest_s": 0
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase8-bank0-direction1",
+      "start_gap_mm": 36.6182285,
+      "longest_s": 0
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase8-bank1-direction-1",
+      "start_gap_mm": 21.2252817,
+      "longest_s": 1.04
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase8-bank1-direction1",
+      "start_gap_mm": 21.1756625,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase9-bank0-direction-1",
+      "start_gap_mm": 28.7363427,
+      "longest_s": 0
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase9-bank0-direction1",
+      "start_gap_mm": 34.6123529,
+      "longest_s": 0
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase9-bank1-direction-1",
+      "start_gap_mm": 22.0143386,
+      "longest_s": 0.56
+    },
+    {
+      "mm": 80,
+      "swimmer": "phase9-bank1-direction1",
+      "start_gap_mm": 21.0264541,
+      "longest_s": 0.88
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "candidate-72-fixed",
+  "owner": "candidate",
+  "mode": "fixed",
+  "mm": 72,
+  "exit": 1,
+  "wall_s": 1.1698420999999999,
+  "actor": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05",
+  "fixture_sha256": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689",
+  "input_args": [
+    "flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "assets\\research-evidence\\pond-flexible-tail-maneuver-room-v1\\training\\actor-8.bin",
+    "assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\qualification\\fixtures\\shore-72.bin",
+    "build\\flexible-tail\\local-bed-v1\\replays\\candidate-72-fixed",
+    "0",
+    "--close-shore"
+  ],
+  "cases_sha256": "D043E916EF85F499C1CC519D2014B39908C43F772702C063B6ABD032E0E9BAE7",
+  "prior": 6,
+  "pass": 8,
+  "count": 8,
+  "stops": 0,
+  "lost": [],
+  "gained": [
+    "phase8-bank1-direction-1",
+    "phase9-bank1-direction1"
+  ],
+  "near": 0,
+  "mean_close_s": 1.7399999999999998,
+  "max_arc_deg": 1.3939711839021445,
+  "stdout": "close-shore 8/8, near 0/8, mean close 1.74s\r\n"
+}

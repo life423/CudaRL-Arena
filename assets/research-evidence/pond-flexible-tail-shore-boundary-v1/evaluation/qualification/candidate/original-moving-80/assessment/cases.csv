@@ -1,0 +1,9 @@
+suite,depth_mm,case,fault,pass,accepted_substeps,min_clearance_mm,max_stall_controls,close_s,unique_cells
+moving,80,moving_a,2,0,3545,-0.006256243068,0,2.32,1
+moving,80,moving_b,2,0,4297,-0.003245203516,0,2.16,1
+moving,80,moving_c,2,0,3177,-0.009301630598,0,1.76,1
+moving,80,moving_d,2,0,4054,-0.006809260412,0,2.72,1
+tangent,80,tangent_a,2,0,3140,-0.01888734732,0,3.92,2
+tangent,80,tangent_b,0,1,144000,8.233136497,0,22,55
+long,80,explore_rest,0,1,720000,30.62503599,205,0,209
+long,80,explore_moving,2,0,91309,-0.01522416915,499,2.4,39

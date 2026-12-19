@@ -1,0 +1,6 @@
+case,depth,speed,clock_phase_mae_cycles,tempo_phase_mae_cycles,clock_warn,tempo_warn,current_warn
+72-approach-ccw_3_3_0,72,6,0.066256996752743,0.25197983840096333,False,False,True
+72-approach-ccw_3_8_0,72,8,0.1424107801800972,0.282125050181418,False,False,True
+72-approach-ccw_3_13_0,72,12,0.31435741772638387,0.3263603575261107,True,True,True
+80-approach-ccw_3_3_0,80,6,0.16244001939569924,0.26143445641779006,False,False,True
+80-approach-ccw_3_8_0,80,8,0.06582054266355296,0.30571849529365197,False,False,True

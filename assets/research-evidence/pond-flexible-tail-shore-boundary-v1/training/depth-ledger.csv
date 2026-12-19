@@ -1,0 +1,4 @@
+depth_mm,initial_worlds,respawns,training_clearance_stops,unique_PPO_decisions,minibatch_presentations,boundary_COM_samples,max_boundary_COM_error_mm,final_fields_changed_when_history_cleared,largest_history_delta,near_decisions
+72,340,3994,1376,347496,1353567,43520,4.351139069e-06,262,0.9800952673,17508
+75,342,3868,1271,349498,1361467,43776,2.980232239e-06,269,0.9864761829,16778
+80,342,3939,1351,349534,1361510,43776,1.311302185e-05,264,1,16975

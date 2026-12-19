@@ -1,0 +1,63 @@
+{
+  "optimizer_updates": 128,
+  "actor_adam_updates": 4077,
+  "critic_adam_updates": 4077,
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "actual_decisions": 1048576,
+  "external_wall_seconds": 226.4363305,
+  "decisions_per_wall_second": 4630.776332069204,
+  "gpu_dynamics_and_post_decision_forecast_seconds": 217.82905259400002,
+  "gpu_observation_network_and_bootstrap_seconds": 0.936122657508,
+  "gpu_ppo_seconds": 1.4908153605499999,
+  "evidence_seconds": 3.5262681,
+  "training_stops": 5659,
+  "posture_stops": 0,
+  "depths": [
+    {
+      "depth_mm": 72,
+      "decisions": 348160.0,
+      "valid_forecast_pairs": 346306.0,
+      "charged_decisions": 18604.0,
+      "total_cost": 153.96266343353656,
+      "safe_near_uncharged": 17687.0,
+      "first_spawn": 176776.0,
+      "later_spawn": 171384.0,
+      "negative_rate": 169343.0,
+      "zero_rate": 49127.0,
+      "positive_rate": 129690.0,
+      "percent": 33.203125
+    },
+    {
+      "depth_mm": 75,
+      "decisions": 350208.0,
+      "valid_forecast_pairs": 348200.0,
+      "charged_decisions": 19051.0,
+      "total_cost": 157.21599671152902,
+      "safe_near_uncharged": 17290.0,
+      "first_spawn": 177988.0,
+      "later_spawn": 172220.0,
+      "negative_rate": 171431.0,
+      "zero_rate": 49338.0,
+      "positive_rate": 129439.0,
+      "percent": 33.3984375
+    },
+    {
+      "depth_mm": 80,
+      "decisions": 350208.0,
+      "valid_forecast_pairs": 348162.0,
+      "charged_decisions": 18961.0,
+      "total_cost": 156.33066335969897,
+      "safe_near_uncharged": 17876.0,
+      "first_spawn": 175075.0,
+      "later_spawn": 175133.0,
+      "negative_rate": 170938.0,
+      "zero_rate": 48449.0,
+      "positive_rate": 130821.0,
+      "percent": 33.3984375
+    }
+  ],
+  "inherited_world_decisions": 0,
+  "unexpected_depth_decisions": 0.0,
+  "terminal_actor_128_sha256": "8168CF05EFF5BBF2768D8C6B6CDBF6DE374124A4ACD52F59EF5DD73B6BE38D07",
+  "terminal_session_128_sha256": "9552B5F5BDD893E153BA2604D6F316A8A72CEF82CF5D671CC1048DF19CE2D133"
+}

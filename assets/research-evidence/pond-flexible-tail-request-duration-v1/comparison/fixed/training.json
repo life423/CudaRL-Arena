@@ -1,0 +1,1 @@
+{"arm":"fixed","updates":1,"worlds":1024,"physical_ticks":24576,"credit_s":19.2,"issued_1_2_4":[24576,0,0],"locked_ticks":0,"depth_ticks":[8208,8208,8160],"actor_steps":0,"critic_steps":96,"kl":0,"collection_s":156.548168,"move_kernel_s":94.32225195,"wall_s":156.5928864,"clearance_stops":160,"attempted_motion_substeps":15677053}

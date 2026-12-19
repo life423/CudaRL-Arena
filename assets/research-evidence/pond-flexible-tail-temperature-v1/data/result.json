@@ -1,0 +1,212 @@
+{
+  "chosen": null,
+  "arms": [
+    {
+      "temp": 1,
+      "scores": [
+        {
+          "step": 0,
+          "temp": 1,
+          "fixed": {
+            "name": "step-0",
+            "actor": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545",
+            "interior": 6,
+            "approach": 17,
+            "tangent": 12,
+            "sustained": 0,
+            "depthSigns": [],
+            "best_near_s": 12,
+            "interior_cells": 198,
+            "failures": [
+              {
+                "suite": "parallel",
+                "depth_mm": 80,
+                "case": "parallel_cw",
+                "fault": 0,
+                "time_s": 120,
+                "stall_controls": 410,
+                "cells": 31
+              }
+            ],
+            "retained": true,
+            "eligible": false
+          },
+          "sampled_bank": 31,
+          "sampled_interior": 12,
+          "stops": 5,
+          "starts": [
+            "4006492726199B9F2C3D668AEC4F5A84E4F0FB1FB86E937EC05A80B4AA33824B",
+            "4E19FA58A05B911561A0819ABFFAF9E75483FC2D0B2B135B8486582A9D7F832E",
+            "B5C240CDDAB1FBAB5D4BB4C760C82C4334582ED5680B55915BB594C61ED1C54F",
+            "C9F49D2AF7A73D64FB1D04E2F7272DE95C08BB04E6111D6B98F522CE64C7917E",
+            "14B7CA3B88ADE4528AE6EF34AF5A4BA529E0CBDB6BDFD3AFF00252C13F119017",
+            "A931DB97A6010D265EF6EE887352A45649D6FEF285578A7047D42E6B1F9E0BCC"
+          ],
+          "wall_s": 8.505331100000001
+        },
+        {
+          "step": 1,
+          "temp": 1,
+          "fixed": {
+            "name": "step-1",
+            "actor": "0EAD9CD1AE5DD2256FDDCD8C5435AB8C895A3B9510D4B4F2D263100D908E57C8",
+            "interior": 6,
+            "approach": 16,
+            "tangent": 12,
+            "sustained": 0,
+            "depthSigns": [],
+            "best_near_s": 12,
+            "interior_cells": 201,
+            "failures": [
+              {
+                "suite": "approach",
+                "depth_mm": 75,
+                "case": "approach_ccw",
+                "fault": 2,
+                "time_s": 17.87375,
+                "stall_controls": 0,
+                "cells": 5
+              },
+              {
+                "suite": "parallel",
+                "depth_mm": 80,
+                "case": "parallel_cw",
+                "fault": 0,
+                "time_s": 120,
+                "stall_controls": 410,
+                "cells": 31
+              }
+            ],
+            "retained": false,
+            "eligible": false
+          },
+          "sampled_bank": 29,
+          "sampled_interior": 12,
+          "stops": 7,
+          "starts": [
+            "4006492726199B9F2C3D668AEC4F5A84E4F0FB1FB86E937EC05A80B4AA33824B",
+            "4E19FA58A05B911561A0819ABFFAF9E75483FC2D0B2B135B8486582A9D7F832E",
+            "B5C240CDDAB1FBAB5D4BB4C760C82C4334582ED5680B55915BB594C61ED1C54F",
+            "C9F49D2AF7A73D64FB1D04E2F7272DE95C08BB04E6111D6B98F522CE64C7917E",
+            "14B7CA3B88ADE4528AE6EF34AF5A4BA529E0CBDB6BDFD3AFF00252C13F119017",
+            "A931DB97A6010D265EF6EE887352A45649D6FEF285578A7047D42E6B1F9E0BCC"
+          ],
+          "wall_s": 426.5178042
+        }
+      ],
+      "collection": [
+        {
+          "rows": "24576",
+          "entropy": "2.28454",
+          "mean_reward": "0.162932",
+          "endings": "456",
+          "max_logit_error": "1.19209e-06"
+        }
+      ]
+    },
+    {
+      "temp": 0.5,
+      "scores": [
+        {
+          "step": 0,
+          "temp": 0.5,
+          "fixed": {
+            "name": "step-0",
+            "actor": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545",
+            "interior": 6,
+            "approach": 17,
+            "tangent": 12,
+            "sustained": 0,
+            "depthSigns": [],
+            "best_near_s": 12,
+            "interior_cells": 198,
+            "failures": [
+              {
+                "suite": "parallel",
+                "depth_mm": 80,
+                "case": "parallel_cw",
+                "fault": 0,
+                "time_s": 120,
+                "stall_controls": 410,
+                "cells": 31
+              }
+            ],
+            "retained": true,
+            "eligible": false
+          },
+          "sampled_bank": 35,
+          "sampled_interior": 12,
+          "stops": 0,
+          "starts": [
+            "4006492726199B9F2C3D668AEC4F5A84E4F0FB1FB86E937EC05A80B4AA33824B",
+            "4E19FA58A05B911561A0819ABFFAF9E75483FC2D0B2B135B8486582A9D7F832E",
+            "B5C240CDDAB1FBAB5D4BB4C760C82C4334582ED5680B55915BB594C61ED1C54F",
+            "C9F49D2AF7A73D64FB1D04E2F7272DE95C08BB04E6111D6B98F522CE64C7917E",
+            "14B7CA3B88ADE4528AE6EF34AF5A4BA529E0CBDB6BDFD3AFF00252C13F119017",
+            "A931DB97A6010D265EF6EE887352A45649D6FEF285578A7047D42E6B1F9E0BCC"
+          ],
+          "wall_s": 14.450091800000001
+        },
+        {
+          "step": 1,
+          "temp": 0.5,
+          "fixed": {
+            "name": "step-1",
+            "actor": "8D896A4B48634A47AD0EBB93A2849CB0FC3873B9EE4998CE81CC35D37E654C63",
+            "interior": 6,
+            "approach": 16,
+            "tangent": 12,
+            "sustained": 0,
+            "depthSigns": [],
+            "best_near_s": 12,
+            "interior_cells": 201,
+            "failures": [
+              {
+                "suite": "approach",
+                "depth_mm": 75,
+                "case": "approach_ccw",
+                "fault": 2,
+                "time_s": 17.87375,
+                "stall_controls": 0,
+                "cells": 5
+              },
+              {
+                "suite": "parallel",
+                "depth_mm": 80,
+                "case": "parallel_cw",
+                "fault": 0,
+                "time_s": 120,
+                "stall_controls": 410,
+                "cells": 31
+              }
+            ],
+            "retained": false,
+            "eligible": false
+          },
+          "sampled_bank": 35,
+          "sampled_interior": 12,
+          "stops": 0,
+          "starts": [
+            "4006492726199B9F2C3D668AEC4F5A84E4F0FB1FB86E937EC05A80B4AA33824B",
+            "4E19FA58A05B911561A0819ABFFAF9E75483FC2D0B2B135B8486582A9D7F832E",
+            "B5C240CDDAB1FBAB5D4BB4C760C82C4334582ED5680B55915BB594C61ED1C54F",
+            "C9F49D2AF7A73D64FB1D04E2F7272DE95C08BB04E6111D6B98F522CE64C7917E",
+            "14B7CA3B88ADE4528AE6EF34AF5A4BA529E0CBDB6BDFD3AFF00252C13F119017",
+            "A931DB97A6010D265EF6EE887352A45649D6FEF285578A7047D42E6B1F9E0BCC"
+          ],
+          "wall_s": 432.0803223
+        }
+      ],
+      "collection": [
+        {
+          "rows": "24576",
+          "entropy": "1.71142",
+          "mean_reward": "0.172088",
+          "endings": "442",
+          "max_logit_error": "1.90735e-06"
+        }
+      ]
+    }
+  ],
+  "wall_s": 432.228253
+}

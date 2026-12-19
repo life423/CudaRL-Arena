@@ -1,0 +1,2 @@
+tick,action,pulse,fault,steps,near_s,baseline_mm,path_mm,orientation_mm,tail_mm,critical_step,guard_mm,actual_mm,frame_base_mm,frame_path_mm,frame_orientation_mm,frame_tail_mm
+3,14,1,2,14777,18.4,-39.1111564636,-39.1111564636,-39.1111564636,-54.8268699646,14778,-6.13901484758,-6.13901475143,-20.0838775635,-11.8944625854,-15.077334404,-42.2431030273

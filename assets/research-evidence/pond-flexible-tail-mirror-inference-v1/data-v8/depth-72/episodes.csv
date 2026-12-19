@@ -1,0 +1,2 @@
+fixture,mirror,paired_id,depth_mm,simulated_s,decisions,attempted_substeps,accepted_substeps,minimum_clearance_mm,peak_tilt_deg,peak_depth_error_mm,mean_speed_mm_s,final_x_m,final_z_m,fault,stop_reason,optimizer_updates
+d72_phase8_north_tangent_west_original_north,0,7280,72.0000043511,4.33125,5,3466,3465,-0.028574038879,0,0,10.6195201251,-0.0463624037802,0.41376504302,2,native_fault,0

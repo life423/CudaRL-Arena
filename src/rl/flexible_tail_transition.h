@@ -82,10 +82,17 @@ struct IgnoreTurnSubstep {
     CUDARL_HD void operator()(const Snapshot&) const {}
 };
 
-template <class ObserveSubstep = IgnoreTurnSubstep>
+struct NativeSubstepClearance {
+    CUDARL_HD double operator()(const pond_geometry_v1::Parameters& pond,
+        const physics::BodyState& body, const Snapshot& pose) const {
+        return motion_wet_gap_m(pond, body, pose);
+    }
+};
+
+template <class ObserveSubstep = IgnoreTurnSubstep, class Clearance = NativeSubstepClearance>
 CUDARL_HD CUDARL_DEVICE_NOINLINE TurnStep step_turn_control(
     TurnWorld& world, const float (&targets)[motor_outputs], const pond_geometry_v1::Parameters& pond,
-    ObserveSubstep observe_substep = {}, Material material = Material::Baseline) {
+    ObserveSubstep observe_substep = {}, Material material = Material::Baseline, Clearance clearance = {}) {
     TurnStep result;
     auto pose = snapshot(world.body);
     observe_substep(pose);
@@ -101,7 +108,7 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE TurnStep step_turn_control(
             return result;
         }
         pose = snapshot(world.body);
-        const float gap = static_cast<float>(submerged_gap_m(pond, world.body, pose));
+        const float gap = static_cast<float>(clearance(pond, world.body, pose));
         result.min_gap_m = fminf(result.min_gap_m, gap);
         if (!(gap > 0)) {
             result.fault = 2;

@@ -1,0 +1,1 @@
+Calibration stopped before any held-out replay. The inherited start already held a request. Fixed prefix handling to use the original ready check.

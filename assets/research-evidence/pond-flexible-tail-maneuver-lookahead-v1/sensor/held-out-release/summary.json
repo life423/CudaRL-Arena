@@ -1,0 +1,1 @@
+{"pass":true,"pairs":90,"actual_safe":31,"recognized_safe":31,"actual_stop":59,"recognized_stop":56,"safe_gap_mae_mm":3.9611,"cpu_cuda_max_error_m":1.04308e-07,"tested_forecasts_cpu_cuda":270,"physics_substeps":0,"optimizer_updates":0}

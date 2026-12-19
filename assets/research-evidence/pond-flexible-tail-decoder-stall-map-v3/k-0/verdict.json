@@ -1,0 +1,11 @@
+{
+  "trials": 1056,
+  "aligned_completed": 152,
+  "aligned_collapses": 0,
+  "course_losses": 120,
+  "zero_completed": 34,
+  "zero_collapses": 0,
+  "zero_speed_violations": 18,
+  "max_zero_speed_error_pct": 35.302762334354306,
+  "native_pass": false
+}

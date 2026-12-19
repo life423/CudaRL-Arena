@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.24)
+project(PondRecoveryCheck LANGUAGES CXX)
+
+add_executable(pond_recovery_check check.cpp)
+target_compile_features(pond_recovery_check PRIVATE cxx_std_17)
+set_target_properties(pond_recovery_check PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+  target_compile_options(pond_recovery_check PRIVATE /W4 /WX /permissive-)
+else()
+  target_compile_options(pond_recovery_check PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()

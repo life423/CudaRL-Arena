@@ -1,0 +1,14 @@
+{
+  "name": "step-4",
+  "actor": "FD86C3AFE5A559B12C4483C6FB32F8BB762014FBE3C95C553BEC800B7F95F3F0",
+  "interior": 6,
+  "approach": 18,
+  "tangent": 12,
+  "sustained": 0,
+  "depthSigns": [],
+  "best_near_s": 12,
+  "interior_cells": 201,
+  "failures": [],
+  "retained": true,
+  "eligible": false
+}

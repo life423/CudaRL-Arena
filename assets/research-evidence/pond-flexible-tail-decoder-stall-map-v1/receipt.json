@@ -1,0 +1,12 @@
+{
+  "study": "decoder-stall-map-v1",
+  "utc": "2026-12-16T21:56:17.2645795Z",
+  "backend": "C++ CPU",
+  "diagnostic_input_substitution": true,
+  "completed": true,
+  "unchanged_hashes": true,
+  "wall_seconds": 5.6751381,
+  "completed_batches_trials": 1056,
+  "ppo_updates": 0,
+  "optimizer_steps": 0
+}

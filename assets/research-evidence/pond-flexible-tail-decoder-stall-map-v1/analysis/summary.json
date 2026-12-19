@@ -1,0 +1,43 @@
+{
+  "trajectories": 1056,
+  "decisions": 79200,
+  "minima_cycles": 5887,
+  "above_0p6": 4041.0,
+  "max_observed_slew": 0.019999999559999995,
+  "safety_stops": 0,
+  "near_rest_trials": 21,
+  "decoder_near_trials": 6,
+  "decoder_near_decisions": 7,
+  "full": 808,
+  "biased": 130,
+  "collapsed": 118,
+  "map_accepted": 5068800.0,
+  "verdicts": [
+    {
+      "motor": "motor88",
+      "native_trim_sensitive": true,
+      "native_gap_over_one_step": false,
+      "both_projected_thresholds_measured": false,
+      "fixes_threshold_gap": false,
+      "neither": false
+    },
+    {
+      "motor": "parent29",
+      "native_trim_sensitive": true,
+      "native_gap_over_one_step": false,
+      "both_projected_thresholds_measured": false,
+      "fixes_threshold_gap": false,
+      "neither": false
+    },
+    {
+      "motor": "split32",
+      "native_trim_sensitive": true,
+      "native_gap_over_one_step": true,
+      "both_projected_thresholds_measured": true,
+      "fixes_threshold_gap": true,
+      "neither": false
+    }
+  ],
+  "low_cycles": 0,
+  "note": "Diagnostic labels measure stroke swing only. No autonomous turns were scored. Threshold comparisons use aligned trim. A threshold beyond 0.25 was never observed."
+}

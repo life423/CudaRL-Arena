@@ -1,0 +1,37 @@
+{
+  "native": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\request-diagnostic-v1\\native\\Release\\request_development_trace.exe",
+  "native_sha256": "32A9644C4D86687D35AE8490F299BBC7FFA9D84467C4DD24BC7E0CFAB64D6D12",
+  "args": [
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-autonomous-one-request-v1\\one-natural/assessment",
+    "0",
+    "--maneuver-screen",
+    "1833833067"
+  ],
+  "inputs": [
+    {
+      "file": "build\\flexible-tail\\credit-window-v1\\native\\Release\\pond_flexible_tail_rate_evaluate.exe",
+      "hash": "D95D3F8CB5774224F9DB15619CC62AA45FB57ABF0F7F2D431F853220987E1552"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\fitted-gait.bin",
+      "hash": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+      "hash": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+    },
+    {
+      "file": "assets\\research-evidence\\pond-flexible-tail-request-early-v1\\data\\training\\actor-1.bin",
+      "hash": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545"
+    },
+    {
+      "file": "flexible-tail-preview\\live_data\\straight-evaluation-starts.bin",
+      "hash": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+    }
+  ],
+  "elapsed_s": 2.0267449
+}

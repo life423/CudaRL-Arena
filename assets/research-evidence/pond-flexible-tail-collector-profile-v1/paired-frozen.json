@@ -1,0 +1,666 @@
+{
+  "order": [
+    "temperature-0.5 step 0",
+    "sequence checkpoint"
+  ],
+  "comparisons": [
+    {
+      "step": 1,
+      "paired": {
+        "fixed_bank": {
+          "pairs": 18,
+          "safe": [
+            17,
+            17
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 18,
+          "close_s": {
+            "mean": [
+              1.6222,
+              1.6222
+            ],
+            "max": [
+              11.84,
+              11.84
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0.8489,
+              0.8489
+            ],
+            "max": [
+              10.88,
+              10.88
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              100.6111,
+              100.6111
+            ],
+            "max": [
+              410,
+              410
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              36.1667,
+              36.1667
+            ],
+            "max": [
+              43,
+              43
+            ],
+            "increased": 0,
+            "decreased": 0
+          }
+        },
+        "fixed_interior": {
+          "pairs": 6,
+          "safe": [
+            6,
+            6
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 6,
+          "close_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              56.6667,
+              56.6667
+            ],
+            "max": [
+              340,
+              340
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              33,
+              33.5
+            ],
+            "max": [
+              35,
+              35
+            ],
+            "increased": 1,
+            "decreased": 0
+          }
+        },
+        "fixed_tangent": {
+          "pairs": 12,
+          "safe": [
+            12,
+            12
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 12,
+          "close_s": {
+            "mean": [
+              8.82,
+              8.82
+            ],
+            "max": [
+              12.64,
+              12.64
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              7.1733,
+              7.1733
+            ],
+            "max": [
+              12,
+              12
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              11.9167,
+              12.0833
+            ],
+            "max": [
+              13,
+              14
+            ],
+            "increased": 1,
+            "decreased": 0
+          }
+        },
+        "sampled_bank": {
+          "pairs": 36,
+          "safe": [
+            35,
+            35
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 36,
+          "close_s": {
+            "mean": [
+              2.66,
+              2.4756
+            ],
+            "max": [
+              11.92,
+              11.92
+            ],
+            "increased": 1,
+            "decreased": 2
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              1.4711,
+              1.3222
+            ],
+            "max": [
+              9.28,
+              9.28
+            ],
+            "increased": 0,
+            "decreased": 2
+          },
+          "max_stall_controls": {
+            "mean": [
+              31.5833,
+              36.2778
+            ],
+            "max": [
+              411,
+              411
+            ],
+            "increased": 2,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              35.6667,
+              35.75
+            ],
+            "max": [
+              42,
+              42
+            ],
+            "increased": 6,
+            "decreased": 4
+          }
+        },
+        "sampled_interior": {
+          "pairs": 12,
+          "safe": [
+            12,
+            12
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 12,
+          "close_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              46.3333,
+              46.3333
+            ],
+            "max": [
+              213,
+              213
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              35,
+              34.8333
+            ],
+            "max": [
+              37,
+              37
+            ],
+            "increased": 2,
+            "decreased": 1
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "paired": {
+        "fixed_bank": {
+          "pairs": 18,
+          "safe": [
+            17,
+            16
+          ],
+          "wins": [],
+          "losses": [
+            {
+              "key": "fixed_bank/1833833067/75/approach_ccw",
+              "before": {
+                "safe": true,
+                "stopped": false,
+                "seconds": 120,
+                "close_s": 11.84,
+                "moving_s": 10.88,
+                "stall_controls": 0,
+                "cells": 35
+              },
+              "after": {
+                "safe": false,
+                "stopped": true,
+                "seconds": 16.935,
+                "close_s": 6.24,
+                "moving_s": 5.84,
+                "stall_controls": 0,
+                "cells": 5
+              }
+            }
+          ],
+          "full_pairs": 17,
+          "close_s": {
+            "mean": [
+              1.0212,
+              1.04
+            ],
+            "max": [
+              4.64,
+              4.64
+            ],
+            "increased": 1,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0.2588,
+              0.2588
+            ],
+            "max": [
+              0.8,
+              0.8
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              106.5294,
+              106.9412
+            ],
+            "max": [
+              410,
+              410
+            ],
+            "increased": 1,
+            "decreased": 1
+          },
+          "unique_cells": {
+            "mean": [
+              36.2353,
+              36.0588
+            ],
+            "max": [
+              43,
+              43
+            ],
+            "increased": 0,
+            "decreased": 1
+          }
+        },
+        "fixed_interior": {
+          "pairs": 6,
+          "safe": [
+            6,
+            6
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 6,
+          "close_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              56.6667,
+              56.6667
+            ],
+            "max": [
+              340,
+              340
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              33,
+              33.5
+            ],
+            "max": [
+              35,
+              35
+            ],
+            "increased": 1,
+            "decreased": 0
+          }
+        },
+        "fixed_tangent": {
+          "pairs": 12,
+          "safe": [
+            12,
+            12
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 12,
+          "close_s": {
+            "mean": [
+              8.82,
+              8.82
+            ],
+            "max": [
+              12.64,
+              12.64
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              7.1733,
+              7.1733
+            ],
+            "max": [
+              12,
+              12
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              11.9167,
+              12.1667
+            ],
+            "max": [
+              13,
+              14
+            ],
+            "increased": 2,
+            "decreased": 0
+          }
+        },
+        "sampled_bank": {
+          "pairs": 36,
+          "safe": [
+            35,
+            36
+          ],
+          "wins": [
+            {
+              "key": "sampled_bank/1958547745/80/inward_ccw",
+              "before": {
+                "safe": false,
+                "stopped": false,
+                "seconds": 120,
+                "close_s": 0,
+                "moving_s": 0,
+                "stall_controls": 411,
+                "cells": 31
+              },
+              "after": {
+                "safe": true,
+                "stopped": false,
+                "seconds": 120,
+                "close_s": 0,
+                "moving_s": 0,
+                "stall_controls": 348,
+                "cells": 31
+              }
+            }
+          ],
+          "losses": [],
+          "full_pairs": 36,
+          "close_s": {
+            "mean": [
+              2.66,
+              2.2733
+            ],
+            "max": [
+              11.92,
+              11.92
+            ],
+            "increased": 2,
+            "decreased": 3
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              1.4711,
+              1.1756
+            ],
+            "max": [
+              9.28,
+              9.28
+            ],
+            "increased": 1,
+            "decreased": 3
+          },
+          "max_stall_controls": {
+            "mean": [
+              31.5833,
+              33.4167
+            ],
+            "max": [
+              411,
+              348
+            ],
+            "increased": 2,
+            "decreased": 2
+          },
+          "unique_cells": {
+            "mean": [
+              35.6667,
+              35.8889
+            ],
+            "max": [
+              42,
+              40
+            ],
+            "increased": 10,
+            "decreased": 8
+          }
+        },
+        "sampled_interior": {
+          "pairs": 12,
+          "safe": [
+            12,
+            12
+          ],
+          "wins": [],
+          "losses": [],
+          "full_pairs": 12,
+          "close_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "longest_moving_near_s": {
+            "mean": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "max_stall_controls": {
+            "mean": [
+              46.3333,
+              46.3333
+            ],
+            "max": [
+              213,
+              213
+            ],
+            "increased": 0,
+            "decreased": 0
+          },
+          "unique_cells": {
+            "mean": [
+              35,
+              34.5833
+            ],
+            "max": [
+              37,
+              37
+            ],
+            "increased": 0,
+            "decreased": 1
+          }
+        }
+      }
+    }
+  ],
+  "recorded_gates": [
+    {
+      "step": 0,
+      "retained": true,
+      "eligible": false,
+      "sustained": 0,
+      "depthSigns": []
+    },
+    {
+      "step": 1,
+      "retained": true,
+      "eligible": false,
+      "sustained": 0,
+      "depthSigns": []
+    },
+    {
+      "step": 2,
+      "retained": false,
+      "eligible": false,
+      "sustained": 0,
+      "depthSigns": []
+    }
+  ],
+  "selected": null
+}

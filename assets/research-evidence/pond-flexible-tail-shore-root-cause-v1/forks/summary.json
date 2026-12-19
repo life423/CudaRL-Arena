@@ -1,0 +1,501 @@
+{
+  "branches": 3240,
+  "source_decisions": 54,
+  "single_request_then_restore_latest_witness_seconds": [
+    3.2
+  ],
+  "critical_ablated_candidate_decision_changes": 0,
+  "critical_candidate_decisions": 27,
+  "held24_predicted_vs_actual": {
+    "parent": {
+      "rows": 405,
+      "ground_clear": 87,
+      "correctly_clear": 60,
+      "ground_stop": 318,
+      "correctly_stop": 251,
+      "chosen_false_safe": 15
+    },
+    "candidate": {
+      "rows": 405,
+      "ground_clear": 72,
+      "correctly_clear": 54,
+      "ground_stop": 333,
+      "correctly_stop": 260,
+      "chosen_false_safe": 12
+    }
+  },
+  "cpu_vs_gpu": {
+    "rows": 3240,
+    "pass_mismatch": 0,
+    "fault_mismatch": 0,
+    "safe15_mismatch": 0,
+    "rows_outside_diagnostic_agreement": 4,
+    "max_accepted_step_delta": 6,
+    "max_end_gap_delta_mm": 0.5085772206999994,
+    "max_min_gap_delta_mm": 0.14161504810000025,
+    "flagged": []
+  },
+  "candidate_one_pulse_witness_decisions": 9,
+  "verified_checkpoints": {
+    "motor": "01b74a18e83933e41734a29e9b6fb9abdb9951dc2ab306d4f0cf4505015c561e",
+    "parent": "7a16b85cdf19e98d150510f0d24713b592a2eb7dc5adb124880b0e4eb30473a4",
+    "candidate": "8a2b6d895a2aeffe403f45dd7c1163b9a4d3b268af0040bfac672625a8d9cc05"
+  },
+  "reserved_cpu_vs_gpu": {
+    "rows": 8880,
+    "pass_mismatch": 27,
+    "fault_mismatch": 27,
+    "safe15_mismatch": 32,
+    "rows_outside_diagnostic_agreement": 507,
+    "max_accepted_step_delta": 24361,
+    "max_end_gap_delta_mm": 60.021940424664,
+    "max_min_gap_delta_mm": 6.6113825880000014,
+    "flagged": [
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2840",
+        "action": "5",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2840",
+        "action": "5",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2880",
+        "action": "5",
+        "hold": "1",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2880",
+        "action": "0",
+        "hold": "3",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2920",
+        "action": "5",
+        "hold": "10",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c2960",
+        "action": "0",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3080",
+        "action": "5",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3080",
+        "action": "0",
+        "hold": "3",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3160",
+        "action": "5",
+        "hold": "3",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3160",
+        "action": "6",
+        "hold": "3",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3160",
+        "action": "5",
+        "hold": "10",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3240",
+        "action": "0",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3240",
+        "action": "1",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3240",
+        "action": "7",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3240",
+        "action": "5",
+        "hold": "10",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3280",
+        "action": "5",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3320",
+        "action": "6",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3320",
+        "action": "7",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3320",
+        "action": "8",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3360",
+        "action": "6",
+        "hold": "1",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3360",
+        "action": "5",
+        "hold": "10",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3400",
+        "action": "0",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3440",
+        "action": "5",
+        "hold": "30",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3440",
+        "action": "6",
+        "hold": "30",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "0",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3440",
+        "action": "8",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3480",
+        "action": "5",
+        "hold": "30",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3520",
+        "action": "11",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "0",
+        "gpu_pass": "0",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3560",
+        "action": "6",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3560",
+        "action": "8",
+        "hold": "1",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3640",
+        "action": "0",
+        "hold": "1",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3640",
+        "action": "6",
+        "hold": "3",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "1"
+      },
+      {
+        "id": "candidate-2956795942-72-approach_ccw-c3720",
+        "action": "11",
+        "hold": "1",
+        "cpu_fault": "0",
+        "gpu_fault": "2",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-80-approach_ccw-c5240",
+        "action": "9",
+        "hold": "30",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "0",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-80-approach_ccw-c5600",
+        "action": "14",
+        "hold": "3",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "0",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-2956795942-80-approach_ccw-c5600",
+        "action": "14",
+        "hold": "10",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "0",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-745152550-75-approach_ccw-c2040",
+        "action": "7",
+        "hold": "3",
+        "cpu_fault": "2",
+        "gpu_fault": "0",
+        "cpu_pass": "0",
+        "gpu_pass": "1",
+        "cpu_safe15": "0",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-745152550-75-approach_ccw-c2040",
+        "action": "1",
+        "hold": "10",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      },
+      {
+        "id": "candidate-745152550-75-approach_ccw-c2120",
+        "action": "5",
+        "hold": "10",
+        "cpu_fault": "0",
+        "gpu_fault": "0",
+        "cpu_pass": "1",
+        "gpu_pass": "1",
+        "cpu_safe15": "1",
+        "gpu_safe15": "0"
+      }
+    ]
+  },
+  "sequential_search": {
+    "latest_fixed_phase8_witness_s": 4,
+    "latest_fixed_phase9_witness_s": 3.2,
+    "exact_states": 15,
+    "exhausted_states": [
+      "parent-2956795942-72-parallel_cw-c200",
+      "candidate-2956795942-72-approach_ccw-c4000",
+      "candidate-2956795942-72-parallel_cw-c200",
+      "candidate-2956795942-80-approach_ccw-c6320",
+      "candidate-2956795942-80-approach_ccw-c6360",
+      "candidate-745152550-75-approach_ccw-c3080",
+      "candidate-745152550-75-approach_ccw-c3120"
+    ],
+    "edge_or_depth_limited_states": [
+      "parent-72-p8-c200",
+      "candidate-72-p8-c200",
+      "parent-75-p8-c200",
+      "candidate-75-p8-c200",
+      "parent-80-p8-c200",
+      "candidate-80-p8-c200",
+      "candidate-2956795942-80-approach_ccw-c6280",
+      "candidate-745152550-75-approach_ccw-c3040"
+    ],
+    "native_search_edges": 20475,
+    "two_request_continuations": 990,
+    "two_request_40s_end15_positive": 58
+  }
+}

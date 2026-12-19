@@ -1,0 +1,321 @@
+{
+  "scope": "Eight greedy 75 mm development starts per step. No reward inferred from greedy traces.",
+  "pairs": "Within a case. Starting near refers to the second decision of each pair.",
+  "moving_near": "80 ms samples at 0 < clearance <= 20 mm and rolling speed >= 6 mm/s.",
+  "rates_deg_s": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+  ],
+  "speeds_mm_s": [
+    6,
+    8,
+    12
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "all": {
+        "requests": 1192,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            227
+          ],
+          [
+            0,
+            0,
+            702
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            8,
+            254
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 295,
+        "turn_first_changed": 118,
+        "independent_changed": 124,
+        "adjacent": 1184,
+        "unchanged_turn_rate": 1053,
+        "changed_speed_only": 9,
+        "complete_requests": 1192,
+        "all_ten_samples_moving_near": 13
+      },
+      "starting_near": {
+        "requests": 22,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            15
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 19,
+        "turn_first_changed": 1,
+        "independent_changed": 4,
+        "adjacent": 22,
+        "unchanged_turn_rate": 21,
+        "changed_speed_only": 3,
+        "complete_requests": 22,
+        "all_ten_samples_moving_near": 12
+      },
+      "ccw_approach": {
+        "first_request": {
+          "action": 9,
+          "second": 4,
+          "conditional": 9,
+          "independent": 14,
+          "near": false,
+          "samples": 10,
+          "moving": 0
+        },
+        "requests": 149,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            39
+          ],
+          [
+            0,
+            0,
+            65
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            37
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 62,
+        "turn_first_changed": 3,
+        "independent_changed": 9,
+        "adjacent": 148,
+        "unchanged_turn_rate": 138,
+        "changed_speed_only": 9,
+        "complete_requests": 149,
+        "all_ten_samples_moving_near": 13
+      }
+    },
+    {
+      "step": 2,
+      "all": {
+        "requests": 1064,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            188
+          ],
+          [
+            0,
+            0,
+            637
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            5,
+            232
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 254,
+        "turn_first_changed": 115,
+        "independent_changed": 119,
+        "adjacent": 1056,
+        "unchanged_turn_rate": 935,
+        "changed_speed_only": 7,
+        "complete_requests": 1063,
+        "all_ten_samples_moving_near": 7
+      },
+      "starting_near": {
+        "requests": 18,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            12
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 15,
+        "turn_first_changed": 1,
+        "independent_changed": 3,
+        "adjacent": 18,
+        "unchanged_turn_rate": 17,
+        "changed_speed_only": 2,
+        "complete_requests": 17,
+        "all_ten_samples_moving_near": 7
+      },
+      "ccw_approach": {
+        "first_request": {
+          "action": 4,
+          "second": 9,
+          "conditional": 4,
+          "independent": 14,
+          "near": false,
+          "samples": 10,
+          "moving": 0
+        },
+        "requests": 21,
+        "counts_by_rate_then_speed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            15
+          ]
+        ],
+        "runner_up_differs_only_in_speed": 21,
+        "turn_first_changed": 0,
+        "independent_changed": 4,
+        "adjacent": 20,
+        "unchanged_turn_rate": 20,
+        "changed_speed_only": 7,
+        "complete_requests": 20,
+        "all_ten_samples_moving_near": 7
+      }
+    }
+  ],
+  "prior_request_diagnostic_v1": {
+    "scope": "Separate archived rollout and stratified forks. Near starts alone do not establish reward eligibility.",
+    "training": {
+      "moving": {
+        "requests": 6144,
+        "starting_near": 559,
+        "near_nonterminal": 489
+      },
+      "tangent": {
+        "requests": 6144,
+        "starting_near": 3403,
+        "near_nonterminal": 3204
+      },
+      "interior": {
+        "requests": 12288,
+        "starting_near": 0,
+        "near_nonterminal": 0
+      }
+    },
+    "forks": 216,
+    "sustained": [
+      {
+        "lane": 306,
+        "practice": "moving",
+        "stream": 3,
+        "first": "continue",
+        "moving_near_s": 16.95999962,
+        "time_limit": 0,
+        "discounted_tangent": 0
+      },
+      {
+        "lane": 306,
+        "practice": "moving",
+        "stream": 3,
+        "first": "straighten",
+        "moving_near_s": 19.03999957,
+        "time_limit": 0,
+        "discounted_tangent": 0
+      },
+      {
+        "lane": 306,
+        "practice": "moving",
+        "stream": 3,
+        "first": "reverse",
+        "moving_near_s": 18.71999958,
+        "time_limit": 0,
+        "discounted_tangent": 0
+      }
+    ]
+  }
+}

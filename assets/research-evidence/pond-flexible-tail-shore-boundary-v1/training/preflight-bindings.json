@@ -1,0 +1,94 @@
+[
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-moving-start-recovery-v1/results/per-start.csv",
+    "sha256": "100C40B7BA99C8D144F9C948795F5D041E535650E1C57AE4B8039E460A464CBC"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-shore-boundary-v1/protocol.md",
+    "sha256": "6CC9281C89026EDB768C1D8ABB71AA74E281A1E47231540511DCBF55F0E23E2A"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-shore-boundary-v1/selection-protocol.md",
+    "sha256": "CEBB5F4747B8FFD46CDBC7BDBA9E9DACAD6E448FFDC1C66BEDEA02BF8BD62415"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/data/training/result.json",
+    "sha256": "C0DA25AD0A2D3E0434B4F5A4E489787A9B2E8B284C9F51CB555DEC054F49254F"
+  },
+  {
+    "path": "build/flexible-tail/three-depth-exploration-v1/training/actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "path": "build/flexible-tail/three-depth-exploration-v1/training/checkpoints/session-128.bin",
+    "sha256": "6362831E113966B6B63A036B4219ED0DCFA89C0350988485504CC5C9AB87D8CC"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/data/training/actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/data/training/session-128.bin",
+    "sha256": "6362831E113966B6B63A036B4219ED0DCFA89C0350988485504CC5C9AB87D8CC"
+  },
+  {
+    "path": "build/flexible-tail/shore-boundary-v1/trainer-build/Release/pond_flexible_tail_rate_chooser.exe",
+    "sha256": "DE3CCF6CBC154BB519F33C2FB5C5DFABFE36D1CAAC94F46C45E4F937AB824BA3"
+  },
+  {
+    "path": "build/flexible-tail/yaw-beat-v1/capture/train-worlds.bin",
+    "sha256": "75E6AA2504726082E84E286FD5B3ADF2B7B9D4F7D4797116EF8A682F72DEC025"
+  },
+  {
+    "path": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "path": "flexible-tail-preview/live_data/fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/bank_training_starts.h",
+    "sha256": "96004CDE4592971A360A7FCED995B4D53577FC7737EAED2EB45F6994A8F69A8A"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/CMakeLists.txt",
+    "sha256": "83C0001E43277FA45D1B4767EC5E01E3DA7F59833CF177572BE4782F0F54BDDA"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/moving_placement_audit.cuh",
+    "sha256": "58B3CB9D86DFDE8ED2D7C4A801F794553EDBD9697FA9C5DF1B0EE074C7AD4230"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/rate_session.cuh",
+    "sha256": "615D7AEBB6698055588648B26840114B03EBE376D166BB15A550D56F9FEA3267"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/train.cu",
+    "sha256": "E84C2314B319275C01BC540D1464263855175104EB877130031EFE420D3F9BF4"
+  },
+  {
+    "path": "tools/pond-flexible-tail-chooser/run-open-water.ps1",
+    "sha256": "68A4FBD5D555E98A20EE15EC862DC047AD465B4C27D128EB8BABC53BDA3F908F"
+  },
+  {
+    "path": "flexible-tail-preview/habitat.json",
+    "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+  },
+  {
+    "path": "flexible-tail-preview/live_data/exploration-chooser-appended-16.bin",
+    "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
+  },
+  {
+    "path": "src/rl/flexible_tail_curved_bank.h",
+    "sha256": "8A30D9FC70E89E44373613E64C93BB2F99AEFC8E828DE170DB12FFF26E7FC0C0"
+  },
+  {
+    "path": "src/rl/flexible_tail_rate_chooser.h",
+    "sha256": "1DEEEF60F501C4744EEB4B8A1D2BF5D2BBBE18F399C8A9AA56C4458118A4FE18"
+  },
+  {
+    "path": "src/rl/flexible_tail_three_depth_map.h",
+    "sha256": "88F7B82C9115AFBCEE259ADEBD0987CD17701D635400D9C220E69823A5C8826F"
+  }
+]

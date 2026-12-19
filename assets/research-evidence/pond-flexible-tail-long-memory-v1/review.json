@@ -1,0 +1,407 @@
+{
+  "selected": 16,
+  "steps": 16,
+  "elapsed_s": 352.30976129999993,
+  "history_decisions": 172032,
+  "ppo_decisions": 98304,
+  "history_s": 160.1875,
+  "ppo_collection_s": 74.01950000000001,
+  "assessment_s": 112.75885850000002,
+  "inherited_ended": 16,
+  "same_swimmer_throughout": 947,
+  "waves": [
+    {
+      "stage": "history-1",
+      "first_draw": 144,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 144,
+      "same_generation": 957,
+      "active_worlds": 1018,
+      "at_least_120s": 492,
+      "at_least_180s": 0,
+      "at_least_240s": 0,
+      "max_request_age_s": 134.4,
+      "mean_credited_cells_active": 24.858546168958743,
+      "ahead": 15,
+      "sector_ahead": 4656
+    },
+    {
+      "stage": "history-2",
+      "first_draw": 168,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 44,
+      "same_generation": 1002,
+      "active_worlds": 1023,
+      "at_least_120s": 501,
+      "at_least_180s": 0,
+      "at_least_240s": 0,
+      "max_request_age_s": 153.6,
+      "mean_credited_cells_active": 30.130987292277617,
+      "ahead": 52,
+      "sector_ahead": 3738
+    },
+    {
+      "stage": "history-3",
+      "first_draw": 192,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 21,
+      "same_generation": 1014,
+      "active_worlds": 1024,
+      "at_least_120s": 504,
+      "at_least_180s": 0,
+      "at_least_240s": 0,
+      "max_request_age_s": 172.8,
+      "mean_credited_cells_active": 35.3154296875,
+      "ahead": 107,
+      "sector_ahead": 4035
+    },
+    {
+      "stage": "history-4",
+      "first_draw": 216,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 5,
+      "same_generation": 1021,
+      "active_worlds": 1024,
+      "at_least_120s": 526,
+      "at_least_180s": 491,
+      "at_least_240s": 0,
+      "max_request_age_s": 192,
+      "mean_credited_cells_active": 40.5478515625,
+      "ahead": 160,
+      "sector_ahead": 4120
+    },
+    {
+      "stage": "history-5",
+      "first_draw": 240,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 1,
+      "same_generation": 1023,
+      "active_worlds": 1024,
+      "at_least_120s": 551,
+      "at_least_180s": 499,
+      "at_least_240s": 0,
+      "max_request_age_s": 211.2,
+      "mean_credited_cells_active": 45.69921875,
+      "ahead": 184,
+      "sector_ahead": 4305
+    },
+    {
+      "stage": "history-6",
+      "first_draw": 264,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 1,
+      "same_generation": 1024,
+      "active_worlds": 1023,
+      "at_least_120s": 921,
+      "at_least_180s": 504,
+      "at_least_240s": 0,
+      "max_request_age_s": 230.4,
+      "mean_credited_cells_active": 50.78103616813294,
+      "ahead": 268,
+      "sector_ahead": 5206
+    },
+    {
+      "stage": "history-7",
+      "first_draw": 288,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 2,
+      "same_generation": 1022,
+      "active_worlds": 1024,
+      "at_least_120s": 996,
+      "at_least_180s": 516,
+      "at_least_240s": 490,
+      "max_request_age_s": 249.6,
+      "mean_credited_cells_active": 55.7333984375,
+      "ahead": 309,
+      "sector_ahead": 5422
+    },
+    {
+      "stage": "batch-1",
+      "first_draw": 312,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 1,
+      "same_generation": 1023,
+      "active_worlds": 1024,
+      "at_least_120s": 1010,
+      "at_least_180s": 548,
+      "at_least_240s": 496,
+      "max_request_age_s": 268.8,
+      "mean_credited_cells_active": 60.6533203125,
+      "ahead": 371,
+      "sector_ahead": 7140
+    },
+    {
+      "stage": "batch-2",
+      "first_draw": 336,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 1,
+      "same_generation": 1023,
+      "active_worlds": 1024,
+      "at_least_120s": 1015,
+      "at_least_180s": 905,
+      "at_least_240s": 501,
+      "max_request_age_s": 288,
+      "mean_credited_cells_active": 65.470703125,
+      "ahead": 414,
+      "sector_ahead": 6632
+    },
+    {
+      "stage": "batch-3",
+      "first_draw": 360,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 0,
+      "same_generation": 1024,
+      "active_worlds": 1024,
+      "at_least_120s": 1019,
+      "at_least_180s": 992,
+      "at_least_240s": 504,
+      "max_request_age_s": 307.2,
+      "mean_credited_cells_active": 70.322265625,
+      "ahead": 613,
+      "sector_ahead": 5578
+    },
+    {
+      "stage": "batch-4",
+      "first_draw": 384,
+      "worlds": 1024,
+      "decisions": 24576,
+      "terminals": 1,
+      "same_generation": 1023,
+      "active_worlds": 1024,
+      "at_least_120s": 1019,
+      "at_least_180s": 1008,
+      "at_least_240s": 542,
+      "max_request_age_s": 326.4,
+      "mean_credited_cells_active": 74.8876953125,
+      "ahead": 736,
+      "sector_ahead": 5349
+    }
+  ],
+  "short_history": {
+    "all": {
+      "n": 98304,
+      "lanes": 1024,
+      "straight": 5912,
+      "straight_top": 2,
+      "p_straight": 0.06037993440724047,
+      "straight_adv": -0.03433998885755892,
+      "turn_adv": 0.0021973599829777997,
+      "straight_score": -0.0008010232249863067,
+      "lane_se": 0.0006254047803080787
+    },
+    "ahead": {
+      "n": 15,
+      "lanes": 6,
+      "straight": 2,
+      "straight_top": 0,
+      "p_straight": 0.09458539532,
+      "straight_adv": 0.0350345569,
+      "turn_adv": -0.12105736973076923,
+      "straight_score": 0.02737362838839652,
+      "lane_se": 0.011103610870252904
+    },
+    "by_depth": {
+      "72": {
+        "n": 32640,
+        "ahead": {
+          "n": 4,
+          "lanes": 2,
+          "straight": 2,
+          "straight_top": 0,
+          "p_straight": 0.096346762,
+          "straight_adv": 0.0350345569,
+          "turn_adv": -0.13965764655,
+          "straight_score": 0.04399380200495028,
+          "lane_se": 0.003605222299119047
+        }
+      },
+      "75": {
+        "n": 32832,
+        "ahead": {
+          "n": 7,
+          "lanes": 3,
+          "straight": 0,
+          "straight_top": 0,
+          "p_straight": 0.0987725045,
+          "straight_adv": null,
+          "turn_adv": -0.11595213705714287,
+          "straight_score": 0.013825188072373868,
+          "lane_se": 0.017365942404253817
+        }
+      },
+      "80": {
+        "n": 32832,
+        "ahead": {
+          "n": 4,
+          "lanes": 1,
+          "straight": 0,
+          "straight_top": 0,
+          "p_straight": 0.085496587575,
+          "straight_adv": null,
+          "turn_adv": -0.12069138849999998,
+          "straight_score": 0.034463225324882385,
+          "lane_se": null
+        }
+      }
+    }
+  },
+  "long_history": {
+    "all": {
+      "n": 98304,
+      "lanes": 1024,
+      "straight": 5688,
+      "straight_top": 0,
+      "p_straight": 0.058582869362424905,
+      "straight_adv": -0.02548219044675882,
+      "turn_adv": 0.0015649807143976052,
+      "straight_score": -0.002184393104085628,
+      "lane_se": 0.0014131415522242255
+    },
+    "ahead": {
+      "n": 2134,
+      "lanes": 493,
+      "straight": 160,
+      "straight_top": 0,
+      "p_straight": 0.07505237797361528,
+      "straight_adv": -0.035421767473312486,
+      "turn_adv": -0.09588241979865234,
+      "straight_score": 0.009130320522090516,
+      "lane_se": 0.010196688667564784
+    },
+    "by_depth": {
+      "72": {
+        "n": 32640,
+        "ahead": {
+          "n": 657,
+          "lanes": 158,
+          "straight": 46,
+          "straight_top": 0,
+          "p_straight": 0.07706207597022832,
+          "straight_adv": -0.018242767507173886,
+          "turn_adv": -0.09745285083857284,
+          "straight_score": 0.009208459146545372,
+          "lane_se": 0.018546619537147004
+        }
+      },
+      "75": {
+        "n": 32832,
+        "ahead": {
+          "n": 696,
+          "lanes": 168,
+          "straight": 43,
+          "straight_top": 0,
+          "p_straight": 0.07315115435219821,
+          "straight_adv": -0.14270837044186047,
+          "turn_adv": -0.16894321969533146,
+          "straight_score": 0.013117637444343744,
+          "lane_se": 0.01725078133200783
+        }
+      },
+      "80": {
+        "n": 32832,
+        "ahead": {
+          "n": 781,
+          "lanes": 167,
+          "straight": 71,
+          "straight_top": 0,
+          "p_straight": 0.07505606562628042,
+          "straight_adv": 0.0184245695577465,
+          "turn_adv": -0.027335608956507038,
+          "straight_score": 0.005511230055822807,
+          "lane_se": 0.017262480354042976
+        }
+      }
+    }
+  },
+  "notes": [
+    "Samples from the seven initial collections are excluded from PPO.",
+    "Ahead means higher novelty than both side probes at 80 or 240 mm. Distant sectors are counted separately.",
+    "Age excludes warmup. Failed episodes can restart only during practice.",
+    "The initial normalized-advantage contribution to the straight bias excludes entropy, clipping on later passes, and Adam. Standard errors group all observations by lane. Different sampled states preclude a causal comparison."
+  ],
+  "checks": {
+    "development": false,
+    "all_half_hours": true,
+    "zero_resets": true,
+    "mean_coverage": 0.5695652173913044,
+    "per_start": [
+      {
+        "case": "endurance_godot_rest",
+        "finished": true,
+        "identical_path_and_actions": true,
+        "cells": 185,
+        "previous": 185,
+        "floor": 185,
+        "floor_pass": true,
+        "straight": 0,
+        "decisions": 2249,
+        "stall_s": 5.32
+      },
+      {
+        "case": "endurance_northeast",
+        "finished": true,
+        "identical_path_and_actions": true,
+        "cells": 219,
+        "previous": 219,
+        "floor": 195,
+        "floor_pass": true,
+        "straight": 0,
+        "decisions": 2249,
+        "stall_s": 4.48
+      },
+      {
+        "case": "endurance_west",
+        "finished": true,
+        "identical_path_and_actions": true,
+        "cells": 187,
+        "previous": 187,
+        "floor": 218,
+        "floor_pass": false,
+        "straight": 0,
+        "decisions": 2249,
+        "stall_s": 1.82
+      },
+      {
+        "case": "endurance_southwest",
+        "finished": true,
+        "identical_path_and_actions": true,
+        "cells": 195,
+        "previous": 195,
+        "floor": 201,
+        "floor_pass": false,
+        "straight": 0,
+        "decisions": 2249,
+        "stall_s": 1.82
+      }
+    ],
+    "mean_pass": false
+  },
+  "matched_prefix": {
+    "all": {
+      "n": 8996,
+      "prior_mean_p": 0.07985169108523578,
+      "next_mean_p": 0.06550424882790663,
+      "increased": 231,
+      "prior_mean_gap": 1.0831043066635284,
+      "next_mean_gap": 1.1836413012978053
+    },
+    "ahead": {
+      "n": 892,
+      "prior_mean_p": 0.09420427127903841,
+      "next_mean_p": 0.07788289074873075,
+      "increased": 6,
+      "prior_mean_gap": 0.9646614489354826,
+      "next_mean_gap": 1.0674213309814462
+    }
+  }
+}

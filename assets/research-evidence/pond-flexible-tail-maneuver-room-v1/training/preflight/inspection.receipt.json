@@ -1,0 +1,20 @@
+{
+  "name": "inspection",
+  "wall_s": 1.0044819,
+  "exit": 0,
+  "timeout": false,
+  "executable": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\maneuver-room-v1\\trainer-build\\Release\\pond_flexible_tail_rate_chooser.exe",
+  "arguments": [
+    "inspect-fork",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\fitted-gait.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\live_data\\exploration-motor-88.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-reliable-chooser-v1\\data\\inputs\\train-worlds.bin",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\maneuver-room-v1\\inspection-E7312EE4C1C35DAA/preflight",
+    "1",
+    "60",
+    "0",
+    "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\assets\\research-evidence\\pond-flexible-tail-three-depth-exploration-v1\\data\\training\\session-128.bin",
+    "59305ddc2a6cb27f3a56ca3002b1333c949efbd55801b8bcfa2aff42d56b6cdd",
+    "35"
+  ]
+}

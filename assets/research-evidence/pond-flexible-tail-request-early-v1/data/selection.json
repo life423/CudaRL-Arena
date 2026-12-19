@@ -1,0 +1,151 @@
+{
+  "selected": null,
+  "last_retained": 1,
+  "executed_minibatches": 2,
+  "maximum": 96,
+  "collection_and_first_step_s": 194.7294665,
+  "total_wall_s": 204.7061667,
+  "scores": [
+    {
+      "step": 0,
+      "name": "initial",
+      "actor": "F7358C1679CBFBABEEFE87A9DD106D86D77020594CC8662316A728A1FD679621",
+      "interior": 6,
+      "approach": 17,
+      "tangent": 12,
+      "sustained": 0,
+      "depthSigns": [],
+      "best_near_s": 12,
+      "interior_cells": 198,
+      "failures": [
+        {
+          "suite": "parallel",
+          "depth_mm": 80,
+          "case": "parallel_cw",
+          "fault": 0,
+          "time_s": 120,
+          "stall_controls": 410,
+          "cells": 31
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "screen_s": 2.5743164000000003,
+      "command": "continue"
+    },
+    {
+      "step": 1,
+      "name": "step-1",
+      "actor": "8FD766D70C4F03B57CF1613253F94F05A4B633C3219D3A954735398CEC3E5545",
+      "interior": 6,
+      "approach": 17,
+      "tangent": 12,
+      "sustained": 0,
+      "depthSigns": [],
+      "best_near_s": 12,
+      "interior_cells": 198,
+      "failures": [
+        {
+          "suite": "parallel",
+          "depth_mm": 80,
+          "case": "parallel_cw",
+          "fault": 0,
+          "time_s": 120,
+          "stall_controls": 410,
+          "cells": 31
+        }
+      ],
+      "retained": true,
+      "eligible": false,
+      "screen_s": 2.5038347000000067,
+      "command": "continue"
+    },
+    {
+      "step": 2,
+      "name": "step-2",
+      "actor": "7F2B542EA40B575D9A47D55C27CD7A8487F9ADA0A02F9DD0D0B3F93B22ABA15F",
+      "interior": 6,
+      "approach": 16,
+      "tangent": 12,
+      "sustained": 0,
+      "depthSigns": [],
+      "best_near_s": 12,
+      "interior_cells": 200,
+      "failures": [
+        {
+          "suite": "approach",
+          "depth_mm": 75,
+          "case": "approach_ccw",
+          "fault": 2,
+          "time_s": 17.87375,
+          "stall_controls": 0,
+          "cells": 5
+        },
+        {
+          "suite": "parallel",
+          "depth_mm": 80,
+          "case": "parallel_cw",
+          "fault": 0,
+          "time_s": 120,
+          "stall_controls": 410,
+          "cells": 31
+        }
+      ],
+      "retained": false,
+      "eligible": false,
+      "screen_s": 2.3604149000000034,
+      "command": "stop"
+    }
+  ],
+  "previous_endpoint": {
+    "name": "update-1",
+    "actor": "490DA579BA3D464E7F72BA56453313BD8E6396CEE0EB17D2EB807A6793470B7B",
+    "interior": 5,
+    "approach": 15,
+    "tangent": 12,
+    "sustained": 0,
+    "depthSigns": [],
+    "best_near_s": 12,
+    "interior_cells": 202,
+    "failures": [
+      {
+        "suite": "parallel",
+        "depth_mm": 72,
+        "case": "parallel_cw",
+        "fault": 0,
+        "time_s": 120,
+        "stall_controls": 606,
+        "cells": 30
+      },
+      {
+        "suite": "inward",
+        "depth_mm": 72,
+        "case": "inward_cw",
+        "fault": 0,
+        "time_s": 120,
+        "stall_controls": 525,
+        "cells": 34
+      },
+      {
+        "suite": "approach",
+        "depth_mm": 75,
+        "case": "approach_ccw",
+        "fault": 2,
+        "time_s": 16.9975,
+        "stall_controls": 0,
+        "cells": 5
+      },
+      {
+        "suite": "interior",
+        "depth_mm": 80,
+        "case": "interior_moving",
+        "fault": 0,
+        "time_s": 120,
+        "stall_controls": 414,
+        "cells": 34
+      }
+    ],
+    "retained": false,
+    "eligible": false
+  }
+}

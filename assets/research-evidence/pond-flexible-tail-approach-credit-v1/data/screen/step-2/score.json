@@ -1,0 +1,33 @@
+{
+  "name": "step-2",
+  "actor": "1C954D4081F8B1103D694DBA9B88A404397827772DAB572540089E2B79B88FF8",
+  "interior": 6,
+  "approach": 16,
+  "tangent": 12,
+  "sustained": 0,
+  "depthSigns": [],
+  "best_near_s": 12,
+  "interior_cells": 201,
+  "failures": [
+    {
+      "suite": "approach",
+      "depth_mm": 75,
+      "case": "approach_ccw",
+      "fault": 2,
+      "time_s": 16.935,
+      "stall_controls": 0,
+      "cells": 5
+    },
+    {
+      "suite": "parallel",
+      "depth_mm": 80,
+      "case": "parallel_cw",
+      "fault": 0,
+      "time_s": 120,
+      "stall_controls": 410,
+      "cells": 31
+    }
+  ],
+  "retained": false,
+  "eligible": false
+}

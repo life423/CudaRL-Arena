@@ -1,0 +1,86 @@
+[
+  {
+    "path": "flexible-tail-preview/live_data/exploration-motor-88.bin",
+    "sha256": "01B74A18E83933E41734A29E9B6FB9ABDB9951DC2AB306D4F0CF4505015C561E"
+  },
+  {
+    "path": "flexible-tail-preview/live_data/fitted-gait.bin",
+    "sha256": "2192D3A710EE3DE4D4BC24E32891EB6AF9D09D1F81600215927AA38A59D716C6"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/data/training/actor-128.bin",
+    "sha256": "7A16B85CDF19E98D150510F0D24713B592A2EB7DC5ADB124880B0E4EB30473A4"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-maneuver-room-v1/training/actor-8.bin",
+    "sha256": "8A2B6D895A2AEFFE403F45DD7C1163B9A4D3B268AF0040BFAC672625A8D9CC05"
+  },
+  {
+    "path": "flexible-tail-preview/habitat.json",
+    "sha256": "554E9E0976F22CD6B473EAAB84559C7B9887358C4B620CEF4592D5FFFEC0C7DF"
+  },
+  {
+    "path": "flexible-tail-preview/live_data/straight-evaluation-starts.bin",
+    "sha256": "4A081CCC3DEA8C7310191902CC094E50FA6C0B341606DC9DBC4E63DD581FFF39"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/qualification/fixtures/shore-72.bin",
+    "sha256": "4E5B86C513DEF4B5AEF955E2896CC87C940DA6970D49EE8B53A4471951687689"
+  },
+  {
+    "path": "assets/research-evidence/pond-flexible-tail-three-depth-exploration-v1/qualification/fixtures/shore-75.bin",
+    "sha256": "31ECBEDFB9B4F6752044171EADF59AB934DD8EFB407140170C6A961EB15355C4"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/native/Release/shore_capture.exe",
+    "sha256": "66F89C1B48D8E796CB259F6D6E485D6EE9BB117FDD0140105067885A6B1CF17B"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/native/Release/shore_forks.exe",
+    "sha256": "ED6B84623B0AFED535BB6FCD07BC7492DCCAF19F6F7503AD6EC62BAFFF768959"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/native/Release/shore_forks_cpu.exe",
+    "sha256": "EE799B34833CF74A3D98C1577AA70372455ADED9312C91B7A39BA77F38F0FD2C"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/capture.cpp",
+    "sha256": "B09071806ED42314FA5074C5C316022DA06CA2A69E163A1F2A6249846C9D46AC"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/CMakeLists.txt",
+    "sha256": "A5F9D17516EA047B82664E20533F35DEE3E2D2E98C6B185C9D8398274504D4B7"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/fork_motion.h",
+    "sha256": "D3F321111CE709CC6DC7AE9BCFC91AF7385C4C346A4719C1B1D0EE2849683557"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/forks.cu",
+    "sha256": "678F7A9F45746FEFC729FAC70BFE2FF38BC38236A81EF7C07259F0FEB341EC0B"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/full-cpu.cpp",
+    "sha256": "9B0E58ED3C4B1A7297E15EC35FC8E5CC103201908BBF834E4E9590FF8752F4C8"
+  },
+  {
+    "path": "tools/pond-shore-root-cause/summarize-forks.mjs",
+    "sha256": "EB712B65B1DC072F030F17B491FCDE580961C0080F5410D425DCEF2FF47D1B65"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/fixed.tsv",
+    "sha256": "627F240BCF1C9DCF7CFCD2CF5E9D2020768D4263552B84ADB12479D3040A551A"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/unseen/states.tsv",
+    "sha256": "88887125022E3E086C2F5070B9A17EDC8CFDCA44D4F0267E3F572690122752E7"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/unseen/forks.csv",
+    "sha256": "3042BB842F46B452215D9A9E4AED8C39BBFC5605408AA3F801D41AE7EF105321"
+  },
+  {
+    "path": "build/flexible-tail/shore-root-cause-v1/unseen/forks-cpu.csv",
+    "sha256": "F643ED3427C77F02BD057BC7934F2EEFA0C6CE95987F995D406A8501C356B54F"
+  }
+]

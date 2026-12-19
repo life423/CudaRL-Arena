@@ -1,0 +1,12 @@
+{
+  "name": "initial",
+  "actor_hash": "42862BE3695B0A2D0C7047C48AC3F5CF71EFC75FE1DE60A6B6A7CC4E0015A3D5",
+  "interior": 5,
+  "interior_cells": 194,
+  "approaches": 15,
+  "tangent": 12,
+  "sustained": 0,
+  "depth_count": 0,
+  "directions": 0,
+  "longest_near_s": 12
+}

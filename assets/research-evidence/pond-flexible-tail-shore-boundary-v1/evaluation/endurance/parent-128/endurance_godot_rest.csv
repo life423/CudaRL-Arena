@@ -1,0 +1,3 @@
+case,event,target_s,simulated_s,stage_pass,fault,accepted_substeps,attempted_substeps,unique_cells,max_stall_controls,min_clearance_mm,mean_speed_mm_s,max_depth_error_mm,max_tilt_deg,reason
+endurance_godot_rest,stage,1800,1800,1,0,1440000,1440000,185,0,59.99899656,13.25225509,0,0,pass
+endurance_godot_rest,stage,3600,3600,0,0,2880000,2880000,222,549,59.99899656,13.17632929,0,0,motion_coverage_or_stall

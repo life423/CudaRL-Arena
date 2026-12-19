@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "status": "preflight_failed_before_simulation",
+  "reason": "Initialized fixture did not satisfy chooser-ready precondition.",
+  "physics_substeps": 0,
+  "optimizer_updates": 0,
+  "preserved_inputs": "bindings.json"
+}

@@ -1,0 +1,9 @@
+id,case,control,hold,action,original,applied,pass,original_scoring_pass,fault,attempted_substeps,accepted_substeps,unique_cells,mean_mm_s,minimum_gap_mm,stall_controls,depth_error_mm,tilt_deg,near_s,first_exit_s,inherited_stall_controls,first_disqualified_control,second_action
+candidate-72-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,61,14.806629782,0.13483555813,0,0,0,7.84,15.36,0,0,0
+candidate-75-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,61,14.796099834,0.15434408851,0,0,0,8.08,15.36,0,0,0
+candidate-80-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,53,14.614883813,0.22966485994,0,0,0,8.16,15.36,0,0,0
+parent-72-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,0,1,0,144000,144000,47,11.919889472,0.13483555813,858,0,0,9.76,13.2,0,5392,0
+parent-72-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,48,13.747447672,0.13483555813,320,0,0,10.08,14,0,0,1
+parent-75-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,0,1,0,144000,144000,49,12.305409642,0.15434408851,522,0,0,10.08,14.08,0,5431,1
+parent-75-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,46,12.434648996,0.15434408851,256,0,0,9.68,14.48,0,0,2
+parent-80-p8-c200,phase8-bank1-direction-1,200,2,4,10,2,1,1,0,144000,144000,49,12.315295899,0.22966485994,339,0,0,9.76,14,0,0,1

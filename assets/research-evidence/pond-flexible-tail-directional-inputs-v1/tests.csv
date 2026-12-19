@@ -1,0 +1,131 @@
+group,condition,n,power,avgPeak,high,sustain
+incident,native,1,6.232,23.432,1,1
+incident,opposite,1,0.812,9.529,0,0
+incident,only9,1,1.884,11.176,0,0
+incident,only8,1,1.638,13.743,0,0
+incident,only0,1,1.606,12.678,0,0
+incident,pair89,1,5.162,26.708,1,1
+incident,pair09,1,4.106,16.214,0,0
+incident,swap 0 course clipped,1,5.534,22.409,1,1
+incident,swap 4 course wide,1,6.056,25.599,1,1
+incident,swap 8 course x speed,1,5.553,22.15,1,1
+incident,swap 9 course x cos(2 phase),1,1.745,9.879,0,0
+incident,swap 10 course x sin(2 phase),1,5.178,23.945,1,1
+incident,mute 0,1,6.29,25.788,1,1
+incident,mute 1,1,5.285,22.019,1,1
+incident,mute 2,1,5.991,22.932,1,1
+incident,mute 3,1,6.372,25.796,1,1
+incident,mute 4,1,6.686,24.598,1,1
+incident,mute 7,1,6.153,24.604,1,1
+incident,mute 8,1,6.124,25.381,1,1
+incident,mute 9,1,3.048,14.434,0,0
+incident,mute 10,1,5.282,24.183,1,1
+incident,mute 11,1,5.934,24.559,1,1
+incident,mute 12,1,6.168,23.815,1,1
+incident,mute 14,1,6.278,24.109,1,1
+incident,flip 14,1,6.484,24.635,1,1
+incident,swap 9 to outputs 1,1,5.205,23.512,1,1
+incident,swap 9 to outputs 2,1,2.232,12.733,0,0
+incident,swap 9 to outputs 3,1,1.381,9.521,0,0
+incident,swap 9 to outputs 4,1,6.126,23.474,1,1
+incident,swap 9 to outputs 5,1,5.095,23.019,1,1
+incident,swap 9 to outputs 6,1,2.294,11.926,0,0
+right,native,8,4.797,22.831,8,8
+right,opposite,8,0.627,11.826,0,0
+right,only9,8,2.303,15.597,0,0
+right,only8,8,1.511,13.642,0,0
+right,only0,8,1.352,13.34,0,0
+right,pair89,8,4.318,24.072,8,8
+right,pair09,8,4.035,20.389,7,0
+right,swap 0 course clipped,8,3.359,18.164,2,2
+right,swap 4 course wide,8,4.966,24.855,8,8
+right,swap 8 course x speed,8,4.802,21.761,8,7
+right,swap 9 course x cos(2 phase),8,0.884,12.987,0,0
+right,swap 10 course x sin(2 phase),8,4.422,22.492,8,8
+right,swap 1 facing,8,2.773,20.158,4,0
+right,swap 11-12 squared course x phase,8,4.905,23.766,8,8
+right,mute 0,8,4.922,23.401,8,8
+right,mute 1,8,3.777,20.592,8,2
+right,mute 2,8,4.44,22.526,8,8
+right,mute 3,8,4.706,23.423,8,8
+right,mute 4,8,5.051,23.758,8,8
+right,mute 7,8,4.844,23.508,8,8
+right,mute 8,8,5.22,24.654,8,8
+right,mute 9,8,2.261,16.245,0,0
+right,mute 10,8,4.709,23.051,8,8
+right,mute 11,8,4.696,22.758,8,8
+right,mute 12,8,4.711,22.562,8,8
+right,mute 14,8,4.877,23.5,8,8
+right,flip 14,8,4.922,23.871,8,8
+right,swap 9 to outputs 1,8,4.708,22.792,8,8
+right,swap 9 to outputs 2,8,1.301,17.267,0,0
+right,swap 9 to outputs 3,8,1.029,18.454,1,0
+right,swap 9 to outputs 4,8,4.574,22.396,8,8
+right,swap 9 to outputs 5,8,4.472,22.32,8,8
+right,swap 9 to outputs 6,8,1.012,17.177,0,0
+left,native,8,4.937,24.649,8,8
+left,opposite,8,0.531,11.861,0,0
+left,only9,8,2.276,15.68,0,0
+left,only8,8,1.447,13.264,0,0
+left,only0,8,1.194,13.433,0,0
+left,pair89,8,4.592,23.298,8,8
+left,pair09,8,4.495,24.596,8,8
+left,swap 0 course clipped,8,4.564,24.595,8,8
+left,swap 4 course wide,8,5.542,25.479,8,8
+left,swap 8 course x speed,8,5.044,28.087,8,8
+left,swap 9 course x cos(2 phase),8,0.904,12.547,0,0
+left,swap 10 course x sin(2 phase),8,4.689,24.533,8,8
+left,swap 1 facing,8,3.177,20.57,6,0
+left,swap 11-12 squared course x phase,8,4.948,24.936,8,8
+left,mute 0,8,4.92,25.65,8,8
+left,mute 1,8,4.377,22.819,8,8
+left,mute 2,8,4.884,23.583,8,8
+left,mute 3,8,5.058,26.362,8,8
+left,mute 4,8,5.307,24.97,8,8
+left,mute 7,8,4.928,25.06,8,8
+left,mute 8,8,5.343,25.967,8,8
+left,mute 9,8,2.707,16.961,0,0
+left,mute 10,8,4.916,24.879,8,8
+left,mute 11,8,5.037,25.52,8,8
+left,mute 12,8,4.908,24.902,8,8
+left,mute 14,8,4.938,24.21,8,8
+left,flip 14,8,4.848,23.598,8,8
+left,swap 9 to outputs 1,8,4.907,24.639,8,8
+left,swap 9 to outputs 2,8,1.303,13.164,0,0
+left,swap 9 to outputs 3,8,1.018,12.621,0,0
+left,swap 9 to outputs 4,8,4.875,24.288,8,8
+left,swap 9 to outputs 5,8,4.805,24.317,8,8
+left,swap 9 to outputs 6,8,1.153,13.102,0,0
+pooled,native,16,4.867,23.74,16,16
+pooled,opposite,16,0.579,11.843,0,0
+pooled,only9,16,2.289,15.638,0,0
+pooled,only8,16,1.479,13.453,0,0
+pooled,only0,16,1.273,13.386,0,0
+pooled,pair89,16,4.455,23.685,16,16
+pooled,pair09,16,4.265,22.493,15,8
+pooled,swap 0 course clipped,16,3.961,21.38,10,10
+pooled,swap 4 course wide,16,5.254,25.167,16,16
+pooled,swap 8 course x speed,16,4.923,24.924,16,15
+pooled,swap 9 course x cos(2 phase),16,0.894,12.767,0,0
+pooled,swap 10 course x sin(2 phase),16,4.555,23.512,16,16
+pooled,swap 1 facing,16,2.975,20.364,10,0
+pooled,swap 11-12 squared course x phase,16,4.927,24.351,16,16
+pooled,mute 0,16,4.921,24.526,16,16
+pooled,mute 1,16,4.077,21.706,16,10
+pooled,mute 2,16,4.662,23.054,16,16
+pooled,mute 3,16,4.882,24.893,16,16
+pooled,mute 4,16,5.179,24.364,16,16
+pooled,mute 7,16,4.886,24.284,16,16
+pooled,mute 8,16,5.282,25.31,16,16
+pooled,mute 9,16,2.484,16.603,0,0
+pooled,mute 10,16,4.812,23.965,16,16
+pooled,mute 11,16,4.867,24.139,16,16
+pooled,mute 12,16,4.809,23.732,16,16
+pooled,mute 14,16,4.907,23.855,16,16
+pooled,flip 14,16,4.885,23.734,16,16
+pooled,swap 9 to outputs 1,16,4.807,23.715,16,16
+pooled,swap 9 to outputs 2,16,1.302,15.216,0,0
+pooled,swap 9 to outputs 3,16,1.023,15.537,1,0
+pooled,swap 9 to outputs 4,16,4.725,23.342,16,16
+pooled,swap 9 to outputs 5,16,4.639,23.319,16,16
+pooled,swap 9 to outputs 6,16,1.082,15.14,0,0

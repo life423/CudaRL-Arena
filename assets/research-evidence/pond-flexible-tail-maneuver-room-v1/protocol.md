@@ -1,0 +1,19 @@
+# Action-conditioned shoreline lookahead
+
+Start one native CUDA PPO continuation from a copy of the full three-depth chooser session at update 128. Keep the fitted stroke, motor 88, body, water, clearance guard, actuator controls and installed Godot package fixed. Record input hashes before and after. Training has 1,024 independent worlds, eight chooser decisions per rollout and at most 128 updates. Each decision lasts 0.8 simulated seconds. Keep the established optimizer, sampling, bootstrap and KL rules.
+
+## What the chooser gets
+
+Append one predicted minimum whole-body clearance per available motor request to the parent's 35 observations. The fifteen requests combine 6, 8 or 12 mm/s with −8, −4, 0, +4 or +8 degrees/s. Use 24 simulated seconds as a forecast window. It covers the measured 22.24–23.76 s moderate quarter-turns. The earlier 12 s reward was inherited without a documented motor calibration. A forecast assumes that its request stays active. PPO can choose again every 0.8 s. No action mask, rule selecting a request, positive bank reward or fixed bank-distance penalty enters the experiment.
+
+Use observed body velocity, course curvature, orientation, depth, native bank geometry and motor response. Resolve the difference between a swimmer maintaining a safe tangent and a swimmer using up its last viable maneuver. Record the implemented normalization, reward and estimator limitations. Zero the new first-layer input weights and their optimizer moments and test the parent's outputs before training. Train on balanced signed approaches, near-parallel swims and uninterrupted open-water visits at 72, 75 and 80 mm. Report realized exposure and the handling of inherited worlds.
+
+## Sensor and training checks
+
+Fit motor response on independent archived maneuvers. The declared fit is start 8, heading 0, 24 s warning captures across 15 actions. The held-out forecast check is start 9, headings 0 and 45, three cue times, three speeds and five rates. Compare predicted signs to the native clearance stop within the forecast horizon. A stopped trace supplies a censored outcome, not a measured penetration. Require at least 75% sensitivity on each class and at most 12 mm mean absolute minimum-gap error on full traces. Check safe tangent behavior, the initial history and CPU/CUDA agreement. Keep qualification starts out of fitting and PPO. Preserve failed trials and do not silently rerun completed PPO.
+
+## Qualification
+
+Screen checkpoints saved every eight updates on independent short fixtures. Use separate longer selection swims for promising candidates; freeze at most one actor identity before any final test. The selection protocol fixes eligibility, ordering and fixtures before seeing outcomes. For the frozen actor, require more than 18/24 fixed bank finishes and at least 29/36 unseen finishes. Reject a failed stage early. Report tests actually executed and why each later stage ran or was skipped.
+
+Require four uninterrupted 30-minute swims with positive native whole-body clearance, zero stops or forced resets, and at most 407 consecutive low-speed 20-ms controls per swimmer. Require at least 185, 195, 218 and 201 credited cells on Godot, northeast, west and southwest. Report the raw aggregate out of 1,380 cell opportunities and the unrounded percentage. The historical parent covered 799/1380 (57.90% to two decimals); 800 cells clear a literal 57.9%. Use the literal floor as well as the individual floors for this run. Retain the existing publication checks for sustained near-bank swimming at each depth, both directions, complete fixed bank tests, ordinary navigation and playback parity. After passing the short and long regression requirements, extend continuous swims through one and two simulated hours. An unpublished candidate cannot replace the installed chooser. A finite test establishes reliability only over its actual duration and starts.

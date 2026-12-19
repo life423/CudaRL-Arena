@@ -12,9 +12,9 @@ namespace cudarl::flexible_tail::steering {
 // phase-aware policy extends the existing unused feature slots; it does not
 // introduce another network, actuator, force or gait implementation.
 enum class Kind : uint32_t {
-    Legacy4 = 1, PhaseAware13 = 2, ProgramScalar = 3, ProgramLinear = 4, ProgramNonlinear = 5
+    Legacy4 = 1, PhaseAware13 = 2, ProgramScalar = 3, ProgramLinear = 4, ProgramNonlinear = 5, Split = 6
 };
-enum class Study : uint32_t { None = 0, Rhythm = 1, Joint = 2, Nonlinear = 3, Speed = 4, Rate = 5, RateResponse = 6 };
+enum class Study : uint32_t { None = 0, Rhythm = 1, Joint = 2, Nonlinear = 3, Speed = 4, Rate = 5, RateResponse = 6, SpeedError = 7, Split = 8 };
 struct Config {
     Study study = Study::None;
     float target_speed_m_s = .008f;
@@ -29,13 +29,20 @@ inline Study read_study(const std::string& name) {
     if (name == "speed") return Study::Speed;
     if (name == "rate") return Study::Rate;
     if (name == "rate-response") return Study::RateResponse;
+#ifdef CUDARL_SPEED_ERROR
+    if (name == "speed-error") return Study::SpeedError;
+#endif
+#ifdef CUDARL_SPLIT_MOTOR
+    if (name == "split-motor") return Study::Split;
+#endif
     throw std::runtime_error("Unknown motor study");
 }
 inline const char* study_name(Study study) {
     switch (study) {
     case Study::Rhythm: return "rhythm"; case Study::Joint: return "joint";
     case Study::Nonlinear: return "nonlinear"; case Study::Speed: return "speed";
-    case Study::Rate: return "rate"; case Study::RateResponse: return "rate-response"; default: return "none";
+    case Study::Rate: return "rate"; case Study::RateResponse: return "rate-response";
+    case Study::SpeedError: return "speed-error"; case Study::Split: return "split-motor"; default: return "none";
     }
 }
 inline Material read_material(const std::string& name) {
@@ -47,16 +54,17 @@ inline Config read_program_config(const std::string& name, const std::string& ma
     Config c; c.study = read_study(name); c.material = read_material(material); return c;
 }
 CUDARL_HD inline bool valid_config(const Config& c) {
-    return c.study >= Study::None && c.study <= Study::RateResponse && valid_material(c.material) &&
+    return c.study >= Study::None && c.study <= Study::Split && valid_material(c.material) &&
         physics::finite_number(c.target_speed_m_s) && c.target_speed_m_s >= .006f && c.target_speed_m_s <= .012f &&
         physics::finite_number(c.desired_course_rate_rad_s) && fabsf(c.desired_course_rate_rad_s) <= 8.f * pi / 180.f;
 }
 CUDARL_HD inline Kind kind_for(Study study) {
+    if (study == Study::Split) return Kind::Split;
     return study == Study::Rhythm ? Kind::ProgramScalar
         : study == Study::Joint ? Kind::ProgramLinear : Kind::ProgramNonlinear;
 }
 CUDARL_HD inline int actions(Kind kind) {
-    return kind == Kind::ProgramLinear || kind == Kind::ProgramNonlinear ? 3 : 1;
+    return kind >= Kind::ProgramLinear ? 3 : 1;
 }
 inline constexpr uint32_t phase_feature_schema = 1;
 inline constexpr int base_parameters = 4;
@@ -69,26 +77,43 @@ enum Feature : int {
     BodyLateralVelocity = 7, ErrorTimesSpeed = 8, ErrorTimesCos2Phase = 9,
     ErrorTimesSin2Phase = 10, ErrorSquaredTimesPhasePosition = 11,
     ErrorSquaredTimesPhaseVelocity = 12, RequestedSpeed = 13, RequestedCourseRate = 14,
-    PassiveYawPosition = 15, PassiveYawVelocity = 16
+    PassiveYawPosition = 15, PassiveYawVelocity = 16, DirectSpeedError = 17
 };
 
-CUDARL_HD inline uint32_t feature_schema(Kind kind) {
+// One Gaussian actor. Block-sparse weights separate trim and propulsion
+// through both the learned hidden layer and the fixed linear skip.
+inline constexpr int split_hidden = 2 * program_hidden;
+inline constexpr int split_readout = (navigation_inputs + 1) * split_hidden;
+inline constexpr int split_bias = split_readout + maximum_actions * split_hidden;
+inline constexpr int split_parameters = split_bias + maximum_actions;
+CUDARL_HD inline bool propulsion_input(int col) {
+    return col == RootPhasePosition || col == RootPhaseVelocity || col == RequestedSpeed ||
+        col == PassiveYawPosition || col == PassiveYawVelocity || col == DirectSpeedError;
+}
+CUDARL_HD inline uint32_t feature_schema(Kind kind, Study study = Study::None) {
+    if (kind == Kind::Split) return 4u;
+    if (study == Study::SpeedError) return 3u;
     return kind >= Kind::ProgramScalar ? 2u : kind == Kind::PhaseAware13 ? phase_feature_schema : 0u;
 }
 
 CUDARL_HD inline int trainable_count(Kind kind) {
+    if (kind == Kind::Split) return program_hidden*(18+6) + split_hidden + 3*program_hidden + 3;
     return kind == Kind::ProgramNonlinear ? 563 : kind == Kind::ProgramLinear ? 49
         : kind == Kind::ProgramScalar ? 13 : kind == Kind::PhaseAware13 ? phase_feature_end - base_parameters
         : kind == Kind::Legacy4 ? base_parameters : 0;
 }
 
-inline const char* feature_layout_name(Kind kind) {
+inline const char* feature_layout_name(Kind kind, Study study = Study::None) {
+    if (kind == Kind::Split) return "split-motor-v1:trim[0..17],propulsion[5,6,13,15,16,17]";
+    if (study == Study::SpeedError) return "motor-program-v2:v1+17=(fresh-horizontal-COM-speed-target)/0.008-or-zero";
     return kind >= Kind::ProgramScalar ? "motor-program-v1:phase13+requested-speed+course-rate+passive-q-qdot"
         : kind == Kind::PhaseAware13 ? "phase-aware-v1:base4+course90+root-phase+body-speed+signed-interactions"
         : "legacy-four-feature-offset";
 }
 
 inline nn::MlpSpec spec(Kind kind = Kind::Legacy4) {
+    if (kind == Kind::Split)
+        return {{navigation_inputs, split_hidden, 3}, {nn::Activation::Tanh, nn::Activation::Identity}};
     if (kind == Kind::ProgramNonlinear)
         return {{navigation_inputs, program_hidden, 3}, {nn::Activation::Tanh, nn::Activation::Identity}};
     if (kind == Kind::ProgramLinear) return {{navigation_inputs, 3}, {nn::Activation::Identity}};
@@ -96,6 +121,16 @@ inline nn::MlpSpec spec(Kind kind = Kind::Legacy4) {
 }
 
 CUDARL_HD inline bool trainable_parameter(int index, Kind kind) {
+    if (kind == Kind::Split) {
+        if (index < 0 || index >= split_parameters) return false;
+        if (index < navigation_inputs*split_hidden) {
+            const int col = index % navigation_inputs;
+            return index/navigation_inputs < program_hidden ? col <= DirectSpeedError : propulsion_input(col);
+        }
+        if (index < split_readout || index >= split_bias) return true;
+        const int k = index - split_readout;
+        return (k / split_hidden == 0) == (k % split_hidden < program_hidden);
+    }
     if (kind == Kind::ProgramNonlinear) return index >= 0 && index < 563;
     if (kind == Kind::ProgramScalar) return index >= 4 && index < program_feature_end;
     if (kind == Kind::ProgramLinear) {
@@ -113,8 +148,10 @@ CUDARL_HD inline bool trainable_parameter(int index, Kind kind) {
 // Frozen prefix and unused/bias parameters have zero gradients and moments.
 CUDARL_HD inline bool valid_parameter(int index, float value, Kind kind,
                                       const float* frozen_base = nullptr) {
-    const int count = kind == Kind::ProgramNonlinear ? 563 : kind == Kind::ProgramLinear ? 96 : 32;
+    const int count = kind == Kind::Split ? split_parameters :
+        kind == Kind::ProgramNonlinear ? 563 : kind == Kind::ProgramLinear ? 96 : 32;
     if (index < 0 || index >= count || !physics::finite_number(value)) return false;
+    if (kind == Kind::Split) return trainable_parameter(index, kind) || value == 0.f;
     if (kind == Kind::ProgramNonlinear) return true;
     if (kind == Kind::ProgramScalar || kind == Kind::ProgramLinear) {
         if (index < 4) return frozen_base && value == frozen_base[index];
@@ -147,12 +184,17 @@ struct Model {
 
 inline void validate_model(const Model& model) {
     if (!valid_material(model.material)) throw std::runtime_error("Invalid bound motor material");
+    if (model.study > Study::Split) throw std::runtime_error("Invalid motor study");
     validate_weights(model.weights, model.kind,
         model.kind != Kind::Legacy4 ? model.frozen_base.data() : nullptr);
     if (model.kind >= Kind::ProgramScalar && (model.study == Study::None || kind_for(model.study) != model.kind))
         throw std::runtime_error("Motor program kind/study mismatch");
-    if (model.kind == Kind::ProgramNonlinear) {
+    if (model.kind == Kind::ProgramNonlinear || model.kind == Kind::Split) {
         validate_weights(model.frozen_skip, Kind::ProgramLinear, model.frozen_base.data());
+        if (model.kind == Kind::Split)
+            for (int i = navigation_inputs; i < 3*navigation_inputs; ++i)
+                if (!propulsion_input(i % navigation_inputs) && model.frozen_skip[i]!=0.f)
+                    throw std::runtime_error("Directional input bypasses propulsion mask");
     } else if (!model.frozen_skip.empty()) throw std::runtime_error("Unexpected motor skip parameters");
 }
 
@@ -162,16 +204,18 @@ CUDARL_HD inline void infer(Kind kind, const float* weights, const float* skip,
                             const float* observation, float* out) {
     out[0] = out[1] = out[2] = 0.f;
     const int dim = actions(kind);
-    if (kind == Kind::ProgramNonlinear) {
-        float hidden[program_hidden];
-        for (int row = 0; row < program_hidden; ++row) {
-            float value = weights[31 * program_hidden + row];
+    if (kind == Kind::ProgramNonlinear || kind == Kind::Split) {
+        const int width = kind == Kind::Split ? split_hidden : program_hidden;
+        const int readout = (navigation_inputs+1)*width;
+        float hidden[split_hidden];
+        for (int row = 0; row < width; ++row) {
+            float value = weights[31 * width + row];
             for (int col = 0; col < 31; ++col) value += weights[row * 31 + col] * observation[col];
             hidden[row] = tanhf(value);
         }
         for (int row = 0; row < 3; ++row) {
-            float value = weights[560 + row];
-            for (int col = 0; col < program_hidden; ++col) value += weights[512 + row * program_hidden + col] * hidden[col];
+            float value = weights[readout + 3*width + row];
+            for (int col = 0; col < width; ++col) value += weights[readout + row * width + col] * hidden[col];
             if (skip) {
                 float base = skip[93 + row];
                 for (int col = 0; col < 31; ++col) base += skip[row * 31 + col] * observation[col];
@@ -191,14 +235,53 @@ inline void mean(const Model& model, const float* observation, float (&out)[3]) 
     infer(model.kind, model.weights.data(), model.frozen_skip.empty() ? nullptr : model.frozen_skip.data(), observation, out);
 }
 
+// Input 17 was always zero in v1, but its dormant weights were initialized
+// randomly. Clear just this column on the fork, including its Adam coordinates.
+inline void clear_speed_error_column(std::vector<float>& parameters) {
+    for (int row = 0; row < program_hidden; ++row)
+        parameters.at(row * navigation_inputs + DirectSpeedError) = 0.f;
+}
+
+inline Model split_from_speed_error(const Model& source) {
+    if (source.study != Study::SpeedError || source.kind != Kind::ProgramNonlinear)
+        throw std::runtime_error("Split motor requires a direct speed parent");
+    Model out = source;
+    out.kind = Kind::Split;
+    out.study = Study::Split;
+    out.weights.assign(split_parameters,0.f);
+    for (int row=0;row<split_hidden;++row) {
+        const int old=row%program_hidden;
+        for (int col=0;col<navigation_inputs;++col) {
+            const int k=row*navigation_inputs+col;
+            if (trainable_parameter(k,out.kind)) out.weights[k]=source.weights[old*navigation_inputs+col];
+        }
+        out.weights[navigation_inputs*split_hidden+row]=source.weights[navigation_inputs*program_hidden+old];
+    }
+    for (int a=0;a<3;++a) {
+        for (int j=0;j<program_hidden;++j)
+            out.weights[split_readout+a*split_hidden+(a==0?0:program_hidden)+j]=source.weights[512+a*program_hidden+j];
+        out.weights[split_bias+a]=source.weights[560+a];
+        if (a>0) for(int col=0;col<navigation_inputs;++col)
+            if(!propulsion_input(col))out.frozen_skip[a*navigation_inputs+col]=0.f;
+    }
+    validate_model(out);
+    return out;
+}
+
 inline Model initial_program_model(const Model& source, Study study) {
     validate_model(source);
+    if (study == Study::Split) return split_from_speed_error(source);
+    if (study == Study::SpeedError && source.study != Study::RateResponse && source.study != Study::SpeedError)
+        throw std::runtime_error("Direct feedback requires a rate-response parent");
+    if (source.study == Study::SpeedError && study != source.study)
+        throw std::runtime_error("Cannot discard a trained speed input");
     Model out;
     out.kind = kind_for(study); out.study = study; out.material = source.material;
     out.frozen_base = source.frozen_base;
     out.weights.assign(spec(out.kind).num_params(), 0.f);
     if (out.kind == source.kind) {
         out.weights = source.weights; out.frozen_skip = source.frozen_skip;
+        if (study == Study::SpeedError && source.study != study) clear_speed_error_column(out.weights);
     } else if (out.kind == Kind::ProgramScalar && actions(source.kind) == 1) {
         out.weights = source.weights;
     } else if (out.kind == Kind::ProgramLinear && actions(source.kind) == 1) {
@@ -252,8 +335,8 @@ inline void write_model(const std::string& path, const Model& model) {
     if (model.kind >= Kind::ProgramScalar) {
         validate_model(model);
         checkpoint::Writer out;
-        out.value<uint32_t>(0x4f594654); out.value<uint32_t>(3);
-        out.value(model.kind); out.value(feature_schema(model.kind));
+        out.value<uint32_t>(0x4f594654); out.value<uint32_t>(model.kind == Kind::Split ? 5 : model.study == Study::SpeedError ? 4 : 3);
+        out.value(model.kind); out.value(feature_schema(model.kind, model.study));
         out.value<uint32_t>(navigation_inputs); out.value<uint32_t>(actions(model.kind));
         out.value(model.study); out.value(model.material); out.value(model.frozen_base);
         out.array(model.frozen_skip); out.array(model.weights);
@@ -283,15 +366,23 @@ inline Model read_model(const std::string& path) {
             throw std::runtime_error("Unsupported phase-aware steering feature layout");
         for (float& value : model.frozen_base) value = in.value<float>();
         model.weights = in.array<float>(spec().num_params());
-    } else if (version == 3) {
+    } else if (version == 3 || version == 4 || version == 5) {
+#ifndef CUDARL_SPLIT_MOTOR
+        if (version == 5) throw std::runtime_error("Split motor requires the research decoder");
+#endif
+#ifndef CUDARL_SPEED_ERROR
+        if (version == 4) throw std::runtime_error("Direct speed feedback requires its research observer");
+#endif
         model.kind = in.value<Kind>();
-        if (model.kind < Kind::ProgramScalar || model.kind > Kind::ProgramNonlinear ||
-            in.value<uint32_t>() != feature_schema(model.kind) ||
+        const auto layout = in.value<uint32_t>();
+        if (model.kind < Kind::ProgramScalar || model.kind > Kind::Split || (version==5)!=(model.kind==Kind::Split) ||
             in.value<uint32_t>() != navigation_inputs || in.value<uint32_t>() != static_cast<uint32_t>(actions(model.kind)))
             throw std::runtime_error("Unsupported motor program layout");
         model.study = in.value<Study>(); model.material = in.value<Material>();
+        if ((version == 4) != (model.study == Study::SpeedError) || layout != feature_schema(model.kind, model.study))
+            throw std::runtime_error("Motor program observation mismatch");
         model.frozen_base = in.value<decltype(model.frozen_base)>();
-        model.frozen_skip = in.array<float>(96); model.weights = in.array<float>(563);
+        model.frozen_skip = in.array<float>(96); model.weights = in.array<float>(spec(model.kind).num_params());
     } else {
         throw std::runtime_error("Unsupported steering policy checkpoint version");
     }
@@ -356,6 +447,10 @@ CUDARL_HD inline void observe_program(const NavigationWorld& world, float applie
     out[RequestedCourseRate] = config.desired_course_rate_rad_s / (8.f * pi / 180.f);
     out[PassiveYawPosition] = world.motion.body.angle[2] / .2f;
     out[PassiveYawVelocity] = world.motion.body.velocity[8] / (4.f * pi * .2f);
+    // Same causal whole-beat horizontal displacement used for speed scoring.
+    // Slow fresh motion (including rest) is informative even without a course.
+    if (config.study >= Study::SpeedError && sample.fresh)
+        out[DirectSpeedError] = (physics::norm(sample.velocity_m_s) - config.target_speed_m_s) / requested_speed_m_s;
 }
 
 } // namespace cudarl::flexible_tail::steering

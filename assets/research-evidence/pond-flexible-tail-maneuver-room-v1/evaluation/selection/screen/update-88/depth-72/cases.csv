@@ -1,0 +1,9 @@
+suite,depth_mm,case,seed,fault,pass,accepted_substeps,attempted_substeps,simulated_s,min_clearance_mm,max_stall_controls,close_s,unique_cells,cw_arc_deg,ccw_arc_deg,first_exit_s,max_depth_error_mm,max_tilt_deg
+approach,72,approach_ccw,1833833067,0,1,96000,96000,120,59.83778834,0,0,42,0,0,-1,0,0
+approach,72,approach_cw,1833833067,0,1,96000,96000,120,39.74338248,0,0,39,0,0,-1,0,0
+parallel,72,parallel_ccw,1833833067,0,1,96000,96000,120,3.8591919,0,6.64,39,0,2.416775531,10.72,0,0
+parallel,72,parallel_cw,1833833067,2,0,61117,61118,76.39625,-0.01017196246,0,50.64,13,48.72328642,0,-1,0,0
+inward,72,inward_ccw,1833833067,0,1,96000,96000,120,7.838571444,0,1.76,35,0,0.8116971554,5.92,0,0
+inward,72,inward_cw,1833833067,0,1,96000,96000,120,9.133128449,0,1.12,35,0.5283571513,0,4.64,0,0
+interior,72,interior_rest,1833833067,0,1,96000,96000,120,56.67409301,0,0,35,0,0,-1,0,0
+interior,72,interior_moving,1833833067,0,1,96000,96000,120,56.00738898,0,0,41,0,0,-1,0,0
