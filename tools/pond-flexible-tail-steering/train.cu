@@ -66,6 +66,11 @@ const char* practice_name(Practice value) {
 #ifdef CUDARL_DIVERSE_REQUESTS
     return "diverse-requests-v1";
 #endif
+#if defined(CUDARL_HEADING_STEPS_WIDE)
+    return "heading-steps-v2-wide";
+#elif defined(CUDARL_HEADING_STEPS)
+    return "heading-steps-v1";
+#endif
     return value == Practice::Mixed15And30 ? "mixed-15-30" : "original";
 }
 
@@ -194,12 +199,19 @@ __global__ void initialize_lanes(Lane* lanes) {
 #ifdef CUDARL_DIVERSE_REQUESTS
 #include "diverse-requests.cuh"
 #endif
+#ifdef CUDARL_HEADING_STEPS
+#include "heading-steps.cuh"
+#endif
 CUDARL_HD inline tail::steering::Config lane_program_config(const Lane& lane, int index,
                                                            tail::steering::Config config) {
     const uint32_t draw = lane.episode > 0 ? lane.episode - 1 : 0;
 #ifdef CUDARL_DIVERSE_REQUESTS
     if(lane.state.navigation.leg_count==1)
         return diverse::request(index,draw,lane.state.navigation.motion.controls,config);
+#endif
+#ifdef CUDARL_HEADING_STEPS
+    if (lane.state.navigation.leg_count == 1)
+        return heading_steps::request(index, draw, lane.state.navigation.motion.controls, config);
 #endif
     if (config.study >= tail::steering::Study::Speed) {
         constexpr float speeds[]{.006f, .008f, .012f};
@@ -239,6 +251,8 @@ __global__ void start_needed(Lane* lanes, Counts* counts, const tail::Navigation
     fast::initialize(lane.state, starts[source], lane.angle_rad, feedback);
 #ifdef CUDARL_DIVERSE_REQUESTS
     if (!lane.state.fault) diverse::begin(lane,index);
+#elif defined(CUDARL_HEADING_STEPS)
+    if (!lane.state.fault) heading_steps::begin(lane, index);
 #else
     if (program.study >= tail::steering::Study::Rate) {
         // A rate request begins at the measured incoming course. Only that
@@ -388,6 +402,14 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const float* sampled,
         ? fast::advance_program(lane.state, sample, gait, pond, held, action_controls)
         : fast::advance(lane.state, sample[0], gait, pond, action_controls);
     rewards[index] = result.reward;
+#ifdef CUDARL_HEADING_STEPS
+    if (!result.done && lane.state.navigation.leg_count == 1) {
+        heading_steps::maybe_step(lane, index, lane.episode > 0 ? lane.episode - 1 : 0);
+        auto& request = lane.state.navigation.motion.request;
+        request.terminal_velocity_m_s = request.heading * lane_program_config(lane, index, program).target_speed_m_s;
+        fast::update_motion_metrics(lane.state);
+    }
+#endif
 #ifdef CUDARL_DIVERSE_REQUESTS
     // V(next) reads both the request vector and the requested-speed feature.
     // Keep those consistent on switch boundaries, including at rollout ends.
@@ -403,7 +425,13 @@ __global__ void move_lanes(Lane* lanes, Counts* counts, const float* sampled,
     if (!result.fault && result.controls > 0) {
         const float target = held.target_speed_m_s;
         const float e = fabsf(lane.state.rolling_speed_m_s - target) / .003f;
+#ifdef CUDARL_HEADING_STEPS
+        // Heading-step run 1 learned to slow to ~8 mm/s when asked for 12 (slower
+        // turns are easier to align); weigh holding the requested speed more.
+        const float cost = 1.5f * (e < 1.f ? .5f * e * e : e - .5f);
+#else
         const float cost = .60f * (e < 1.f ? .5f * e * e : e - .5f);
+#endif
         rewards[index] -= result.controls * tail::motor_control_s * cost;
     }
 #endif

@@ -24,7 +24,7 @@ struct Record {
         for(int i=0;i<=tail::stations;++i)q.spine[i]=s.spine_m[i];
         // The scratch state has no clearance minimum to report. Do not stop
         // collecting future probes on an inconclusive broad bound.
-        return INFINITY;
+        return 1e300;
     }
 };
 struct Certified {

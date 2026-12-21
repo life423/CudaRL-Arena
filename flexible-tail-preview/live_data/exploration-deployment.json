@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "date": "2026-11-25",
+  "date": "2026-12-21",
   "registered_project": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\flexible-tail-preview\\project.godot",
   "motor_study": "rate-response-v1",
   "motor_update": 88,
-  "chooser_study": "appended-coverage-v3",
-  "chooser_update": 16,
-  "diagnostic_passes": 12,
-  "endurance_passes": 4,
-  "clearance_stops": 0,
   "resets": 0,
   "UI_checks": 280,
-  "native_Godot_parity_states": 3750,
-  "max_COM_difference_m": 0,
   "original_motor_available": false,
   "original_native_backup": "C:\\Users\\aiand\\Documents\\programming\\CudaRL-Arena\\.worktrees\\minimal-foundation\\build\\flexible-tail\\reliable-chooser-v1-corrected\\protected-original-godot",
   "training_active": false,
@@ -40,15 +33,15 @@
     },
     {
       "path": "flexible-tail-preview/addons/flexible_tail_live/bin/flexible_tail_live.dll",
-      "sha256": "FB9FE791A6F93C397BDA9C3A5B0E57ABD2B91E77C09B0108429B35A3F2E31F88"
+      "sha256": "E69F44EB2FC79C35BD9F676D555EE4220C0B2F9F4AD2D1EEE7FBE3102BAECB76"
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.gd",
-      "sha256": "63EC6F7F69EABFC7235844CA46A98B41558848DE03A8C1EDCD1F2C25A7CBB352"
+      "sha256": "BBCFDABF11738E4217BA442BB7202DCCD7868009E4D51EFFCF62597631F3FC48"
     },
     {
       "path": "flexible-tail-preview/flexible_tail_preview.tscn",
-      "sha256": "1C792D738D7766EFF8D40F2F326882EB6FCF39CAC2862E0388E6B37F4F837D53"
+      "sha256": "3B47D1BD55913CE27DB58C22664CB738C7E7D5A2B18905217639ECD42CE52906"
     },
     {
       "path": "flexible-tail-preview/habitat.json",
@@ -59,31 +52,21 @@
       "sha256": "DAC82FD96B2D37D984EFE13B02C6C31F8F0E3617EF6A79A2034936BE8466DE66"
     },
     {
-      "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323",
-      "path": "flexible-tail-preview/live_data/exploration-chooser-appended-16.bin"
+      "path": "flexible-tail-preview/live_data/exploration-chooser-appended-16.bin",
+      "sha256": "3B0B68C1CD89F6FE8CBA2DFCDDE591CDE5A8C145856D36368ECC2E9DA8594323"
     }
   ],
-  "active_chooser_file": "exploration-chooser-appended-16.bin",
-  "mean_individual_coverage": 0.4391304348,
-  "maximum_slow_interval_s": 8.14,
-  "continuous_coverage_cases": 4,
-  "continuous_physical_passes": 4,
-  "continuous_horizon_s": 1800,
-  "minimum_individual_coverage": 0.4260869565,
-  "continuous_faults": 0,
-  "chooser_inputs": 35,
-  "chooser_model_version": 5,
   "viewer_date": "2026-12-16",
   "recorded_study": "pond-flexible-tail-long-memory-v1",
   "recorded_chooser_step": 16,
   "viewer_files": [
     {
       "path": "flexible-tail-preview/project.godot",
-      "sha256": "87D21AC8388CDCDD2E05C4E1B679A82F6CB3C6132CE797D7E2B27725630C6692"
+      "sha256": "CFBDB694052728AB87FBFA8BD68C02A32FCC2EDF24C8128E73968855397F2912"
     },
     {
       "path": "flexible-tail-preview/pond_locator.gd",
-      "sha256": "49028603B23E4F3964FADF6A01CA101D997E138C32DD44D6B8613AA207EEF086"
+      "sha256": "CBF5A47C18B8D584FC237B1F987EC815EFB0A45792D4182FE40E05FA6C36AA5A"
     },
     {
       "path": "flexible-tail-preview/swim_recording.gd",
@@ -133,5 +116,61 @@
       "path": "flexible-tail-preview/recordings/hold.json",
       "sha256": "050697640DF8F7ECBBB1B7194ABFA898589012F56BA0D2CBDB19EBCAA3D63F97"
     }
-  ]
+  ],
+  "chooser_study": "appended-coverage-v3",
+  "chooser_update": 16,
+  "diagnostic_passes": 12,
+  "endurance_passes": 4,
+  "clearance_stops": 0,
+  "active_chooser_file": "exploration-chooser-appended-16.bin",
+  "mean_individual_coverage": 0.4391304348,
+  "maximum_slow_interval_s": 8.14,
+  "continuous_coverage_cases": 4,
+  "continuous_physical_passes": 4,
+  "continuous_horizon_s": 1800,
+  "minimum_individual_coverage": 0.4260869565,
+  "continuous_faults": 0,
+  "chooser_inputs": 35,
+  "chooser_model_version": 5,
+  "native_Godot_parity_states": 3750,
+  "max_COM_difference_m": 0,
+  "unqualified_chooser": {
+    "chooser_study": "whole-pond-v1 (train-v7)",
+    "chooser_update": 2300,
+    "clearance_stops": 2,
+    "native_Godot_parity_states": 2249,
+    "max_COM_difference_m": 6.9e-8,
+    "active_chooser_file": "exploration-chooser-whole-pond-2300.bin",
+    "mean_individual_coverage": 0.816,
+    "continuous_horizon_s": 1800,
+    "minimum_individual_coverage": 0.536,
+    "continuous_faults": 2,
+    "chooser_inputs": 48,
+    "chooser_model_version": "WPND 1 (expanded to 2 on load)",
+    "active_chooser_label": "whole-pond 2300",
+    "chooser_sampling": "samples its trained policy; std::mt19937 seeded 0x5EED0000 + restart number",
+    "clearance_guard": "local wet-clearance certificate (CUDARL_LOCAL_WET_CLEARANCE, footprint, capsule proof)",
+    "qualification": {
+      "selection_sets": {
+        "runs": 84,
+        "stop_free": 84
+      },
+      "confirmation_sets": {
+        "runs": 104,
+        "stop_free": 102,
+        "mean_reference_coverage": 0.816,
+        "installed_appended16_same_sets": {
+          "runs": 104,
+          "stop_free": 103,
+          "mean_reference_coverage": 0.423
+        }
+      },
+      "note": "Finite tests: about one guard stop per 26 swim-hours observed; not proof of indefinite safety."
+    },
+    "file": {
+      "path": "flexible-tail-preview/live_data/exploration-chooser-whole-pond-2300.bin",
+      "sha256": "AADD19ECA0B41D648D42615ABCF3BE832E3AC88F19DCDB47986FE21C917C3580"
+    },
+    "note": "Not qualified for this project (2 clearance stops). Newer whole-pond swimmers ship in the Swim & Feed app."
+  }
 }

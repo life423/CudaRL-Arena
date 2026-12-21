@@ -1,0 +1,5 @@
+case,depth_mm,simulated_s,fault,reference_cells,reference_coverage,local_reachable_cells,local_coverage,min_gap_mm,near_bank_s,max_stall_s,mean_speed_mm_s,decisions,straight,left,right,substeps
+endurance_godot_rest,72,3600,0,316,0.915942,316,0.825065,21.4724,0,4.64,14.4174,4499,287,1060,3152,2880000
+endurance_northeast,80,3600,0,294,0.852174,294,0.788204,29.0253,0,0,14.1388,4499,264,757,3478,2880000
+endurance_west,75,3600,0,301,0.872464,301,0.790026,7.58553,11.2,4.32,14.1776,4499,266,888,3345,2880000
+endurance_southwest,75,3600,0,302,0.875362,302,0.792651,24.2553,0,3.52,14.3291,4499,221,1006,3272,2880000

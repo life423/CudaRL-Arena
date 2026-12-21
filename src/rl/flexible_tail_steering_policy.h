@@ -53,9 +53,16 @@ inline Material read_material(const std::string& name) {
 inline Config read_program_config(const std::string& name, const std::string& material = "baseline") {
     Config c; c.study = read_study(name); c.material = read_material(material); return c;
 }
+// CUDARL_SLOW_SPEEDS (opt-in builds only) widens the requested speed range down to
+// 3 mm/s for slow-swim and braking practice; default builds keep 6-12 mm/s.
+#ifdef CUDARL_SLOW_SPEEDS
+inline constexpr float min_target_speed_m_s = .003f;
+#else
+inline constexpr float min_target_speed_m_s = .006f;
+#endif
 CUDARL_HD inline bool valid_config(const Config& c) {
     return c.study >= Study::None && c.study <= Study::Split && valid_material(c.material) &&
-        physics::finite_number(c.target_speed_m_s) && c.target_speed_m_s >= .006f && c.target_speed_m_s <= .012f &&
+        physics::finite_number(c.target_speed_m_s) && c.target_speed_m_s >= min_target_speed_m_s && c.target_speed_m_s <= .012f &&
         physics::finite_number(c.desired_course_rate_rad_s) && fabsf(c.desired_course_rate_rad_s) <= 8.f * pi / 180.f;
 }
 CUDARL_HD inline Kind kind_for(Study study) {

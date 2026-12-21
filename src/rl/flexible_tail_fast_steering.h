@@ -482,6 +482,9 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_late
                 const float speed_error = (world.rolling_speed_m_s - program->target_speed_m_s) / .003f;
                 reward += motor_control_s * .5f * movement_quality * expf(-speed_error * speed_error);
             }
+#ifndef CUDARL_HEADING_STEPS
+            // Heading-step practice requests zero rate while the held heading
+            // jumps; it scores only course alignment and speed.
             if (program->study >= steering::Study::Rate && reliable_course) {
                 const bool response = program->study >= steering::Study::RateResponse;
                 // Whole-beat COM course endpoints half a second apart reduce
@@ -502,6 +505,7 @@ CUDARL_HD CUDARL_DEVICE_NOINLINE Result advance(World& world, float sampled_late
                     }
                 }
             }
+#endif
         }
         if (!physics::finite_number(reward) || !physics::finite_number(world.course_error_rad)) {
             world.fault = Nonfinite;

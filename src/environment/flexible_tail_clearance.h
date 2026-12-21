@@ -185,6 +185,7 @@ CUDARL_HD inline double motion_wet_gap_m(const pond_geometry_v1::Parameters& pon
                                    pond.flat_radius_z_m/pond.water_radius_z_m);
         const auto head=body.position*physics::scale;
         const auto section=[&](physics::V a,physics::V b,double radius,double best) {
+            (void)best; // only the parallel-forecast build prunes with it
             const double sector=capsule_wet_gap(pond,a,b,radius,min_axis,min_flat);
 #ifdef CUDARL_LOCAL_CAPSULE_FOOTPRINT
 #if defined(CUDARL_PARALLEL_FORECAST) && defined(__CUDA_ARCH__)
@@ -219,7 +220,9 @@ CUDARL_HD inline double motion_wet_gap_m(const pond_geometry_v1::Parameters& pon
 #endif
             return sector;
         };
-        double local=section(head,head,.011,INFINITY);
+        // No earlier section bounds the head: any value above every possible gap
+        // works. (INFINITY is a float macro that overflows from 1e300 here.)
+        double local=section(head,head,.011,1e300);
         for (int link=0;link<stations;++link) {
 #if defined(CUDARL_PARALLEL_FORECAST) && defined(__CUDA_ARCH__)
             if(local<broad)return broad;
