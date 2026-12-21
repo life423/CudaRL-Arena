@@ -241,7 +241,7 @@ CUDARL_HD inline Result advance(World& w, const float* gait, const float* packed
             const auto risk = shore_boundary::observe(motor, pond);
             out.reward -= (decision_controls * motor_control_s) * risk.cost_per_second();
         }
-#elif !defined(CUDARL_CURVED_BANK) && !defined(CUDARL_MANEUVER_ROOM)
+#elif !defined(CUDARL_CURVED_BANK) && !defined(CUDARL_MANEUVER_ROOM) && !defined(CUDARL_WHOLE_POND)
         float senses[bank::inputs];
         bank::observe(motor.navigation.motion.body,w.pose,pond,sample.velocity_m_s,sample.reliable,senses);
         // Penalize an approaching loss of clearance, not proximity alone.

@@ -1,0 +1,600 @@
+update 2091 wall 5.5s reward/decision 0.0509 stops/h 0.82 cells/ep 0.33 entropy 0.43 | ms start 862 obs 25 draft 1955 proofs 445 step 2191 ppo 21
+  queries warm 150081 decision 641556 mean kcycles 673.47 slow(>1M) 50407
+update 2092 wall 9.1s reward/decision 0.1765 stops/h 0.00 cells/ep 0.00 entropy 0.75 | ms start 0 obs 15 draft 1567 proofs 1 step 1946 ppo 15
+  queries warm 0 decision 3634 mean kcycles 402.58 slow(>1M) 416
+update 2093 wall 12.8s reward/decision 0.1691 stops/h 0.27 cells/ep 7.00 entropy 0.75 | ms start 29 obs 26 draft 1517 proofs 172 step 2001 ppo 14
+  queries warm 0 decision 16899 mean kcycles 9582.55 slow(>1M) 1472
+update 2094 wall 16.3s reward/decision 0.1786 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 17 draft 1527 proofs 9 step 1944 ppo 20
+  queries warm 0 decision 19786 mean kcycles 612.19 slow(>1M) 3584
+update 2095 wall 19.9s reward/decision 0.1783 stops/h 0.00 cells/ep 0.00 entropy 0.67 | ms start 0 obs 15 draft 1591 proofs 1 step 1964 ppo 16
+  queries warm 0 decision 13312 mean kcycles 119.56 slow(>1M) 0
+update 2096 wall 23.6s reward/decision 0.1777 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 15 draft 1664 proofs 0 step 1936 ppo 17
+  queries warm 0 decision 5683 mean kcycles 119.41 slow(>1M) 0
+update 2097 wall 27.0s reward/decision 0.1805 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 15 draft 1511 proofs 0 step 1937 ppo 17
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2098 wall 30.5s reward/decision 0.1788 stops/h 0.00 cells/ep 0.00 entropy 0.70 | ms start 0 obs 15 draft 1507 proofs 0 step 1908 ppo 13
+  queries warm 0 decision 3125 mean kcycles 116.94 slow(>1M) 0
+update 2099 wall 33.9s reward/decision 0.1761 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 1 obs 14 draft 1510 proofs 0 step 1905 ppo 13
+  queries warm 0 decision 8429 mean kcycles 123.22 slow(>1M) 0
+update 2100 wall 37.2s reward/decision 0.1788 stops/h 0.00 cells/ep 0.00 entropy 0.67 | ms start 0 obs 15 draft 1309 proofs 0 step 1885 ppo 14
+  queries warm 0 decision 222 mean kcycles 114.21 slow(>1M) 0
+update 2101 wall 40.6s reward/decision 0.1811 stops/h 0.00 cells/ep 0.00 entropy 0.67 | ms start 0 obs 14 draft 1474 proofs 0 step 1878 ppo 15
+  queries warm 0 decision 675 mean kcycles 113.33 slow(>1M) 0
+update 2102 wall 43.5s reward/decision 0.1787 stops/h 0.00 cells/ep 0.00 entropy 0.65 | ms start 0 obs 15 draft 1031 proofs 0 step 1907 ppo 14
+  queries warm 0 decision 2021 mean kcycles 115.10 slow(>1M) 0
+update 2103 wall 46.9s reward/decision 0.1765 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 30 draft 1465 proofs 92 step 1811 ppo 12
+  queries warm 0 decision 9578 mean kcycles 4662.83 slow(>1M) 5568
+update 2104 wall 50.2s reward/decision 0.1767 stops/h 0.00 cells/ep 0.00 entropy 0.63 | ms start 0 obs 14 draft 1443 proofs 0 step 1781 ppo 14
+  queries warm 0 decision 1075 mean kcycles 114.77 slow(>1M) 0
+update 2105 wall 52.6s reward/decision 0.1753 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 16 draft 299 proofs 0 step 2109 ppo 18
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2106 wall 55.3s reward/decision 0.1720 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 1 obs 16 draft 503 proofs 0 step 2165 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2107 wall 58.0s reward/decision 0.1732 stops/h 0.00 cells/ep 0.00 entropy 0.49 | ms start 0 obs 16 draft 751 proofs 0 step 1893 ppo 16
+  queries warm 0 decision 143 mean kcycles 112.84 slow(>1M) 0
+update 2108 wall 61.5s reward/decision 0.1716 stops/h 0.00 cells/ep 0.00 entropy 0.48 | ms start 0 obs 15 draft 1512 proofs 0 step 1915 ppo 20
+  queries warm 0 decision 1943 mean kcycles 123.68 slow(>1M) 0
+update 2109 wall 65.0s reward/decision 0.1636 stops/h 0.00 cells/ep 0.00 entropy 0.45 | ms start 0 obs 16 draft 1552 proofs 1 step 1934 ppo 20
+  queries warm 0 decision 19558 mean kcycles 131.07 slow(>1M) 0
+update 2110 wall 68.6s reward/decision 0.1580 stops/h 0.00 cells/ep 0.00 entropy 0.44 | ms start 1 obs 15 draft 1586 proofs 2 step 1947 ppo 18
+  queries warm 0 decision 14401 mean kcycles 182.03 slow(>1M) 64
+update 2111 wall 74.2s reward/decision 0.1478 stops/h 0.27 cells/ep 80.00 entropy 0.42 | ms start 21 obs 26 draft 1654 proofs 159 step 2027 ppo 14
+  queries warm 211 decision 15626 mean kcycles 7356.78 slow(>1M) 5408
+update 2112 wall 77.9s reward/decision 0.1576 stops/h 0.00 cells/ep 0.00 entropy 0.43 | ms start 1 obs 18 draft 1765 proofs 7 step 1916 ppo 13
+  queries warm 0 decision 10807 mean kcycles 794.28 slow(>1M) 3136
+update 2113 wall 81.5s reward/decision 0.1557 stops/h 0.00 cells/ep 0.00 entropy 0.42 | ms start 0 obs 15 draft 1707 proofs 0 step 1906 ppo 13
+  queries warm 0 decision 165 mean kcycles 112.85 slow(>1M) 0
+update 2114 wall 85.1s reward/decision 0.1561 stops/h 0.00 cells/ep 0.00 entropy 0.40 | ms start 0 obs 15 draft 1665 proofs 1 step 1911 ppo 14
+  queries warm 0 decision 2158 mean kcycles 258.49 slow(>1M) 64
+update 2115 wall 88.9s reward/decision 0.1485 stops/h 0.27 cells/ep 92.00 entropy 0.42 | ms start 23 obs 20 draft 1561 proofs 141 step 2001 ppo 15
+  queries warm 0 decision 2055 mean kcycles 36113.58 slow(>1M) 1760
+update 2116 wall 92.3s reward/decision 0.1604 stops/h 0.00 cells/ep 0.00 entropy 0.45 | ms start 0 obs 16 draft 1512 proofs 0 step 1894 ppo 14
+  queries warm 0 decision 239 mean kcycles 113.28 slow(>1M) 0
+update 2117 wall 95.9s reward/decision 0.1596 stops/h 0.00 cells/ep 0.00 entropy 0.46 | ms start 1 obs 16 draft 1557 proofs 0 step 1965 ppo 16
+  queries warm 0 decision 452 mean kcycles 114.40 slow(>1M) 0
+update 2118 wall 99.3s reward/decision 0.1584 stops/h 0.00 cells/ep 0.00 entropy 0.48 | ms start 0 obs 15 draft 1503 proofs 0 step 1891 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2119 wall 103.0s reward/decision 0.1549 stops/h 0.00 cells/ep 0.00 entropy 0.49 | ms start 0 obs 15 draft 1627 proofs 0 step 1975 ppo 20
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2120 wall 106.6s reward/decision 0.1570 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 15 draft 1600 proofs 0 step 1956 ppo 16
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2121 wall 110.1s reward/decision 0.1523 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 15 draft 1536 proofs 0 step 1924 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2122 wall 113.7s reward/decision 0.1522 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 1 obs 17 draft 1605 proofs 0 step 2006 ppo 20
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2123 wall 117.5s reward/decision 0.1400 stops/h 0.27 cells/ep 129.00 entropy 0.56 | ms start 23 obs 20 draft 1539 proofs 139 step 2038 ppo 15
+  queries warm 0 decision 5819 mean kcycles 8157.48 slow(>1M) 2144
+update 2124 wall 120.3s reward/decision 0.1601 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 16 draft 859 proofs 0 step 1932 ppo 16
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2125 wall 123.8s reward/decision 0.1601 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 20 draft 1498 proofs 11 step 1907 ppo 18
+  queries warm 0 decision 8187 mean kcycles 1713.93 slow(>1M) 3008
+update 2126 wall 127.2s reward/decision 0.1623 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 28 draft 1395 proofs 37 step 1920 ppo 14
+  queries warm 0 decision 7241 mean kcycles 4408.22 slow(>1M) 5152
+update 2127 wall 130.1s reward/decision 0.1644 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 16 draft 1030 proofs 0 step 1912 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2128 wall 133.4s reward/decision 0.1616 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 15 draft 1324 proofs 0 step 1916 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2129 wall 136.9s reward/decision 0.1578 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 16 draft 1531 proofs 0 step 1901 ppo 17
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2130 wall 140.3s reward/decision 0.1555 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 15 draft 1473 proofs 0 step 1891 ppo 16
+  queries warm 0 decision 329 mean kcycles 113.32 slow(>1M) 0
+update 2131 wall 144.0s reward/decision 0.1421 stops/h 0.27 cells/ep 154.00 entropy 0.55 | ms start 3 obs 22 draft 1537 proofs 151 step 2002 ppo 14
+  queries warm 0 decision 4771 mean kcycles 21469.16 slow(>1M) 2464
+update 2132 wall 147.3s reward/decision 0.1492 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 14 draft 1300 proofs 0 step 1913 ppo 15
+  queries warm 0 decision 551 mean kcycles 114.62 slow(>1M) 0
+update 2133 wall 150.7s reward/decision 0.1450 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 16 draft 1503 proofs 3 step 1900 ppo 13
+  queries warm 0 decision 16668 mean kcycles 246.78 slow(>1M) 768
+update 2134 wall 154.2s reward/decision 0.1424 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 15 draft 1506 proofs 5 step 1904 ppo 15
+  queries warm 0 decision 16627 mean kcycles 258.16 slow(>1M) 992
+update 2135 wall 157.7s reward/decision 0.1371 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 17 draft 1526 proofs 13 step 1932 ppo 15
+  queries warm 0 decision 22033 mean kcycles 489.26 slow(>1M) 2560
+update 2136 wall 161.7s reward/decision 0.1249 stops/h 0.27 cells/ep 171.00 entropy 0.58 | ms start 343 obs 29 draft 1516 proofs 173 step 1998 ppo 15
+  queries warm 629 decision 31031 mean kcycles 3348.72 slow(>1M) 7136
+update 2137 wall 165.2s reward/decision 0.1341 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 15 draft 1531 proofs 1 step 1904 ppo 15
+  queries warm 0 decision 13653 mean kcycles 179.28 slow(>1M) 0
+update 2138 wall 168.6s reward/decision 0.1357 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 15 draft 1428 proofs 1 step 1907 ppo 15
+  queries warm 0 decision 4198 mean kcycles 224.76 slow(>1M) 0
+update 2139 wall 172.3s reward/decision 0.1173 stops/h 0.27 cells/ep 170.00 entropy 0.59 | ms start 12 obs 22 draft 1516 proofs 178 step 2002 ppo 13
+  queries warm 0 decision 11349 mean kcycles 15780.67 slow(>1M) 1984
+update 2140 wall 175.8s reward/decision 0.1287 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 15 draft 1501 proofs 6 step 1905 ppo 16
+  queries warm 0 decision 16166 mean kcycles 313.85 slow(>1M) 1152
+update 2141 wall 179.3s reward/decision 0.1243 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 16 draft 1550 proofs 6 step 1897 ppo 19
+  queries warm 0 decision 16337 mean kcycles 293.60 slow(>1M) 992
+update 2142 wall 183.1s reward/decision 0.1110 stops/h 0.27 cells/ep 188.00 entropy 0.63 | ms start 118 obs 28 draft 1513 proofs 202 step 1988 ppo 13
+  queries warm 0 decision 9204 mean kcycles 20703.24 slow(>1M) 2592
+update 2143 wall 186.5s reward/decision 0.1225 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 15 draft 1407 proofs 0 step 1907 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2144 wall 189.7s reward/decision 0.1186 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 14 draft 1420 proofs 0 step 1783 ppo 13
+  queries warm 0 decision 12453 mean kcycles 128.98 slow(>1M) 0
+update 2145 wall 193.4s reward/decision 0.1024 stops/h 0.27 cells/ep 203.00 entropy 0.62 | ms start 180 obs 17 draft 1443 proofs 128 step 1868 ppo 13
+  queries warm 0 decision 19796 mean kcycles 4129.43 slow(>1M) 1760
+update 2146 wall 196.8s reward/decision 0.1018 stops/h 0.27 cells/ep 187.00 entropy 0.62 | ms start 16 obs 21 draft 1405 proofs 138 step 1831 ppo 13
+  queries warm 0 decision 15598 mean kcycles 3837.82 slow(>1M) 4640
+update 2147 wall 200.0s reward/decision 0.1132 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 14 draft 1416 proofs 2 step 1748 ppo 12
+  queries warm 0 decision 4507 mean kcycles 444.55 slow(>1M) 320
+update 2148 wall 203.2s reward/decision 0.1122 stops/h 0.00 cells/ep 0.00 entropy 0.65 | ms start 0 obs 14 draft 1412 proofs 0 step 1757 ppo 12
+  queries warm 0 decision 20 mean kcycles 875.02 slow(>1M) 0
+update 2149 wall 206.4s reward/decision 0.1114 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 15 draft 1318 proofs 0 step 1883 ppo 14
+  queries warm 0 decision 624 mean kcycles 115.57 slow(>1M) 0
+update 2150 wall 209.9s reward/decision 0.1076 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 15 draft 1461 proofs 0 step 1961 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2151 wall 213.4s reward/decision 0.1080 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 15 draft 1516 proofs 0 step 1957 ppo 16
+  queries warm 0 decision 2383 mean kcycles 124.69 slow(>1M) 0
+update 2152 wall 217.0s reward/decision 0.1054 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 17 draft 1572 proofs 5 step 1973 ppo 16
+  queries warm 0 decision 10902 mean kcycles 335.01 slow(>1M) 1024
+update 2153 wall 220.2s reward/decision 0.1045 stops/h 0.00 cells/ep 0.00 entropy 0.67 | ms start 0 obs 14 draft 1450 proofs 0 step 1779 ppo 15
+  queries warm 0 decision 8792 mean kcycles 125.57 slow(>1M) 0
+update 2154 wall 223.6s reward/decision 0.1039 stops/h 0.00 cells/ep 0.00 entropy 0.66 | ms start 0 obs 17 draft 1456 proofs 8 step 1816 ppo 14
+  queries warm 0 decision 8177 mean kcycles 733.59 slow(>1M) 992
+update 2155 wall 227.2s reward/decision 0.0912 stops/h 0.27 cells/ep 220.00 entropy 0.66 | ms start 101 obs 28 draft 1384 proofs 154 step 1954 ppo 13
+  queries warm 0 decision 16945 mean kcycles 4695.85 slow(>1M) 6464
+update 2156 wall 230.1s reward/decision 0.1014 stops/h 0.00 cells/ep 0.00 entropy 0.67 | ms start 0 obs 14 draft 1142 proofs 0 step 1747 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2157 wall 233.7s reward/decision 0.1025 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 15 draft 1551 proofs 0 step 1994 ppo 13
+  queries warm 0 decision 6397 mean kcycles 120.19 slow(>1M) 0
+update 2158 wall 237.1s reward/decision 0.0985 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 15 draft 1479 proofs 3 step 1848 ppo 15
+  queries warm 0 decision 18522 mean kcycles 222.40 slow(>1M) 384
+update 2159 wall 240.6s reward/decision 0.0982 stops/h 0.00 cells/ep 0.00 entropy 0.70 | ms start 0 obs 15 draft 1548 proofs 2 step 1963 ppo 14
+  queries warm 0 decision 23123 mean kcycles 157.36 slow(>1M) 224
+update 2160 wall 244.5s reward/decision 0.0838 stops/h 0.27 cells/ep 221.00 entropy 0.71 | ms start 0 obs 27 draft 1618 proofs 195 step 1957 ppo 62
+  queries warm 0 decision 28102 mean kcycles 7245.30 slow(>1M) 6240
+update 2161 wall 248.2s reward/decision 0.0927 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 5 obs 26 draft 1641 proofs 29 step 2040 ppo 15
+  queries warm 640 decision 16940 mean kcycles 1511.81 slow(>1M) 4576
+update 2162 wall 251.8s reward/decision 0.0933 stops/h 0.00 cells/ep 0.00 entropy 0.74 | ms start 0 obs 16 draft 1570 proofs 3 step 1972 ppo 14
+  queries warm 0 decision 4281 mean kcycles 676.66 slow(>1M) 1027
+update 2163 wall 255.4s reward/decision 0.0965 stops/h 0.00 cells/ep 0.00 entropy 0.78 | ms start 0 obs 16 draft 1555 proofs 2 step 1973 ppo 14
+  queries warm 0 decision 22213 mean kcycles 157.52 slow(>1M) 0
+update 2164 wall 258.9s reward/decision 0.0910 stops/h 0.00 cells/ep 0.00 entropy 0.79 | ms start 0 obs 16 draft 1542 proofs 0 step 1970 ppo 14
+  queries warm 0 decision 2172 mean kcycles 114.65 slow(>1M) 0
+update 2165 wall 262.5s reward/decision 0.0895 stops/h 0.00 cells/ep 0.00 entropy 0.77 | ms start 0 obs 15 draft 1570 proofs 0 step 1970 ppo 16
+  queries warm 0 decision 3222 mean kcycles 120.48 slow(>1M) 0
+update 2166 wall 266.1s reward/decision 0.0890 stops/h 0.00 cells/ep 0.00 entropy 0.76 | ms start 0 obs 18 draft 1590 proofs 5 step 1966 ppo 14
+  queries warm 0 decision 15689 mean kcycles 381.34 slow(>1M) 1728
+update 2167 wall 269.6s reward/decision 0.0872 stops/h 0.00 cells/ep 0.00 entropy 0.77 | ms start 0 obs 18 draft 1528 proofs 6 step 1928 ppo 13
+  queries warm 0 decision 23677 mean kcycles 409.59 slow(>1M) 2880
+update 2168 wall 273.3s reward/decision 0.0605 stops/h 0.55 cells/ep 217.00 entropy 0.75 | ms start 99 obs 28 draft 1396 proofs 297 step 1915 ppo 12
+  queries warm 160 decision 22177 mean kcycles 5936.20 slow(>1M) 6272
+update 2169 wall 276.5s reward/decision 0.0861 stops/h 0.00 cells/ep 0.00 entropy 0.74 | ms start 0 obs 14 draft 1443 proofs 1 step 1744 ppo 14
+  queries warm 0 decision 12931 mean kcycles 137.02 slow(>1M) 0
+update 2170 wall 280.1s reward/decision 0.0703 stops/h 0.27 cells/ep 234.00 entropy 0.76 | ms start 98 obs 21 draft 1457 proofs 171 step 1833 ppo 12
+  queries warm 640 decision 9189 mean kcycles 9200.87 slow(>1M) 1952
+update 2171 wall 283.4s reward/decision 0.0848 stops/h 0.00 cells/ep 0.00 entropy 0.76 | ms start 0 obs 14 draft 1444 proofs 0 step 1753 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2172 wall 286.6s reward/decision 0.0847 stops/h 0.00 cells/ep 0.00 entropy 0.75 | ms start 0 obs 14 draft 1437 proofs 0 step 1747 ppo 11
+  queries warm 0 decision 1055 mean kcycles 112.33 slow(>1M) 0
+update 2173 wall 289.8s reward/decision 0.0852 stops/h 0.00 cells/ep 0.00 entropy 0.74 | ms start 0 obs 15 draft 1405 proofs 2 step 1754 ppo 12
+  queries warm 0 decision 10327 mean kcycles 329.13 slow(>1M) 685
+update 2174 wall 293.0s reward/decision 0.0843 stops/h 0.00 cells/ep 0.00 entropy 0.73 | ms start 0 obs 16 draft 1432 proofs 6 step 1748 ppo 14
+  queries warm 0 decision 9253 mean kcycles 866.30 slow(>1M) 2768
+update 2175 wall 296.3s reward/decision 0.0842 stops/h 0.00 cells/ep 0.00 entropy 0.75 | ms start 0 obs 14 draft 1538 proofs 0 step 1745 ppo 14
+  queries warm 0 decision 2740 mean kcycles 114.18 slow(>1M) 0
+update 2176 wall 299.5s reward/decision 0.0812 stops/h 0.00 cells/ep 0.00 entropy 0.77 | ms start 0 obs 15 draft 1449 proofs 4 step 1746 ppo 12
+  queries warm 0 decision 8090 mean kcycles 394.29 slow(>1M) 1024
+update 2177 wall 303.1s reward/decision 0.0672 stops/h 0.27 cells/ep 229.00 entropy 0.75 | ms start 24 obs 21 draft 1430 proofs 218 step 1826 ppo 19
+  queries warm 426 decision 7625 mean kcycles 16484.15 slow(>1M) 3200
+update 2178 wall 306.3s reward/decision 0.0807 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 14 draft 1467 proofs 0 step 1740 ppo 19
+  queries warm 0 decision 6752 mean kcycles 121.59 slow(>1M) 0
+update 2179 wall 309.6s reward/decision 0.0779 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 14 draft 1458 proofs 0 step 1786 ppo 14
+  queries warm 0 decision 1946 mean kcycles 115.54 slow(>1M) 0
+update 2180 wall 313.0s reward/decision 0.0757 stops/h 0.00 cells/ep 0.00 entropy 0.70 | ms start 0 obs 15 draft 1486 proofs 5 step 1850 ppo 15
+  queries warm 0 decision 17745 mean kcycles 313.28 slow(>1M) 1200
+update 2181 wall 316.5s reward/decision 0.0754 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 15 draft 1568 proofs 1 step 1862 ppo 14
+  queries warm 0 decision 14240 mean kcycles 137.36 slow(>1M) 0
+update 2182 wall 319.8s reward/decision 0.0746 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 14 draft 1460 proofs 0 step 1822 ppo 17
+  queries warm 0 decision 4890 mean kcycles 116.54 slow(>1M) 0
+update 2183 wall 323.3s reward/decision 0.0642 stops/h 0.27 cells/ep 247.00 entropy 0.69 | ms start 0 obs 28 draft 1470 proofs 150 step 1794 ppo 91
+  queries warm 0 decision 7385 mean kcycles 11090.95 slow(>1M) 3232
+update 2184 wall 327.6s reward/decision 0.0526 stops/h 0.00 cells/ep 256.92 entropy 0.59 | ms start 732 obs 18 draft 1547 proofs 19 step 1939 ppo 17
+  queries warm 147226 decision 243311 mean kcycles 607.60 slow(>1M) 23823
+update 2185 wall 332.8s reward/decision 0.0791 stops/h 1.10 cells/ep 108.43 entropy 0.55 | ms start 644 obs 40 draft 1851 proofs 361 step 2316 ppo 15
+  queries warm 1079 decision 405839 mean kcycles 1496.68 slow(>1M) 47222
+update 2186 wall 336.6s reward/decision 0.1787 stops/h 0.00 cells/ep 258.00 entropy 0.78 | ms start 3 obs 18 draft 1633 proofs 5 step 2106 ppo 15
+  queries warm 0 decision 6730 mean kcycles 504.24 slow(>1M) 1163
+update 2187 wall 339.9s reward/decision 0.1793 stops/h 0.00 cells/ep 0.00 entropy 0.78 | ms start 0 obs 14 draft 1411 proofs 0 step 1886 ppo 13
+  queries warm 0 decision 3703 mean kcycles 116.60 slow(>1M) 0
+update 2188 wall 343.2s reward/decision 0.1802 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 14 draft 1437 proofs 0 step 1823 ppo 14
+  queries warm 0 decision 2582 mean kcycles 115.51 slow(>1M) 0
+update 2189 wall 346.4s reward/decision 0.1747 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 14 draft 1356 proofs 0 step 1814 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2190 wall 350.2s reward/decision 0.1638 stops/h 0.27 cells/ep 20.00 entropy 0.72 | ms start 104 obs 15 draft 1504 proofs 133 step 1959 ppo 13
+  queries warm 0 decision 14618 mean kcycles 3875.10 slow(>1M) 1376
+update 2191 wall 353.6s reward/decision 0.1677 stops/h 0.27 cells/ep 31.00 entropy 0.73 | ms start 0 obs 17 draft 1445 proofs 141 step 1807 ppo 28
+  queries warm 0 decision 3880 mean kcycles 14721.85 slow(>1M) 1632
+update 2192 wall 356.7s reward/decision 0.1657 stops/h 0.27 cells/ep 31.00 entropy 0.72 | ms start 30 obs 14 draft 937 proofs 140 step 2003 ppo 13
+  queries warm 0 decision 1954 mean kcycles 52820.88 slow(>1M) 800
+update 2193 wall 359.9s reward/decision 0.1776 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 14 draft 1318 proofs 0 step 1766 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2194 wall 363.4s reward/decision 0.1650 stops/h 0.27 cells/ep 41.00 entropy 0.72 | ms start 98 obs 15 draft 1434 proofs 130 step 1855 ppo 13
+  queries warm 0 decision 2820 mean kcycles 41638.90 slow(>1M) 1458
+update 2195 wall 366.3s reward/decision 0.1780 stops/h 0.00 cells/ep 0.00 entropy 0.73 | ms start 0 obs 14 draft 1137 proofs 0 step 1744 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2196 wall 369.5s reward/decision 0.1746 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 13 draft 1385 proofs 1 step 1740 ppo 14
+  queries warm 0 decision 6282 mean kcycles 193.68 slow(>1M) 0
+update 2197 wall 372.6s reward/decision 0.1773 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 14 draft 1388 proofs 0 step 1735 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2198 wall 375.8s reward/decision 0.1778 stops/h 0.00 cells/ep 0.00 entropy 0.72 | ms start 0 obs 14 draft 1405 proofs 0 step 1737 ppo 13
+  queries warm 0 decision 1819 mean kcycles 113.14 slow(>1M) 0
+update 2199 wall 378.5s reward/decision 0.1669 stops/h 0.00 cells/ep 0.00 entropy 0.65 | ms start 0 obs 14 draft 883 proofs 0 step 1746 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2200 wall 380.3s reward/decision 0.1708 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 14 draft 87 proofs 0 step 1744 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2201 wall 382.4s reward/decision 0.1735 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 14 draft 263 proofs 0 step 1749 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2202 wall 385.6s reward/decision 0.1728 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 1404 proofs 0 step 1749 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2203 wall 388.8s reward/decision 0.1653 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 18 draft 1413 proofs 11 step 1770 ppo 14
+  queries warm 0 decision 6411 mean kcycles 1712.56 slow(>1M) 4282
+update 2204 wall 392.1s reward/decision 0.1585 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 15 draft 1483 proofs 2 step 1844 ppo 14
+  queries warm 0 decision 1804 mean kcycles 1096.03 slow(>1M) 600
+update 2205 wall 395.7s reward/decision 0.1618 stops/h 0.00 cells/ep 269.00 entropy 0.51 | ms start 169 obs 14 draft 1480 proofs 0 step 1897 ppo 15
+  queries warm 0 decision 206 mean kcycles 112.70 slow(>1M) 0
+update 2206 wall 399.0s reward/decision 0.1588 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 14 draft 1469 proofs 1 step 1779 ppo 14
+  queries warm 0 decision 5090 mean kcycles 114.22 slow(>1M) 0
+update 2207 wall 402.4s reward/decision 0.1575 stops/h 0.00 cells/ep 0.00 entropy 0.50 | ms start 0 obs 14 draft 1500 proofs 0 step 1839 ppo 17
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2208 wall 405.7s reward/decision 0.1574 stops/h 0.00 cells/ep 276.00 entropy 0.47 | ms start 0 obs 14 draft 1481 proofs 0 step 1813 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2209 wall 409.1s reward/decision 0.1646 stops/h 0.00 cells/ep 0.00 entropy 0.48 | ms start 29 obs 14 draft 1462 proofs 0 step 1913 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2210 wall 412.5s reward/decision 0.1578 stops/h 0.00 cells/ep 0.00 entropy 0.50 | ms start 0 obs 15 draft 1501 proofs 0 step 1866 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2211 wall 415.9s reward/decision 0.1549 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 15 draft 1348 proofs 0 step 1938 ppo 16
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2212 wall 419.4s reward/decision 0.1518 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 16 draft 1562 proofs 0 step 1989 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2213 wall 423.1s reward/decision 0.1464 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 17 draft 1643 proofs 0 step 1999 ppo 16
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2214 wall 426.9s reward/decision 0.1447 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 16 draft 1717 proofs 0 step 1984 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2215 wall 430.6s reward/decision 0.1392 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 15 draft 1709 proofs 0 step 1979 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2216 wall 434.3s reward/decision 0.1379 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 1 obs 16 draft 1681 proofs 0 step 2023 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2217 wall 438.1s reward/decision 0.1394 stops/h 0.00 cells/ep 255.00 entropy 0.58 | ms start 93 obs 16 draft 1612 proofs 0 step 2060 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2218 wall 441.4s reward/decision 0.1356 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 0 obs 15 draft 1381 proofs 0 step 1826 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2219 wall 444.7s reward/decision 0.1407 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 1515 proofs 0 step 1816 ppo 14
+  queries warm 0 decision 2476 mean kcycles 117.48 slow(>1M) 0
+update 2220 wall 448.0s reward/decision 0.1431 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 15 draft 1244 proofs 0 step 1962 ppo 16
+  queries warm 0 decision 2859 mean kcycles 127.29 slow(>1M) 0
+update 2221 wall 451.3s reward/decision 0.1484 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 15 draft 1402 proofs 0 step 1876 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2222 wall 453.8s reward/decision 0.1564 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 15 draft 641 proofs 0 step 1884 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2223 wall 456.8s reward/decision 0.1598 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 15 draft 1017 proofs 0 step 1867 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2224 wall 459.3s reward/decision 0.1612 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 707 proofs 0 step 1803 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2225 wall 462.4s reward/decision 0.1580 stops/h 0.00 cells/ep 267.00 entropy 0.49 | ms start 17 obs 14 draft 1160 proofs 0 step 1877 ppo 19
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2226 wall 465.9s reward/decision 0.1544 stops/h 0.00 cells/ep 0.00 entropy 0.50 | ms start 0 obs 16 draft 1560 proofs 0 step 1966 ppo 14
+  queries warm 0 decision 2394 mean kcycles 113.82 slow(>1M) 0
+update 2227 wall 468.8s reward/decision 0.1535 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 15 draft 869 proofs 0 step 1997 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2228 wall 472.4s reward/decision 0.1476 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 15 draft 1516 proofs 0 step 1972 ppo 14
+  queries warm 0 decision 4814 mean kcycles 120.51 slow(>1M) 0
+update 2229 wall 475.7s reward/decision 0.1440 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 1 obs 15 draft 1333 proofs 0 step 1947 ppo 14
+  queries warm 0 decision 127 mean kcycles 113.35 slow(>1M) 0
+update 2230 wall 478.7s reward/decision 0.1461 stops/h 0.00 cells/ep 268.00 entropy 0.57 | ms start 245 obs 15 draft 752 proofs 0 step 2030 ppo 14
+  queries warm 0 decision 276 mean kcycles 112.95 slow(>1M) 0
+update 2231 wall 480.9s reward/decision 0.1479 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 0 obs 15 draft 192 proofs 0 step 1936 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2232 wall 483.7s reward/decision 0.1457 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 14 draft 840 proofs 0 step 1938 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2233 wall 487.3s reward/decision 0.1450 stops/h 0.00 cells/ep 245.00 entropy 0.59 | ms start 105 obs 15 draft 1494 proofs 0 step 1989 ppo 14
+  queries warm 0 decision 5053 mean kcycles 115.46 slow(>1M) 0
+update 2234 wall 490.6s reward/decision 0.1447 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 14 draft 1447 proofs 0 step 1827 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2235 wall 494.0s reward/decision 0.1393 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 15 draft 1476 proofs 0 step 1829 ppo 14
+  queries warm 0 decision 4073 mean kcycles 155.48 slow(>1M) 0
+update 2236 wall 497.7s reward/decision 0.1282 stops/h 0.27 cells/ep 226.50 entropy 0.58 | ms start 50 obs 18 draft 1442 proofs 239 step 1930 ppo 13
+  queries warm 640 decision 13200 mean kcycles 7308.58 slow(>1M) 2080
+update 2237 wall 500.9s reward/decision 0.1354 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 0 obs 21 draft 1418 proofs 14 step 1762 ppo 13
+  queries warm 0 decision 16265 mean kcycles 963.73 slow(>1M) 3936
+update 2238 wall 503.4s reward/decision 0.1344 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 15 draft 630 proofs 0 step 1849 ppo 12
+  queries warm 0 decision 192 mean kcycles 111.29 slow(>1M) 0
+update 2239 wall 506.9s reward/decision 0.1314 stops/h 0.00 cells/ep 259.00 entropy 0.57 | ms start 2 obs 23 draft 1350 proofs 21 step 2032 ppo 16
+  queries warm 0 decision 6680 mean kcycles 2936.23 slow(>1M) 3264
+update 2240 wall 510.8s reward/decision 0.1153 stops/h 0.27 cells/ep 235.50 entropy 0.55 | ms start 175 obs 21 draft 1511 proofs 150 step 2069 ppo 16
+  queries warm 640 decision 9605 mean kcycles 3046.40 slow(>1M) 3189
+update 2241 wall 514.4s reward/decision 0.1284 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 1 obs 16 draft 1533 proofs 4 step 1970 ppo 15
+  queries warm 0 decision 7195 mean kcycles 428.95 slow(>1M) 1056
+update 2242 wall 518.0s reward/decision 0.1212 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 1 obs 16 draft 1509 proofs 0 step 2052 ppo 14
+  queries warm 0 decision 2880 mean kcycles 148.44 slow(>1M) 0
+update 2243 wall 521.3s reward/decision 0.1176 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 14 draft 1475 proofs 0 step 1858 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2244 wall 523.9s reward/decision 0.1163 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 14 draft 752 proofs 0 step 1841 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2245 wall 527.6s reward/decision 0.1039 stops/h 0.27 cells/ep 213.00 entropy 0.61 | ms start 27 obs 15 draft 1493 proofs 147 step 1934 ppo 12
+  queries warm 0 decision 3524 mean kcycles 39373.89 slow(>1M) 1376
+update 2246 wall 530.8s reward/decision 0.1106 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 14 draft 1351 proofs 0 step 1795 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2247 wall 534.0s reward/decision 0.1091 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 15 draft 1450 proofs 0 step 1786 ppo 13
+  queries warm 0 decision 610 mean kcycles 117.42 slow(>1M) 0
+update 2248 wall 537.3s reward/decision 0.1077 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 17 draft 1432 proofs 8 step 1780 ppo 13
+  queries warm 0 decision 8393 mean kcycles 1038.93 slow(>1M) 2572
+update 2249 wall 540.8s reward/decision 0.1080 stops/h 0.00 cells/ep 257.00 entropy 0.61 | ms start 165 obs 16 draft 1448 proofs 1 step 1884 ppo 14
+  queries warm 0 decision 1124 mean kcycles 922.44 slow(>1M) 192
+update 2250 wall 544.0s reward/decision 0.1055 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 15 draft 1288 proofs 3 step 1861 ppo 14
+  queries warm 0 decision 4590 mean kcycles 601.13 slow(>1M) 867
+update 2251 wall 547.4s reward/decision 0.1020 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 16 draft 1495 proofs 4 step 1903 ppo 12
+  queries warm 0 decision 9198 mean kcycles 480.63 slow(>1M) 1031
+update 2252 wall 550.7s reward/decision 0.1029 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 18 draft 1448 proofs 11 step 1815 ppo 13
+  queries warm 0 decision 10373 mean kcycles 888.83 slow(>1M) 2784
+update 2253 wall 554.1s reward/decision 0.1021 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 15 draft 1478 proofs 0 step 1850 ppo 12
+  queries warm 0 decision 3288 mean kcycles 162.62 slow(>1M) 96
+update 2254 wall 557.5s reward/decision 0.0992 stops/h 0.00 cells/ep 268.00 entropy 0.61 | ms start 142 obs 14 draft 1404 proofs 0 step 1832 ppo 21
+  queries warm 0 decision 4823 mean kcycles 119.46 slow(>1M) 0
+update 2255 wall 560.9s reward/decision 0.0858 stops/h 0.27 cells/ep 219.00 entropy 0.59 | ms start 2 obs 20 draft 1404 proofs 145 step 1819 ppo 12
+  queries warm 0 decision 12439 mean kcycles 3333.73 slow(>1M) 3200
+update 2256 wall 564.2s reward/decision 0.0989 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 14 draft 1418 proofs 2 step 1783 ppo 16
+  queries warm 0 decision 10935 mean kcycles 208.50 slow(>1M) 480
+update 2257 wall 567.9s reward/decision 0.0838 stops/h 0.27 cells/ep 240.00 entropy 0.62 | ms start 0 obs 26 draft 1520 proofs 150 step 1935 ppo 77
+  queries warm 0 decision 6570 mean kcycles 11513.72 slow(>1M) 3456
+update 2258 wall 571.5s reward/decision 0.0928 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 9 obs 14 draft 1544 proofs 1 step 2011 ppo 18
+  queries warm 0 decision 11844 mean kcycles 124.86 slow(>1M) 0
+update 2259 wall 575.0s reward/decision 0.0908 stops/h 0.00 cells/ep 0.00 entropy 0.63 | ms start 0 obs 17 draft 1540 proofs 0 step 1927 ppo 13
+  queries warm 0 decision 4840 mean kcycles 115.92 slow(>1M) 0
+update 2260 wall 578.4s reward/decision 0.0897 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 16 draft 1510 proofs 0 step 1904 ppo 14
+  queries warm 0 decision 2113 mean kcycles 116.14 slow(>1M) 0
+update 2261 wall 581.8s reward/decision 0.0920 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 15 draft 1496 proofs 1 step 1900 ppo 14
+  queries warm 0 decision 7260 mean kcycles 162.35 slow(>1M) 64
+update 2262 wall 586.1s reward/decision 0.0768 stops/h 0.27 cells/ep 259.00 entropy 0.63 | ms start 303 obs 31 draft 1519 proofs 182 step 2178 ppo 15
+  queries warm 1079 decision 24069 mean kcycles 5712.08 slow(>1M) 8256
+update 2263 wall 589.6s reward/decision 0.0893 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 17 draft 1546 proofs 1 step 1931 ppo 16
+  queries warm 0 decision 1655 mean kcycles 431.33 slow(>1M) 352
+update 2264 wall 593.1s reward/decision 0.0855 stops/h 0.00 cells/ep 261.00 entropy 0.67 | ms start 20 obs 16 draft 1489 proofs 1 step 1978 ppo 14
+  queries warm 0 decision 6720 mean kcycles 169.42 slow(>1M) 0
+update 2265 wall 596.7s reward/decision 0.0722 stops/h 0.27 cells/ep 228.00 entropy 0.67 | ms start 2 obs 33 draft 1395 proofs 163 step 1995 ppo 14
+  queries warm 0 decision 6400 mean kcycles 13672.01 slow(>1M) 6208
+update 2266 wall 599.2s reward/decision 0.0862 stops/h 0.00 cells/ep 0.00 entropy 0.69 | ms start 0 obs 14 draft 561 proofs 0 step 1881 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2267 wall 602.2s reward/decision 0.0814 stops/h 0.00 cells/ep 0.00 entropy 0.70 | ms start 0 obs 15 draft 1119 proofs 0 step 1893 ppo 14
+  queries warm 0 decision 1068 mean kcycles 115.02 slow(>1M) 0
+update 2268 wall 606.0s reward/decision 0.0721 stops/h 0.27 cells/ep 230.00 entropy 0.71 | ms start 49 obs 21 draft 1515 proofs 185 step 1990 ppo 14
+  queries warm 0 decision 7438 mean kcycles 22541.11 slow(>1M) 2240
+update 2269 wall 609.7s reward/decision 0.0824 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 15 draft 1640 proofs 0 step 2054 ppo 15
+  queries warm 0 decision 4807 mean kcycles 117.92 slow(>1M) 0
+update 2270 wall 613.4s reward/decision 0.0804 stops/h 0.00 cells/ep 0.00 entropy 0.71 | ms start 0 obs 17 draft 1613 proofs 4 step 1983 ppo 14
+  queries warm 0 decision 7080 mean kcycles 458.74 slow(>1M) 1084
+update 2271 wall 617.1s reward/decision 0.0796 stops/h 0.00 cells/ep 254.00 entropy 0.72 | ms start 28 obs 15 draft 1607 proofs 1 step 2074 ppo 14
+  queries warm 0 decision 5211 mean kcycles 190.78 slow(>1M) 192
+update 2272 wall 620.8s reward/decision 0.0787 stops/h 0.00 cells/ep 0.00 entropy 0.73 | ms start 0 obs 16 draft 1638 proofs 1 step 1993 ppo 14
+  queries warm 0 decision 11061 mean kcycles 171.75 slow(>1M) 224
+update 2273 wall 624.7s reward/decision 0.0646 stops/h 0.27 cells/ep 269.00 entropy 0.75 | ms start 22 obs 24 draft 1610 proofs 150 step 2092 ppo 15
+  queries warm 0 decision 8417 mean kcycles 6560.40 slow(>1M) 2816
+update 2274 wall 628.3s reward/decision 0.0746 stops/h 0.00 cells/ep 0.00 entropy 0.74 | ms start 0 obs 17 draft 1599 proofs 0 step 1983 ppo 15
+  queries warm 0 decision 5416 mean kcycles 118.89 slow(>1M) 0
+update 2275 wall 631.7s reward/decision 0.0754 stops/h 0.00 cells/ep 0.00 entropy 0.75 | ms start 0 obs 15 draft 1453 proofs 0 step 1925 ppo 13
+  queries warm 0 decision 1816 mean kcycles 129.61 slow(>1M) 0
+update 2276 wall 635.6s reward/decision 0.0613 stops/h 0.27 cells/ep 268.00 entropy 0.74 | ms start 26 obs 28 draft 1503 proofs 291 step 1977 ppo 19
+  queries warm 0 decision 14907 mean kcycles 14101.76 slow(>1M) 6016
+update 2277 wall 639.2s reward/decision 0.0739 stops/h 0.00 cells/ep 265.00 entropy 0.73 | ms start 16 obs 16 draft 1515 proofs 1 step 2008 ppo 14
+  queries warm 0 decision 10828 mean kcycles 180.76 slow(>1M) 128
+update 2278 wall 644.5s reward/decision -0.0005 stops/h 1.10 cells/ep 260.86 entropy 0.57 | ms start 832 obs 20 draft 1715 proofs 488 step 2245 ppo 29
+  queries warm 134760 decision 429188 mean kcycles 1026.29 slow(>1M) 50267
+update 2279 wall 648.7s reward/decision 0.1443 stops/h 0.27 cells/ep 175.00 entropy 0.70 | ms start 97 obs 22 draft 1747 proofs 167 step 2117 ppo 29
+  queries warm 769 decision 147236 mean kcycles 983.77 slow(>1M) 14039
+update 2280 wall 652.9s reward/decision 0.1641 stops/h 0.27 cells/ep 136.50 entropy 0.84 | ms start 254 obs 20 draft 1519 proofs 186 step 2216 ppo 13
+  queries warm 0 decision 5062 mean kcycles 19408.21 slow(>1M) 1280
+update 2281 wall 655.6s reward/decision 0.1794 stops/h 0.00 cells/ep 0.00 entropy 0.83 | ms start 0 obs 14 draft 754 proofs 0 step 1922 ppo 15
+  queries warm 0 decision 1991 mean kcycles 116.63 slow(>1M) 0
+update 2282 wall 658.9s reward/decision 0.1794 stops/h 0.00 cells/ep 0.00 entropy 0.75 | ms start 0 obs 14 draft 1410 proofs 0 step 1886 ppo 15
+  queries warm 0 decision 2428 mean kcycles 126.69 slow(>1M) 0
+update 2283 wall 662.4s reward/decision 0.1753 stops/h 0.00 cells/ep 0.00 entropy 0.73 | ms start 0 obs 15 draft 1513 proofs 1 step 1887 ppo 14
+  queries warm 0 decision 11223 mean kcycles 134.32 slow(>1M) 0
+update 2284 wall 666.4s reward/decision 0.1621 stops/h 0.27 cells/ep 140.50 entropy 0.75 | ms start 150 obs 30 draft 1546 proofs 161 step 2098 ppo 13
+  queries warm 640 decision 16612 mean kcycles 4575.42 slow(>1M) 1632
+update 2285 wall 669.9s reward/decision 0.1769 stops/h 0.00 cells/ep 275.00 entropy 0.74 | ms start 4 obs 16 draft 1495 proofs 1 step 1984 ppo 13
+  queries warm 0 decision 2265 mean kcycles 117.06 slow(>1M) 0
+update 2286 wall 673.4s reward/decision 0.1766 stops/h 0.00 cells/ep 278.00 entropy 0.70 | ms start 2 obs 15 draft 1509 proofs 1 step 1967 ppo 13
+  queries warm 640 decision 7879 mean kcycles 153.41 slow(>1M) 0
+update 2287 wall 676.4s reward/decision 0.1758 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 14 draft 1238 proofs 0 step 1760 ppo 12
+  queries warm 0 decision 1605 mean kcycles 115.26 slow(>1M) 0
+update 2288 wall 679.9s reward/decision 0.1786 stops/h 0.00 cells/ep 264.00 entropy 0.69 | ms start 13 obs 14 draft 1510 proofs 1 step 1963 ppo 16
+  queries warm 0 decision 10326 mean kcycles 151.24 slow(>1M) 0
+update 2289 wall 683.3s reward/decision 0.1760 stops/h 0.00 cells/ep 0.00 entropy 0.68 | ms start 0 obs 14 draft 1472 proofs 0 step 1828 ppo 17
+  queries warm 0 decision 245 mean kcycles 114.08 slow(>1M) 0
+update 2290 wall 686.9s reward/decision 0.1756 stops/h 0.00 cells/ep 0.00 entropy 0.65 | ms start 0 obs 16 draft 1610 proofs 1 step 2002 ppo 15
+  queries warm 0 decision 8692 mean kcycles 135.37 slow(>1M) 32
+update 2291 wall 690.5s reward/decision 0.1758 stops/h 0.00 cells/ep 0.00 entropy 0.64 | ms start 0 obs 16 draft 1586 proofs 0 step 1987 ppo 15
+  queries warm 0 decision 3891 mean kcycles 115.60 slow(>1M) 0
+update 2292 wall 694.1s reward/decision 0.1762 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 14 draft 1563 proofs 0 step 1986 ppo 15
+  queries warm 0 decision 7923 mean kcycles 117.60 slow(>1M) 0
+update 2293 wall 697.5s reward/decision 0.1693 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 15 draft 1492 proofs 0 step 1891 ppo 16
+  queries warm 0 decision 673 mean kcycles 114.56 slow(>1M) 0
+update 2294 wall 699.6s reward/decision 0.1738 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 15 draft 186 proofs 0 step 1888 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2295 wall 701.6s reward/decision 0.1708 stops/h 0.00 cells/ep 0.00 entropy 0.50 | ms start 0 obs 14 draft 1 proofs 0 step 1903 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2296 wall 703.7s reward/decision 0.1700 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 15 draft 189 proofs 0 step 1891 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2297 wall 705.7s reward/decision 0.1651 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 15 draft 93 proofs 0 step 1900 ppo 16
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2298 wall 708.2s reward/decision 0.1653 stops/h 0.00 cells/ep 246.00 entropy 0.52 | ms start 56 obs 15 draft 392 proofs 0 step 2028 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2299 wall 711.2s reward/decision 0.1652 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 16 draft 997 proofs 0 step 1950 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2300 wall 714.5s reward/decision 0.1616 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 16 draft 1294 proofs 0 step 1955 ppo 14
+  queries warm 0 decision 577 mean kcycles 113.98 slow(>1M) 0
+update 2301 wall 717.5s reward/decision 0.1607 stops/h 0.00 cells/ep 0.00 entropy 0.48 | ms start 0 obs 15 draft 1044 proofs 0 step 1879 ppo 13
+  queries warm 0 decision 100 mean kcycles 114.07 slow(>1M) 0
+update 2302 wall 720.5s reward/decision 0.1635 stops/h 0.00 cells/ep 264.00 entropy 0.49 | ms start 186 obs 14 draft 968 proofs 0 step 1828 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2303 wall 722.8s reward/decision 0.1614 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 513 proofs 0 step 1766 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2304 wall 725.3s reward/decision 0.1620 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 701 proofs 0 step 1754 ppo 13
+  queries warm 0 decision 462 mean kcycles 129.48 slow(>1M) 0
+update 2305 wall 728.6s reward/decision 0.1491 stops/h 0.27 cells/ep 102.00 entropy 0.56 | ms start 0 obs 28 draft 1415 proofs 146 step 1742 ppo 30
+  queries warm 0 decision 12068 mean kcycles 7833.05 slow(>1M) 6592
+update 2306 wall 732.0s reward/decision 0.1577 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 59 obs 31 draft 1427 proofs 28 step 1836 ppo 14
+  queries warm 0 decision 10240 mean kcycles 3922.74 slow(>1M) 9280
+update 2307 wall 735.2s reward/decision 0.1569 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 18 draft 1409 proofs 8 step 1747 ppo 15
+  queries warm 0 decision 3418 mean kcycles 2088.98 slow(>1M) 2112
+update 2308 wall 737.2s reward/decision 0.1547 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 174 proofs 0 step 1744 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2309 wall 739.0s reward/decision 0.1536 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 88 proofs 0 step 1749 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2310 wall 741.1s reward/decision 0.1534 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 263 proofs 0 step 1750 ppo 12
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2311 wall 744.3s reward/decision 0.1513 stops/h 0.00 cells/ep 269.00 entropy 0.55 | ms start 3 obs 14 draft 1341 proofs 0 step 1859 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2312 wall 746.6s reward/decision 0.1578 stops/h 0.00 cells/ep 0.00 entropy 0.55 | ms start 0 obs 15 draft 456 proofs 0 step 1824 ppo 15
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2313 wall 748.8s reward/decision 0.1606 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 289 proofs 0 step 1813 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2314 wall 751.8s reward/decision 0.1601 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 15 draft 1189 proofs 0 step 1841 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2315 wall 753.7s reward/decision 0.1603 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 1 proofs 0 step 1841 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2316 wall 755.6s reward/decision 0.1590 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 1 obs 14 draft 91 proofs 0 step 1826 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2317 wall 758.0s reward/decision 0.1591 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 15 draft 466 proofs 0 step 1831 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2318 wall 761.3s reward/decision 0.1577 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 14 draft 1482 proofs 0 step 1830 ppo 16
+  queries warm 0 decision 2294 mean kcycles 120.12 slow(>1M) 0
+update 2319 wall 765.0s reward/decision 0.1403 stops/h 0.27 cells/ep 205.00 entropy 0.51 | ms start 38 obs 24 draft 1472 proofs 144 step 2004 ppo 15
+  queries warm 0 decision 10852 mean kcycles 6696.50 slow(>1M) 3008
+update 2320 wall 768.1s reward/decision 0.1492 stops/h 0.00 cells/ep 0.00 entropy 0.50 | ms start 0 obs 14 draft 1211 proofs 0 step 1830 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2321 wall 770.4s reward/decision 0.1466 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 15 draft 456 proofs 0 step 1820 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2322 wall 773.4s reward/decision 0.1435 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 15 draft 1095 proofs 0 step 1833 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2323 wall 776.7s reward/decision 0.1425 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 14 draft 1472 proofs 0 step 1845 ppo 13
+  queries warm 0 decision 322 mean kcycles 113.78 slow(>1M) 0
+update 2324 wall 780.3s reward/decision 0.1414 stops/h 0.00 cells/ep 265.00 entropy 0.52 | ms start 62 obs 15 draft 1384 proofs 0 step 2109 ppo 16
+  queries warm 0 decision 111 mean kcycles 115.40 slow(>1M) 0
+update 2325 wall 783.4s reward/decision 0.1411 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 16 draft 1136 proofs 0 step 1915 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2326 wall 786.3s reward/decision 0.1389 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 14 draft 1080 proofs 0 step 1817 ppo 15
+  queries warm 0 decision 968 mean kcycles 124.29 slow(>1M) 0
+update 2327 wall 788.6s reward/decision 0.1350 stops/h 0.00 cells/ep 275.00 entropy 0.54 | ms start 184 obs 14 draft 182 proofs 0 step 1853 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2328 wall 791.1s reward/decision 0.1328 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 703 proofs 0 step 1763 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2329 wall 794.3s reward/decision 0.1327 stops/h 0.00 cells/ep 0.00 entropy 0.51 | ms start 0 obs 17 draft 1423 proofs 7 step 1761 ppo 15
+  queries warm 0 decision 10123 mean kcycles 519.67 slow(>1M) 1472
+update 2330 wall 797.8s reward/decision 0.1291 stops/h 0.00 cells/ep 254.00 entropy 0.52 | ms start 15 obs 16 draft 1509 proofs 5 step 1962 ppo 13
+  queries warm 621 decision 14099 mean kcycles 402.65 slow(>1M) 1770
+update 2331 wall 801.4s reward/decision 0.1278 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 18 draft 1581 proofs 8 step 1972 ppo 16
+  queries warm 0 decision 13076 mean kcycles 800.78 slow(>1M) 2240
+update 2332 wall 805.1s reward/decision 0.1250 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 24 draft 1506 proofs 15 step 2138 ppo 16
+  queries warm 0 decision 4552 mean kcycles 2960.17 slow(>1M) 2464
+update 2333 wall 809.1s reward/decision 0.1251 stops/h 0.00 cells/ep 257.00 entropy 0.55 | ms start 40 obs 16 draft 1695 proofs 0 step 2191 ppo 15
+  queries warm 0 decision 397 mean kcycles 113.87 slow(>1M) 0
+update 2334 wall 813.1s reward/decision 0.1221 stops/h 0.00 cells/ep 260.50 entropy 0.54 | ms start 28 obs 17 draft 1684 proofs 2 step 2276 ppo 15
+  queries warm 640 decision 15333 mean kcycles 204.81 slow(>1M) 64
+update 2335 wall 816.7s reward/decision 0.1168 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 16 draft 1555 proofs 0 step 2040 ppo 14
+  queries warm 0 decision 4688 mean kcycles 124.23 slow(>1M) 0
+update 2336 wall 820.2s reward/decision 0.1180 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 15 draft 1592 proofs 2 step 1882 ppo 13
+  queries warm 0 decision 12807 mean kcycles 164.99 slow(>1M) 64
+update 2337 wall 823.9s reward/decision 0.1022 stops/h 0.27 cells/ep 186.00 entropy 0.53 | ms start 20 obs 18 draft 1498 proofs 147 step 1966 ppo 14
+  queries warm 0 decision 12079 mean kcycles 2223.79 slow(>1M) 2656
+update 2338 wall 827.0s reward/decision 0.1137 stops/h 0.00 cells/ep 0.00 entropy 0.54 | ms start 0 obs 16 draft 1209 proofs 0 step 1870 ppo 14
+  queries warm 0 decision 3887 mean kcycles 125.80 slow(>1M) 0
+update 2339 wall 830.4s reward/decision 0.1109 stops/h 0.00 cells/ep 258.00 entropy 0.56 | ms start 56 obs 16 draft 1430 proofs 7 step 1863 ppo 13
+  queries warm 0 decision 6739 mean kcycles 717.13 slow(>1M) 1376
+update 2340 wall 833.7s reward/decision 0.1099 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 0 obs 15 draft 1450 proofs 1 step 1808 ppo 13
+  queries warm 0 decision 6448 mean kcycles 168.51 slow(>1M) 256
+update 2341 wall 837.0s reward/decision 0.1067 stops/h 0.00 cells/ep 0.00 entropy 0.57 | ms start 0 obs 29 draft 1414 proofs 31 step 1769 ppo 13
+  queries warm 0 decision 15903 mean kcycles 2598.60 slow(>1M) 9568
+update 2342 wall 840.4s reward/decision 0.0928 stops/h 0.27 cells/ep 208.00 entropy 0.56 | ms start 43 obs 27 draft 1411 proofs 147 step 1830 ppo 13
+  queries warm 0 decision 26401 mean kcycles 1681.85 slow(>1M) 3250
+update 2343 wall 844.2s reward/decision 0.0907 stops/h 0.27 cells/ep 229.50 entropy 0.57 | ms start 163 obs 26 draft 1417 proofs 192 step 1919 ppo 13
+  queries warm 640 decision 17262 mean kcycles 11013.13 slow(>1M) 3360
+update 2344 wall 847.4s reward/decision 0.1009 stops/h 0.00 cells/ep 0.00 entropy 0.58 | ms start 0 obs 14 draft 1429 proofs 0 step 1782 ppo 14
+  queries warm 0 decision 2452 mean kcycles 128.09 slow(>1M) 0
+update 2345 wall 850.7s reward/decision 0.1006 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 14 draft 1450 proofs 0 step 1812 ppo 14
+  queries warm 0 decision 1686 mean kcycles 114.12 slow(>1M) 0
+update 2346 wall 854.4s reward/decision 0.0862 stops/h 0.27 cells/ep 209.00 entropy 0.61 | ms start 37 obs 17 draft 1455 proofs 200 step 1922 ppo 14
+  queries warm 0 decision 4776 mean kcycles 17672.94 slow(>1M) 2048
+update 2347 wall 857.7s reward/decision 0.0973 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 21 draft 1479 proofs 17 step 1841 ppo 14
+  queries warm 0 decision 19440 mean kcycles 1063.68 slow(>1M) 4811
+update 2348 wall 861.3s reward/decision 0.0847 stops/h 0.27 cells/ep 249.00 entropy 0.58 | ms start 48 obs 17 draft 1465 proofs 139 step 1918 ppo 14
+  queries warm 207 decision 7276 mean kcycles 14361.54 slow(>1M) 1696
+update 2349 wall 864.9s reward/decision 0.0953 stops/h 0.00 cells/ep 274.00 entropy 0.59 | ms start 180 obs 15 draft 1462 proofs 0 step 1907 ppo 17
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2350 wall 868.2s reward/decision 0.0976 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 15 draft 1467 proofs 0 step 1827 ppo 19
+  queries warm 0 decision 62 mean kcycles 112.28 slow(>1M) 0
+update 2351 wall 872.0s reward/decision 0.0818 stops/h 0.27 cells/ep 237.50 entropy 0.60 | ms start 22 obs 16 draft 1482 proofs 148 step 2016 ppo 21
+  queries warm 640 decision 11642 mean kcycles 12543.05 slow(>1M) 1408
+update 2352 wall 875.3s reward/decision 0.0923 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 15 draft 1488 proofs 0 step 1848 ppo 18
+  queries warm 0 decision 3324 mean kcycles 119.08 slow(>1M) 0
+update 2353 wall 878.9s reward/decision 0.0917 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 16 draft 1566 proofs 1 step 1983 ppo 15
+  queries warm 0 decision 8276 mean kcycles 249.90 slow(>1M) 417
+update 2354 wall 882.3s reward/decision 0.0899 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 16 draft 1362 proofs 0 step 1945 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2355 wall 885.5s reward/decision 0.0871 stops/h 0.00 cells/ep 229.00 entropy 0.58 | ms start 158 obs 14 draft 1164 proofs 0 step 1885 ppo 16
+  queries warm 0 decision 347 mean kcycles 111.47 slow(>1M) 0
+update 2356 wall 888.9s reward/decision 0.0873 stops/h 0.00 cells/ep 249.00 entropy 0.58 | ms start 41 obs 14 draft 1430 proofs 1 step 1925 ppo 13
+  queries warm 640 decision 9341 mean kcycles 142.13 slow(>1M) 0
+update 2357 wall 892.4s reward/decision 0.0729 stops/h 0.27 cells/ep 238.00 entropy 0.59 | ms start 15 obs 20 draft 1438 proofs 136 step 1848 ppo 14
+  queries warm 0 decision 26938 mean kcycles 2158.31 slow(>1M) 4928
+update 2358 wall 896.1s reward/decision 0.0751 stops/h 0.27 cells/ep 216.00 entropy 0.58 | ms start 195 obs 16 draft 1438 proofs 127 step 1938 ppo 13
+  queries warm 0 decision 20987 mean kcycles 973.78 slow(>1M) 1504
+update 2359 wall 899.5s reward/decision 0.0867 stops/h 0.00 cells/ep 266.00 entropy 0.58 | ms start 63 obs 14 draft 1449 proofs 3 step 1841 ppo 13
+  queries warm 0 decision 24325 mean kcycles 179.74 slow(>1M) 622
+update 2360 wall 902.6s reward/decision 0.0856 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 14 draft 1274 proofs 1 step 1748 ppo 13
+  queries warm 0 decision 15245 mean kcycles 152.56 slow(>1M) 96
+update 2361 wall 905.6s reward/decision 0.0829 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 14 draft 1234 proofs 0 step 1756 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2362 wall 909.0s reward/decision 0.0846 stops/h 0.00 cells/ep 253.00 entropy 0.61 | ms start 15 obs 14 draft 1449 proofs 0 step 1883 ppo 13
+  queries warm 0 decision 1220 mean kcycles 114.06 slow(>1M) 0
+update 2363 wall 912.4s reward/decision 0.0832 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 15 draft 1487 proofs 0 step 1857 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2364 wall 915.9s reward/decision 0.0808 stops/h 0.00 cells/ep 0.00 entropy 0.60 | ms start 0 obs 15 draft 1536 proofs 0 step 1952 ppo 15
+  queries warm 0 decision 992 mean kcycles 117.02 slow(>1M) 0
+update 2365 wall 919.7s reward/decision 0.0670 stops/h 0.27 cells/ep 254.00 entropy 0.61 | ms start 143 obs 22 draft 1483 proofs 145 step 2018 ppo 14
+  queries warm 162 decision 13583 mean kcycles 4240.20 slow(>1M) 3200
+update 2366 wall 923.4s reward/decision 0.0661 stops/h 0.27 cells/ep 244.00 entropy 0.60 | ms start 45 obs 33 draft 1452 proofs 288 step 1903 ppo 17
+  queries warm 0 decision 10107 mean kcycles 21428.59 slow(>1M) 3296
+update 2367 wall 927.2s reward/decision 0.0772 stops/h 0.00 cells/ep 266.00 entropy 0.60 | ms start 337 obs 18 draft 1461 proofs 7 step 1911 ppo 15
+  queries warm 640 decision 20968 mean kcycles 417.29 slow(>1M) 2633
+update 2368 wall 930.8s reward/decision 0.0674 stops/h 0.27 cells/ep 268.00 entropy 0.59 | ms start 17 obs 22 draft 1463 proofs 142 step 1888 ppo 15
+  queries warm 233 decision 12588 mean kcycles 5559.59 slow(>1M) 3168
+update 2369 wall 934.4s reward/decision 0.0646 stops/h 0.27 cells/ep 254.00 entropy 0.59 | ms start 16 obs 20 draft 1480 proofs 158 step 1914 ppo 16
+  queries warm 0 decision 16179 mean kcycles 7795.69 slow(>1M) 2432
+update 2370 wall 938.2s reward/decision 0.0641 stops/h 0.27 cells/ep 245.50 entropy 0.60 | ms start 20 obs 16 draft 1499 proofs 232 step 2012 ppo 14
+  queries warm 0 decision 12423 mean kcycles 9561.34 slow(>1M) 1280
+update 2371 wall 941.7s reward/decision 0.0760 stops/h 0.00 cells/ep 256.00 entropy 0.60 | ms start 92 obs 18 draft 1510 proofs 6 step 1912 ppo 18
+  queries warm 640 decision 9761 mean kcycles 565.08 slow(>1M) 1806
+update 2372 wall 947.7s reward/decision 0.0128 stops/h 0.82 cells/ep 256.69 entropy 0.39 | ms start 1347 obs 27 draft 1730 proofs 459 step 2408 ppo 14
+  queries warm 141513 decision 586350 mean kcycles 859.99 slow(>1M) 47656
+update 2373 wall 951.4s reward/decision 0.1710 stops/h 0.00 cells/ep 260.50 entropy 0.67 | ms start 44 obs 16 draft 1637 proofs 6 step 1996 ppo 14
+  queries warm 1039 decision 53773 mean kcycles 335.20 slow(>1M) 2156
+update 2374 wall 954.8s reward/decision 0.1822 stops/h 0.00 cells/ep 263.00 entropy 0.71 | ms start 10 obs 15 draft 1465 proofs 3 step 1906 ppo 14
+  queries warm 0 decision 10709 mean kcycles 307.42 slow(>1M) 768
+update 2375 wall 958.2s reward/decision 0.1814 stops/h 0.00 cells/ep 0.00 entropy 0.66 | ms start 0 obs 15 draft 1477 proofs 5 step 1825 ppo 15
+  queries warm 0 decision 15995 mean kcycles 328.70 slow(>1M) 1248
+update 2376 wall 961.5s reward/decision 0.1796 stops/h 0.00 cells/ep 0.00 entropy 0.62 | ms start 0 obs 15 draft 1475 proofs 0 step 1830 ppo 16
+  queries warm 0 decision 1348 mean kcycles 119.57 slow(>1M) 0
+update 2377 wall 964.8s reward/decision 0.1789 stops/h 0.00 cells/ep 0.00 entropy 0.63 | ms start 0 obs 14 draft 1443 proofs 0 step 1798 ppo 14
+  queries warm 0 decision 1457 mean kcycles 116.15 slow(>1M) 0
+update 2378 wall 968.3s reward/decision 0.1786 stops/h 0.00 cells/ep 249.00 entropy 0.66 | ms start 21 obs 15 draft 1454 proofs 0 step 2003 ppo 13
+  queries warm 678 decision 800 mean kcycles 122.57 slow(>1M) 0
+update 2379 wall 971.6s reward/decision 0.1791 stops/h 0.00 cells/ep 267.00 entropy 0.65 | ms start 20 obs 14 draft 1416 proofs 1 step 1848 ppo 16
+  queries warm 0 decision 12487 mean kcycles 125.24 slow(>1M) 0
+update 2380 wall 975.1s reward/decision 0.1795 stops/h 0.00 cells/ep 274.00 entropy 0.62 | ms start 38 obs 14 draft 1506 proofs 0 step 1867 ppo 14
+  queries warm 0 decision 1022 mean kcycles 114.04 slow(>1M) 0
+update 2381 wall 978.4s reward/decision 0.1820 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 14 draft 1476 proofs 0 step 1868 ppo 14
+  queries warm 0 decision 2380 mean kcycles 117.61 slow(>1M) 0
+update 2382 wall 981.9s reward/decision 0.1784 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 14 draft 1511 proofs 2 step 1907 ppo 17
+  queries warm 0 decision 7865 mean kcycles 160.99 slow(>1M) 64
+update 2383 wall 985.3s reward/decision 0.1783 stops/h 0.00 cells/ep 0.00 entropy 0.59 | ms start 0 obs 14 draft 1475 proofs 2 step 1891 ppo 13
+  queries warm 0 decision 6565 mean kcycles 273.66 slow(>1M) 0
+update 2384 wall 988.7s reward/decision 0.1776 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 1 obs 14 draft 1481 proofs 0 step 1887 ppo 15
+  queries warm 0 decision 4734 mean kcycles 122.89 slow(>1M) 0
+update 2385 wall 992.0s reward/decision 0.1770 stops/h 0.00 cells/ep 0.00 entropy 0.61 | ms start 0 obs 16 draft 1404 proofs 0 step 1883 ppo 16
+  queries warm 0 decision 421 mean kcycles 112.80 slow(>1M) 0
+update 2386 wall 995.5s reward/decision 0.1716 stops/h 0.00 cells/ep 0.00 entropy 0.56 | ms start 0 obs 14 draft 1524 proofs 0 step 1954 ppo 18
+  queries warm 0 decision 637 mean kcycles 133.16 slow(>1M) 0
+update 2387 wall 998.8s reward/decision 0.1751 stops/h 0.00 cells/ep 0.00 entropy 0.53 | ms start 0 obs 14 draft 1470 proofs 0 step 1799 ppo 14
+  queries warm 0 decision 6507 mean kcycles 124.87 slow(>1M) 0
+update 2388 wall 1001.0s reward/decision 0.1758 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 14 draft 364 proofs 0 step 1797 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2389 wall 1002.8s reward/decision 0.1742 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 14 draft 1 proofs 0 step 1765 ppo 14
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0
+update 2390 wall 1004.6s reward/decision 0.1704 stops/h 0.00 cells/ep 0.00 entropy 0.52 | ms start 0 obs 14 draft 1 proofs 0 step 1746 ppo 13
+  queries warm 0 decision 0 mean kcycles 0.00 slow(>1M) 0

@@ -33,7 +33,7 @@ struct Choice {
     Scores logp;
     explicit Choice(const float* raw) {
         best = static_cast<int>(std::max_element(raw,raw+actions)-raw);
-        margin = INFINITY;
+        margin = std::numeric_limits<double>::infinity();
         double sum = 0.;
         for (int j=0;j<actions;++j) {
             if (!std::isfinite(raw[j])) throw std::runtime_error("Invalid logit");

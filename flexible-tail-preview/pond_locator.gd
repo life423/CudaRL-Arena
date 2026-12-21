@@ -1,7 +1,9 @@
 extends Control
-## A top-down view of the actual bank and the swimmer's last two minutes.
+## A top-down view of the actual bank and the swimmer's last hour.
 const TRAIL_STEP := 0.4
-const TRAIL_POINTS := 300
+const TRAIL_POINTS := 9000 # one hour
+const SEEK_POINTS := 300 # a replay seek rebuilds only the last two minutes
+var show_trail := true
 var outline := PackedVector2Array()
 var position_m := Vector2.ZERO
 var trail := PackedVector2Array()
@@ -51,7 +53,7 @@ func _draw() -> void:
 	var route := projection * trail
 	var here := projection * position_m
 	route.append(here)
-	if route.size() > 1:
+	if show_trail and route.size() > 1:
 		draw_polyline(route, Color("a7e6ce"), 1.6, true)
 	draw_circle(here, 6.0, Color("0b2827"), true, -1.0, true)
 	draw_circle(here, 4.0, Color("ffe197"), true, -1.0, true)

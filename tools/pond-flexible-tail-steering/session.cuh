@@ -612,7 +612,11 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
     constexpr auto required_study=tail::steering::Study::RateResponse;
 #endif
     if(program.study!=required_study || parent_path.empty() ||
-       program.material!=tail::Material::Baseline || target>32)
+       program.material!=tail::Material::Baseline
+#ifndef CUDARL_HEADING_STEPS
+       || target>32
+#endif
+       )
         throw std::runtime_error("Turn-speed study requires a rate-response fork and at most 32 updates");
 #endif
     if(!tail::steering::valid_config(program))throw std::runtime_error("Invalid declared motor program configuration");
@@ -864,10 +868,13 @@ void run_session(const std::string& gait_path, const std::string& offset_path, c
                 << " wall_s=" << session_wall() << std::endl;
 #ifdef CUDARL_TURN_SPEED
             // Resume only after the external native assessment gates the next block.
+            // Heading-step practice saves every update and is scored afterwards.
+#ifndef CUDARL_HEADING_STEPS
             if (!verify_resume && update % 8 == 0 && update < target) {
                 ledger.stage = "assessment-pause";
                 break;
             }
+#endif
 #endif
         }
         if (verify_resume && !verification_completed) throw std::runtime_error("Resume verification did not reach its complete comparison");

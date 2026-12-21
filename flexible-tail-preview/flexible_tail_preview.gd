@@ -34,6 +34,9 @@ var previous: Dictionary = {}
 var live_accumulator := 0.0
 var live_step_s := 0.08
 var live_error := ""
+var live_chooser_label := ""
+var live_motor_label := "88"
+var live_policy_heading := "Installed live policy"
 var saved_route := PackedVector2Array()
 var saved_sample := -INF
 var recorded := Recording.new()
@@ -54,12 +57,16 @@ var head := Node3D.new()
 var tail_view := MeshInstance3D.new()
 var tail := ImmediateMesh.new()
 var creature_marker := MeshInstance3D.new()
+var route_view := MeshInstance3D.new()
+var route := ImmediateMesh.new()
+var route_sample := NAN
+var route_depth := 0.0
 
 func _ready() -> void:
 	get_viewport().msaa_3d = Viewport.MSAA_4X
 	_build_world()
 	for button in [%Play, %Restart, %PondView, %ZoomIn, %ZoomOut, %SwitchMode, %Rate,
-			%Details, %Recording, %StudyRoutes, %LoopReplay, %HideControls, %ShowControls]:
+			%Details, %Recording, %StudyRoutes, %LoopReplay, %HideControls, %ShowControls, %ShowPath]:
 		_style_button(button)
 	_style_timeline()
 	for speed in SPEEDS:
@@ -68,6 +75,7 @@ func _ready() -> void:
 		recordings.add_item(label)
 	play.pressed.connect(_toggle_play)
 	%Restart.pressed.connect(_restart)
+	%ShowPath.toggled.connect(_show_path)
 	%SwitchMode.pressed.connect(_switch_mode)
 	%Details.toggled.connect(func(open: bool): %Options.visible = open)
 	%HideControls.pressed.connect(_toggle_controls)
@@ -97,9 +105,12 @@ func _load_live() -> void:
 	if not manifest is Dictionary or manifest.get("active_chooser_file", "").is_empty():
 		live_error = "The live policy manifest is missing or invalid."
 		return
+	live_chooser_label = manifest.get("active_chooser_label", manifest.active_chooser_file)
+	live_motor_label = manifest.get("active_motor_label", "88")
+	live_policy_heading = manifest.get("policy_heading", "Installed live policy")
 	var dir := ProjectSettings.globalize_path(LIVE_DATA)
 	live_motor = ClassDB.instantiate(&"FlexibleTailLive")
-	if not live_motor.load_autonomous(dir + "fitted-gait.bin", dir + "exploration-motor-88.bin",
+	if not live_motor.load_autonomous(dir + "fitted-gait.bin", dir + manifest.get("active_motor_file", "exploration-motor-88.bin"),
 			dir + manifest.active_chooser_file, dir + "straight-evaluation-starts.bin"):
 		live_error = live_motor.get_error()
 		if live_error.is_empty():
@@ -234,7 +245,7 @@ func _seek(time: float) -> void:
 		return
 	elapsed = clampf(time, 0.0, recorded.duration)
 	locator.clear_route()
-	var t := maxf(0.0, elapsed - locator.TRAIL_STEP * locator.TRAIL_POINTS)
+	var t := maxf(0.0, elapsed - locator.TRAIL_STEP * locator.SEEK_POINTS)
 	while t < elapsed:
 		locator.locate(recorded.center(t), t)
 		t += locator.TRAIL_STEP
@@ -286,8 +297,8 @@ func _draw_live() -> void:
 		previous.body_quaternion.normalized().slerp(live_snapshot.body_quaternion.normalized(), w),
 		spine, previous.com_m.lerp(live_snapshot.com_m, w),
 		lerpf(previous.time_s, live_snapshot.time_s, w), live_snapshot.rolling_speed_mm_s)
-	%Info.text = "Installed live policy\nChooser · appended 16  |  Motor · 88\n%d pond cells visited\n%.0f mm below surface" % [
-		live_snapshot.visited_cells, -1000.0 * live_snapshot.com_m.y]
+	%Info.text = "%s\nChooser · %s\nMotor · %s\n%d pond cells visited\n%.0f mm below surface" % [
+		live_policy_heading, live_chooser_label, live_motor_label, live_snapshot.visited_cells, -1000.0 * live_snapshot.com_m.y]
 
 func _draw_recording() -> void:
 	timeline.set_value_no_signal(elapsed)
@@ -312,6 +323,8 @@ func _render_subject(pos: Vector3, rotation: Quaternion, spine: PackedVector3Arr
 	follow_center = com / METRES_PER_UNIT
 	creature_marker.position = follow_center
 	locator.locate(com, time)
+	route_depth = com.y
+	_draw_route()
 	%Clock.text = _time_label(time)
 	if reviewing:
 		%Clock.text += " / " + _time_label(recorded.duration)
@@ -397,6 +410,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_V: _toggle_pond_view()
 		KEY_H: _toggle_controls()
 		KEY_R: _restart()
+		KEY_T: %ShowPath.button_pressed = not %ShowPath.button_pressed
 		_: return
 	get_viewport().set_input_as_handled()
 
@@ -466,6 +480,14 @@ func _build_world() -> void:
 	creature_marker.material_override = marker
 	creature_marker.mesh = _marker_mesh()
 	add_child(creature_marker)
+	var line := StandardMaterial3D.new()
+	line.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	line.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	line.no_depth_test = true
+	line.albedo_color = Color(1.0, 0.88, 0.59, 0.8)
+	route_view.material_override = line
+	route_view.mesh = route
+	add_child(route_view)
 	head.hide()
 	tail_view.hide()
 	creature_marker.hide()
@@ -591,3 +613,24 @@ func _draw_tail(spine: PackedVector3Array, rotation: Quaternion) -> void:
 				tail.surface_set_normal(normals[index])
 				tail.surface_add_vertex(rings[index])
 	tail.surface_end()
+
+func _show_path(shown: bool) -> void:
+	%ShowPath.text = "Path shown" if shown else "Path hidden"
+	route_view.visible = shown
+	locator.show_trail = shown
+	route_sample = NAN
+	_draw_route()
+
+# The minimap's trail, drawn on the pond at the swimmer's depth. Rebuilt only
+# when the trail gains a point (every 0.4 s of swimming).
+func _draw_route() -> void:
+	if not route_view.visible or locator.last_sample == route_sample:
+		return
+	route_sample = locator.last_sample
+	route.clear_surfaces()
+	if locator.trail.size() < 2:
+		return
+	route.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
+	for point in locator.trail:
+		route.surface_add_vertex(Vector3(point.x, route_depth, point.y) / METRES_PER_UNIT)
+	route.surface_end()

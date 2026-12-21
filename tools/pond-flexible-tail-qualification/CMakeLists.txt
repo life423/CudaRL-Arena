@@ -112,3 +112,9 @@ target_compile_definitions(depth_ledger PRIVATE CUDARL_RELIABLE_CHOOSER=1 CUDARL
 add_executable(shore_boundary_reward_check EXCLUDE_FROM_ALL "${chooser}/shore-boundary-check.cpp")
 target_compile_features(shore_boundary_reward_check PRIVATE cxx_std_17)
 target_include_directories(shore_boundary_reward_check PRIVATE "${native}" "${native}/nn" "${CMAKE_CURRENT_BINARY_DIR}")
+add_executable(substep_motion_check EXCLUDE_FROM_ALL substep-motion-check.cpp "${native}/core/checkpoint.cpp")
+target_compile_features(substep_motion_check PRIVATE cxx_std_17)
+target_include_directories(substep_motion_check PRIVATE "${native}" "${native}/nn" "${CMAKE_CURRENT_BINARY_DIR}")
+target_compile_definitions(substep_motion_check PRIVATE CUDARL_RELIABLE_CHOOSER=1 CUDARL_APPENDED_COVERAGE=1
+    CUDARL_LOCAL_WET_CLEARANCE=1 CUDARL_LOCAL_CAPSULE_FOOTPRINT=1 CUDARL_CERTIFY_CAPSULE=1)
+target_link_libraries(substep_motion_check PRIVATE Threads::Threads)
