@@ -78,7 +78,7 @@
             <tbody role="rowgroup">
               <tr role="row"><th scope="row" role="rowheader">Swimming</th><td role="cell">Every 0.8 seconds, scores seven headings at two speeds</td><td role="cell">92 → 64 → 64 → 14</td><td role="cell">Before release. Fixed in the app.</td></tr>
               <tr role="row"><th scope="row" role="rowheader">Tail motor</th><td role="cell">Every 0.08 seconds, adjusts steering, stroke size and rhythm</td><td role="cell">16 hidden units, 3 outputs</td><td role="cell">Before release. Fixed in the app.</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Food</th><td role="cell">Shifts the 14 swimming scores toward pellets</td><td role="cell">43 → 32 → 14</td><td role="cell">Live, on your graphics card</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Food</th><td role="cell">Shifts the 14 swimming scores toward pellets</td><td role="cell">43 → 32 → 14</td><td role="cell">Live in the Windows app, on a compatible NVIDIA graphics card</td></tr>
               <tr role="row"><th scope="row" role="rowheader">Reward critic</th><td role="cell">Estimates future reward during training</td><td role="cell">64 → 64 → 1 after the inputs</td><td role="cell">During training only</td></tr>
               <tr role="row"><th scope="row" role="rowheader">Danger critic</th><td role="cell">Estimates coming trouble near the bank</td><td role="cell">64 → 64 → 1 after the inputs</td><td role="cell">During training only</td></tr>
             </tbody>
@@ -105,9 +105,10 @@
           <ul>
             <li>Constrained PPO with a Lagrange multiplier, updated by dual ascent toward a target danger rate.</li>
             <li>1,024 worlds &times; 16 decisions per update. Four epochs with batches of 2,048.</li>
-            <li>Generalized advantage estimation with &lambda; = 0.95. The discount is 0.994 for reward and 0.98 for danger, a horizon of about 40 seconds.</li>
+            <li>Generalized advantage estimation with &lambda; = 0.95. The discount is 0.994 for reward and 0.98 for danger. The danger discount looks about 40 seconds ahead.</li>
             <li>Danger costs 1 for each bank stop and each close call within 20 mm.</li>
-            <li>Half of all new swims begin at a moment saved 24 to 56 seconds before earlier trouble.</li>
+            <li>After a bank stop or close call, a pond usually retries from a saved moment, up to eight times. That moment is typically 24 to 56 seconds earlier, or less in a young swim.</li>
+            <li>When a swim ends without a retry, the next one has a 50% chance of starting from a shared pool of these saved moments, once the pool has any.</li>
             <li>Matrix kernels, backpropagation, Adam, sampling and PPO are all in this repository. The CUDA runtime is the only GPU library the trainer needs.</li>
           </ul>
         </details>
@@ -125,12 +126,13 @@
     <section class="part wrap" id="results" aria-labelledby="results-title">
       <h2 id="results-title">The results</h2>
       <div class="part-body">
-        <p>These come from 32 test swims without food: 16 starting points, each run with two random seeds. A swim lasted a full simulated day unless the tadpole reached the bank first, which ends the test.</p>
+        <p>These come from 32 test swims without food: 16 starting points, each run with two random seeds. A swim lasted a full simulated day unless a bank stop ended it first.</p>
+        <p>A bank stop means the tadpole ran out of clearance at the shore, so the simulation stopped the swim. It isn’t a measurement of a collision.</p>
         <dl class="measures">
           <div><dt>Bank stops</dt><dd><strong>6</strong> in 693.2 simulated hours, about one every 116 hours</dd></div>
           <div><dt>Swimming straight</dt><dd><strong>58%</strong> of the time, turning less than 1° per second</dd></div>
           <div><dt>Crossing the middle</dt><dd><strong>18</strong> times an hour</dd></div>
-          <div><dt>Pond explored</dt><dd><strong>93%</strong> of the water it could reach, on average</dd></div>
+          <div><dt>Pond explored</dt><dd><strong>93%</strong> of the water its body could fit into at its depth, on average</dd></div>
         </dl>
         <p>The previous version, M18-3130, stopped 10 times in 667.6 hours on the same test. With counts this small, some of that gap could be luck. The version in the app is called CP2-3320.</p>
         <h3>What it can’t do yet</h3>

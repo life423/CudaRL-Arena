@@ -51,7 +51,7 @@
         <div><h2>The problem</h2><p>Make a creature learn to swim, keep off the bank and find food in a physics simulation that anyone can watch.</p></div>
         <div><h2>The rules</h2><p>No Python. No machine learning libraries. No scripted steering or hidden pushes. One desktop graphics card to train on.</p></div>
         <div><h2>The approach</h2><p>Teach the tail first, then a brain to steer it. Test each version in long simulated swims, and keep the one that tests best.</p></div>
-        <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food while you watch and runs in a browser. It still stops at the bank now and then. <a href="ai.html#results">See the measured results</a></p></div>
+        <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food in the Windows app and also swims in a browser, where you can only watch. It still stops at the bank now and then. <a href="ai.html#results">See the measured results</a></p></div>
       </section>
 
       <section class="chapter wrap" aria-labelledby="c1">
@@ -130,7 +130,7 @@
       <section class="chapter wrap" aria-labelledby="c5">
         <div class="chapter-head"><p>December 19 – 20</p><h2 id="c5">The perfect score that wasn’t</h2></div>
         <div class="chapter-body">
-          <p>It covered the pond, but mostly by following the edge. I wanted it to strike out across the middle, so I rewarded crossings. It crossed, and it started running into the bank. Three versions averaged one bank stop every 12 hours of simulated swimming.</p>
+          <p>It covered the pond, but mostly by following the edge. I wanted it to strike out across the middle, so I rewarded crossings. It crossed, and it started running into the bank. Three versions averaged one bank stop every 12 hours of simulated swimming. A bank stop is when the tadpole runs out of clearance at the shore and the simulation ends the swim.</p>
           <p>I made stops cost more. It still hit the bank, and now it wiggled the whole way there. Then I had it practice from moments just before trouble, and one version came back with a perfect score: 384 simulated hours without a single stop.</p>
           <p>Then I looked at where it had been.</p>
           <div class="pair">
