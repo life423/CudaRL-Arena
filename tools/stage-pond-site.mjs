@@ -11,11 +11,12 @@ assert(folder && version && output,'Pass installer folder, version and new stagi
 assert.match(version,/^\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$/);
 assert(!existsSync(output),'A fresh stage is required');
 const source='website/dist';
-const {installer,version:old}=JSON.parse(readFileSync(join(source,'release.json')));
+const {installer,version:old,sha256:releasedHash}=JSON.parse(readFileSync(join(source,'release.json')));
 const binary=readFileSync(join(folder,installer));
 assert.equal(binary.toString('ascii',0,2),'MZ');
 const sha256=createHash('sha256').update(binary).digest('hex');
 assert.equal(readFileSync(join(folder,'SHA256SUMS.txt'),'utf8').trim(),sha256+'  '+installer);
+if (old===version) assert.equal(sha256,releasedHash,'The installer for this version has changed');
 const mb=(binary.length/1e6).toFixed(1)+' MB';
 const note='Windows x64 &middot; '+mb+' &middot; Unsigned installer<br>Live learning needs a compatible NVIDIA GPU.';
 // Require the browser build at staging time. The picture is always the first paint.
@@ -26,12 +27,9 @@ const html=withSwimmer(readFileSync(join(source,'index.html'),'utf8'),'swim/')
   .replace('https://godotengine.org/license/', 'THIRD-PARTY-NOTICES.txt')
   .replaceAll('/download/v'+old+'/', '/download/v'+version+'/')
   .replace(/id="available-version">.*?<\/p>/,'id="available-version">'+note+'</p>')
-  .replace(/<p>The installer below.*?<\/p>/,'<p>Live learning needs a CUDA-compatible NVIDIA GPU and driver. We tested an RTX 5070. The installer is unsigned, so Windows may show an unknown publisher warning.</p>')
-  .replace(/<div class="release-details">.*?<\/div>/,'<div class="release-details"><span class="release-version">Swim &amp; Feed &middot; v'+version+'</span><span>Windows x64 &middot; '+mb+' &middot; Unsigned preview</span></div>')
-  .replace('Coming soon in Swim &amp; Feed','Start swimming')
-  .replace('<ol><li><span>Watch it swim.', '<ol><li><span>Install for your Windows account.</span>Run TadpolePondSetup.exe and open Tadpole Pond from the Start menu.</li><li><span>Watch it swim.');
+  .replace(/<div class="release-details">.*?<\/div>/,'<div class="release-details"><span class="release-version">Swim &amp; Feed &middot; v'+version+'</span><span>Windows x64 &middot; '+mb+' &middot; Unsigned preview</span></div>');
 assert(html.includes('class="watch-guide"'));
-assert(!html.includes(old) && html.split('/download/v'+version+'/').length===4);
+assert((old===version || !html.includes('/download/v'+old+'/')) && html.split('/download/v'+version+'/').length===4);
 // Serve the same Godot license and attribution notices as the Windows build.
 const notices=readFileSync(join(folder,'..','payload','THIRD-PARTY-NOTICES.txt'),'utf8');
 assert(notices.includes('Godot Engine contributors') && notices.includes('Permission is hereby granted') &&

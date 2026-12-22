@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0-preview.2",
   "installer": "TadpolePondSetup.exe",
-  "bytes": 28546633,
-  "swimAndFeed": "pending"
+  "version": "0.2.0-preview.1",
+  "bytes": 26861854,
+  "sha256": "7fd4861af6231427abf5ce83e7754bbb449a6f959c04dc4bedb9cddc6628e5af"
 }

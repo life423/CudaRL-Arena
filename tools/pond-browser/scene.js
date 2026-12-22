@@ -24,8 +24,8 @@ function godotView(canvas) {
     if(failure==='slow')guide.textContent='Godot slowed the page down. The swim continues in the lightweight view, with the same gold trail.';
     else if(failure)guide.textContent='Godot couldn’t load. The swim is still running in your browser. The gold line traces the tadpole’s path.';
     else guide.textContent=ready
-      ? 'Godot is drawing the live swim in 3D. Follow the gold trail or zoom in to watch the tail bend through a turn.'
-      : 'Your browser runs the live simulation. The gold line traces the tadpole’s path. Godot view draws the same swim in 3D.';
+      ? 'Godot draws this watch-only demo in 3D. Follow the gold trail or zoom in to watch the tail bend through a turn.'
+      : 'This browser demo is watch-only. The gold line traces the tadpole’s path. Godot view shows the same swim in 3D.';
   }
   function stop(reason=null) {
     clearTimeout(timer);
