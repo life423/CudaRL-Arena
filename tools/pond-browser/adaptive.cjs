@@ -18,8 +18,23 @@ const cases={
     await t.idleStill('reduced motion is on');
     await t.play.tap(); await t.live();
     await t.page.locator('.swim-zoom button').nth(2).tap();
-    await t.page.getByText('1.5×',{exact:true}).waitFor();
+    await t.page.getByText('4×',{exact:true}).waitFor();
     await t.toggle.tap(); await t.status('Swim paused');
+  },
+  async touchCamera(t) {
+    await t.open(); await t.live();
+    const buttons=t.page.locator('.swim-zoom button'), reset=buttons.nth(1);
+    assert.equal(await reset.textContent(),'3×');
+    await t.toggle.tap(); await t.status('Swim paused');
+    await buttons.first().tap(); assert.equal(await reset.textContent(),'2×');
+    await t.page.setViewportSize({width:915,height:412});
+    assert.equal(await reset.textContent(),'2×');
+    await reset.tap(); assert.equal(await reset.textContent(),'1×');
+    assert(await buttons.first().isDisabled());
+    await buttons.last().tap(); assert.equal(await reset.textContent(),'1.5×');
+    await t.page.setViewportSize({width:412,height:915});
+    await t.toggle.tap(); await t.live();
+    assert.equal(await reset.textContent(),'1.5×');
   },
   async saver(t) {
     await t.page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));

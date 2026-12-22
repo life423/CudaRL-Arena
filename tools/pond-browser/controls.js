@@ -1,7 +1,7 @@
 // Camera magnification is independent of the simulation clock.
 const levels=[1,1.5,2,3,4,6,8];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-export function zoomControls(mat,paint) {
+export function zoomControls(mat,paint,initialZoom=1) {
   const group=document.createElement('div');
   group.className='swim-zoom';
   group.setAttribute('role','group');
@@ -16,7 +16,7 @@ export function zoomControls(mat,paint) {
     group.append(el);
     return el;
   }
-  let index=0, scale=1, animation;
+  let index=levels.indexOf(initialZoom), scale=initialZoom, animation;
   const out=button('Zoom out','−',()=>change(index-1));
   const reset=button('Show full pond','1×',()=>change(0));
   const into=button('Zoom in','+',()=>change(index+1));

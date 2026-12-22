@@ -35,7 +35,10 @@ let lastFrame, lastRequest, busy=false, failed=false;
 let rolling=0, slow=0, stuck=0;
 const probe=[], history=[];
 const stepMs=80;
-let speed=8, clock=0, wall=0, shown=0, zoom=1;
+// Frame the swimmer closely on touch-first screens, including landscape.
+// Choose once so a resize never changes the visitor's camera setting.
+const initialZoom=matchMedia('(pointer: coarse) and (hover: none)').matches?3:1;
+let speed=8, clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Startup targets 10% of a core for the worker. Once at the 1× floor,
 // allow a rolling 15 ms per 80 ms step before returning to the still.
@@ -71,7 +74,7 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=stuck=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=1; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
@@ -165,7 +168,7 @@ function animate(now) {
     button.textContent='Pause swim';
     button.removeAttribute('aria-disabled');
     if(!button.isConnected)mat.append(button);
-    removeZoom=zoomControls(mat,value=>{zoom=value;if(draw)paint()});
+    removeZoom=zoomControls(mat,value=>{zoom=value;if(draw)paint()},initialZoom);
   }
   paint();
   if(failed)return;

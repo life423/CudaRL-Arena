@@ -54,6 +54,7 @@ async function test(browser,system,name,width,rate=1) {
       fps:(after.frames-before.frames)/seconds,decisions:after.decisions};
     if(name==='still') {assert.equal(after.ticks,0);return result;}
     assert.equal(after.state,'live',after.reason);
+    assert.equal(await page.locator('.swim-zoom button').nth(1).textContent(),width<600?'3×':'1×');
     assert.equal(after.substeps,64*after.ticks); assert(after.decisions>=2);
     assert.notDeepEqual(after.first,after.last);
     for (const key of ['cost','paint','intervals','roundTrip']) {
