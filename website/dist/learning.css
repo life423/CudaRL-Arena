@@ -56,11 +56,16 @@
 
 .experiment-body { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:center; padding-block:.75rem 2rem }
 .experiment-body>div { min-width:0 }
-.results { margin:1.5rem 0 0; padding-top:1.25rem; border-top:1px solid #719187; font-size:.9375rem }
+.results { container-type:inline-size; margin:1.5rem 0 0; padding-top:1.25rem; border-top:1px solid #719187; font-size:.9375rem }
 .results strong { color:#fff }
 .results figcaption { margin-bottom:.875rem }
 .bin { display:grid; grid-template-columns:7rem 1fr 2.25rem; align-items:center; gap:.75rem; margin-block:.5rem }
 .bin svg { width:100%; height:.75rem; fill:var(--gold) }
+/* Keep the bars comparable when enlarged labels need a row of their own. */
+@container (max-width:15rem) {
+  .results .bin { grid-template-columns:minmax(0,1fr) auto; gap:.25rem }
+  .bin svg { grid-area:2/1/3/3 }
+}
 .trace { font-variant-numeric:tabular-nums }
 .trace-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem }
 .trace-heading output { color:var(--gold); font:400 2.25rem/1.2 var(--serif) }
@@ -93,7 +98,7 @@
   .swim-figures { gap:2rem }
   .swim-figures figure { display:block }
   .swim-figures h3 { margin-top:1rem }
-  .bin { grid-template-columns:6.25rem 1fr 2rem; gap:.5rem }
+  .bin { grid-template-columns:min(6.25rem,42%) minmax(0,1fr) 2rem; gap:.5rem }
   .code-links { flex-direction:column; align-items:flex-start }
 }
 @media(prefers-reduced-motion:no-preference) {
