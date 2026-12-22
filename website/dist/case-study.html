@@ -50,7 +50,7 @@
       <section class="brief wrap" aria-label="The project in brief">
         <div><h2>The problem</h2><p>Make a creature learn to swim, keep off the bank and find food in a physics simulation that anyone can watch.</p></div>
         <div><h2>The rules</h2><p>No Python. No machine learning libraries. No scripted steering or hidden pushes. One desktop graphics card, an RTX 5070, to train on.</p></div>
-        <div><h2>The approach</h2><p>Teach the tail first, then a brain to steer it. Test each version in long simulated swims, and keep the one that tests best.</p></div>
+        <div><h2>The approach</h2><p>Teach the tail first, then a brain to steer it. Test each version in long simulated swims, and keep the best all-round one.</p></div>
         <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food in the Windows app and also swims in a browser, where you can only watch. It still stops at the bank now and then. <a href="ai.html#results">See the measured results</a></p></div>
       </section>
 
@@ -92,20 +92,22 @@
             <img src="assets/first-tadpole.webp" width="1280" height="720" loading="lazy" alt="An early app called Tadpole lab. A dark green tadpole swims in a round stone pond with three pieces of food.">
             <figcaption>The October tadpole, partway through training.</figcaption>
           </figure>
-          <p>At the end of October I cut the app back to a bare body in water and started again. In the new tail, only the joint behind the head has a motor. The rest bends because the water pushes on it. The creature could only move by learning to push back.</p>
+          <p>There was a deeper problem. I had trained it to move with pellets as the reward. After that, teaching it to stop on purpose was so hard that I wasn’t sure it could be done. I’d call that poor engineering on my part.</p>
+          <p>So at the end of October I cut the app back to a bare body in water and started again. This time it would learn to swim first. Food could come later.</p>
         </div>
       </section>
 
       <section class="chapter wrap" aria-labelledby="c3">
         <div class="chapter-head"><p>November – mid-December 2026</p><h2 id="c3">A tail before a brain</h2></div>
         <div class="chapter-body">
+          <p>Next I built a new tail. Only the joint behind the head has a motor. The rest bends because the water pushes on it. The creature could only move by learning to push back.</p>
           <p>I split the job in two. One network would learn to beat the tail. Once that worked, I’d freeze it and train a second network to decide where to go.</p>
           <ol class="stages">
             <li><img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt="Nine tail positions seen from above. Gold dots mark the tip as it swings from side to side."><div><h3>Move forward</h3><p>Nine moments in one stroke, lined up at the head. The dots follow the tail tip over 0.64 seconds.</p></div></li>
             <li><img loading="lazy" width="360" height="216" src="assets/course.svg" alt="Four poses along a curved path at the start and after 20, 40 and 60 seconds."><div><h3>Steer</h3><p>The motor learned to compare the turn it was asked for with the way the body really went.</p></div></li>
             <li><img loading="lazy" width="360" height="216" src="assets/navigation.svg" alt="The first minute in gold and the rest of the winding 30-minute route in mint, inside the pond outline."><div><h3>Pick a route</h3><p>With the motor frozen, the second network took over. This is 30 minutes of an early swimmer. <a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/flexible-tail-preview/recordings/godot_rest.bin" target="_blank" rel="noopener noreferrer">See the recording<span aria-hidden="true"> ↗</span></a></p></div></li>
           </ol>
-          <p>Swimming straight came quickly. Turning took weeks. In one stretch I tried seven ideas back to back, from better stroke timing to a floppier tail. A slightly larger network made all eight of its 60-degree turns. But in the pond, the best pairing stayed safe in only 8 of 12 tests. The floppier tail swam just as well in a straight line and dropped that to 4.</p>
+          <p>Swimming straight came quickly. Turning took many more tries. In one stretch I tried seven ideas back to back, from better stroke timing to a floppier tail. A slightly larger network made all eight of its 60-degree turns. But in the pond, the best pairing stayed safe in only 8 of 12 tests. The floppier tail swam just as well in a straight line and dropped that to 4.</p>
           <h3>Why it couldn’t turn left</h3>
           <p>In December I tried giving steering and power separate parts of the network. Left turns of 30 degrees or more fell apart. It looked like weak swimming. The recordings showed something else: the tail had almost stopped beating.</p>
           <p>The beat works like a reflex. Where the tail is now triggers where it goes next. Steer hard enough and the tail gets held to one side, so the trigger for the next stroke never comes.</p>
@@ -131,13 +133,7 @@
         <div class="chapter-head"><p>December 19 – 20</p><h2 id="c5">The perfect score that wasn’t</h2></div>
         <div class="chapter-body">
           <p>It covered the pond, but mostly by following the edge. I wanted it to strike out across the middle, so I rewarded crossings. It crossed, and it began stopping at the bank. Three versions averaged one bank stop every 12 hours of simulated swimming. A bank stop is when the tadpole runs out of clearance at the shore and the simulation ends the swim.</p>
-          <p>I made stops cost more. It still stopped at the bank, and now it wiggled the whole way there. Then I had it practice from moments just before trouble, and one version came back with a perfect score: 384 simulated hours without a single stop.</p>
-          <p>Then I looked at where it had been.</p>
-          <div class="pair">
-            <figure><img loading="lazy" width="360" height="252" src="assets/edge-hour.svg" alt="A pond outline with a thick band of looping gold path around the edge and little in the middle."><figcaption><strong>The perfect score.</strong> One hour from a swimmer with no stops in 384. It mostly loops around the edge.</figcaption></figure>
-            <figure><img loading="lazy" width="360" height="252" src="assets/open-hour.svg" alt="The same pond outline filled with long gold lines that cross the middle in many directions."><figcaption><strong>The swimmer I kept.</strong> The same hour, from the same start, for the one in the app today.</figcaption></figure>
-          </div>
-          <p>It had found a loophole. If you never cross the pond, you never arrive at the far bank too fast. The score was perfect and the swimming was dull, so I turned it down.</p>
+          <p>I made stops cost more. It still stopped at the bank, and now it wiggled the whole way there.</p>
           <h3>When does a mistake become a mistake?</h3>
           <p>To fix the stops, I needed to know when they began. I took seven real ones, rewound each to earlier moments and let the swimmer try again, 20 times from each.</p>
           <figure class="bars">
@@ -151,7 +147,15 @@
             <div><span>56–63 seconds</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="91" height="12"/></svg><strong>91%</strong></div>
           </figure>
           <p>With 15 seconds to go, nothing it tried could save it. The real mistake had happened half a minute earlier, before anything looked wrong.</p>
-          <p>Slowing down didn’t help either. The tadpole turns by swimming, so a right-angle turn takes about 11 or 12 centimeters of room at every speed I tried. I trained a slower motor to check, and it needed as much or more. Safety would have to come from looking ahead.</p>
+          <h3>Zero stops</h3>
+          <p>So I had it practice from earlier moments, up to about a minute before trouble. One version came back with a perfect score: 384 simulated hours without a single stop.</p>
+          <p>Then I looked at where it had been.</p>
+          <div class="pair">
+            <figure><img loading="lazy" width="360" height="252" src="assets/edge-hour.svg" alt="A pond outline with a thick band of looping gold path around the edge and little in the middle."><figcaption><strong>The perfect score.</strong> One hour from a swimmer with no stops in 384. It mostly loops around the edge.</figcaption></figure>
+            <figure><img loading="lazy" width="360" height="252" src="assets/open-hour.svg" alt="The same pond outline filled with long gold lines that cross the middle in many directions."><figcaption><strong>The swimmer I kept.</strong> The same hour, from the same start, for the one in the app today.</figcaption></figure>
+          </div>
+          <p>It had found a loophole. If you never cross the pond, you never arrive at the far bank too fast. The score was perfect and the swimming was dull, so I turned it down.</p>
+          <p>I also tried slowing down, and it didn’t help. The tadpole turns by swimming, so a right-angle turn takes about 11 or 12 centimeters of room at every speed I tried. I trained a slower motor to check, and it needed as much or more. Safety would have to come from looking ahead.</p>
         </div>
       </section>
 
@@ -161,7 +165,7 @@
           <p>Until then, one score had mixed everything together: explore, swim straight, don’t hit the bank. I gave danger its own network. It learns to predict trouble well before it arrives, and a dial decides how much the swimmer should care.</p>
           <p>The dial sets itself. When there’s too much danger, it turns caution up. On the first try I let it move too fast. Within five minutes caution had hit its limit, so I stopped the run and slowed the dial down.</p>
           <p>That second run produced the swimmer in the app. It still crosses the pond, it still swims straight and it stops less often than those first crossing swimmers did.</p>
-          <p>I kept training, and it got worse. More than a thousand updates later, caution had crept up again and the swimmer was back to circling the edge. So the app ships the earlier version. The newest one is only the newest one.</p>
+          <p>I kept training. One later version stopped a little less often, but it ate about a third less in a food test, so I kept the earlier one. More than a thousand updates on, caution had crept up again and the swimmer was back to circling the edge. The newest one is only the newest one.</p>
           <p class="aside-link"><a href="ai.html#training">How the danger network works today</a></p>
         </div>
       </section>
@@ -175,7 +179,7 @@
           <p>It was. I meant to reward the tadpole for turning toward food. A discount in the wrong place meant that it mostly paid a small fine for already facing the food. One of my gauges was wrong as well. It checked each turn after the pellet had been re-measured, so good turns looked like bad ones.</p>
           <h3>The fix that worked, and that I removed</h3>
           <p>Once it could chase food, it chased food into the bank. The quick answer was a rule: near the shore, switch the food network off. In 40 rounds of practice there were no stops.</p>
-          <p>I took it out. A rule that grabs the wheel isn’t learning, and learning was the point. The food network got its own sense of danger instead. On the same test, about 14 simulated hours long, stops fell from 13 to 1, and the number of pellets eaten rose from 92 to 138.</p>
+          <p>I took it out. A rule that grabs the wheel isn’t learning, and learning was the point. The food network got its own sense of danger instead. In one test, about 14 simulated hours long, stops fell from 13 to 1, and the number of pellets eaten rose from 92 to 138.</p>
           <h3>The pellet it couldn’t reach</h3>
           <p>Then it started circling. Pellets sink to different depths, and from above, one that has settled far below looks close enough to eat. The tadpole can’t dive yet, so it went around and around over a meal it could never reach. Now each pellet’s distance includes how far above or below it lies, and the ones it can reach come first.</p>
           <details><summary>For engineers: the reward bug</summary>
@@ -188,7 +192,7 @@
       <section class="chapter wrap" aria-labelledby="c8">
         <div class="chapter-head"><p>December 22</p><h2 id="c8">Off my desk</h2></div>
         <div class="chapter-body">
-          <p>Until then, everything had run on my computer. The food learner had only been built for my own generation of graphics card. The Windows installer now carries versions for six. I’ve only been able to test one of them.</p>
+          <p>I’d already put out a Windows preview in October. But the new food learner had only been built for my own generation of graphics card. The Windows installer now carries versions for six. I’ve only been able to test one of them.</p>
           <p>The browser was the other half. The game engine alone is a 44 MB file, so the page starts with just the tadpole: its brain, its tail and the water around it, compiled from the same C++ into a file of about 315 KB. The full 3D view loads only if you ask for it. If a device can’t keep up, the page slows the swim down. If that isn’t enough, it shows a still picture.</p>
           <p class="aside-link"><a href="./">Watch it swim on the home page</a></p>
         </div>
@@ -219,18 +223,19 @@
           <img src="assets/mark.svg" width="40" height="40" alt="">
           <span>Tadpole Pond</span>
         </a>
-        <p>An AI experiment by Andrew Clark, built with CudaRL and Godot.</p>
+        <p>A creature that learns to swim and find food. Built by Andrew Clark with C++, CUDA and Godot.</p>
       </div>
+      <div class="footer-links">
       <div class="social">
         <!-- Icons: Lucide. License in THIRD-PARTY-NOTICES.txt. -->
         <a target="_blank" rel="noopener noreferrer" href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
-        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena on GitHub"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
       </div>
       <nav aria-label="Project links">
-        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://godotengine.org/license/">Notices <span aria-hidden="true">↗</span></a>
       </nav>
+      </div>
     </div>
   </footer>
 </body>

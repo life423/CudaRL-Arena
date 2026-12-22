@@ -19,7 +19,7 @@ const stages = [
   {
     "label": "03 / MOVE",
     "title": "How does a turn happen?",
-    "copy": "A learned motor adjusts the tail stroke. One joint drives the tail and another bends passively. Water resistance turns the stroke into motion.",
+    "copy": "A learned motor adjusts the tail stroke. One joint drives the tail and the rest of it bends passively. Water resistance turns the stroke into motion.",
     "detail": "A decision to turn takes time to play out. The swimmer can overshoot a pellet.",
     "active": 2
   },

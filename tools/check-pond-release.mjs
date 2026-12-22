@@ -26,7 +26,7 @@ const approved=['app.js','case-study.html','ai.html','pages.css','assets/edge-ho
 for(const page of ['index.html','case-study.html','ai.html']) {
   const text=read(site+page);
   assert(text.includes('href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter"'));
-  assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena on GitHub"'));
+  assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub"'));
 }
 // Both extra pages share the header links, load nothing inline and never point at a download directly.
 for(const page of ['case-study.html','ai.html']) {
