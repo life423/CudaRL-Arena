@@ -341,3 +341,12 @@ build/ppo/frozen-long-forward-v1. No weights changed during this check.
 
 Follow [AGENTS.md](AGENTS.md). Preserve the original checkout, editor changes and
 personal data. Third-party notices remain in docs/third-party/.
+
+## Copyright and license
+
+Copyright (c) 2025-2026 Andrew Clark. All rights reserved.
+
+This is not open-source software. The code, trained weights, assets and documents
+may not be used, copied, modified, distributed, sold or used to train models
+without written permission. You may download and run the official released app for
+personal use. See [LICENSE](LICENSE). Third-party components keep their own licenses.
