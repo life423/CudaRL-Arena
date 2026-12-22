@@ -2,6 +2,7 @@
 const { chromium }=require(process.env.PW || 'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {slowWorker}=require('./slow-worker.cjs');
 const root='http://127.0.0.1:43762/?test=';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function test(browser,system,name,width,rate=1) {
@@ -10,7 +11,11 @@ async function test(browser,system,name,width,rate=1) {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const cdp=await page.context().newCDPSession(page);
-  if(rate>1) await cdp.send('Emulation.setCPUThrottlingRate',{rate});
+  // Chrome's CPU throttle only slows the page, so slow the swimmer's worker too.
+  if(rate>1) {
+    await cdp.send('Emulation.setCPUThrottlingRate',{rate});
+    await page.route('**/worker.js',async r=>r.fulfill({contentType:'text/javascript',body:slowWorker(await (await r.fetch()).text(),rate)}));
+  }
   if(name==='blocked') await page.route('**/swim.wasm',r=>r.abort());
   if(name==='overbudget') await page.route('**/worker.js',async r=>{
     const src=await (await r.fetch()).text();
@@ -46,11 +51,14 @@ async function test(browser,system,name,width,rate=1) {
       unmatched:startCPU.size+endCPU.size-2*matched,
       state:after.state,reason:after.reason,firstVisibleMs:after.visibleAt,heap:after.heap,
       steps:after.ticks-before.ticks,simulatedSeconds:(after.ticks-before.ticks)*.08,
-      fps:(after.frames-before.frames)/seconds,decisions:after.decisions};
+      fps:(after.frames-before.frames)/seconds,decisions:after.decisions,
+      maxBatch:after.maxBatch,decisionJumps:after.decisionJumps};
     if(name==='still') {assert.equal(after.ticks,0);return result;}
-    if(after.state!=='live' && rate>1)return result;
     assert.equal(after.state,'live',after.reason);
+    const touchFirst=await page.evaluate(()=>matchMedia('(pointer: coarse) and (hover: none)').matches);
+    assert.equal(await page.locator('.swim-zoom button').nth(1).textContent(),touchFirst?'3×':'1×');
     assert.equal(after.substeps,64*after.ticks); assert(after.decisions>=2);
+    assert(after.maxBatch>=1 && after.maxBatch<=6); assert.equal(after.decisionJumps,0);
     assert.notDeepEqual(after.first,after.last);
     for (const key of ['cost','paint','intervals','roundTrip']) {
       const a=after[key].slice(before[key].length).sort((a,b)=>a-b);
@@ -74,7 +82,7 @@ async function test(browser,system,name,width,rate=1) {
   } finally {await page.close();}
 }
 (async()=>{
-  const b=await chromium.launch();
+  const b=await chromium.launch({executablePath:process.env.CHROME,args:['--disable-gpu']});
   const system=await b.newBrowserCDPSession();
   try {
     for(const config of [['still',1440],['desktop',1440],['phone',390],['slowed',1440,4],['reduced',390],['saveData',390],['blocked',1440],['overbudget',1440]]) {
