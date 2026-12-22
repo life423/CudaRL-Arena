@@ -612,7 +612,7 @@ int main(int argc, char** argv) {
         Settings settings;
         fs::path resume, import;
         fs::path actor_override; // --actor: start from a saved checkpoint actor (critic and Adam from --resume)
-        float cost_lambda = 0.f, cost_lambda_lr = .05f; fs::path cost_resume; // constrained PPO
+        float cost_lambda = 0.f, cost_lambda_lr = .05f, cost_lambda_max = 20.f; fs::path cost_resume; // constrained PPO
         fs::path trunk; // --trunk-from: a version-2 training state whose sensing layers and critic seed a new heading-commit chooser
         fs::path import_v3; // a version-3 (heading-commit) state, expanded with zero columns for the memory senses
         bool import_from_v4a = false; // --import-v4a: a 91-input version-4 state
@@ -638,6 +638,7 @@ int main(int argc, char** argv) {
             else if (key == "--close-cost") settings.close_cost = std::stof(argv[a + 1]);
             else if (key == "--cost-lambda") cost_lambda = std::stof(argv[a + 1]);
             else if (key == "--cost-lambda-lr") cost_lambda_lr = std::stof(argv[a + 1]);
+            else if (key == "--cost-lambda-max") cost_lambda_max = std::stof(argv[a + 1]); // caps caution (too much makes it circle the edge)
             else if (key == "--cost-resume") cost_resume = argv[a + 1];
             else if (key == "--straight-room-mm") settings.straight_room_m = std::stof(argv[a + 1]) / 1000.f;
             else if (key == "--cell-bonus") settings.cell_bonus = std::stof(argv[a + 1]);
@@ -918,7 +919,7 @@ int main(int argc, char** argv) {
             const double hours = double(rows) * .8 / 3600.;
             if (constrained) { // dual ascent: raise lambda while danger runs above target, relax it below
                 const double rate = sum.cost / hours;
-                cost_lambda = float(std::clamp(cost_lambda + cost_lambda_lr * (rate - settings.cost_target_per_h) / settings.cost_target_per_h, 0., 20.));
+                cost_lambda = float(std::clamp(cost_lambda + cost_lambda_lr * (rate - settings.cost_target_per_h) / settings.cost_target_per_h, 0., double(cost_lambda_max)));
                 std::cout << "danger " << std::setprecision(2) << rate << "/h lambda " << std::setprecision(3) << cost_lambda << "  ";
             }
             progress << update + 1 << ',' << wall << ',' << sum.reward / rows << ',' << sum.starts << ',' << sum.near_starts
