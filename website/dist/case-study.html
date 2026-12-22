@@ -49,16 +49,16 @@
       </header>
       <section class="brief wrap" aria-label="The project in brief">
         <div><h2>The problem</h2><p>Make a creature learn to swim, keep off the bank and find food in a physics simulation that anyone can watch.</p></div>
-        <div><h2>The rules</h2><p>No Python. No machine learning libraries. No scripted steering or hidden pushes. One desktop graphics card to train on.</p></div>
+        <div><h2>The rules</h2><p>No Python. No machine learning libraries. No scripted steering or hidden pushes. One desktop graphics card, an RTX 5070, to train on.</p></div>
         <div><h2>The approach</h2><p>Teach the tail first, then a brain to steer it. Test each version in long simulated swims, and keep the one that tests best.</p></div>
         <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food in the Windows app and also swims in a browser, where you can only watch. It still stops at the bank now and then. <a href="ai.html#results">See the measured results</a></p></div>
       </section>
 
       <section class="chapter wrap" aria-labelledby="c1">
-        <div class="chapter-head"><p>May 2025 – October 2026</p><h2 id="c1">Starting twice</h2></div>
+        <div class="chapter-head"><p>Up to October 2026</p><h2 id="c1">Starting twice</h2></div>
         <div class="chapter-body">
-          <p>The first version, in May 2025, was a grid. A program moved from square to square and learned by trial and error which moves paid off. It picked up a Python package, then lost it. By July I had graphics card code running inside the Godot game engine. Then the project sat still for fifteen months.</p>
-          <p>When I came back in October 2026, I made a rule: no Python and no machine learning libraries. I wanted to show that the whole system could be built without them, in C++ and CUDA, NVIDIA’s language for programming its graphics cards.</p>
+          <p>The first version was a grid. A program moved from square to square and learned by trial and error which moves paid off. It picked up a Python package, then lost it. Later I had graphics card code running inside the Godot game engine.</p>
+          <p>Then I started over with a rule: no Python and no machine learning libraries. I wanted to show that the whole system could be built without them, in C++ and CUDA, NVIDIA’s language for programming its graphics cards.</p>
           <p>That meant earning the basics first. I started with a classic exercise, balancing a pole on a moving cart. The new learning system solved it in about a third of a second, from all five random starts I tried. Then it learned to race cars around a track.</p>
           <figure>
             <img src="assets/first-lessons.webp" width="952" height="720" loading="lazy" alt="Twelve carts balancing upright poles, above a learning curve that climbs to the solved line and stays near it.">
