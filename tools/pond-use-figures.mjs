@@ -1,5 +1,5 @@
 // node tools/pond-use-figures.mjs [--write]
-// Draws the figures in the "Where else it could work" part of The AI page.
+// Draws the figures in the "Real-world uses" part of The AI page.
 // Racing and pole code left the project on October 30. Its geometry, constants and saved
 // frames come from commit 63f5256c: src/envs/racing/racing.h and race.h,
 // src/envs/cartpole/cartpole.h, docs/images/racing-traffic.png and cartpole-solved.png.
@@ -94,22 +94,8 @@ save('poles.svg',620,452,'Left: a pole nobody pushes, falling. Right: twelve tra
 // ---- The bank: a close-up of the recorded hour already on the case study page.
 const hour=readFileSync(site+'open-hour.svg','utf8');
 const [shore,path]=['polygon','polyline'].map(t=>hour.match(new RegExp('<'+t+' points="([^"]+)"'))[1]);
-const route=path.split(' ').map(p=>p.split(',').map(Number)), bank=shore.split(' ').map(p=>p.split(',').map(Number));
+const route=path.split(' ').map(p=>p.split(',').map(Number));
 save('turn-back.svg',1000,620,'Close-up of the east bank. Gold lines from one recorded hour curve away before they reach it',[
   '<rect width="1000" height="620" fill="#c9d3b4"/>',
   '<g transform="scale(6.2) translate(-205 -80)"><polygon points="'+shore+'" fill="#173e36" stroke="#8a4e25" stroke-width="1.6"/>',
   '<polyline points="'+pts(route)+'" stroke="#f3cd9c" stroke-width=".55"/></g>']);
-
-// ---- Practice: 256 ponds. Each swimmer sits where the recorded hour had it at one of 256 moments.
-for(const [name,cols] of [['practice-wide.svg',32],['practice.svg',16]]) {
-  const rows=256/cols,W=44,H=32,ring=bank.filter((_,i)=>i%6===0).map(([x,y])=>[x*.1-18,y*.1-12.6]);
-  const cells=Array.from({length:256},(_,i)=>{
-    const k=Math.floor(i*(route.length-2)/256),a=route[k],b=route[k+1];
-    const x=W*(i%cols+.5),y=H*(Math.floor(i/cols)+.5),px=x+a[0]*.1-18,py=y+a[1]*.1-12.6;
-    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,dx=(b[0]-a[0])/l,dy=(b[1]-a[1])/l;
-    return '<use href="#p" x="'+x+'" y="'+y+'"/><path d="M'+xy([px,py])+'L'+xy([px-dx*7,py-dy*7])+'"/><circle cx="'+n1(px)+'" cy="'+n1(py)+'" r="2"/>';
-  });
-  save(name,W*cols,H*rows,'256 small ponds, each with one swimmer',[
-    '<defs><polygon id="p" points="'+pts(ring)+'" fill="#1c4a40" stroke="#6f9181" stroke-width=".8"/></defs>',
-    '<g fill="#c1dfcb" stroke="#c1dfcb" stroke-width="1.2">',...cells,'</g>']);
-}
