@@ -26,6 +26,16 @@ $actual = foreach ($file in Get-ChildItem -LiteralPath $Payload -File -Recurse -
 }
 $diff = Compare-Object $listed $actual
 if ($diff) { $diff | Out-Host; throw 'Payload does not match installer file list' }
+# Refuse to ship local profile paths in native diagnostics, even if a
+# compiler version ignores path trimming. Scan both narrow and wide strings.
+foreach ($relative in 'flexible_tail_live.dll','food_learner/food_live_train.exe') {
+    $bytes = [IO.File]::ReadAllBytes((Join-Path $Payload $relative))
+    $pattern = '(?i)[a-z]:[\\/]Users[\\/]'
+    if ([Text.Encoding]::Latin1.GetString($bytes) -match $pattern -or
+        [Text.Encoding]::Unicode.GetString($bytes) -match $pattern) {
+        throw "Local profile path in $relative. Rebuild from a neutral path before packaging."
+    }
+}
 if (!$Package) { return }
 if (Test-Path -LiteralPath $setup) {throw "Use a fresh release folder"}
 New-Item -ItemType Directory -Path $destination -Force | Out-Null

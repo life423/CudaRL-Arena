@@ -3,7 +3,9 @@ import {zoomControls} from './controls.js';
 const mat=document.querySelector('.image-mat');
 const caption=document.querySelector('.hero-figure figcaption');
 const photo=mat.querySelector('img');
-const note=caption.lastElementChild;
+const note=caption.querySelector('.swim-status');
+const guide=caption.querySelector('.watch-guide');
+const stillGuide=guide.textContent;
 const original=note.textContent;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const drawer=document.querySelector('#nav-drawer');
@@ -34,6 +36,7 @@ function fallback(reason) {
   removeZoom?.(); draw?.dispose(); canvas.remove(); button.remove(); draw=null;
   canvas.width=canvas.height=0;
   note.textContent=original;
+  guide.textContent=stillGuide;
   photo.removeAttribute('aria-hidden');
 }
 function step(count) {
@@ -119,7 +122,12 @@ function animate(now) {
   stats.visibleAt ??= performance.now();
   const elapsed=performance.now()-begin;
   slow=elapsed>5 || (lastFrame && now-lastFrame>65)?slow+1:Math.max(0,slow-1);
-  if(slow>=6)return fallback('frame budget');
+  if(slow>=6) {
+    if(!draw.dropEngine())return fallback('frame budget');
+    slow=0;
+    paint();
+    if(failed)return;
+  }
   if(mode) {
     stats.paint.push(elapsed);
     if(lastFrame)stats.intervals.push(now-lastFrame);

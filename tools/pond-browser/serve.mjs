@@ -1,6 +1,7 @@
 // Local-only review host. Never modifies website/dist or serves the checkout.
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
+import {withSwimmer} from './hero.mjs';
 import {extname} from 'node:path';
 const root = 'website/dist/';
 const routes = new Map();
@@ -17,8 +18,7 @@ createServer((req,res)=>{
   const path = req.url.split('?')[0];
   try {
     if (path === '/') {
-      const html = readFileSync(root+'index.html','utf8').replace('assets/pond.png','still.webp').replace('A mint-green tadpole swimming among gold pellets in Feed mode.','Full pond with the swimmer marked by a gold ring.').replace('Swim &amp; Feed · Captured in the Windows app','Full pond · Godot still').replace('</head>',
-        '<link rel="stylesheet" href="preview.css"><script type="module" src="preview.js"></script></head>');
+      const html = withSwimmer(readFileSync(root+'index.html','utf8'),'');
       res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
       return res.end(html);
     }

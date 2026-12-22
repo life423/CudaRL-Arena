@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import './check-pond-release.mjs';
+import {withSwimmer} from './pond-browser/hero.mjs';
 
 const [folder,version,output] = process.argv.slice(2);
 assert(folder && version && output,'Pass installer folder, version and new staging directory');
@@ -21,20 +22,24 @@ const note='Windows x64 &middot; '+mb+' &middot; Unsigned installer<br>Live lear
 const wasm=readFileSync('build/pond-browser/swim.wasm');
 const functions=new Set(WebAssembly.Module.exports(new WebAssembly.Module(wasm)).map(x=>x.name));
 assert(functions.size>0 && readFileSync('build/pond-browser/swim.js','utf8').includes('_begin_swim'));
-const html=readFileSync(join(source,'index.html'),'utf8')
-  .replace('assets/pond.png','swim/still.webp')
-  .replace('width="1060" height="900" alt="A mint-green tadpole swimming among gold pellets in Feed mode."','width="1280" height="960" alt="Full pond with the swimmer marked by a gold ring."')
-  .replace('Swim &amp; Feed · Captured in the Windows app','Full pond · Godot still')
-  .replace('</head>', '  <link rel="stylesheet" href="swim/preview.css">\n  <script type="module" src="swim/preview.js"></script>\n</head>')
+const html=withSwimmer(readFileSync(join(source,'index.html'),'utf8'),'swim/')
+  .replace('https://godotengine.org/license/', 'THIRD-PARTY-NOTICES.txt')
   .replaceAll('/download/v'+old+'/', '/download/v'+version+'/')
   .replace(/id="available-version">.*?<\/p>/,'id="available-version">'+note+'</p>')
   .replace(/<p>The installer below.*?<\/p>/,'<p>Live learning needs a CUDA-compatible NVIDIA GPU and driver. We tested an RTX 5070. The installer is unsigned, so Windows may show an unknown publisher warning.</p>')
   .replace(/<div class="release-details">.*?<\/div>/,'<div class="release-details"><span class="release-version">Swim &amp; Feed &middot; v'+version+'</span><span>Windows x64 &middot; '+mb+' &middot; Unsigned preview</span></div>')
   .replace('Coming soon in Swim &amp; Feed','Start swimming')
   .replace('<ol><li><span>Watch it swim.', '<ol><li><span>Install for your Windows account.</span>Run TadpolePondSetup.exe and open Tadpole Pond from the Start menu.</li><li><span>Watch it swim.');
+assert(html.includes('class="watch-guide"'));
 assert(!html.includes(old) && html.split('/download/v'+version+'/').length===4);
+// Serve the same Godot license and attribution notices as the Windows build.
+const notices=readFileSync(join(folder,'..','payload','THIRD-PARTY-NOTICES.txt'),'utf8');
+assert(notices.includes('Godot Engine contributors') && notices.includes('Permission is hereby granted') &&
+  notices.includes('Exhaustive licensing information for files in the Godot Engine repository'));
+assert(html.includes('href="THIRD-PARTY-NOTICES.txt"'));
 mkdirSync(output,{recursive:true});
 cpSync(source,output,{recursive:true});
+writeFileSync(join(output,'THIRD-PARTY-NOTICES.txt'),notices);
 const swim=join(output,'swim');
 mkdirSync(swim);
 for(const name of ['preview.css','preview.js','controls.js','worker.js','scene.js','engine.js'])
@@ -47,6 +52,7 @@ const configPath=join(output,'staticwebapp.config.json');
 const config=JSON.parse(readFileSync(configPath));
 const csp=config.globalHeaders['Content-Security-Policy'];
 config.globalHeaders['Content-Security-Policy']=csp.replace("img-src 'self'", "img-src 'self' blob:").replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self';");
+config.mimeTypes['.txt']='text/plain; charset=utf-8';
 config.mimeTypes['.webp']='image/webp';
 config.mimeTypes['.pck']='application/octet-stream';
 config.mimeTypes['.wasm']='application/wasm';

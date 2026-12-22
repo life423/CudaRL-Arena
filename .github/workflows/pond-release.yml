@@ -30,6 +30,8 @@ jobs:
           persist-credentials: false
       - name: Check release links, fallback image and distribution files
         run: node tools/check-pond-release.mjs
+      - name: Check the three swim diagrams against the original recording
+        run: node tools/pond-motor-figures.mjs
       - name: Validate packaging and prototype scripts without executing them
         shell: pwsh
         run: |

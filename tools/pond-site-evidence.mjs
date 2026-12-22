@@ -70,9 +70,31 @@ const chart = [
 ].join('\n          ');
 const path = new URL('../website/dist/index.html', import.meta.url);
 const html = readFileSync(path,'utf8').replaceAll('\r\n','\n');
+// The last phase before CP2-3320 resumed at 3130. This CSV has no header.
+// Column 13 includes attempted physics substeps during warm-up and normal swim.
+const run=join(swim,'train-cp2');
+const training=readFileSync(join(run,'run/progress.csv'),'utf8').trim().split(/\r?\n/).map(s=>s.split(','));
+const logged=Array.from(readFileSync(join(run,'log.txt'),'utf8').matchAll(/ update (\d+) wall /g),m=>Number(m[1]));
+const selected=training.filter(r=>+r[0]>=3131 && +r[0]<=3320);
+assert.equal(selected.length,190);
+const substeps=selected.reduce((sum,r,i)=>{
+  assert.equal(+r[0],3131+i);
+  assert.equal(logged[i],+r[0]);
+  assert(Number.isSafeInteger(+r[12]) && +r[12]>0);
+  return sum+Number(r[12]);
+},0);
+const actor=readFileSync(join(run,'run/actors/actor-3320.bin'));
+assert.deepEqual(actor,readFileSync('tools/pond-whole-pond/godot-preview/live_data/preview-chooser-crossing-cp2-3320.bin'));
+// The chooser header follows the 24-byte checkpoint header.
+assert.deepEqual([24,28,32,36,40,44].map(offset=>actor.readUInt32LE(offset)),[0x444e5057,5,92,64,14,40]);
+assert.match(readFileSync('tools/pond-whole-pond/train.cu','utf8'),/constexpr int worlds = 1024, decisions = 16/);
+assert.match(readFileSync('src/rl/flexible_tail_motor.h','utf8'),/constexpr float motor_control_s = \.02f/);
+assert(html.includes('Every 0.8 seconds') && html.includes('uses 92 inputs') && html.includes('1,024 simulated ponds'));
+assert(html.includes('<strong>'+(substeps/1e9).toFixed(2)+' billion</strong>'));
+assert(html.includes(substeps.toLocaleString('en-US')+' physics steps'));
 const region = /<!-- practice-results -->[\s\S]*?<!-- results-end -->/;
 assert(region.test(html));
 const updated = html.replace(region, '<!-- practice-results -->\n          '+chart+'\n          <!-- results-end -->');
 if (mode === '--write') writeFileSync(path,updated);
 else assert.equal(updated, html, 'Evidence differs from the published chart');
-console.log({bins, cp2, m18});
+console.log({substeps, bins, cp2, m18});

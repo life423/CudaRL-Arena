@@ -18,8 +18,8 @@ assert.equal(meta.sha256,createHash('sha256').update(readFileSync(file)).digest(
 const html=read('index.html').replaceAll(
   'https://github.com/life423/CudaRL-Arena/releases/download/v'+meta.version+'/', '/local/');
 const headers=JSON.parse(read('staticwebapp.config.json')).globalHeaders;
-const mime={'.webp':'image/webp','.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
-const paths=new Set(['/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/stroke.svg','/assets/course.svg','/assets/navigation.svg','/assets/mark.svg','/release.json']);
+const mime={'.txt':'text/plain; charset=utf-8','.webp':'image/webp','.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const paths=new Set(['/THIRD-PARTY-NOTICES.txt','/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/stroke.svg','/assets/course.svg','/assets/navigation.svg','/assets/mark.svg','/release.json']);
 for(const name of ['preview.css','preview.js','controls.js','scene.js','worker.js','engine.js','pond.webp','still.webp','heads.webp','pond.wasm','pond.js','pond.pck','pond.audio.worklet.js','pond.audio.position.worklet.js','swim.js','swim.wasm'])
   paths.add('/swim/'+name);
 // Test negotiated compression locally without relying on a specific CDN.

@@ -8,28 +8,35 @@ const clamp=(value,limit)=>Math.max(-limit,Math.min(limit,value));
 function godotView(canvas) {
   const control=document.createElement('button');
   const caption=canvas.ownerDocument.querySelector('.hero-figure figcaption');
-  const note=caption.lastElementChild;
+  const note=caption.querySelector('.swim-status');
+  const guide=caption.querySelector('.watch-guide');
   note.setAttribute('role','status');
-  let frame, bridge, timer, failed=false, paused=false, speed=8;
+  let frame, bridge, timer, failure=null, paused=false, speed=8;
   control.type='button';
   control.className='engine';
   function update() {
     const ready=frame?.classList.contains('ready');
-    const status=ready?'Godot':frame?'Loading Godot…':failed?'Godot offline':'Live';
+    const status=ready?'Godot':frame?'Loading Godot…':'Live';
     note.textContent=paused?'Swim paused':status+' · '+speed+'× speed';
-    control.textContent=ready?'Lightweight view':frame?'Cancel loading':failed?'Retry · 44 MB':'Godot view · 44 MB';
+    control.textContent=ready?'Lightweight view':frame?'Cancel loading':failure?'Retry · 44 MB':'Godot view · 44 MB';
     control.title=ready?'Return to the lightweight renderer':frame?'Cancel the Godot download':'Load the Godot renderer for this swim (up to 44 MB)';
     control.disabled=paused;
+    if(failure==='slow')guide.textContent='Godot slowed the page down. The swim continues in the lightweight view, with the same gold trail.';
+    else if(failure)guide.textContent='Godot couldn’t load. The swim is still running in your browser. The gold line traces the tadpole’s path.';
+    else guide.textContent=ready
+      ? 'Godot is drawing the live swim in 3D. Follow the gold trail or zoom in to watch the tail bend through a turn.'
+      : 'Your browser runs the live simulation. The gold line traces the tadpole’s path. Godot view draws the same swim in 3D.';
   }
-  function stop(error=false) {
+  function stop(reason=null) {
     clearTimeout(timer);
     frame?.remove(); frame=bridge=null;
-    failed=error;
+    failure=reason;
     update();
   }
   control.onclick=()=>{
     if(frame)return stop();
     const view=document.createElement('iframe');
+    failure=null;
     frame=view;
     view.tabIndex=-1;
     view.title='Full pond rendered in Godot';
@@ -39,16 +46,16 @@ function godotView(canvas) {
     view.onload=()=>{
       if(frame!==view)return;
       bridge=view.contentWindow?.pondBridge;
-      if(!bridge || bridge.error)stop(true);
+      if(!bridge || bridge.error)stop('unavailable');
     };
     canvas.after(view);
     update();
-    timer=setTimeout(()=>stop(true),45000);
+    timer=setTimeout(()=>stop('unavailable'),45000);
   };
   return {
     show(p,tick,trail,zoom) {
-      if(!control.isConnected && canvas.isConnected)caption.append(control);
-      if(bridge?.error)stop(true);
+      if(!control.isConnected && canvas.isConnected)caption.insertBefore(control,guide);
+      if(bridge?.error)stop('unavailable');
       if(!bridge?.ready)return false;
       if(!bridge.frame)bridge.trail=trail.flat();
       bridge.frame=p;
@@ -64,6 +71,12 @@ function godotView(canvas) {
       return true;
     },
     speed(value){speed=value;update()},
+    // Keep the same worker, route and zoom if only the 3D renderer is too costly.
+    dropEngine(){
+      if(!frame)return false;
+      stop('slow');
+      return true;
+    },
     dispose(){stop();control.remove()},
     pause(){
       paused=true;
