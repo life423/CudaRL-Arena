@@ -15,6 +15,7 @@ button.className='swim-toggle';
 note.setAttribute('role','status');
 // Every still says why it is still. "Play swim" is the visitor's own choice.
 const reasons={
+  unsupported:'Still picture · this browser can’t run the swim',
   reduced:'Still picture · reduced motion is on',
   saver:'Still picture · data saver is on',
   slow:'Still picture · too slow on this device',
@@ -31,14 +32,14 @@ if(mode) {
 }
 let visible=false, paused=false, worker, draw, request, timeout, idle, removeZoom;
 let lastFrame, lastRequest, busy=false, failed=false;
-let rolling=0, slow=0;
+let rolling=0, slow=0, stuck=0;
 const probe=[], history=[];
 const stepMs=80;
 let speed=8, clock=0, wall=0, shown=0, zoom=1;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Slow devices swim at a slower pace so the simulation stays near 10% of a core.
-// A visitor who pressed Play may spend more: 60 ms still fits one 80 ms step.
-const pace=cost=>cost>(chosen?60:8)?0:cost>4?1:cost>2?2:cost>1?4:8;
+// Pressing Play allows up to 20 ms per 80 ms step, a quarter of a core at 1×.
+const pace=cost=>cost>(chosen?20:8)?0:cost>4?1:cost>2?2:cost>1?4:8;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function say(text) {
   if(note.textContent!==text)note.textContent=text;
@@ -68,7 +69,7 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=1; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=1; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
@@ -77,7 +78,7 @@ function play() {
 function step(count) {
   busy=true;
   lastRequest=performance.now();
-  timeout=setTimeout(()=>fallback(stats.ticks?'slow':'failed','worker timeout'),stats.ticks?(chosen?5000:550):20000);
+  timeout=setTimeout(()=>fallback(stats.ticks?'slow':'failed','worker timeout'),stats.ticks?(chosen?2000:550):20000);
   worker.postMessage(count);
 }
 function receive({data}) {
@@ -167,10 +168,15 @@ function animate(now) {
   stats.state='live';
   stats.visibleAt ??= performance.now();
   const elapsed=performance.now()-begin;
-  slow=elapsed>5 || (lastFrame && now-lastFrame>65)?slow+1:Math.max(0,slow-1);
-  if(slow>=6) {
-    if(!draw.dropEngine() && !chosen)return fallback('slow','frame budget');
+  const gap=lastFrame?now-lastFrame:0;
+  slow=elapsed>5 || gap>65?slow+1:Math.max(0,slow-1);
+  // A chosen swim may look rough, but must stop before the page stops responding.
+  stuck=elapsed>20 || gap>150?stuck+1:Math.max(0,stuck-1);
+  if(slow>=6 || stuck>=6) {
+    const dropped=draw.dropEngine();
+    if(!dropped && (!chosen || stuck>=6))return fallback('slow','frame budget');
     slow=0;
+    if(dropped)stuck=0;
     paint();
     if(failed)return;
   }
@@ -231,7 +237,12 @@ button.onclick=()=>{
   button.textContent=paused?'Resume swim':'Pause swim';
   visibility();
 };
-if(mode!=='still' && typeof WebAssembly==='object' && window.Worker && window.IntersectionObserver && window.ResizeObserver) {
+const supported=typeof WebAssembly==='object' && window.Worker && window.IntersectionObserver && window.ResizeObserver;
+if(mode!=='still' && !supported) {
+  // Play could never work here, so explain the still without a dead button.
+  failed=true; stats.reason='unsupported';
+  say(reasons.unsupported);
+} else if(mode!=='still') {
   // Nothing moves or downloads for these visitors until they press Play.
   const why=reduced.matches?'reduced':navigator.connection?.saveData?'saver':null;
   if(why) {failed=true; offer(why);}

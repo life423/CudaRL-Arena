@@ -34,8 +34,8 @@ const cases={
   async slow4(t) {
     await t.slow(4); await t.open(); await t.live();
   },
-  async slow40(t) {
-    await t.slow(40); await t.open();
+  async slow22(t) {
+    await t.slow(22); await t.open();
     await t.still('too slow on this device');
     await t.play.tap(); await t.live('1×');
   },
@@ -43,6 +43,44 @@ const cases={
     await t.worker(fake('100')); await t.open();
     await t.still('too slow on this device');
     await t.play.tap(); await t.status('Loading the swim…');
+    await t.still('too slow on this device');
+  },
+  // Play allows 20 ms a step. The automatic start never does.
+  async playLimit(t) {
+    for(const [cost,ok] of [[20,true],[20.1,false]]) {
+      await t.worker(fake(cost)); await t.open();
+      await t.still('too slow on this device');
+      await t.play.tap(); await t.status('Loading the swim…');
+      if(ok)await t.live('1×'); else await t.still('too slow on this device');
+    }
+  },
+  // A chosen swim that becomes too costly stops and can be tried again.
+  async playSustained(t) {
+    await t.page.emulateMedia({reducedMotion:'reduce'});
+    await t.worker(fake('i<60?12:40')); await t.open();
+    await t.still('reduced motion is on');
+    await t.play.tap(); await t.live('1×');
+    await t.still('too slow on this device');
+    await t.play.tap(); await t.live('1×');
+  },
+  // Each paint draws two images. 4 ms each only stops the automatic swim;
+  // a chosen one keeps going, answers Pause, and stops at 15 ms each.
+  async playFrames(t) {
+    await t.page.addInitScript(()=>{
+      window.drawMs=4;
+      const draw=CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage=function(...a){
+        for(const end=performance.now()+window.drawMs;performance.now()<end;);
+        return draw.apply(this,a);
+      };
+    });
+    await t.worker(fake('.3')); await t.open();
+    await t.still('too slow on this device');
+    await t.play.tap(); await t.live();
+    await t.page.waitForTimeout(1500); await t.live();
+    await t.toggle.tap(); await t.status('Swim paused',500);
+    await t.toggle.tap(); await t.live();
+    await t.page.evaluate(()=>{window.drawMs=15;});
     await t.still('too slow on this device');
   },
   async download(t) {
@@ -95,6 +133,14 @@ const cases={
     assert((await t.captions()).length-before<=1);
   }
 };
+// Without one of these the swim can't run: explain it, offer no dead button.
+for(const api of ['WebAssembly','Worker','IntersectionObserver','ResizeObserver'])
+  cases['no'+api]=async t=>{
+    await t.page.addInitScript(name=>{delete window[name];},api);
+    await t.open();
+    assert.equal(await t.page.evaluate(name=>typeof window[name],api),'undefined');
+    await t.idleStill('this browser can’t run the swim',0);
+  };
 async function run(browser,name) {
   const context=await browser.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true});
   const page=await context.newPage(), requests=[], errors=[];
@@ -121,19 +167,21 @@ async function run(browser,name) {
     status:(text,timeout)=>page.waitForFunction(x=>document.querySelector('.swim-status').textContent===x,text,{timeout}),
     captions:()=>page.evaluate(()=>captions),
     focused:()=>page.evaluate(()=>document.activeElement.textContent),
-    // A still explains itself, offers one working button and shows no dead ones.
-    async still(why) {
+    // A still explains itself, offers Play only where it can work and shows no dead buttons.
+    async still(why,buttons=1) {
       await t.status(still+why);
       assert.equal(await area.locator('canvas').count(),0);
       assert.equal(await page.locator('.swim-zoom,.engine').count(),0);
-      assert.equal(await area.getByRole('button').count(),1);
-      const box=await t.play.boundingBox();
-      assert(box.width>=44 && box.height>=44);
+      assert.equal(await area.getByRole('button').count(),buttons);
+      if(buttons) {
+        const box=await t.play.boundingBox();
+        assert(box.width>=44 && box.height>=44);
+      }
       assert(await area.locator('img').evaluate(i=>i.naturalWidth>0 && !i.hasAttribute('aria-hidden')));
     },
     // Nothing for the swim may be fetched before the visitor asks for it.
-    async idleStill(why) {
-      await t.still(why);
+    async idleStill(why,buttons=1) {
+      await t.still(why,buttons);
       await page.waitForTimeout(1200);
       const early=requests.filter(p=>/scene|worker|swim\.|pond\.webp|heads/.test(p));
       assert.deepEqual(early,[]);
