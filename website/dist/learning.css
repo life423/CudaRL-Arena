@@ -1,28 +1,11 @@
 /* The dark green section. Uses the type and spacing scale in styles.css. */
 .inside { padding-block:var(--section); background:var(--dark); color:#d5e2d8 }
-.inside h2,.inside h3,.inside h4 { color:var(--paper) }
+.inside h2,.inside h3 { color:var(--paper) }
 .inside a:focus-visible,.inside summary:focus-visible,.inside button:focus-visible,.stage-content:focus-visible,.trace input:focus-visible { outline:3px solid #ffe0b4; outline-offset:4px }
-.inside-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:start; margin-bottom:clamp(2.5rem,4.5vw,4rem) }
 .inside-intro { max-width:44ch; margin-bottom:1.75rem; font-size:var(--lead) }
-.source-button { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; min-height:3.25rem; padding:.75rem 1.375rem; border:1px solid #86a395; border-radius:.4375rem; color:var(--paper); font-size:1rem; font-weight:600 }
-.source-button:hover { background:#ffffff0f; border-color:#d0dfd3 }
-.technical-notes article { display:flex; gap:1.125rem; padding-block:1.5rem; border-top:1px solid #416357 }
-.technical-notes article:first-child { padding-top:.375rem; border-top:0 }
-.technical-notes article:last-child { padding-bottom:0 }
-.technical-notes article>svg { flex:none; width:1.625rem; height:1.625rem; stroke:#e7bf86; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round }
-.technical-notes p { margin:0 }
 
-/* Three explorations in one list */
-.explore { border-bottom:1px solid #719187 }
-.experiment,.learning-toggle { border-top:1px solid #719187 }
-.experiment summary,.learning-toggle { color:var(--gold); font-size:1.1875rem; font-weight:600 }
-.experiment summary:hover,.learning-toggle:hover { color:white }
-.learning-toggle { position:relative; display:block; width:100%; min-height:44px; padding:1.125rem 3rem 1.125rem 0; background:none; border-width:1px 0 0; font-family:var(--sans); line-height:1.5; text-align:left; cursor:pointer }
-.learning-toggle[hidden],.learning-panel[hidden] { display:none }
-.learning-toggle::after { content:"+"; position:absolute; right:.25rem; top:1.125rem; font-size:1.5rem; font-weight:400; line-height:1.1875 }
-.learning-toggle[aria-expanded=true]::after { content:"−" }
+.learning-panel[hidden] { display:none }
 
-.learning-panel { padding-bottom:2rem }
 .inspector-heading p { margin-bottom:1.25rem }
 .stage-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem }
 .stage-tabs button { min-height:3.5rem; padding:.75rem 1rem; background:transparent; border:1px solid #6f9181; border-radius:.4375rem; color:var(--paper); font:600 1rem/1.4 var(--sans); text-align:left; cursor:pointer }
@@ -37,22 +20,12 @@
 .flow-arrow { text-align:center }
 .stage-content { max-width:50rem; min-height:12rem }
 .stage-label { color:#efc38e; font-size:var(--small); font-weight:600 }
-.stage-content h4 { margin:.375rem 0 .75rem; font:400 1.75rem/1.25 var(--serif); letter-spacing:-.02em }
+.stage-content h3 { margin:.375rem 0 .75rem; font:400 1.75rem/1.25 var(--serif); letter-spacing:-.02em }
 .stage-content p { margin-bottom:.75rem }
 .stage-detail { color:#c4d7c9; font-size:.9375rem }
 
 .experiment h3 { font:400 1.625rem/1.25 var(--serif); letter-spacing:-.02em }
 .experiment p { max-width:74ch }
-.swim-figures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,2.6vw,2.5rem); padding-block:.75rem 1rem }
-.swim-figures figure { margin:0 }
-.swim-figures img { display:block; width:100%; height:auto; border-radius:var(--radius) }
-.swim-figures h3 { margin:1.25rem 0 .75rem }
-.swim-figures p:last-child,.experiment .study-source { color:#bad2c4; font-size:.9375rem }
-.experiment .study-source { max-width:90ch; margin-bottom:.75rem }
-.experiment .study-source:last-child { margin-bottom:1.75rem }
-.study-source a { display:flex; width:fit-content; align-items:center; min-height:44px }
-.study-source a,.code-links a { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
-.study-source a:hover,.code-links a:hover { color:white }
 
 .experiment-body { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:center; padding-block:.75rem 2rem }
 .experiment-body>div { min-width:0 }
@@ -75,32 +48,19 @@
 .trace input { width:100%; height:44px; margin:0; accent-color:var(--gold); cursor:pointer }
 .axis { display:flex; justify-content:space-between; margin-bottom:1rem; font-size:var(--small) }
 #reading { display:block; min-height:3.3em }
-.code-links { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1.5rem; padding-bottom:1.25rem }
-.code-links a { display:inline-flex; align-items:center; min-height:44px }
 
 @media(max-width:900px) {
-  .inside-grid { gap:2rem }
   .stage-tabs { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .decision-flow { display:none }
   .stage-content { padding-top:1.5rem }
-  .swim-figures { grid-template-columns:1fr }
-  .swim-figures figure { display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:1.5rem }
-  .swim-figures h3 { margin-top:0 }
   .experiment-body { grid-template-columns:1fr; gap:2rem }
 }
 @media(max-width:700px) {
-  .inside-grid { grid-template-columns:minmax(0,1fr) }
-  .inside-story { text-align:center }
   .inside-intro { margin-inline:auto }
-  .technical-notes article:first-child { padding-top:1.5rem; border-top:1px solid #416357 }
   .stage-tabs button { padding-inline:.75rem; font-size:.9375rem }
   .stage-tabs button span { display:block }
-  .swim-figures { gap:2rem }
-  .swim-figures figure { display:block }
-  .swim-figures h3 { margin-top:1rem }
   .bin { grid-template-columns:min(6.25rem,42%) minmax(0,1fr) 2rem; gap:.5rem }
-  .code-links { flex-direction:column; align-items:flex-start }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .source-button,.stage-tabs button,.decision-flow>div,.learning-toggle { transition:color .16s,background-color .16s,border-color .16s }
+  .stage-tabs button,.decision-flow>div { transition:color .16s,background-color .16s,border-color .16s }
 }

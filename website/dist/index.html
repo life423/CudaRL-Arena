@@ -9,9 +9,8 @@
   <meta property="og:description" content="Watch the swimming demo in your browser. Teach the tadpole to chase food in the Windows app.">
   <meta property="og:type" content="website">
   <title>Tadpole Pond — a little world that learns</title>
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="learning.css">
   <link rel="canonical" href="https://cudarl.drewclark.io/">
   <meta property="og:url" content="https://cudarl.drewclark.io/">
   <script src="app.js" defer></script>
@@ -20,10 +19,10 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#main"><img src="assets/mark.svg" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
+      <a class="brand" href="#main"><img src="assets/mark.svg?v=2" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
       <nav class="section-links" aria-label="Main navigation">
-        <a href="#experience">The experience</a>
-        <a href="#inside">The AI</a>
+        <a href="case-study.html">Case study</a>
+        <a href="ai.html">The AI</a>
         <a href="#questions-title">FAQ</a>
       </nav>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="dialog">
@@ -71,80 +70,12 @@
         <article><span class="step-number">03</span><div><h3>Let it practice.</h3><p>In Feed, your GPU runs 256 practice ponds. Open the Practice graph. Each dot marks a round of learning. Compare how often the tadpole eats with how long it takes to reach food.</p></div></article>
       </div>
     </section>
-    <section class="inside" id="inside" aria-labelledby="inside-title">
+    <section class="more" aria-labelledby="more-title">
       <div class="wrap">
-        <div class="inside-grid">
-          <div class="inside-story"><h2 id="inside-title">How does it learn<br>to chase food?</h2><p class="inside-intro">The swimmer already knows how to move its tail. A neural network chooses a heading and speed. In Feed, a smaller network learns how the pellets around it should change those choices.</p><div class="inside-actions"><a class="source-button" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.52 1.06 3.28.74.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.29c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>View source on GitHub</a></div></div>
-          <div class="technical-notes">
-            <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg><div><h3>Built from scratch</h3><p>Andrew Clark wrote the neural networks, optimizer and reinforcement learning code in C++ and CUDA. Godot draws the pond.</p></div></article>
-            <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-4 6 4 9 0s6 4 9 0M3 12c3-4 6 4 9 0s6 4 9 0M3 18c3-4 6 4 9 0s6 4 9 0"/></svg><div><h3>Movement shaped by physics</h3><p>Joint actuation, buoyancy and water drag turn neural decisions into motion.</p></div></article>
-            <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><div><h3>Balancing hunger and risk</h3><p>One network estimates the reward for finding food. Another estimates the risk of getting too close to the bank. The balance shifts as the tadpole practices.</p></div></article>
-          </div>
-        </div>
-        <div class="explore">
-        <button hidden class="learning-toggle" id="learning-toggle" type="button" aria-expanded="false" aria-controls="learning-panel">Follow a decision</button>
-        <div class="learning-panel" id="learning-panel" hidden>
-          <div class="inspector-heading"><p>An architecture walkthrough. Live learning runs in the app.</p></div>
-          <div class="stage-tabs" role="tablist" aria-label="Explore the learning loop">
-            <button role="tab" id="learning-tab-0" aria-controls="learning-stage" aria-selected="true" tabindex="0" data-stage="0"><span>01</span> Sense the world</button>
-            <button role="tab" id="learning-tab-1" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="1"><span>02</span> Pick a course</button>
-            <button role="tab" id="learning-tab-2" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="2"><span>03</span> Move the body</button>
-            <button role="tab" id="learning-tab-3" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="3"><span>04</span> Practice</button>
-          </div>
-          <div class="decision-flow" aria-hidden="true"><div data-flow="0"><span>OBSERVATIONS</span>Food + body state</div><span class="flow-arrow">→</span><div data-flow="1"><span>CHOOSER</span>Heading + speed</div><span class="flow-arrow">→</span><div data-flow="2"><span>MOTOR</span>Command the tail</div><span class="flow-arrow">→</span><div data-flow="3"><span>PHYSICAL WORLD</span>Swim, eat, repeat</div></div>
-          <div class="stage-content" id="learning-stage" role="tabpanel" tabindex="0" aria-labelledby="learning-tab-0"><span class="stage-label" id="stage-label">01 / OBSERVE</span><h4 id="stage-title">Start with what the creature can sense.</h4><p id="stage-copy">The swimmer senses the bank, its motion and nearby food.</p><p class="stage-detail" id="stage-detail">Open Feed to see how it responds to a pellet.</p></div>
-
-        </div>
-        <details class="experiment swim-study" open>
-          <summary>How it learned to swim</summary>
-          <div class="swim-figures">
-            <figure>
-              <img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt="Nine tail positions seen from above. Gold dots mark the tip as it swings from side to side.">
-              <figcaption><h3>01 &nbsp; Train the motor</h3>
-                <p>First the motor had to propel the body forward. It drives the joint behind the head. The tail bends as it pushes against the water.</p>
-                <p>We aligned nine poses at the head. The dots trace the tail tip over 0.64 seconds.</p>
-              </figcaption>
-            </figure>
-            <figure>
-              <img loading="lazy" width="360" height="216" src="assets/course.svg" alt="Four poses along a curved path at the start and after 20, 40 and 60 seconds.">
-              <figcaption><h3>02 &nbsp; Learn to steer</h3>
-                <p>The motor learned to adjust the stroke by comparing the requested turn with the direction the body actually traveled.</p>
-                <p>The gold line follows the center of mass for the first minute. The poses are 20 seconds apart.</p>
-              </figcaption>
-            </figure>
-            <figure>
-              <img loading="lazy" width="360" height="216" src="assets/navigation.svg" alt="The first minute in gold and the rest of the winding 30-minute route in mint, inside the pond outline.">
-              <figcaption><h3>03 &nbsp; Choose a route</h3>
-                <p>We froze the trained motor. A second network learned to choose speed and direction as the swimmer approached the bank.</p>
-                <p>The same first minute appears in gold. The full path shows where it went over 30 minutes.</p>
-              </figcaption>
-            </figure>
-          </div>
-          <p class="study-source">These diagrams trace an earlier swimmer. The Windows preview uses CP2-3320. <a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/flexible-tail-preview/recordings/godot_rest.bin" target="_blank" rel="noopener noreferrer">View the Motor 88 recording ↗</a></p>
-          <p class="study-source">For the current swimmer, CP2-3320, the training log records 1,992,290,614 physics steps across updates 3,131–3,320. That count includes warm-ups and interrupted swims. The live browser preview runs one trained swimmer. Learning happens in the Windows app.</p>
-        </details>
-        <!-- practice-results -->
-          <details class="experiment">
-          <summary>Explore 60 rounds of GPU training</summary>
-          <div class="experiment-body">
-          <div><h3>When is a pellet worth the risk?</h3>
-          <p>Close calls bunch up at rounds 1, 15, 29, 43 and 57. The practice ponds restart together about every 14 rounds, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up. Move through the rounds to compare.</p>
-          <figure class="results"><figcaption>Pellets eaten across all practice ponds</figcaption>
-          <div class="bin"><span>Rounds 1–20</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="73" height="12"/></svg><strong>73</strong></div>
-          <div class="bin"><span>Rounds 21–40</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="82" height="12"/></svg><strong>82</strong></div>
-          <div class="bin"><span>Rounds 41–60</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="245" height="12"/></svg><strong>245</strong></div>
-          </figure></div>
-          <div class="trace" data-trace="[[1.54,1,38,0],[1.56,7,3,0],[1.54,7,0,0],[1.52,5,0,0],[1.54,2,3,0],[1.52,2,0,0],[1.5,1,0,0],[1.48,1,0,0],[1.46,1,0,0],[1.44,1,0,0],[1.42,1,0,0],[1.4,4,0,0],[1.38,3,0,0],[1.36,3,0,0],[2.14,0,54,0],[2.14,7,2,0],[2.15,19,2,0],[2.13,6,0,0],[2.11,1,0,0],[2.09,1,0,0],[2.07,1,0,0],[2.05,4,0,0],[2.03,3,0,0],[2.03,4,1,0],[2.01,2,0,0],[1.99,1,0,0],[1.97,4,0,0],[1.95,2,0,0],[2.25,0,22,0],[2.25,6,1,0],[2.23,10,0,0],[2.21,7,0,0],[2.19,0,0,0],[2.17,3,0,0],[2.15,7,0,0],[2.13,6,0,0],[2.11,4,0,0],[2.09,2,0,0],[2.08,6,1,0],[2.06,10,0,0],[2.04,8,0,0],[2.02,6,0,0],[2.53,1,36,0],[2.61,7,7,0],[2.59,12,0,0],[2.57,11,0,0],[2.55,7,0,0],[2.53,4,0,0],[2.51,8,0,0],[2.49,6,0,0],[2.48,19,1,0],[2.46,25,0,0],[2.44,25,0,0],[2.45,10,2,0],[2.45,21,1,0],[2.43,26,0,0],[2.86,2,31,0],[3.05,5,14,0],[3.03,28,0,0],[3.01,14,0,0]]">
-          <div class="trace-heading"><label for="round">Danger weight</label><output for="round" id="weight"></output></div>
-          <svg class="trend" viewBox="0 0 295 60" role="img" aria-label="Danger weight over 60 rounds, starting at 1.54 and ending at 3.01"><polyline points="0,30.71 5,30.33 10,30.71 15,31.10 20,30.71 25,31.10 30,31.48 35,31.86 40,32.24 45,32.62 50,33.00 55,33.38 60,33.76 65,34.14 70,19.30 75,19.30 80,19.11 85,19.50 90,19.88 95,20.26 100,20.64 105,21.02 110,21.40 115,21.40 120,21.78 125,22.16 130,22.54 135,22.92 140,17.21 145,17.21 150,17.59 155,17.97 160,18.35 165,18.73 170,19.11 175,19.50 180,19.88 185,20.26 190,20.45 195,20.83 200,21.21 205,21.59 210,11.89 215,10.37 220,10.75 225,11.13 230,11.51 235,11.89 240,12.27 245,12.65 250,12.84 255,13.22 260,13.60 265,13.41 270,13.41 275,13.79 280,5.61 285,2.00 290,2.38 295,2.76"/><circle r="3" hidden="hidden"/></svg>
-          <input type="range" id="round" min="1" max="60" value="29" aria-label="Practice round" hidden>
-          <div class="axis"><span>Round 1</span><span>Round 60</span></div>
-          <output id="reading" for="round"></output></div></div>
-          <p>In separate tests without food, CP2-3320 recorded 6 bank stops in 693.2 simulated hours. The earlier M18-3130 recorded 10 bank stops in 667.6 simulated hours.</p>
-          <p>These are historical results from one feeding run (reach2) and two sets of swimming trials. They don’t predict how often your creature will eat or stop.</p>
-          <div class="code-links">Explore the code <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu">Constrained PPO ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/nn/gemm.cu">CUDA matrix kernels ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h">Tail physics ↗</a></div>
-          </details>
-          <!-- results-end -->
+        <h2 id="more-title">There’s more under the surface.</h2>
+        <div class="more-grid">
+          <a href="case-study.html"><img loading="lazy" width="360" height="252" src="assets/open-hour.svg" alt=""><h3>Case study</h3><p>The tail that stopped beating, the perfect score I turned down and the tadpole that ignored its dinner. How this was built, dead ends included.</p><span class="more-link">Read the story</span></a>
+          <a href="ai.html"><img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt=""><h3>The AI</h3><p>The networks, the physics and the training, with measured results and the code behind them.</p><span class="more-link">See how it works</span></a>
         </div>
       </div>
     </section>
@@ -164,23 +95,29 @@
       <details><summary>Can I keep what it learns?</summary><p>Feeding skills and practice history stay on this PC, separate from the installed files. Reinstalling keeps them. Incompatible sessions are set aside. Choose Continue my creature in Settings to bring back the last compatible session. Start fresh keeps the previous session and returns to the original swimmer. The exact scene and pellet positions aren’t saved.</p></details>
       <details><summary>Why did it swim past my pellet?</summary><p>Pellets can settle above or below its reach. It gives less attention to hard-to-reach pellets, but it can’t deliberately dive or climb yet. It can also circle or stop near the bank, especially while feeding. Try another spot in open water.</p></details>
       <details><summary>What’s next for the pond?</summary><p>Work is underway on depth control and safer turns. There are no water currents in this preview. Longer-term ideas include growth, evolution and a virtual pet that could one day walk on land.</p></details>
-      <details><summary>Can I play on Mac or in a browser?</summary><p>The browser demo is watch-only. On supported devices it runs the swimmer locally, with an optional 3D view in Godot. Slower devices and visitors who prefer reduced motion see a still image. Feeding and training require the Windows app. There’s no Mac version or account requirement.</p></details>
+      <details><summary>Can I play on Mac or in a browser?</summary><p>The browser demo is watch-only. On supported devices it runs the swimmer locally, with an optional 3D view in Godot. Slower devices show it at a lower speed. If that isn’t enough, or you prefer reduced motion, you’ll see a still image. Feeding and training require the Windows app. There’s no Mac version or account requirement.</p></details>
     </div></section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
         <a class="brand" href="#" aria-label="Tadpole Pond, back to top">
-          <img src="assets/mark.svg" width="40" height="40" alt="">
+          <img src="assets/mark.svg?v=2" width="40" height="40" alt="">
           <span>Tadpole Pond</span>
         </a>
-        <p>An AI experiment by Andrew Clark, built with CudaRL and Godot.</p>
+        <p>A creature that learns to swim and find food. Built by Andrew Clark with C++, CUDA and Godot.</p>
+      </div>
+      <div class="footer-links">
+      <div class="social">
+        <!-- Icons: Lucide. License in THIRD-PARTY-NOTICES.txt. -->
+        <a target="_blank" rel="noopener noreferrer" href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
       </div>
       <nav aria-label="Project links">
-        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://godotengine.org/license/">Notices <span aria-hidden="true">↗</span></a>
       </nav>
+      </div>
     </div>
   </footer>
 </body>

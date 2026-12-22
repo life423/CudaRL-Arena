@@ -56,8 +56,7 @@ assert.match(readFileSync('tools/pond-food/live_train.cu','utf8'),/int episode_d
 assert.match(readFileSync('tools/pond-food/live_train.cu','utf8'),/constexpr int worlds = 256, decisions = 16/);
 const repo = "https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/";
 const chart = [
-  '<details class="experiment">',
-  '<summary>Explore 60 rounds of GPU training</summary>',
+  '<div class="experiment">',
   '<div class="experiment-body">',
   '<div><h3>When is a pellet worth the risk?</h3>',
   '<p>Close calls bunch up at rounds 1, 15, 29, 43 and 57. The practice ponds restart together about every 14 rounds, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up. Move through the rounds to compare.</p>',
@@ -70,12 +69,10 @@ const chart = [
   '<input type="range" id="round" min="1" max="60" value="29" aria-label="Practice round" hidden>',
   '<div class="axis"><span>Round 1</span><span>Round 60</span></div>',
   '<output id="reading" for="round"></output></div></div>',
-  '<p>In separate tests without food, CP2-3320 recorded '+cp2+'. The earlier M18-3130 recorded '+m18+'.</p>',
-  '<p>These are historical results from one feeding run (reach2) and two sets of swimming trials. They don’t predict how often your creature will eat or stop.</p>',
-  '<div class="code-links">Explore the code <a target="_blank" rel="noopener noreferrer" href="'+repo+'tools/pond-food/live_train.cu">Constrained PPO ↗</a><a target="_blank" rel="noopener noreferrer" href="'+repo+'src/nn/gemm.cu">CUDA matrix kernels ↗</a><a target="_blank" rel="noopener noreferrer" href="'+repo+'src/physics/flexible_tail.h">Tail physics ↗</a></div>',
-  '</details>'
+  '<p>This is one feeding run, called reach2. It doesn’t predict how often your tadpole will eat or stop.</p>',
+  '</div>'
 ].join('\n          ');
-const path = new URL('../website/dist/index.html', import.meta.url);
+const path = new URL('../website/dist/ai.html', import.meta.url);
 const html = readFileSync(path,'utf8').replaceAll('\r\n','\n');
 // The last phase before CP2-3320 resumed at 3130. This CSV has no header.
 // Column 13 includes attempted physics substeps during warm-up and normal swim.
@@ -96,9 +93,15 @@ assert.deepEqual(actor,readFileSync('tools/pond-whole-pond/godot-preview/live_da
 assert.deepEqual([24,28,32,36,40,44].map(offset=>actor.readUInt32LE(offset)),[0x444e5057,5,92,64,14,40]);
 assert.match(readFileSync('tools/pond-whole-pond/train.cu','utf8'),/constexpr int worlds = 1024, decisions = 16/);
 assert.match(readFileSync('src/rl/flexible_tail_motor.h','utf8'),/constexpr float motor_control_s = \.02f/);
-assert(html.includes('Every 0.8 seconds') && html.includes('uses 92 inputs') && html.includes('1,024 simulated ponds'));
-assert(html.includes('<strong>'+(substeps/1e9).toFixed(2)+' billion</strong>'));
+const home=readFileSync(new URL('../website/dist/index.html',import.meta.url),'utf8');
+assert(home.includes('Every 0.8 seconds') && home.includes('uses 92 inputs') && home.includes('1,024 simulated ponds'));
+assert(home.includes('<strong>'+(substeps/1e9).toFixed(2)+' billion</strong>'));
 assert(html.includes(substeps.toLocaleString('en-US')+' physics steps'));
+assert(html.includes('92 → 64 → 64 → 14') && html.includes('1,024 ponds at once'));
+// The results section quotes these totals in its own words.
+assert.equal(cp2,'6 bank stops in 693.2 simulated hours');
+assert.equal(m18,'10 bank stops in 667.6 simulated hours');
+assert(html.includes('<strong>6</strong> in 693.2 simulated hours') && html.includes('stopped 10 times in 667.6 hours'));
 const region = /<!-- practice-results -->[\s\S]*?<!-- results-end -->/;
 assert(region.test(html));
 const updated = html.replace(region, '<!-- practice-results -->\n          '+chart+'\n          <!-- results-end -->');

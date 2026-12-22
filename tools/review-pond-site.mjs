@@ -18,15 +18,15 @@ assert.equal(meta.sha256,createHash('sha256').update(readFileSync(file)).digest(
 const html=read('index.html').replaceAll(
   'https://github.com/life423/CudaRL-Arena/releases/download/v'+meta.version+'/', '/local/');
 const headers=JSON.parse(read('staticwebapp.config.json')).globalHeaders;
-const mime={'.txt':'text/plain; charset=utf-8','.webp':'image/webp','.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
-const paths=new Set(['/THIRD-PARTY-NOTICES.txt','/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/stroke.svg','/assets/course.svg','/assets/navigation.svg','/assets/mark.svg','/release.json']);
+const mime={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.webp':'image/webp','.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const paths=new Set(['/case-study.html','/ai.html','/pages.css','/assets/edge-hour.svg','/assets/open-hour.svg','/assets/first-lessons.webp','/assets/first-tadpole.webp','/THIRD-PARTY-NOTICES.txt','/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/stroke.svg','/assets/course.svg','/assets/navigation.svg','/assets/mark.svg','/release.json']);
 for(const name of ['preview.css','preview.js','controls.js','scene.js','worker.js','engine.js','pond.webp','still.webp','heads.webp','pond.wasm','pond.js','pond.pck','pond.audio.worklet.js','pond.audio.position.worklet.js','swim.js','swim.wasm'])
   paths.add('/swim/'+name);
 // Test negotiated compression locally without relying on a specific CDN.
 const engine=gzipSync(readFileSync(join(site,'swim/pond.wasm')),{level:9});
 console.log('Godot WASM compressed bytes',engine.length);
 createServer((req,res)=>{
-  const url=req.url;
+  const url=req.url.replace(/\?v=\d+$/,'');
   if(req.headers.host!=='127.0.0.1:'+port||!['GET','HEAD'].includes(req.method)) {res.writeHead(403);return res.end();}
   if(url==='/') {
     res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8'});

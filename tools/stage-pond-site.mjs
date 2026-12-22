@@ -37,7 +37,9 @@ assert(notices.includes('Godot Engine contributors') && notices.includes('Permis
 assert(html.includes('href="THIRD-PARTY-NOTICES.txt"'));
 mkdirSync(output,{recursive:true});
 cpSync(source,output,{recursive:true});
-writeFileSync(join(output,'THIRD-PARTY-NOTICES.txt'),notices);
+const icons=readFileSync('tools/lucide-license.txt','utf8');
+assert(icons.includes('Lucide Icons and Contributors') && icons.includes('Cole Bemis'));
+writeFileSync(join(output,'THIRD-PARTY-NOTICES.txt'),notices.trimEnd()+'\n\nLucide icons (Twitter and GitHub icons on the website)\n\n'+icons);
 const swim=join(output,'swim');
 mkdirSync(swim);
 for(const name of ['preview.css','preview.js','controls.js','worker.js','scene.js','engine.js'])
@@ -56,5 +58,10 @@ config.mimeTypes['.pck']='application/octet-stream';
 config.mimeTypes['.wasm']='application/wasm';
 writeFileSync(configPath,JSON.stringify(config,null,2)+'\n');
 writeFileSync(join(output,'index.html'),html);
+for(const page of ['case-study.html','ai.html']) {
+  const text=readFileSync(join(source,page),'utf8').replace('https://godotengine.org/license/','THIRD-PARTY-NOTICES.txt');
+  assert(text.includes('href="THIRD-PARTY-NOTICES.txt"'));
+  writeFileSync(join(output,page),text);
+}
 writeFileSync(join(output,'release.json'),JSON.stringify({installer,version,bytes:binary.length,sha256},null,2)+'\n');
 console.log('Staged',output,version,mb,sha256);

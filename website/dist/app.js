@@ -1,8 +1,6 @@
 // A walkthrough of the native application, never a simulated browser AI.
-const learningToggle = document.querySelector('#learning-toggle');
 const learningPanel = document.querySelector('#learning-panel');
 const stageTabs = [...document.querySelectorAll('[data-stage]')];
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const stages = [
   {
     "label": "01 / OBSERVE",
@@ -21,7 +19,7 @@ const stages = [
   {
     "label": "03 / MOVE",
     "title": "How does a turn happen?",
-    "copy": "A learned motor adjusts the tail stroke. One joint drives the tail and another bends passively. Water resistance turns the stroke into motion.",
+    "copy": "A learned motor adjusts the tail stroke. One joint drives the tail and the rest of it bends passively. Water resistance turns the stroke into motion.",
     "detail": "A decision to turn takes time to play out. The swimmer can overshoot a pellet.",
     "active": 2
   },
@@ -47,16 +45,7 @@ function selectStage(index, moveFocus = false) {
   document.querySelectorAll('[data-flow]').forEach(node => node.classList.toggle('is-active', Number(node.dataset.flow) === stage.active));
   if (moveFocus) stageTabs[index].focus();
 }
-if (learningToggle && learningPanel) {
-  learningToggle.addEventListener('click', () => {
-    const open = learningPanel.hidden;
-    learningPanel.hidden = !open;
-    learningToggle.setAttribute('aria-expanded', String(open));
-    if (open && !reducedMotion.matches) {
-      learningPanel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
-    }
-    if (open) learningPanel.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-  });
+if (learningPanel) {
   stageTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectStage(index));
     tab.addEventListener('keydown', event => {
@@ -70,7 +59,7 @@ if (learningToggle && learningPanel) {
       selectStage(next, true);
     });
   });
-  learningToggle.hidden = false;
+  learningPanel.hidden = false;
   selectStage(0);
 }
 
@@ -115,3 +104,6 @@ drawer.addEventListener('click',event=>{
   if(event.target.closest('a,button') || outside)drawer.close();
 });
 mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});
+
+const social=document.querySelector('.social');
+new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
