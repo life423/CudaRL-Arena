@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e36">
+  <meta name="description" content="Ten possible real-world uses for the C++ and CUDA learning code behind Tadpole Pond, its measured speeds and what it has done so far. No Python. No PyTorch.">
+  <meta property="og:title" content="Possible real-world uses for the code behind Tadpole Pond">
+  <meta property="og:description" content="No Python. No PyTorch. Simulation and learning in one C++ and CUDA program.">
+  <meta property="og:type" content="website">
+  <title>Real-world uses — Tadpole Pond</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="uses.css">
+  <link rel="canonical" href="https://cudarl.drewclark.io/uses.html">
+  <meta property="og:url" content="https://cudarl.drewclark.io/uses.html">
+  <meta property="og:image" content="https://cudarl.drewclark.io/assets/share-uses.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="No Python. No PyTorch.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><img src="assets/mark.svg?v=2" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
+      <nav class="section-links" aria-label="Main navigation">
+        <a href="case-study.html">Case study</a>
+        <a href="ai.html">The AI</a>
+        <a href="uses.html" aria-current="page">Real-world uses</a>
+        <a href="./#questions-title">FAQ</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="dialog">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+    <dialog id="nav-drawer" aria-labelledby="drawer-name">
+      <div class="drawer-head">
+        <span id="drawer-name">Tadpole Pond</span>
+        <button class="close-menu" type="button" aria-label="Close menu" autofocus>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+      </div>
+    </dialog>
+  </header>
+  <main id="main">
+    <div class="page-head wrap uses-head">
+      <p class="eyebrow">Real-world uses</p>
+      <h1>Possible <span>real-world</span> uses</h1>
+      <p class="page-lead">The C++ and CUDA code I built for the tadpole could train other things too. Here’s what makes it different, ten places it could go and what it has done so far. Training needs an NVIDIA graphics card, and I’ve only tested an RTX 5070.</p>
+    </div>
+
+    <section class="native" aria-labelledby="native-title">
+      <div class="wrap">
+        <div class="native-head">
+          <h2 id="native-title">No Python. <span>No PyTorch.</span></h2>
+          <div>
+            <p>Reinforcement learning is usually run from Python. PyTorch’s own graphics card code is fast too, so that isn’t the part I set out to beat.</p>
+            <p>What I took out is the Python step between simulating and learning. One C++ program runs both on the same graphics card.</p>
+          </div>
+        </div>
+        <div class="loops">
+          <p id="loop-usual">A common setup</p>
+          <ol class="loop" aria-labelledby="loop-usual"><li>Simulate</li><li class="between">Python</li><li>Learn</li><li class="between">Python</li></ol>
+          <p id="loop-mine">What I built</p>
+          <ol class="loop" aria-labelledby="loop-mine"><li>Simulate</li><li>Learn</li></ol>
+          <p class="loop-note">Each row repeats. It shows the order of the steps, not measured times.</p>
+        </div>
+        <!-- A measured comparison with PyTorch belongs here once there is one. Until then, no "times faster" claim. -->
+        <dl class="rates">
+          <div><dt>Simulation and learning</dt><dd><strong>2.86 million</strong> car steps a second, training 2,048 cars. Median of five runs.</dd></div>
+          <div><dt>Simulation and learning</dt><dd><strong>About 2 million</strong> pole steps a second, training 1,024 poles.</dd></div>
+          <div><dt>Simulation alone</dt><dd><strong>15.9 billion</strong> pole steps a second with 262,144 poles and no learning.</dd></div>
+        </dl>
+        <div class="native-foot">
+          <p>I measured these on an RTX 5070 in October 2026. They come from the racing and pole programs, not the tadpole app. <span class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_performance.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the racing timings on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the pole timings on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></span></p>
+          <p>The Windows app is native too. It’s a 26.9 MB download with the game engine and the learner inside, so you won’t need Python or a CUDA toolkit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ideas" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <div class="ideas-head">
+          <h2 id="ideas-title">Ten places it could go</h2>
+          <p>None of these is built yet. Each would need its own simulator, and anything real would need its own safety checks. In every sketch, the faint lines are tries and the bold line is what it learns to do. They show the idea, not results.</p>
+        </div>
+        <ul>
+          <li><div><h3>Trading</h3><p>Practice in thousands of simulated markets, such as splitting up a large order. That’s for training and testing a strategy, not split-second trades.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-trading.svg" alt=""></li>
+          <li><div><h3>Risk and hedging</h3><p>Simulate many market outcomes and learn how to protect a portfolio.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-risk.svg" alt=""></li>
+          <li><div><h3>Defense and aerospace</h3><p>Guidance and control for drones, aircraft and satellites.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-aerospace.svg" alt=""></li>
+          <li><div><h3>Self-driving and industrial robots</h3><p>Rehearse rare, dangerous situations where nobody can get hurt.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-vehicles.svg" alt=""></li>
+          <li><div><h3>Power grids and batteries</h3><p>Learn when to store, buy or release electricity.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-energy.svg" alt=""></li>
+          <li><div><h3>Data centers</h3><p>Balance cooling and workloads to cut energy costs.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-datacenters.svg" alt=""></li>
+          <li><div><h3>Factories and chemical plants</h3><p>Hold temperature, pressure and flow at their best settings.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-factories.svg" alt=""></li>
+          <li><div><h3>Shipping and logistics</h3><p>Plan routes, warehouse robots and port schedules.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-logistics.svg" alt=""></li>
+          <li><div><h3>Cybersecurity</h3><p>Train defenders against simulated attackers on a private network.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-security.svg" alt=""></li>
+          <li><div><h3>Medical devices and drug research</h3><p>Tune dosing or device control in simulation first.</p></div><img loading="lazy" width="640" height="150" src="assets/idea-medical.svg" alt=""></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="uses" id="so-far" aria-labelledby="so-far-title">
+      <div class="uses-intro wrap">
+        <h2 id="so-far-title">What it has done so far</h2>
+        <p>Besides the tadpole, I’ve used this code to teach a pole to balance and cars to race. The pole and racing code is in the project’s history, and today’s version is all tadpole. Each one points to a use of its own.</p>
+      </div>
+
+      <article class="use-live">
+        <div class="live-scene wrap">
+          <div class="live-copy">
+            <h3>Game characters that learn while you play</h3>
+            <p>While you play, a second program practices in 256 copies of the pond. After each round, the tadpole on screen can switch to the newly trained food network. A new version can sometimes do worse.</p>
+            <p class="takes"><strong>What it would take:</strong> a fast simulation of the game, what the character can sense and a score for doing well. Players without a suitable NVIDIA card need a plan too. With CUDA turned off, my tadpole still swims but stops learning.</p>
+            <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the live learner’s code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+          </div>
+          <img class="live-photo" loading="lazy" width="1060" height="892" src="assets/live-tadpole.webp" alt="The tadpole in the Windows app, swimming among gold food pellets.">
+        </div>
+      </article>
+
+      <article class="use-race wrap">
+        <img loading="lazy" width="930" height="740" src="assets/track.svg" alt="Eight cars spread around a winding circuit seen from above. Nine gold lines fan out from one car to the track walls.">
+        <div class="infield">
+          <h3>Trained characters for games and web pages</h3>
+          <div class="race-copy">
+            <div>
+              <p>In one training run, cars learned to share this track. In a 60-second test afterward, eight of them finished eight clean laps with no crashes. The last training round, with 2,048 cars, still had 12 in contact and 10 wall crashes. Today, the trained tadpole swims in a browser from a file of about 315 KB.</p>
+              <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_traffic.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the racing results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/38458c82a46f427fe3b0b929c9dd5bb6ab627a70/tools/pond-browser/swim.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the browser swimmer’s code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+            </div>
+            <div>
+              <p class="takes"><strong>What it would take:</strong> a simulation close enough to the game for the training to carry over. I’ve connected this to Godot and the browser. Unity, Unreal or another engine would need its own connection.</p>
+              <p class="figure-note">Cars are placed from a saved frame. The gold lines show what one car’s nine sensors reach.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="use-pair wrap">
+        <article class="use-pole">
+          <figure>
+            <img loading="lazy" width="620" height="452" src="assets/poles.svg" alt="On the left, a pole fans out as it falls over. On the right, twelve poles overlap in one narrow upright line.">
+            <figcaption><span>With no push, it falls</span><span>Twelve trained poles, overlaid</span></figcaption>
+          </figure>
+          <h3>Robot and control practice</h3>
+          <p>Pole balancing, a standard control exercise, was solved in all five training runs, in 0.33 to 0.38 seconds each. The tadpole’s tail is a harder problem, because the body only moves by pushing on simulated water.</p>
+          <p class="takes"><strong>What it would take:</strong> an accurate model of the machine, including sensor noise and delays, then careful tests on the real thing. I’ve never run this on a physical robot.</p>
+          <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the pole results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the tail physics code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+        </article>
+        <article class="use-avoid">
+          <figure>
+            <img loading="lazy" width="1000" height="620" src="assets/turn-back.svg" alt="A close-up of the pond’s bank. Gold swim paths loop back toward open water before they reach it.">
+            <figcaption>One recorded hour at the east bank. Each gold line turns back before the shore.</figcaption>
+          </figure>
+          <h3>Learning with something to avoid</h3>
+          <p>A danger critic teaches the tadpole to stay clear of the bank while it explores. In tests without pellets, it stopped at the bank 6 times in 693 simulated hours and crossed the middle 18 times an hour. Learning to eat can add stops.</p>
+          <p class="takes"><strong>What it would take:</strong> a clear definition of danger and tests to match. Training this way aims for fewer mistakes and can’t promise none, so real equipment would need separate safety controls.</p>
+          <p class="use-links"><a class="source-link" href="ai.html#results">How that was measured</a></p>
+        </article>
+      </div>
+
+      <article class="use-teach wrap">
+        <div>
+          <h3>Teaching and testing reinforcement learning</h3>
+          <p>Every step is there to read in C++ and CUDA, with no machine learning library in between. These lines are the heart of PPO, the training method, taken straight from the project.</p>
+          <p class="takes"><strong>What it would take:</strong> lessons, a setup guide and small starter projects.</p>
+          <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/rl/gaussian_math.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the full loss code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the training test code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Six lines of the PPO loss in C++"><code>const T ratio = exp(log_ratio);
+const T lo = T(1) - T(c.clip), hi = T(1) + T(c.clip);
+const T clipped_ratio = ratio &lt; lo ? lo : (ratio &gt; hi ? hi : ratio);
+const T surr1 = ratio * advantage, surr2 = clipped_ratio * advantage;
+const bool unclipped_is_min = surr1 &lt;= surr2;
+const T g_logp = unclipped_is_min ? -advantage * ratio : T(0);</code></pre>
+      </article>
+
+      <div class="uses-end wrap">
+        <div>
+          <h3>Have something in mind?</h3>
+          <p>The code is there to read, and all rights are reserved. If you’d like to use it or build something together, get in touch on <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/issues">GitHub<span class="sr"> (opens in a new tab)</span></a> or <a target="_blank" rel="noopener noreferrer" href="https://x.com/andrewgenai">Twitter<span class="sr"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <details><summary>For engineers: what carries over to a new project</summary>
+          <ul>
+            <li>Networks: matrix math, backpropagation and Adam. Separate from the tadpole. Fully connected layers only.</li>
+            <li>PPO: sampling, advantage estimates and loss gradients. Separate from the tadpole. Handles up to 16 discrete actions, or continuous ones.</li>
+            <li>Parallel worlds and the danger critic: written into the tadpole’s trainer. A pattern to follow with a new world.</li>
+            <li>Live learning: built around pellets and the pond.</li>
+            <li>Godot connection: C++ called straight from the engine. Written for this creature.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="./" aria-label="Tadpole Pond home">
+          <img src="assets/mark.svg?v=2" width="40" height="40" alt="">
+          <span>Tadpole Pond</span>
+        </a>
+        <p>A creature that learns to swim and find food. Built by Andrew Clark with C++, CUDA and Godot.</p>
+      </div>
+      <div class="footer-links">
+      <div class="social">
+        <!-- Icons: Lucide. License in THIRD-PARTY-NOTICES.txt. -->
+        <a target="_blank" rel="noopener noreferrer" href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter (opens in a new tab)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub (opens in a new tab)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g id="github-mark"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g></svg></a>
+      </div>
+      <nav aria-label="Project links">
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/releases">Releases on GitHub <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://godotengine.org/license/">Notices <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+      </nav>
+      </div>
+      <small class="copyright">© 2026 Andrew Clark. All rights reserved.</small>
+    </div>
+  </footer>
+</body>
+</html>

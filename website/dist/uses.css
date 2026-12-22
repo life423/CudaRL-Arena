@@ -1,4 +1,4 @@
-/* "Real-world uses", the other uses section on The AI page. Uses the scale and colors in styles.css. */
+/* Real-world uses page. Uses the scale and colors in styles.css and pages.css. */
 .uses { overflow:clip; border-top:1px solid var(--line) }
 .uses h3 { margin:0 0 1rem; font:400 clamp(1.75rem,2.7vw,2.5rem)/1.12 var(--serif); letter-spacing:-.03em; text-wrap:balance }
 .uses p { max-width:62ch }
@@ -10,9 +10,46 @@
 .takes strong { color:var(--ink) }
 .use-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:0 }
 
+.uses-head h1 { max-width:none }
+.uses-head h1 span { white-space:nowrap }
+
+/* No Python. No PyTorch. */
+.native { padding-block:var(--section); background:var(--dark); color:#d5e2d8 }
+.native-head { display:grid; grid-template-columns:auto minmax(18rem,1fr); gap:var(--gap); align-items:end }
+.native h2 { margin:0; color:var(--paper); font:400 clamp(3.25rem,11.6vw,10.5rem)/.94 var(--serif); letter-spacing:-.055em }
+.native h2 span { display:block; color:var(--gold) }
+.native-head p:last-child,.native-foot p { margin-bottom:0 }
+.loops { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.875rem 2rem; align-items:center; margin-top:clamp(2.5rem,4.5vw,4rem) }
+.loops p { margin:0; font-weight:600 }
+.loop { display:grid; grid-template-columns:repeat(4,minmax(min-content,1fr)); margin:0; padding:0; list-style:none; font-size:var(--lead) }
+.loop li { display:flex; align-items:center; min-height:4rem; padding:.5rem clamp(.625rem,1.6vw,1.5rem); background:#c1dfcb; color:#17352e }
+.loop li+li { margin-left:3px }
+.loop li:first-child { border-radius:var(--radius) 0 0 var(--radius) }
+.loop li:last-child { border-radius:0 var(--radius) var(--radius) 0 }
+.loop .between { background:none; box-shadow:inset 0 0 0 1.5px #7d9c90; color:#d5e2d8 }
+.loops .loop-note { grid-column:2; color:#b4cabb; font-size:var(--small); font-weight:400 }
+.rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:2rem; margin:clamp(2.5rem,4.5vw,4rem) 0 0; padding-top:1.75rem; border-top:1px solid #547568 }
+.rates dt { color:var(--gold); font-weight:600 }
+.rates dd { margin:0 }
+.rates strong { display:block; margin:.375rem 0 .5rem; color:var(--paper); font:400 clamp(2.5rem,3.9vw,3.625rem)/1.05 var(--serif); letter-spacing:-.04em }
+.native-foot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem var(--gap); margin-top:2rem; color:#b4cabb }
+.native-foot .code-link { color:var(--paper) }
+.native-foot .code-link:hover { color:var(--gold) }
+.native a:focus-visible { outline-color:#ffe0b4 }
+
+/* Ten places it could go */
+.ideas { padding-block:var(--section); background:var(--sage) }
+.ideas-head { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:var(--gap); align-items:end; margin-bottom:clamp(2rem,4vw,3.5rem) }
+.ideas-head h2 { margin:0; font-size:clamp(2.5rem,5.4vw,5rem); line-height:1 }
+.ideas-head p { margin:0 }
+.ideas ul { margin:0; padding:0; list-style:none }
+.ideas li { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); gap:var(--gap); align-items:center; padding-block:1.25rem; border-top:1px solid #bccab5 }
+.ideas h3 { margin:0 0 .5rem; font:400 clamp(1.75rem,3vw,2.75rem)/1.08 var(--serif); letter-spacing:-.035em; text-wrap:balance }
+.ideas li p { max-width:46ch; margin:0; color:var(--muted) }
+.ideas img { display:block; width:100%; height:auto }
+
 .uses-intro { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:var(--gap); align-items:end; padding-block:var(--section) clamp(2.5rem,4vw,4rem) }
 .uses-intro h2 { margin:0; font-size:clamp(2.5rem,5.4vw,5rem); line-height:1 }
-.uses-intro h2 span { white-space:nowrap }
 .uses-intro p { margin:0 }
 
 /* The feature: the app itself */
@@ -41,11 +78,9 @@
 .use-pole figcaption span:last-child { text-align:right }
 .uses .use-avoid figure img { width:calc(100% + var(--gutter) + max(0px,(100vw - 82rem)/2 - var(--gutter))); max-width:none; border-radius:var(--radius) 0 0 var(--radius) }
 
-.use-speed { padding-bottom:var(--section) }
-.uses .speed { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1.5rem; max-width:none; margin:0; padding-top:clamp(1.5rem,3vw,2.5rem); border-top:1px solid #a9bba8 }
-.speed strong { color:#7f4520; font:400 min(17vw,18rem)/1.12 var(--serif); letter-spacing:-.055em; margin-left:-.03em }
-.speed span { color:var(--muted); font-size:var(--lead) }
-.speed-copy { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:var(--gap); margin-top:clamp(1.75rem,3.5vw,3rem) }
+.use-teach { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:var(--gap); align-items:center; padding-bottom:var(--section) }
+.use-teach pre { margin:0; padding:clamp(1.25rem,2.6vw,2.25rem); overflow-x:auto; background:#04201a; color:#d5e2d8; border-radius:var(--radius); font:400 .9375rem/2 Consolas,Menlo,monospace; tab-size:2 }
+.use-teach pre:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
 
 .uses-end { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:var(--gap); align-items:start; padding-bottom:var(--section) }
 .uses-end p a { text-decoration:underline; text-underline-offset:4px }
@@ -56,9 +91,6 @@
 .uses-end li { margin-bottom:.5rem; color:var(--muted) }
 
 /* Breakpoints use em so larger text settings switch to the roomier layout too */
-@media(min-width:56.25em) {
-  .speed strong { font-size:min(19vw,18rem) }
-}
 @media(max-width:75em) {
   .infield { position:static; padding-top:2rem }
 }
@@ -68,12 +100,28 @@
   .live-copy p { max-width:62ch }
   .uses .live-photo { width:calc(100% + 2*var(--gutter)); min-height:0; height:auto; margin-inline:calc(-1*var(--gutter)); aspect-ratio:16/9; -webkit-mask-image:linear-gradient(#000 86%,#0000); mask-image:linear-gradient(#000 86%,#0000) }
 }
+@media(max-width:62.5em) {
+  .native-head { grid-template-columns:minmax(0,1fr) }
+  .native h2 { font-size:clamp(3rem,16.5vw,9rem) }
+}
 @media(max-width:43.75em) {
+  .ideas-head,.ideas li,.native-foot,.loops { grid-template-columns:minmax(0,1fr) }
+  .ideas-head { gap:1.25rem }
+  .ideas li { gap:1rem; padding-block:1.5rem }
+  .loops { gap:.625rem }
+  .loops .loop+p { margin-top:1rem }
+  .loops .loop-note { grid-column:1 }
+  .loop { font-size:1rem }
+  .loop li { justify-content:center; min-height:3.25rem; padding-inline:.25rem }
+  .use-teach pre { font-size:.8125rem }
   .uses .live-photo { aspect-ratio:4/3; object-position:top }
-  .uses-intro,.use-pair,.speed-copy,.uses-end,.race-copy { grid-template-columns:minmax(0,1fr) }
+  .uses-intro,.use-pair,.use-teach,.uses-end,.race-copy { grid-template-columns:minmax(0,1fr) }
   .uses-intro { gap:1.25rem }
   .race-copy { gap:.75rem; font-size:var(--body) }
   .use-pair { gap:3.75rem }
   .use-avoid { padding-top:0 }
-  .speed-copy,.uses-end { gap:1.25rem }
+  .use-teach,.uses-end { gap:1.25rem }
+}
+@media(max-width:16em) {
+  .uses-head h1 span { white-space:normal }
 }

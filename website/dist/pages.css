@@ -83,7 +83,10 @@ td:nth-child(3) { font-variant-numeric:tabular-nums }
 .measures strong { display:block; margin-block:.375rem; color:#7f4520; font:400 2.75rem/1.1 var(--serif); letter-spacing:-.03em }
 .part .code-list { padding:0; list-style:none }
 .code-list li { margin:0; border-top:1px solid var(--line) }
-.code-list a { display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); gap:.25rem 1.5rem; padding-block:1rem }
+.code-list a { display:grid; grid-template-columns:1.25rem minmax(0,13rem) minmax(0,1fr); gap:.125rem .75rem; align-items:center; padding-block:1rem }
+.code-list code { font:400 .9375rem/1.5 Consolas,Menlo,monospace; overflow-wrap:anywhere }
+.code-list a>span:not(.sr) { grid-column:2/4 }
+.chapter a.code-link,.brief a.code-link,.part p a.code-link,.lessons a.code-link { text-decoration:none }
 .code-list strong { text-decoration:underline; text-underline-offset:4px }
 .code-list a:hover strong { color:var(--rust) }
 .code-list span { color:var(--muted) }
@@ -107,6 +110,7 @@ td:nth-child(3) { font-variant-numeric:tabular-nums }
   td:nth-child(n+3) { color:var(--muted) }
   .bars div { grid-template-columns:minmax(0,1fr) 3rem; gap:.25rem .75rem; margin-block:.875rem }
   .bars svg { grid-area:2/1/3/3 }
-  .code-list a { grid-template-columns:minmax(0,1fr) }
+  .code-list a { grid-template-columns:1.25rem minmax(0,1fr) }
+  .code-list code,.code-list a>span:not(.sr) { grid-column:2 }
   .page-actions .button,.light-button { width:100% }
 }
