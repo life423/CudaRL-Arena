@@ -44,7 +44,7 @@
       <header class="page-head wrap">
         <p class="eyebrow">Case study</p>
         <h1>Teaching a tadpole to swim.</h1>
-        <p class="page-lead">I set out to build a creature that learns everything it does. Most of what I tried didn’t work the first time. This is the story of what broke, how I found out why and what I changed.</p>
+        <p class="page-lead">This tadpole learned to swim by trial and error. Many of the things I tried along the way failed. This is the story of what broke, how I found out why and what I changed.</p>
         <p class="byline">By Andrew Clark &middot; December 2026</p>
       </header>
       <section class="brief wrap" aria-label="The project in brief">
@@ -64,16 +64,16 @@
             <img src="assets/first-lessons.webp" width="952" height="720" loading="lazy" alt="Twelve carts balancing upright poles, above a learning curve that climbs to the solved line and stays near it.">
             <figcaption>October 2026. Twelve carts show what the network has learned so far. The orange line tracks how long they stay balanced.</figcaption>
           </figure>
-          <h3>The guess that made it slower</h3>
+          <h3>The change that made it slower</h3>
           <p>Neural networks spend much of their time multiplying large grids of numbers, so I tried to make that fast. NVIDIA’s own library was the yardstick. My first version ran at 34% of its speed. Three rounds of changes brought it to 84%.</p>
-          <p>Next I guessed that queuing up more work in advance would help. Speed fell to 59%. So I stopped guessing and measured 14 setups. The answer was the opposite of my hunch: queue less, and leave room for more work to run side by side.</p>
+          <p>Next I tried queuing up more work in advance. Speed fell to 59%. So I measured 14 setups. The fastest did the opposite: it queued less and left room for more work to run side by side.</p>
           <figure class="bars">
             <figcaption>Speed compared with NVIDIA’s library, for two 4,096 &times; 4,096 grids</figcaption>
             <div><span>First version</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="34" height="12"/></svg><strong>34%</strong></div>
             <div><span>Direct instructions</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="61" height="12"/></svg><strong>61%</strong></div>
             <div><span>Overlapped loading</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="75" height="12"/></svg><strong>75%</strong></div>
             <div><span>Fewer memory clashes</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="84" height="12"/></svg><strong>84%</strong></div>
-            <div class="miss"><span>My guess</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="59" height="12"/></svg><strong>59%</strong></div>
+            <div class="miss"><span>Queuing more</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="59" height="12"/></svg><strong>59%</strong></div>
             <div><span>After measuring</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width="91" height="12"/></svg><strong>91%</strong></div>
           </figure>
           <details><summary>For engineers: what the profiler showed</summary>
@@ -90,9 +90,9 @@
           <p>It had also learned a bad habit. Now and then it pushed both joints hard against their limits and froze there. In one test it went almost five minutes between meals. The program hadn’t crashed. It had learned to be stuck. I had to add folded-up starts to its practice so it could learn to let go.</p>
           <figure>
             <img src="assets/first-tadpole.webp" width="1280" height="720" loading="lazy" alt="An early app called Tadpole lab. A dark green tadpole swims in a round stone pond with three pieces of food.">
-            <figcaption>The October tadpole, partway through training. It ate well and swam awkwardly.</figcaption>
+            <figcaption>The October tadpole, partway through training.</figcaption>
           </figure>
-          <p>It ate, but it didn’t move like an animal. I cut the app back to a bare body in water and started again. In the new tail, only the joint behind the head has a motor. The rest bends because the water pushes on it. The creature could only move by learning to push back.</p>
+          <p>At the end of October I cut the app back to a bare body in water and started again. In the new tail, only the joint behind the head has a motor. The rest bends because the water pushes on it. The creature could only move by learning to push back.</p>
         </div>
       </section>
 
@@ -109,7 +109,7 @@
           <h3>Why it couldn’t turn left</h3>
           <p>In December I tried giving steering and power separate parts of the network. Left turns of 30 degrees or more fell apart. It looked like weak swimming. The recordings showed something else: the tail had almost stopped beating.</p>
           <p>The beat works like a reflex. Where the tail is now triggers where it goes next. Steer hard enough and the tail gets held to one side, so the trigger for the next stroke never comes.</p>
-          <p>I had a neat fix for that, a new formula to keep steering from drowning out the beat. It passed the easy check and failed the real one. The number of stalled tests went up, from 118 to 142. I dropped it, and the split design too. The motor in the app uses one shared network again. It practiced sudden turns in mirrored pairs, a left for every right.</p>
+          <p>I tried a new formula to keep steering from drowning out the beat. It passed the easy check and failed the real one. The number of stalled tests went up, from 118 to 142. I dropped it, and the split design too. The motor in the app uses one shared network again. It practiced sudden turns in mirrored pairs, a left for every right.</p>
           <details><summary>For engineers: the numbers behind the stall</summary>
             <p>On left turns of 30 to 90 degrees, the tail root’s mean swing collapsed to 0.10 rad. On right turns of 60 to 90 degrees it held at 0.53 to 0.55 rad. The stroke target is a function of the root’s measured angle and rate, with no internal clock, so a large steady bias creates a near-stationary state.</p>
             <p>The earlier motor avoided this by steering partly with stroke size. Splitting the network removed that option, so a 30-degree left turn needed a bias of about 0.16 rad where 0.05 had been enough. The failed fix scaled the stroke down as the bias went up. It cut the swing just when the turn needed it.</p>
@@ -120,7 +120,7 @@
       <section class="chapter wrap" aria-labelledby="c4">
         <div class="chapter-head"><p>December 18 – 19</p><h2 id="c4">Going in circles</h2></div>
         <div class="chapter-body">
-          <p>The tail could turn both ways, and the tadpole still went around the pond in one direction. The obvious suspect was the tail.</p>
+          <p>The tail could turn both ways, and the tadpole still went around the pond in one direction. The cause could have been the tail or the brain.</p>
           <p>So I measured the two networks separately. When asked, the tail turned left and right about equally well. The brain was the one with the habit. It picked one side about 30 times as often as the other.</p>
           <p>More training might have hidden that. I removed the possibility instead. For every choice, the brain now looks at the pond and at its mirror image, and averages the two answers. A left-handed habit can’t survive that.</p>
           <p>It worked. In four long swims, some lasting a full simulated day, the mirrored swimmer covered 98% of the water it could reach.</p>
@@ -130,8 +130,8 @@
       <section class="chapter wrap" aria-labelledby="c5">
         <div class="chapter-head"><p>December 19 – 20</p><h2 id="c5">The perfect score that wasn’t</h2></div>
         <div class="chapter-body">
-          <p>It covered the pond, but mostly by following the edge. I wanted it to strike out across the middle, so I rewarded crossings. It crossed, and it started running into the bank. Three versions averaged one bank stop every 12 hours of simulated swimming. A bank stop is when the tadpole runs out of clearance at the shore and the simulation ends the swim.</p>
-          <p>I made stops cost more. It still hit the bank, and now it wiggled the whole way there. Then I had it practice from moments just before trouble, and one version came back with a perfect score: 384 simulated hours without a single stop.</p>
+          <p>It covered the pond, but mostly by following the edge. I wanted it to strike out across the middle, so I rewarded crossings. It crossed, and it began stopping at the bank. Three versions averaged one bank stop every 12 hours of simulated swimming. A bank stop is when the tadpole runs out of clearance at the shore and the simulation ends the swim.</p>
+          <p>I made stops cost more. It still stopped at the bank, and now it wiggled the whole way there. Then I had it practice from moments just before trouble, and one version came back with a perfect score: 384 simulated hours without a single stop.</p>
           <p>Then I looked at where it had been.</p>
           <div class="pair">
             <figure><img loading="lazy" width="360" height="252" src="assets/edge-hour.svg" alt="A pond outline with a thick band of looping gold path around the edge and little in the middle."><figcaption><strong>The perfect score.</strong> One hour from a swimmer with no stops in 384. It mostly loops around the edge.</figcaption></figure>
@@ -161,7 +161,7 @@
           <p>Until then, one score had mixed everything together: explore, swim straight, don’t hit the bank. I gave danger its own network. It learns to predict trouble well before it arrives, and a dial decides how much the swimmer should care.</p>
           <p>The dial sets itself. When there’s too much danger, it turns caution up. On the first try I let it move too fast. Within five minutes caution had hit its limit, so I stopped the run and slowed the dial down.</p>
           <p>That second run produced the swimmer in the app. It still crosses the pond, it still swims straight and it stops less often than those first crossing swimmers did.</p>
-          <p>I kept training, sure that more would be better. It wasn’t. More than a thousand updates later, caution had crept up again and the swimmer was back to circling the edge. So the app ships the earlier version. The newest one is only the newest one.</p>
+          <p>I kept training, and it got worse. More than a thousand updates later, caution had crept up again and the swimmer was back to circling the edge. So the app ships the earlier version. The newest one is only the newest one.</p>
           <p class="aside-link"><a href="ai.html#training">How the danger network works today</a></p>
         </div>
       </section>
@@ -188,8 +188,8 @@
       <section class="chapter wrap" aria-labelledby="c8">
         <div class="chapter-head"><p>December 22</p><h2 id="c8">Off my desk</h2></div>
         <div class="chapter-body">
-          <p>Everything ran on my computer, which helps nobody else. The food learner had only been built for my own generation of graphics card. The Windows installer now carries versions for six. I’ve only been able to test one of them.</p>
-          <p>The browser was the other half. The game engine alone is a 44 MB file, too much for a page someone may glance at for ten seconds. So the page loads just the tadpole: its brain, its tail and the water around it, compiled from the same C++ into a file of about 315 KB. The full 3D view loads only if you ask for it. If a device can’t keep up, the page switches to a still picture.</p>
+          <p>Until then, everything had run on my computer. The food learner had only been built for my own generation of graphics card. The Windows installer now carries versions for six. I’ve only been able to test one of them.</p>
+          <p>The browser was the other half. The game engine alone is a 44 MB file, so the page starts with just the tadpole: its brain, its tail and the water around it, compiled from the same C++ into a file of about 315 KB. The full 3D view loads only if you ask for it. If a device can’t keep up, the page slows the swim down. If that isn’t enough, it shows a still picture.</p>
           <p class="aside-link"><a href="./">Watch it swim on the home page</a></p>
         </div>
       </section>
@@ -198,10 +198,10 @@
         <div class="wrap">
           <h2 id="lessons">What it taught me</h2>
           <ol>
-            <li><h3>Find the broken part first.</h3><p>I blamed the tail for the circling. Testing the two networks apart took the blame off it, and saved me from rebuilding something that worked.</p></li>
-            <li><h3>Distrust a perfect score.</h3><p>Zero stops was the best number I had and one of the worst swimmers. I look at what it did as well as how it scored.</p></li>
-            <li><h3>Look further back.</h3><p>A mistake shows up long after it’s made. The replays were worth more than another training run.</p></li>
-            <li><h3>Keep the best, not the latest.</h3><p>Training can undo itself. I save versions along the way, and an older one often wins.</p></li>
+            <li><h3>Find the broken part first.</h3><p>The circling could have come from the tail or the brain. Testing them apart pointed to the brain, not the tail.</p></li>
+            <li><h3>Distrust a perfect score.</h3><p>The swimmer with no stops mostly circled the edge. The score didn’t show that. Its path did.</p></li>
+            <li><h3>Look further back.</h3><p>A mistake shows up long after it’s made. The replays showed the trouble starting about half a minute before the stop.</p></li>
+            <li><h3>Keep the best, not the latest.</h3><p>Training can undo itself. I saved versions along the way, and the swimmer in the app is an older one.</p></li>
           </ol>
           <div class="next">
             <h3>What isn’t solved</h3>
