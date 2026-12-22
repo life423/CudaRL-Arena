@@ -1,0 +1,45 @@
+// Camera magnification is independent of the simulation clock.
+const levels=[1,1.5,2,3,4,6,8];
+export function zoomControls(mat,paint) {
+  const group=document.createElement('div');
+  group.className='swim-zoom';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Pond zoom');
+  function button(label,mark,click) {
+    const el=document.createElement('button');
+    el.type='button';
+    el.setAttribute('aria-label',label);
+    el.title=label;
+    el.textContent=mark;
+    el.onclick=click;
+    group.append(el);
+    return el;
+  }
+  let index=0, scale=1, animation;
+  const out=button('Zoom out','−',()=>change(index-1));
+  const reset=button('Show full pond','1×',()=>change(0));
+  const into=button('Zoom in','+',()=>change(index+1));
+  function update() {
+    out.disabled=reset.disabled=index===0;
+    into.disabled=index===levels.length-1;
+    reset.textContent=levels[index]+'×';
+    reset.setAttribute('aria-label','Show full pond. Current zoom '+levels[index]+' times');
+  }
+  function change(next) {
+    if(next===index || next<0 || next>=levels.length)return;
+    index=next;
+    const prior=scale,start=performance.now();
+    update();
+    cancelAnimationFrame(animation);
+    function ease(now) {
+      const t=Math.min(1,Math.max(0,(now-start)/205));
+      scale=prior+(levels[index]-prior)*(1-(1-t)**3);
+      if(t<1)animation=requestAnimationFrame(ease);
+      paint(scale);
+    }
+    animation=requestAnimationFrame(ease);
+  }
+  update();
+  mat.append(group);
+  return ()=>{cancelAnimationFrame(animation);group.remove()};
+}

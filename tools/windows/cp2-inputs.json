@@ -1,0 +1,37 @@
+{
+  "commit": "68daf4e82afda17c396e5f7aa65afa656b1225b7",
+  "sessionFormat": "cp2-3320-s5-f4",
+  "formatMarker": "food learner state 5, food senses 4",
+  "motor": "h2-128",
+  "chooser": "CP2-3320",
+  "inputs": {
+    "live_data/fitted-gait.bin": {
+      "sha256": "2192d3a710ee3de4d4bc24e32891eb6af9d09d1f81600215927aa38a59d716c6"
+    },
+    "live_data/straight-evaluation-starts.bin": {
+      "sha256": "4a081ccc3dea8c7310191902cc094e50fa6c0b341606dc9dbc4e63dd581fff39"
+    },
+    "food_learner/starts-72.bin": {
+      "sha256": "4e5b86c513def4b5aef955e2896cc87c940da6970d49ee8b53a4471951687689"
+    },
+    "food_learner/starts-75.bin": {
+      "sha256": "31ecbedfb9b4f6752044171eadf59ab934dd8efb407140170c6a961eb15355c4"
+    },
+    "live_data/chooser.bin": {
+      "sha256": "98f066e6102d18e0388543110d01ef91da8960e9923e86cdf7576bc7e7688698",
+      "path": "preview-chooser-crossing-cp2-3320.bin"
+    },
+    "live_data/motor.bin": {
+      "sha256": "ae0d6e949a6f4f708bc32a82f01826682b583623973af6ecd3482fc7af6a2969",
+      "path": "preview-motor-heading-h2-128.bin"
+    },
+    "food_learner/base-state.bin": {
+      "sha256": "3e7b5f7d42d95f931a619cff1970ae02c7ab2541e8db09112b98875837e39034",
+      "path": "state-3320.bin"
+    },
+    "food_learner/danger-base.bin": {
+      "sha256": "ae5bef59f0db166489b954172e0be8742ff5247bf4d5b2b06e671b4c2bc712bc",
+      "path": "cost-3320.bin"
+    }
+  }
+}

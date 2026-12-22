@@ -1,0 +1,50 @@
+name: Pond release readiness
+on:
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'tools/pond-browser/**'
+      - 'tools/windows/**'
+      - 'tools/*pond*.mjs'
+      - 'tools/pond-food/**'
+      - 'tools/pond-whole-pond/godot-preview/**'
+      - '.github/workflows/pond-release.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# No credentials, upload, release creation, or deployment in this workflow.
+permissions:
+  contents: read
+concurrency:
+  group: pond-readiness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check release links, fallback image and distribution files
+        run: node tools/check-pond-release.mjs
+      - name: Check the three swim diagrams against the original recording
+        run: node tools/pond-motor-figures.mjs
+      - name: Validate packaging and prototype scripts without executing them
+        shell: pwsh
+        run: |
+          node --check tools/stage-pond-site.mjs
+          node --check tools/review-pond-site.mjs
+          Get-ChildItem tools/windows,tools/pond-browser,website/dist -File | ForEach-Object {
+            if ($_.Extension -eq '.ps1') {
+              [scriptblock]::Create((Get-Content $_.FullName -Raw)) | Out-Null
+            } elseif ($_.Extension -in '.js','.mjs','.cjs') {
+              Get-Content $_.FullName -Raw | node --input-type=module --check
+              if ($LASTEXITCODE) { throw "Invalid script $($_.Name)" }
+            }
+          }
+      - name: Check candidate prerequisites on main
+        if: github.ref == 'refs/heads/main'
+        run: node tools/check-pond-release.mjs --candidate

@@ -1,0 +1,48 @@
+/* Let longer pause labels wrap beside the fixed-size zoom targets. */
+.hero-figure { container-type:inline-size }
+.image-mat { position:relative; aspect-ratio:4/3; display:flex; justify-content:space-between; align-items:flex-end; gap:8px; padding:min(.875rem,14px) }
+.image-mat img { position:absolute; inset:0 }
+.image-mat canvas,.godot-view { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border:0 }
+.godot-view { opacity:0 }
+.godot-view.ready { opacity:1 }
+body:has(>canvas:only-of-type) { margin:0; overflow:hidden }
+body>canvas { width:100vw; height:100vh; display:block }
+.engine,.image-mat button { font:600 .9375rem var(--sans); min-height:44px; cursor:pointer; touch-action:manipulation }
+.engine { padding:0 1rem; background:none; border:1px solid #8ba38b; border-radius:.4375rem; color:var(--ink) }
+.engine:hover { background:var(--sage) }
+.engine:disabled { color:var(--muted); cursor:default; background:none }
+.swim-zoom,.swim-toggle { position:relative; border:1px solid #b2d6bc; border-radius:.4375rem; background:#173e36f5; color:var(--paper) }
+.swim-toggle { min-width:0; padding:0 1rem }
+.swim-zoom { flex:none; display:flex; align-items:center }
+.swim-zoom button { display:grid; place-content:center; min-width:44px; height:44px; border:0; padding:0; margin:0; background:none; border-radius:6px; color:inherit; font-size:1.375rem }
+.swim-zoom button:nth-child(2) { font:600 .9375rem var(--sans); border-inline:1px solid #719187; border-radius:0 }
+.swim-zoom button:disabled { color:#b6cfc4; cursor:default }
+.swim-zoom button:nth-child(2):disabled { color:var(--paper) }
+.image-mat button:enabled:hover { background:#24574b }
+.image-mat button:focus-visible { outline:3px solid #ffe0b4; outline-offset:-3px }
+.engine:focus-visible { outline:3px solid #ad5609; outline-offset:2px }
+/* Status, its explanation and the view switch read as one caption. */
+.hero-figure figcaption { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 1.5rem; min-height:4.5rem }
+.swim-status { grid-area:1/1; display:flex; align-items:center; gap:.5rem; color:var(--ink); font-size:1rem; font-weight:600 }
+.hero-figure figcaption:has(.engine) .swim-status::before { content:''; width:.5rem; height:.5rem; background:#286552; border-radius:50% }
+.engine { grid-area:1/2/3/3 }
+.watch-guide { grid-area:2/1; max-width:58ch; margin:0; font-size:.9375rem; line-height:1.5 }
+@media(max-width:900px) {
+  .hero-figure figcaption { gap:.5rem 1rem }
+  .engine { grid-area:1/2 }
+  .watch-guide { grid-area:2/1/3/3; min-height:3lh }
+}
+@container (max-width:22.8125rem) {
+  .image-mat { padding:8px }
+  .swim-toggle { padding:0 min(.625rem,10px) }
+  .engine { padding-inline:.75rem; font-size:.875rem }
+}
+@container (max-width:17rem) {
+  .hero-figure figcaption { display:flex; gap:.5rem }
+  .swim-toggle { padding-inline:4px }
+  .watch-guide { flex-basis:100% }
+}
+@container (max-width:13rem) {
+  .image-mat .swim-toggle,.swim-zoom button:nth-child(2) { font-size:calc(.25rem + 4cqi) }
+}
+@media(prefers-reduced-motion:no-preference) { .godot-view { transition:opacity .2s } }
