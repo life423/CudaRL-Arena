@@ -1,5 +1,5 @@
 // node tools/pond-use-figures.mjs [--write]
-// Draws the figures in the "Where else it could work" part of The AI page.
+// Draws the figures in the "Real-world uses" part of The AI page.
 // Racing and pole code left the project on October 30. Its geometry, constants and saved
 // frames come from commit 63f5256c: src/envs/racing/racing.h and race.h,
 // src/envs/cartpole/cartpole.h, docs/images/racing-traffic.png and cartpole-solved.png.
