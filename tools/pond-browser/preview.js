@@ -27,6 +27,8 @@ let rolling=0, slow=0;
 const probe=[], history=[];
 const stepMs=80;
 let speed=8, clock=0, wall=0, shown=0, zoom=1;
+// Slow devices swim at a slower pace so the simulation stays near 10% of a core.
+const pace=cost=>cost>8?0:cost>4?1:cost>2?2:cost>1?4:8;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function fallback(reason) {
   failed=true;
@@ -42,7 +44,7 @@ function fallback(reason) {
 function step(count) {
   busy=true;
   lastRequest=performance.now();
-  timeout=setTimeout(()=>fallback('worker timeout'),stats.ticks?550:4000);
+  timeout=setTimeout(()=>fallback('worker timeout'),stats.ticks?550:20000);
   worker.postMessage(count);
 }
 function receive({data}) {
@@ -67,19 +69,20 @@ function receive({data}) {
   if(mode){stats.cost.push(cost);stats.roundTrip.push(performance.now()-lastRequest);}
   // Ignore compilation, then budget ~10% of one core for the simulation.
   if(stats.ticks>1 && probe.length<10) {
-    if(cost>26)return fallback('probe budget');
     probe.push(cost);
     if(probe.length===10) {
-      rolling=probe.reduce((a,b)=>a+b,0)/probe.length;
-      if(rolling>2)return fallback('probe budget');
-      if(rolling>1)speed=4;
+      // The median ignores one-off hiccups while a phone warms up.
+      rolling=[...probe].sort((a,b)=>a-b)[5];
+      speed=pace(rolling);
+      if(!speed)return fallback('probe budget');
       clock=stats.ticks;
     }
   } else if(probe.length===10) {
     rolling=.9*rolling+.1*cost;
-    if(rolling>2.5)return fallback('sustained cost');
-    if(speed===8 && rolling>1.25){
-      speed=4;
+    const next=pace(rolling/1.25);
+    if(!next)return fallback('sustained cost');
+    if(next<speed){
+      speed=next;
       if(onscreen())draw.speed(speed);
     }
   }
