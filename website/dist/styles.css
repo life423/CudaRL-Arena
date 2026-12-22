@@ -182,7 +182,7 @@ details[open]>summary::after { content:"−" }
 @media(max-width:700px) and (scripting:none) {
   .menu-button { display:none }
   .header-inner { flex-direction:column; gap:8px }
-  .site-header .header-inner nav { display:flex }
+  .site-header .header-inner nav { display:flex; justify-content:center; row-gap:0 }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
 @media(prefers-reduced-motion:no-preference) {

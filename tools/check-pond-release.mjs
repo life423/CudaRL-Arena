@@ -20,7 +20,7 @@ assert.deepEqual(links.sort(),[root+release.installer,root+release.installer,roo
 assert(html.includes((release.bytes/1e6).toFixed(1)+' MB'));
 assert(html.includes('src="assets/pond.png"'));
 assert(statSync(site+'assets/pond.png').size>0);
-const approved=['app.js','case-study.html','ai.html','pages.css','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
+const approved=['app.js','case-study.html','ai.html','pages.css','uses.css','assets/live-tadpole.webp','assets/poles.svg','assets/practice-wide.svg','assets/practice.svg','assets/track.svg','assets/turn-back.svg','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
   'release.json','staticwebapp.config.json','styles.css'];
 // Every page ends with the same two profile links.
 for(const page of ['index.html','case-study.html','ai.html']) {
@@ -29,6 +29,8 @@ for(const page of ['index.html','case-study.html','ai.html']) {
   assert(text.includes('href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter"'));
   assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub"'));
 }
+for(const page of ['index.html','case-study.html','ai.html']) assert(read(site+page).includes('<a href="ai.html#uses">'),page+' links to the other uses');
+assert(read(site+'ai.html').includes('id="uses"'));
 // Both extra pages share the header links, load nothing inline and never point at a download directly.
 for(const page of ['case-study.html','ai.html']) {
   const text=read(site+page);
