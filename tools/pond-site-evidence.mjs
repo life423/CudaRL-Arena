@@ -47,13 +47,20 @@ const bins = [0,20,40].map(i => rounds.slice(i,i+20).reduce((sum,r) => sum + Num
 const points = weights.map((v,i) => [i*5,(60-v*58/Math.max(...weights)).toFixed(2)].join(',')).join(' ');
 assert.deepEqual(trace[28].slice(1,3), [0,22]);
 assert(weights[28] > weights[27]);
+// Practice swims last 225 decisions and a round is 16, so ponds restart together.
+for (const round of [15,29,43,57]) {
+  assert(trace[round-1][2] >= 22 && weights[round-1] > weights[round-2]);
+}
+assert.deepEqual(trace.flatMap((row,i) => row[2] >= 22 ? [i+1] : []), [1,15,29,43,57]);
+assert.match(readFileSync('tools/pond-food/live_train.cu','utf8'),/int episode_decisions = 225;/);
+assert.match(readFileSync('tools/pond-food/live_train.cu','utf8'),/constexpr int worlds = 256, decisions = 16/);
 const repo = "https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/";
 const chart = [
   '<details class="experiment">',
   '<summary>Explore 60 rounds of GPU training</summary>',
   '<div class="experiment-body">',
   '<div><h3>When is a pellet worth the risk?</h3>',
-  '<p>In round 29 the swimmers ate no pellets and had 22 close calls. The learner raised the weight on danger. Move through the rounds to see how that trade-off changed.</p>',
+  '<p>Close calls bunch up at rounds 1, 15, 29, 43 and 57. The practice ponds restart together about every 14 rounds, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up. Move through the rounds to compare.</p>',
   '<figure class="results"><figcaption>Pellets eaten across all practice ponds</figcaption>',
   ...bins.map((n,i) => '<div class="bin"><span>Rounds '+(20*i+1)+'–'+(20*i+20)+'</span><svg aria-hidden="true" viewBox="0 0 '+Math.max(...bins)+' 12" preserveAspectRatio="none"><rect width="'+n+'" height="12"/></svg><strong>'+n+'</strong></div>'),
   '</figure></div>',
