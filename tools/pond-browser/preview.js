@@ -37,8 +37,10 @@ const probe=[], history=[];
 const stepMs=80;
 let speed=8, clock=0, wall=0, shown=0, zoom=1;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
-// Slow devices swim at a slower pace so the simulation stays near 10% of a core.
-// Pressing Play allows up to 20 ms per 80 ms step, a quarter of a core at 1×.
+// Startup targets 10% of a core for the worker. Once at the 1× floor,
+// allow a rolling 15 ms per 80 ms step before returning to the still.
+// Explicit Play keeps its separate 20 ms startup and 25 ms running limits.
+const automaticFloorMs=15;
 const pace=cost=>cost>(chosen?20:8)?0:cost>4?1:cost>2?2:cost>1?4:8;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function say(text) {
@@ -113,7 +115,9 @@ function receive({data}) {
     }
   } else if(probe.length===10) {
     rolling=.9*rolling+.1*cost;
-    const next=pace(rolling/1.25);
+    // A quiet phone can run a step more slowly after startup. The measured
+    // 11–12 ms steps still left room to paint and respond at normal speed.
+    const next=pace(rolling/1.25) || (!chosen && rolling<=automaticFloorMs ? 1 : 0);
     if(!next)return fallback('slow','sustained cost');
     // Slow down at once. Speed up one level only after a long spell with room
     // to spare, and wait twice as long after every slowdown.

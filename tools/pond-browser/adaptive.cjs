@@ -107,6 +107,22 @@ const cases={
       if(speed)await t.live(speed+'×'); else await t.still('too slow on this device');
     }
   },
+  // Reported milliseconds only. With a 5 ms probe, a single 105 ms step
+  // gives exactly 0.9*5+0.1*105 = 15. Hold the boundary, then cross it.
+  async automaticFloor(t) {
+    await t.worker(fake('i<=11?5:i===12?105:i<=40?15:15.1'));
+    await t.open(); await t.live('1×');
+    await t.page.waitForTimeout(1600); await t.live('1×');
+    await t.still('too slow on this device');
+  },
+  // Start at 2×, then reproduce the repeated ~12 ms steps seen on the Pixel.
+  // A late worker error must still stop the swim and preserve its own reason.
+  async floorTransition(t) {
+    await t.worker(fake('i<=30?3:i<=86?12:-1'));
+    await t.open(); await t.live('2×');
+    await t.live('1×'); await t.page.waitForTimeout(2200); await t.live('1×');
+    await t.still('the swim stopped');
+  },
   async stopped(t) {
     await t.worker(fake('i>90?-1:.3')); await t.open(); await t.live('8×');
     await t.page.locator('.swim-zoom button').nth(2).focus();
