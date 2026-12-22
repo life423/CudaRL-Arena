@@ -4,7 +4,7 @@ const photo=mat.querySelector('img');
 const note=caption.lastElementChild;
 const original=note.textContent;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const mode=new URLSearchParams(location.search).get('test');
+const mode=location.hostname==='127.0.0.1' && location.port==='43762' && new URLSearchParams(location.search).get('test');
 const button=document.createElement('button');
 button.type='button';
 button.className='swim-toggle';
@@ -53,10 +53,11 @@ function receive({data}) {
   if(!onscreen()) return;
   // Budget 8 ms of worker compute per 80 ms of swimming, after cold start.
   if(stats.ticks>1 && probe.length<10) {
+    if(cost>26) return fallback('probe budget');
     probe.push(cost);
     if(probe.length===10) {
       rolling=probe.reduce((a,b)=>a+b,0)/10;
-      if(rolling>8 || Math.max(...probe)>26) return fallback('probe budget');
+      if(rolling>8) return fallback('probe budget');
     }
   } else if(probe.length===10) {
     rolling=.9*rolling+.1*cost;
@@ -73,9 +74,9 @@ function animate(now) {
     } catch {return fallback('draw failed');}
     if(!canvas.isConnected) {
       mat.append(canvas);
-      draw(prev,next,1);
+      try { draw(prev,next,1); } catch {return fallback('draw failed');}
       photo.setAttribute('aria-hidden','true');
-      note.textContent='Live swim · CP2-3320 · On this device';
+      note.textContent='Live on this device · CP2-3320';
       button.textContent='Pause swim';
       mat.append(button);
     }
@@ -97,7 +98,9 @@ function resize() {
   const ratio=Math.min(1.5,720/Math.max(mat.clientWidth,mat.clientHeight));
   canvas.width=Math.round(mat.clientWidth*ratio);
   canvas.height=Math.round(mat.clientHeight*ratio);
-  if(next && draw && canvas.isConnected) draw(prev,next,1);
+  if(next && draw && canvas.isConnected) {
+    try {draw(prev,next,1);} catch {fallback('resize failed');}
+  }
 }
 async function start() {
   if(!onscreen() || worker)return;
@@ -106,7 +109,7 @@ async function start() {
     if(!onscreen() || worker)return;
     resize();
     draw=createScene(canvas);
-    worker=new Worker('worker.js');
+    worker=new Worker(new URL('./worker.js',import.meta.url));
     worker.onerror=()=>fallback('worker failed');
     worker.onmessage=receive;
     stats.state='probe';
@@ -126,6 +129,7 @@ function visibility() {
 }
 button.onclick=()=>{
   paused=!paused;
+  note.textContent=paused?'Swim paused · CP2-3320':'Live on this device · CP2-3320';
   button.textContent=paused?'Resume swim':'Pause swim';
   visibility();
 };

@@ -39,7 +39,7 @@
 @media(max-width: 420px) {
   .hero-figure figcaption { flex-direction: column }
   .hero-figure figcaption>span:last-child { max-width: none; text-align: left }
-  .site-header { flex-wrap: wrap; gap: 8px }
+
   .bin { grid-template-columns: 90px 1fr 30px; font-size: 12px; gap: 6px }
 }
 
