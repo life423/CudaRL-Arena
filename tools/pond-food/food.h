@@ -30,6 +30,15 @@ inline constexpr float pellet_radius_m = .002f; // drawn at this size in Godot
 inline constexpr float sense_range_m = .300f;  // distance input saturates here
 inline constexpr float smell_length_m = .150f; // smell = exp(-distance / smell_length)
 inline constexpr float depth_scale_m = .020f;
+// The creature holds one depth, so a pellet far above or below it is out of reach for
+// now. Senses rank pellets by reach distance: the straight-line distance plus a
+// penalty for each metre of depth gap beyond eating reach. Smell follows the same
+// distance, so out-of-reach food smells faint even when it is close overhead.
+inline constexpr float depth_penalty = 4.f;
+CUDARL_HD inline float reach_distance(physics::V d) {
+    const float gap = fmaxf(fabsf(d.y) - eat_radius_m, 0.f);
+    return physics::norm(d) + depth_penalty * gap;
+}
 // Hunger: energy runs down while it lives and a pellet restores some of it.
 inline constexpr float energy_drain_per_s = 1.f / 300.f;
 inline constexpr float pellet_energy = .3f;
@@ -73,8 +82,8 @@ CUDARL_HD inline void observe_food(const rate_chooser::World& w, const Pellets& 
     const physics::V left{course.z, 0.f, -course.x}; // +90 degrees about +y (the same sense as bearing_rad > 0)
     const auto head = head_m(w);
     int order[max_pellets]; float dist[max_pellets];
-    for (int i = 0; i < f.count; ++i) { order[i] = i; dist[i] = physics::norm(f.items[i].p - head); }
-    for (int i = 1; i < f.count; ++i) // insertion sort, nearest first
+    for (int i = 0; i < f.count; ++i) { order[i] = i; dist[i] = reach_distance(f.items[i].p - head); }
+    for (int i = 1; i < f.count; ++i) // insertion sort, nearest (in reach distance) first
         for (int j = i; j > 0 && dist[order[j]] < dist[order[j - 1]]; --j) { const int t = order[j]; order[j] = order[j - 1]; order[j - 1] = t; }
     for (int s = 0; s < sensed && s < f.count; ++s) {
         const auto& p = f.items[order[s]].p;
@@ -84,7 +93,7 @@ CUDARL_HD inline void observe_food(const rate_chooser::World& w, const Pellets& 
         o[0] = 1.f;
         o[1] = flat > 1e-5f ? physics::dot(d, course) / flat : 1.f;
         o[2] = flat > 1e-5f ? physics::dot(d, left) / flat : 0.f;
-        o[3] = fminf(dist[order[s]] / sense_range_m, 1.f);
+        o[3] = fminf(physics::norm(p - head) / sense_range_m, 1.f);
         o[4] = wp::clamp1(vertical / depth_scale_m);
         o[5] = smell_at(dist[order[s]]);
     }
@@ -161,7 +170,7 @@ CUDARL_HD inline float rest_depth(const geometry::Parameters& pond, float x, flo
 // bearings), so it can learn to keep away from the bank. It starts with a zero
 // output layer, so on day one it changes nothing. Live learning trains only
 // the circuit, so the swimming brain cannot be overwritten.
-inline constexpr uint32_t version = 3;
+inline constexpr uint32_t version = 4; // 4: senses rank and smell pellets by reach distance
 // food, clearance, course error, near-bank room fan, depth 80/200/400 mm out
 inline constexpr int module_inputs = food_inputs + 2 + 4 * wp::bearings;
 inline constexpr int bed400_input = wp::v3_inputs + wp::stale_ranges * wp::bearings; // whole-pond bed room 400 mm out
@@ -234,7 +243,7 @@ inline Actor read_actor(const std::string& path) {
         return a;
     }
     checkpoint::Reader in{bytes};
-    if (in.value<uint32_t>() != magic || in.value<uint32_t>() != version) throw std::runtime_error("Not a food chooser (version 3)");
+    if (in.value<uint32_t>() != magic || in.value<uint32_t>() != version) throw std::runtime_error("Not a food chooser (version 4)");
     if (in.value<int>() != wp::inputs || in.value<int>() != module_inputs || in.value<int>() != module_hidden ||
         in.value<int>() != actions || in.value<int>() != rate_chooser::decision_controls)
         throw std::runtime_error("Food chooser schema mismatch");
