@@ -117,7 +117,7 @@ const cases={
     await t.live();
   },
   async limits(t) {
-    for(const [cost,speed] of [[1,8],[2,4],[4,2],[8,1],[8.1,0],['(i===4?30:.5)',8]]) {
+    for(const [cost,speed] of [[.6,12],[.61,8],[1,8],[2,4],[4,2],[6.42,2],[8,2],[8.1,0],['(i===4?30:.5)',12]]) {
       await t.worker(fake(cost)); await t.open();
       if(speed)await t.live(speed+'×'); else await t.still('too slow on this device');
     }
@@ -139,13 +139,13 @@ const cases={
     await t.still('the swim stopped');
   },
   async stopped(t) {
-    await t.worker(fake('i>90?-1:.3')); await t.open(); await t.live('8×');
+    await t.worker(fake('i>90?-1:.3')); await t.open(); await t.live('12×');
     await t.page.locator('.swim-zoom button').nth(2).focus();
     await t.still('the swim stopped');
     assert.equal(await t.focused(),'Play swim');
   },
   async motionOff(t) {
-    await t.worker(fake('.3')); await t.open(); await t.live('8×');
+    await t.worker(fake('.3')); await t.open(); await t.live('12×');
     await t.page.emulateMedia({reducedMotion:'reduce'});
     await t.still('reduced motion is on');
   },
@@ -155,6 +155,10 @@ const cases={
     const begun=Date.now();
     await t.status('Live · 4× speed',25000);
     assert(Date.now()-begun>9000);
+  },
+  async fastestRecovery(t) {
+    await t.worker(fake('i<50?.9:.3')); await t.open(); await t.live('8×');
+    await t.status('Live · 12× speed',18000);
   },
   // Costs that wander across a limit must not make the pace jump about.
   async steady(t) {
@@ -218,8 +222,11 @@ async function run(browser,name) {
       assert.deepEqual(early,[]);
     },
     async live(speed='') {
-      await page.waitForFunction(x=>/^Live · \d× speed$/.test(document.querySelector('.swim-status').textContent) &&
-        document.querySelector('.swim-status').textContent.includes(x) && document.querySelector('.image-mat canvas'),speed);
+      await page.waitForFunction(x=>{
+        const text=document.querySelector('.swim-status').textContent;
+        return /^Live · (1|2|4|8|12)× speed$/.test(text) && (!x||text==='Live · '+x+' speed') &&
+          !!document.querySelector('.image-mat canvas');
+      },speed);
       assert.equal(await toggle.textContent(),'Pause swim');
       assert.equal(await toggle.getAttribute('aria-disabled'),null);
       for(const b of await area.getByRole('button').all()) {

@@ -29,6 +29,7 @@ const stats={state:'photo',ticks:0,frames:0,substeps:0};
 if(mode) {
   window.swimStats=stats;
   stats.cost=[]; stats.paint=[]; stats.intervals=[]; stats.roundTrip=[];
+  stats.maxBatch=0; stats.decisionJumps=0;
 }
 let visible=false, paused=false, worker, draw, request, timeout, idle, removeZoom;
 let lastFrame, lastRequest, busy=false, failed=false;
@@ -40,11 +41,12 @@ const stepMs=80;
 const initialZoom=matchMedia('(pointer: coarse) and (hover: none)').matches?3:1;
 let speed=8, clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
-// Startup targets 10% of a core for the worker. Once at the 1× floor,
-// allow a rolling 15 ms per 80 ms step before returning to the still.
-// Explicit Play keeps its separate 20 ms startup and 25 ms running limits.
+// Keep the 8 ms automatic startup gate. A 2× start at its upper edge costs
+// about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
+// Keep the 1× floor and the separate 20/25 ms limits for explicit Play.
 const automaticFloorMs=15;
-const pace=cost=>cost>(chosen?20:8)?0:cost>4?1:cost>2?2:cost>1?4:8;
+const fastest=12;
+const pace=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:fastest;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function say(text) {
   if(note.textContent!==text)note.textContent=text;
@@ -92,7 +94,9 @@ function receive({data}) {
   if(data.error)return fallback('failed',data.error);
   const {poses,heap}=data;
   const cost=data.cost/poses.length;
+  if(mode)stats.maxBatch=Math.max(stats.maxBatch,poses.length);
   for(const pose of poses) {
+    if(mode && stats.ticks && (pose[24]<stats.decisions || pose[24]>stats.decisions+1))stats.decisionJumps++;
     stats.ticks++;
     stats.substeps+=pose[26];
     stats.decisions=pose[24];
@@ -106,7 +110,7 @@ function receive({data}) {
   }
   stats.heap=heap;
   if(mode){stats.cost.push(cost);stats.roundTrip.push(performance.now()-lastRequest);}
-  // Ignore compilation, then budget ~10% of one core for the simulation.
+  // Ignore the first call, which can include compilation.
   if(stats.ticks>1 && probe.length<10) {
     probe.push(cost);
     if(probe.length===10) {
@@ -130,7 +134,7 @@ function receive({data}) {
     } else if(pace(rolling*1.25)>speed){
       calm+=poses.length*stepMs/speed;
       if(calm>=hold){
-        speed*=2; calm=0;
+        speed=Math.min(speed*2,fastest); calm=0;
         draw.speed(speed);
       }
     } else calm=0;
@@ -234,7 +238,7 @@ function visibility() {
     request=requestAnimationFrame(animate);
   } else {
     say('Loading the swim…');
-    idle=setTimeout(start,350);
+    idle=setTimeout(start,80);
   }
 }
 button.onclick=()=>{
