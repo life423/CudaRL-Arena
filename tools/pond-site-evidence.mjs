@@ -65,7 +65,7 @@ const chart = [
   '<output id="reading" for="round"></output></div></div>',
   '<p>In separate tests without food, CP2-3320 recorded '+cp2+'. The earlier M18-3130 recorded '+m18+'.</p>',
   '<p>These are historical results from one feeding run (reach2) and two sets of swimming trials. They don’t predict how often your creature will eat or stop.</p>',
-  '<div class="code-links">Explore the code <a href="'+repo+'tools/pond-food/live_train.cu">Constrained PPO ↗</a><a href="'+repo+'src/nn/gemm.cu">CUDA matrix kernels ↗</a><a href="'+repo+'src/physics/flexible_tail.h">Tail physics ↗</a></div>',
+  '<div class="code-links">Explore the code <a target="_blank" rel="noopener noreferrer" href="'+repo+'tools/pond-food/live_train.cu">Constrained PPO ↗</a><a target="_blank" rel="noopener noreferrer" href="'+repo+'src/nn/gemm.cu">CUDA matrix kernels ↗</a><a target="_blank" rel="noopener noreferrer" href="'+repo+'src/physics/flexible_tail.h">Tail physics ↗</a></div>',
   '</details>'
 ].join('\n          ');
 const path = new URL('../website/dist/index.html', import.meta.url);

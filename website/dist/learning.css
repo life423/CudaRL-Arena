@@ -85,3 +85,60 @@
   .experiment[open] .experiment-body { animation: reveal .18s ease-out }
   @keyframes reveal { from { opacity: 0; transform: translateY(5px) } }
 }
+
+
+.swim-figures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.4vw,36px); padding:16px 0 4px }
+.swim-figures figure { margin:0 }
+.swim-figures img { display:block; width:100%; height:auto; border-radius:10px }
+.swim-figures h3 { margin:20px 0 12px; font-size:clamp(22px,2vw,28px) }
+.swim-figures p { margin:0 0 12px; line-height:1.65 }
+.swim-figures p:last-child,.experiment .study-source { color:#bad2c4; font-size:14px }
+.experiment .study-source { max-width:none; margin:0 0 20px }
+.study-source a { color:#f3cd9c; text-underline-offset:4px; text-decoration:underline }
+.swim-study + .experiment { border-top:none; margin-top:0 }
+@media(max-width:900px) {
+  .swim-figures { grid-template-columns:1fr }
+  .swim-figures figure { display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:24px }
+  .swim-figures h3 { margin-top:0 }
+}
+@media(max-width:640px) {
+  .swim-figures figure { display:block }
+  .swim-figures h3 { margin-top:16px }
+}
+
+/* Keep text and controls readable inside the narrow two-column tablet layout. */
+.download-note, .release-details, .checksum, .getting-started>p, .stage-content .stage-detail { font-size:14px }
+.steps p, .faq-list p, .technical-notes p, .getting-started li, .stage-content p, summary { font-size:clamp(15px,1.2vw,16px) }
+.inspector-heading>p, .stage-tabs button, .decision-flow>div { font-size:14px }
+.inspector-kicker, .stage-label, .stage-tabs button span, .decision-flow>div span { font-size:11px }
+.inside-actions .learning-toggle,.inside-actions .source-button { font-size:14px; white-space:normal }
+.facts { font-size:clamp(11px,1vw,12px) }
+@media(max-width:850px) {
+  .decision-flow { display:none }
+  .stage-content { padding-top:20px }
+}
+@media(max-width:700px) {
+  .inside-actions .learning-toggle,.inside-actions .source-button { width:100% }
+  .stage-tabs { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .experiment summary, .source-button { transition:none }
+}
+
+.study-source a { display:inline-flex; align-items:center; min-height:44px }
+@media(max-width:700px) {
+  .inside-story,.technical-notes,.inspector-heading,.stage-content,.swim-figures,.study-source { text-align:center }
+  .inside-story,.inside .inside-intro,.technical-notes p,.swim-figures p { margin-inline:auto }
+  .inside-actions { justify-content:center }
+  .inside-actions .learning-toggle,.inside-actions .source-button { max-width:320px }
+  .technical-notes article,.technical-notes article:first-child { flex-direction:column; align-items:center; gap:10px }
+  .technical-notes p,.swim-figures p { max-width:42ch }
+  .inside .swim-figures figure { display:block }
+  .swim-figures img { max-width:420px; margin-inline:auto }
+  .swim-figures h3 { margin-top:18px }
+  .experiment .study-source a { display:flex; justify-content:center }
+  .experiment .code-links { align-items:center }
+  .experiment .experiment-body h3, .experiment-body h3+p { text-align:center }
+  .questions .faq-list summary { font-size:15px }
+  .questions .faq-list p { margin-right:0 }
+}

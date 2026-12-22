@@ -20,15 +20,24 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#" aria-label="Tadpole Pond home"><img src="assets/mark.svg" width="38" height="38" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
-      <nav aria-label="Main navigation">
+      <a class="brand" href="#main"><img src="assets/mark.svg" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
+      <nav class="section-links" aria-label="Main navigation">
         <a href="#experience">The experience</a>
         <a href="#inside">The AI</a>
-        <a class="nav-download download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.1.0-preview.2/TadpolePondSetup.exe" aria-describedby="available-version">
-          Download <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-        </a>
+        <a href="#questions-title">FAQ</a>
       </nav>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="dialog">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
     </div>
+    <dialog id="nav-drawer" aria-labelledby="drawer-name">
+      <div class="drawer-head">
+        <span id="drawer-name">Tadpole Pond</span>
+        <button class="close-menu" type="button" aria-label="Close menu" autofocus>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+      </div>
+    </dialog>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -44,7 +53,7 @@
         <figcaption><span class="figure-label">01 / IN THE POND</span><span>Swim &amp; Feed · Captured in the Windows app</span></figcaption>
       </figure>
     </section>
-    <div class="facts wrap" aria-label="At a glance"><span>C++ &amp; CUDA</span><span>PHYSICS-DRIVEN SWIMMING</span><span>256 PRACTICE PONDS</span><span>NO ACCOUNT NEEDED</span></div>
+    <div class="facts wrap" role="group" aria-label="At a glance"><span>C++ &amp; CUDA</span><span>PHYSICS-DRIVEN SWIMMING</span><span>256 PRACTICE PONDS</span><span>NO ACCOUNT NEEDED</span></div>
     <section class="experience wrap section" id="experience" aria-labelledby="experience-title">
       <div class="section-heading"><p class="eyebrow">A pond. A swimmer. You.</p><h2 id="experience-title">Small interactions.<br>Something worth watching.</h2></div>
       <div class="steps">
@@ -56,7 +65,7 @@
     <section class="inside" id="inside" aria-labelledby="inside-title">
       <div class="wrap">
         <div class="inside-grid">
-          <div class="inside-story"><p class="eyebrow">Under the surface</p><h2 id="inside-title">How does a tadpole<br>learn to turn?</h2><p class="inside-intro">The swimmer already knows how to move its tail. A neural network chooses a heading and speed. In Feed, a smaller network learns how the pellets around it should change those choices.</p><div class="inside-actions"><button hidden class="learning-toggle" id="learning-toggle" type="button" aria-expanded="false" aria-controls="learning-panel">How the learning works <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></button><a class="source-button" href="https://github.com/life423/CudaRL-Arena"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.52 1.06 3.28.74.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.29c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>View source on GitHub</a></div></div>
+          <div class="inside-story"><p class="eyebrow">Under the surface</p><h2 id="inside-title">How does a tadpole<br>learn to turn?</h2><p class="inside-intro">The swimmer already knows how to move its tail. A neural network chooses a heading and speed. In Feed, a smaller network learns how the pellets around it should change those choices.</p><div class="inside-actions"><button hidden class="learning-toggle" id="learning-toggle" type="button" aria-expanded="false" aria-controls="learning-panel">Follow a decision <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></button><a class="source-button" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.52 1.06 3.28.74.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.29c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>View source on GitHub</a></div></div>
           <div class="technical-notes">
             <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg><div><h3>Built from scratch</h3><p>Andrew Clark wrote the neural networks, optimizer and reinforcement learning code in C++ and CUDA. Godot draws the pond.</p></div></article>
             <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-4 6 4 9 0s6 4 9 0M3 12c3-4 6 4 9 0s6 4 9 0M3 18c3-4 6 4 9 0s6 4 9 0"/></svg><div><h3>Movement shaped by physics</h3><p>Joint actuation, buoyancy and water drag turn neural decisions into motion.</p></div></article>
@@ -75,6 +84,33 @@
           <div class="stage-content" id="learning-stage" role="tabpanel" tabindex="0" aria-labelledby="learning-tab-0"><span class="stage-label" id="stage-label">01 / OBSERVE</span><h4 id="stage-title">Start with what the creature can sense.</h4><p id="stage-copy">The swimmer senses the bank, its motion and nearby food.</p><p class="stage-detail" id="stage-detail">Open Feed to see how it responds to a pellet.</p></div>
 
         </div>
+        <details class="experiment swim-study">
+          <summary>How it learned to swim</summary>
+          <div class="swim-figures">
+            <figure>
+              <img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt="Nine tail positions seen from above. Gold dots mark the tip as it swings from side to side.">
+              <figcaption><h3>01 &nbsp; Train the motor</h3>
+                <p>First the motor had to propel the body forward. It drives the joint behind the head. The tail bends as it pushes against the water.</p>
+                <p>We aligned nine poses at the head. The dots trace the tail tip over 0.64 seconds.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" width="360" height="216" src="assets/course.svg" alt="Four poses along a curved path at the start and after 20, 40 and 60 seconds.">
+              <figcaption><h3>02 &nbsp; Learn to steer</h3>
+                <p>The motor learned to adjust the stroke by comparing the requested turn with the direction the body actually traveled.</p>
+                <p>The gold line follows the center of mass for the first minute. The poses are 20 seconds apart.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" width="360" height="216" src="assets/navigation.svg" alt="The first minute in gold and the rest of the winding 30-minute route in mint, inside the pond outline.">
+              <figcaption><h3>03 &nbsp; Choose a route</h3>
+                <p>We froze the trained motor. A second network learned to choose speed and direction as the swimmer approached the bank.</p>
+                <p>The same first minute appears in gold. The full path shows where it went over 30 minutes.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="study-source">These diagrams trace an earlier swimmer. The Windows preview uses CP2-3320. <a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/flexible-tail-preview/recordings/godot_rest.bin" target="_blank" rel="noopener noreferrer">View the Motor 88 recording ↗</a></p>
+        </details>
         <!-- practice-results -->
           <details class="experiment">
           <summary>Explore 60 rounds of GPU training</summary>
@@ -94,7 +130,7 @@
           <output id="reading" for="round"></output></div></div>
           <p>In separate tests without food, CP2-3320 recorded 6 bank stops in 693.2 simulated hours. The earlier M18-3130 recorded 10 bank stops in 667.6 simulated hours.</p>
           <p>These are historical results from one feeding run (reach2) and two sets of swimming trials. They don’t predict how often your creature will eat or stop.</p>
-          <div class="code-links">Explore the code <a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu">Constrained PPO ↗</a><a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/nn/gemm.cu">CUDA matrix kernels ↗</a><a href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h">Tail physics ↗</a></div>
+          <div class="code-links">Explore the code <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu">Constrained PPO ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/nn/gemm.cu">CUDA matrix kernels ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h">Tail physics ↗</a></div>
           </details>
           <!-- results-end -->
       </div>
@@ -109,13 +145,13 @@
       <div class="getting-started"><h3>Coming soon in Swim &amp; Feed</h3><ol><li><span>Watch it swim.</span>Press 1 to explore the pond.</li><li><span>Drop a pellet.</span>Press 2 for Feed and click open water.</li><li><span>Follow its progress.</span>Compare the live pond with practice on your GPU.</li></ol><p>Each launch starts fresh. To pick up where you left off, open Settings and choose <strong>Continue my creature</strong>.</p></div>
     </section>
     <section class="questions wrap" aria-labelledby="questions-title"><h2 id="questions-title">Swim &amp; Feed questions.</h2><div class="faq-list">
-      <details><summary>Do I need an NVIDIA graphics card?</summary><p>Live learning needs an NVIDIA GPU and a compatible driver. We tested an RTX 5070 with driver 621.01. The build also targets GTX 16 and RTX 20, 30 and 40 series cards. Those cards haven’t been tested here. Swim kept running with CUDA disabled on the test PC. A separate PC without NVIDIA hardware hasn’t been tested.</p></details>
+      <details id="gpu"><summary>Do I need an NVIDIA graphics card?</summary><p>Only live training uses CUDA. We tested an NVIDIA GeForce RTX 5070 with driver 621.01. With CUDA disabled on that PC, Swim still worked and the app reported that learning had stopped. We haven’t tested a PC without NVIDIA hardware.</p><p>The learner includes native CUDA code for compute capabilities 7.5, 8.0, 8.6, 8.9, 9.0 and 12.0. Those are build targets. Only the RTX 5070 was tested.</p></details>
       <details><summary>Do I need to install Godot or Python?</summary><p>The installer includes the game engine and native learner. You won’t need the Godot editor, Python or a separate CUDA development toolkit.</p></details>
       <details><summary>What changes while I play?</summary><p>After you drop food, the learner practices in copies of the pond on your GPU. The visible swimmer can use the new food network after each round. A new version can do worse, too. Check Live pond to see what actually happened in front of you.</p></details>
       <details><summary>Can I keep what it learns?</summary><p>Feeding skills and practice history stay on this PC, separate from the installed files. Reinstalling keeps them. Incompatible sessions are set aside. Choose Continue my creature in Settings to bring back the last compatible session. Start fresh keeps the previous session and returns to the original swimmer. The exact scene and pellet positions aren’t saved.</p></details>
       <details><summary>Why did it swim past my pellet?</summary><p>Pellets can settle above or below its reach. It gives less attention to hard-to-reach pellets, but it can’t deliberately dive or climb yet. It can also circle or stop near the bank, especially while feeding. Try another spot in open water.</p></details>
       <details><summary>What’s next for the pond?</summary><p>Work is underway on depth control and safer turns. There are no water currents in this preview. Longer-term ideas include growth, evolution and a virtual pet that could one day walk on land.</p></details>
-      <details><summary>Can I play on Mac or in a browser?</summary><p>This preview is for Windows PCs. The Windows app runs the full simulation and live training. On supported devices, the swimmer at the top of this page runs locally. Slower devices and visitors who prefer reduced motion see a still image. Feeding and learning happen in the Windows app.</p></details>
+      <details><summary>Can I play on Mac or in a browser?</summary><p>This preview is for Windows PCs. The Windows app runs Swim and Feed. On supported devices this page runs the swimming model locally. The optional Godot view loads the engine to render that same swim. Feeding and training stay in the app. Slower devices and visitors who prefer reduced motion see a still image.</p></details>
     </div></section>
   </main>
   <footer class="footer">
@@ -128,8 +164,8 @@
         <p>An AI experiment by Andrew Clark, built with CudaRL and Godot.</p>
       </div>
       <nav aria-label="Project on GitHub">
-        <a href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>

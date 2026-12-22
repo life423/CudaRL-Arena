@@ -99,3 +99,19 @@ if (trace) {
   slider.hidden = false;
   marker.removeAttribute('hidden');
 }
+
+const drawer=document.querySelector('#nav-drawer');
+const menuButton=document.querySelector('.menu-button');
+const mobile=matchMedia('(max-width:700px)');
+drawer.append(document.querySelector('.header-inner nav').cloneNode(true));
+menuButton.addEventListener('click',()=>{
+  drawer.showModal();
+  menuButton.setAttribute('aria-expanded','true');
+});
+drawer.addEventListener('close',()=>menuButton.setAttribute('aria-expanded','false'));
+drawer.addEventListener('click',event=>{
+  const b=drawer.getBoundingClientRect();
+  const outside=event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom;
+  if(event.target.closest('a,button') || outside)drawer.close();
+});
+mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});

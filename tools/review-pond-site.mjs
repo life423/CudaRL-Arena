@@ -1,4 +1,5 @@
 // Loopback only. Map the unpublished versioned links to the verified local installer.
+import {gzipSync} from 'node:zlib';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
 import {readFileSync,createReadStream,statSync} from 'node:fs';
@@ -17,16 +18,24 @@ assert.equal(meta.sha256,createHash('sha256').update(readFileSync(file)).digest(
 const html=read('index.html').replaceAll(
   'https://github.com/life423/CudaRL-Arena/releases/download/v'+meta.version+'/', '/local/');
 const headers=JSON.parse(read('staticwebapp.config.json')).globalHeaders;
-const mime={'.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
-const paths=new Set(['/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/mark.svg','/release.json']);
-for(const name of ['preview.css','preview.js','scene.js','worker.js','swim.js','swim.wasm'])
+const mime={'.webp':'image/webp','.wasm':'application/wasm','.css':'text/css','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const paths=new Set(['/styles.css','/learning.css','/app.js','/assets/pond.png','/assets/stroke.svg','/assets/course.svg','/assets/navigation.svg','/assets/mark.svg','/release.json']);
+for(const name of ['preview.css','preview.js','controls.js','scene.js','worker.js','engine.js','pond.webp','still.webp','heads.webp','pond.wasm','pond.js','pond.pck','pond.audio.worklet.js','pond.audio.position.worklet.js','swim.js','swim.wasm'])
   paths.add('/swim/'+name);
+// Test negotiated compression locally without relying on a specific CDN.
+const engine=gzipSync(readFileSync(join(site,'swim/pond.wasm')),{level:9});
+console.log('Godot WASM compressed bytes',engine.length);
 createServer((req,res)=>{
   const url=req.url;
   if(req.headers.host!=='127.0.0.1:'+port||!['GET','HEAD'].includes(req.method)) {res.writeHead(403);return res.end();}
   if(url==='/') {
     res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8'});
     return res.end(html);
+  }
+  if(url==='/swim/pond.wasm' && /\bgzip\b/.test(req.headers['accept-encoding']||'')) {
+    res.writeHead(200,{...headers,'Content-Type':mime['.wasm'],'Content-Length':engine.length,
+      'Content-Encoding':'gzip','Vary':'Accept-Encoding'});
+    return res.end(engine);
   }
   const attachment=url==='/local/'+meta.installer || url==='/local/SHA256SUMS.txt';
   if(!attachment && !paths.has(url)) {res.writeHead(404);return res.end();}

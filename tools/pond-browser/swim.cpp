@@ -15,7 +15,7 @@ cudarl::nn::CpuMlp<float> chooser{wp::actor_spec()};
 std::vector<float> gait, motor;
 std::mt19937 rng{0x5eed0000u};
 int last_action = -1;
-float frame[28];
+float frame[31];
 
 bool choose() {
     wp::stale_update(memory, larger_pond, pond.pose.com_m, pond.motor.navigation.motion.controls);
@@ -64,5 +64,6 @@ extern "C" EMSCRIPTEN_KEEPALIVE const float* swim_step() {
     *out++ = last_action;
     *out++ = step.accepted_substeps;
     *out++ = pond.min_gap_m;
+    point(pond.pose.com_m);
     return frame;
 }

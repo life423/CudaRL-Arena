@@ -40,24 +40,57 @@
 .site-header .brand img { width:48px; height:48px; border:1px solid #719187; border-radius:30% }
 .site-header .brand-note { font:600 10px/1.3 var(--sans); color:#c1dfcb; letter-spacing:1.7px; margin-top:4px }
 .site-header nav { display:flex; align-items:center; gap:clamp(24px,3vw,44px); font:600 15px/1.4 var(--sans) }
-.site-header nav a { display:flex; align-items:center; justify-content:center; min-height:44px }
-.site-header a:focus-visible { outline-color:#ffe0b4 }
-.site-header nav a:not(.nav-download):hover { color:#f3cd9c; text-decoration:underline; text-underline-offset:6px }
-.nav-download { gap:12px; padding:0 20px; background:#f3cd9c; color:var(--ink); border-radius:6px }
-.nav-download svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
-.nav-download:hover { background:#ffe0b4 }
-.nav-download:active { background:#edbb80 }
+.site-header nav a { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px }
+.site-header a:focus-visible, .site-header button:focus-visible { outline:3px solid #ffe0b4; outline-offset:3px }
+.site-header nav a:hover { color:#f3cd9c; text-decoration:underline; text-underline-offset:6px }
+.site-header button { align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; padding:0; color:inherit; background:none; border:0; border-radius:6px; cursor:pointer }
+.site-header button:hover { background:#ffffff14 }
+.site-header button svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+.menu-button { display:none }
+#nav-drawer {
+  position:fixed; inset:0 0 0 auto; margin:0; border:0; padding:0 24px env(safe-area-inset-bottom);
+  width:min(86vw,360px); max-width:none; height:100%; max-height:none;
+  background:var(--dark); color:var(--paper); overscroll-behavior:contain;
+}
+#nav-drawer::backdrop { background:rgb(8 28 24 / .48) }
+html:has(#nav-drawer[open]) { overflow:hidden }
+.drawer-head { display:flex; align-items:center; justify-content:space-between; min-height:72px; padding-top:env(safe-area-inset-top); font:400 25px var(--serif) }
+.close-menu { display:flex }
+#nav-drawer nav { display:block; margin-top:12px }
+#nav-drawer nav a { justify-content:space-between; min-height:64px; border-top:1px solid #ffffff38; font-size:17px }
+#nav-drawer nav a::after { content:''; width:8px; height:8px; border-top:1.5px solid #f3cd9c; border-right:1.5px solid #f3cd9c; transform:rotate(45deg) }
 @media(prefers-reduced-motion:no-preference) {
-  .site-header nav a { transition:background-color .18s, color .18s }
-  .nav-download svg { transition:transform .18s }
-  .nav-download:hover svg { transform:translateY(2px) }
+  .site-header nav a,.site-header button { transition:color .16s,background-color .16s }
+  #nav-drawer[open] { animation:drawer-in .2s ease-out }
+  #nav-drawer[open]::backdrop { animation:shade-in .2s ease-out }
+  @keyframes drawer-in { from { transform:translateX(100%) } }
+  @keyframes shade-in { from { opacity:0 } }
 }
 @media(max-width:700px) {
-  .header-inner { display:grid; grid-template-columns:1fr auto; padding-block:14px 4px; row-gap:12px }
-  .site-header .brand { font-size:clamp(19px,5.8vw,24px); gap:8px }
-  .site-header .brand img { width:36px; height:36px }
-  .site-header .brand-note { font-size:9px; letter-spacing:1px }
-  .site-header nav { display:contents; font-size:14px }
-  .site-header nav a:not(.nav-download) { grid-row:2; border-top:1px solid #ffffff40 }
-  .nav-download { grid-area:1/2; gap:6px; padding:0 12px }
+  .header-inner { padding-block:14px }
+  .site-header .brand { font-size:23px; gap:10px }
+  .site-header .brand img { width:40px; height:40px }
+  .site-header .brand-note { font-size:10px; letter-spacing:1.3px }
+  .site-header .header-inner nav { display:none }
+  .menu-button { display:flex }
+  .hero { padding-top:32px; gap:28px }
+  .hero-copy,.experience,.download-copy,.questions h2,.footer-inner { text-align:center }
+  .hero-copy,.intro,.download-copy>p,.checksum,.steps p,.footer .brand { margin-inline:auto }
+  .eyebrow,.footer nav { justify-content:center }
+  .hero .eyebrow::after { content:''; display:block; width:28px; height:1px; background:currentColor }
+  .hero h1 { font-size:clamp(34px,10.7vw,60px); letter-spacing:-.045em; margin-bottom:20px }
+  .hero .intro { line-height:1.65; max-width:39ch; margin-bottom:24px }
+  .hero .download-note { line-height:1.6; text-wrap:balance }
+  .steps article { flex-direction:column; align-items:center; gap:8px }
+  .steps p { max-width:44ch }
+  .steps .step-number { font-size:21px }
+  .facts { text-align:center; align-items:center }
+  .getting-started h3,.getting-started>p { text-align:center }
+  .footer .footer-inner { align-items:center }
+  .footer nav { justify-content:center }
+}
+@media(max-width:700px) and (scripting:none) {
+  .menu-button { display:none }
+  .header-inner { flex-direction:column; gap:8px }
+  .site-header .header-inner nav { display:flex }
 }

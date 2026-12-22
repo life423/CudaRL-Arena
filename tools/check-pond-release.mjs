@@ -13,17 +13,17 @@ assert.equal(release.installer,'TadpolePondSetup.exe');
 assert(Number.isSafeInteger(release.bytes) && release.bytes>0);
 const root='https://github.com/life423/CudaRL-Arena/releases/download/v'+release.version+'/';
 const links=Array.from(html.matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g),m=>m[1]);
-assert.deepEqual(links.sort(),[root+release.installer,root+release.installer,root+release.installer,root+'SHA256SUMS.txt'].sort());
+assert.deepEqual(links.sort(),[root+release.installer,root+release.installer,root+'SHA256SUMS.txt'].sort());
 assert(html.includes((release.bytes/1e6).toFixed(1)+' MB'));
 assert(html.includes('src="assets/pond.png"'));
 assert(statSync(site+'assets/pond.png').size>0);
-const approved=['app.js','assets/mark.svg','assets/pond.png','index.html','learning.css',
+const approved=['app.js','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
   'release.json','staticwebapp.config.json','styles.css'];
 const files=readdirSync(site,{recursive:true,withFileTypes:true});
 for(const file of files) assert(!file.isSymbolicLink());
 const names=readdirSync(site,{recursive:true}).filter(p=>statSync(site+p).isFile()).map(p=>p.replaceAll('\\','/'));
 assert.deepEqual(names.sort(),approved.sort(),'Review changes to the deployment file list');
-console.log('Verified static site and all three versioned download links.');
+console.log('Verified static site and both versioned download links.');
 if (process.argv.includes('--candidate')) {
   // A signal for review, never a substitute for the installed upgrade and GPU tests.
   const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
