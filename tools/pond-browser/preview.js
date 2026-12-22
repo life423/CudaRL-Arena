@@ -45,11 +45,19 @@ let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
 // Keep the 1× floor and the separate 20/25 ms limits for explicit Play.
 const automaticFloorMs=15;
-// One slow moment is not a slow device. Frames must run late for most of about
-// three seconds, or steps stay over budget for five, before the swim stops.
+// One slow moment is not a slow device. Late frames must add up to three
+// seconds. That takes about three seconds only when nearly every frame is late,
+// because good time counts double. Steps must stay over budget for five seconds.
 // Severe stalls (the stuck count and the worker timeout) still stop it sooner.
 const slowFrameMs=3000, slowStepMs=5000;
-let frameMs=30, over=0, probes=0;
+// Measure the start for at most three seconds, and again only near the limit.
+const measureMs=3000, nearLimitMs=40;
+// One very slow step in ten seconds is ignored. Others count as 150 ms at most.
+const spikeMs=50, spikeEvery=10000, spikeCap=150;
+// At half rate, go back to full after this long with every frame good.
+const fullAfterMs=20000;
+let frameMs=30, over=0, probes=0, measured=false, began=0;
+let spiked=-spikeEvery, smooth=0, fullAfter=fullAfterMs;
 const fastest=12;
 const pace=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:fastest;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
@@ -81,7 +89,7 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=stuck=clock=wall=shown=calm=over=probes=0; frameMs=30; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=over=probes=began=smooth=0; measured=false; spiked=-spikeEvery; fullAfter=fullAfterMs; frameMs=30; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
@@ -120,21 +128,26 @@ function receive({data}) {
   stats.heap=heap;
   if(mode){stats.cost.push(cost);stats.roundTrip.push(performance.now()-lastRequest);}
   // Ignore the first call, which can include compilation.
-  if(stats.ticks>1 && probe.length<10) {
+  if(stats.ticks>1 && !measured) {
     probe.push(cost);
-    if(probe.length===10) {
+    began||=lastRequest;
+    const late=performance.now()-began>=measureMs;
+    if(probe.length===10 || late) {
       // The median ignores one-off hiccups while a phone warms up.
-      rolling=[...probe].sort((a,b)=>a-b)[5];
+      rolling=[...probe].sort((a,b)=>a-b)[probe.length>>1];
       speed=pace(rolling);
       if(!speed) {
         // The page may still be loading, so measure up to three times.
-        if(++probes<3){probe.length=0;return;}
+        if(!late && rolling<=nearLimitMs && ++probes<3){probe.length=0;return;}
         return fallback('slow','probe budget');
       }
+      measured=true;
       clock=stats.ticks;
     }
-  } else if(probe.length===10) {
-    rolling=.9*rolling+.1*cost;
+  } else if(measured) {
+    const at=performance.now();
+    if(cost>spikeMs && at-spiked>=spikeEvery)spiked=at;
+    else rolling=.9*rolling+.1*Math.min(cost,spikeCap);
     // A quiet phone can run a step more slowly after startup. The measured
     // 11–12 ms steps still left room to paint and respond at normal speed.
     let next=pace(rolling/1.25) || (!chosen && rolling<=automaticFloorMs ? 1 : 0);
@@ -169,7 +182,7 @@ function paint() {
 function animate(now) {
   if(!onscreen())return;
   request=requestAnimationFrame(animate);
-  if(probe.length<10){
+  if(!measured){
     if(!busy)step(1);
     return;
   }
@@ -210,12 +223,17 @@ function animate(now) {
     const eased=!dropped && stuck<6 && frameMs===30;
     if(eased)frameMs=60;
     if(!dropped && !eased && (!chosen || stuck>=6))return fallback('slow','frame budget');
-    slow=0;
+    slow=smooth=0;
     if(dropped)stuck=0;
     paint();
     if(failed)return;
+  } else if(frameMs===60) {
+    smooth=elapsed<5 && gap<=frameMs+35?smooth+gap:0;
+    // Wait twice as long after every halving, so the rate can't flicker.
+    if(smooth>=fullAfter){frameMs=30; slow=smooth=0; fullAfter*=2;}
   }
   if(mode) {
+    stats.frameMs=frameMs;
     stats.paint.push(elapsed);
     if(lastFrame)stats.intervals.push(now-lastFrame);
   }
@@ -250,7 +268,7 @@ async function start() {
 }
 function visibility() {
   cancelAnimationFrame(request); clearTimeout(idle);
-  lastFrame=wall=over=0;
+  lastFrame=wall=over=began=0;
   if(!onscreen()) {
     // A sleeping tab can hold back a reply. Wait for it again on return.
     clearTimeout(timeout);
