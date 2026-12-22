@@ -14,6 +14,8 @@ const SURFACE_Y_M := -0.004 # a dropped pellet starts just under the surface, th
 const PELLET_RADIUS_UNITS := 0.2 # 2 mm, the native pellet size (1 unit = 1 cm); the head is 11 mm
 const LEARNER_DIR := "res://food_learner/"
 const RUN_DIR := "res://food_learner/run/"
+const SESSIONS_DIR := "res://food_learner/sessions/" # every earlier session's food brain, kept
+const RUN_FILES := ["state.bin", "actor-live.bin", "status.json", "progress.csv"]
 const SETTINGS_PATH := "user://tadpole_pond.cfg"
 const MUTED := Color("9cc9bb")
 const WARM := Color("ffe197")
@@ -68,6 +70,8 @@ var details_box: VBoxContainer
 var details_text: Label
 var overlay: Label
 var forget_dialog: ConfirmationDialog
+var continue_button: Button
+var previous_session := "" # the session "Continue my creature" brings back
 var trail_select: OptionButton
 
 func _ready() -> void:
@@ -82,7 +86,12 @@ func _ready() -> void:
 	_build_overlay()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(RUN_DIR))
 	_remove_file(RUN_DIR + "stop")
-	_load_practice_history()
+	# Each launch starts fresh from the plain swimmer; the last session is kept and
+	# Settings > Continue my creature brings it back.
+	previous_session = _archive_run()
+	if previous_session.is_empty():
+		previous_session = _latest_session()
+	_update_continue()
 	_set_trail(trail_s)
 	_set_mode(mode, true)
 	_fit_camera()
@@ -423,8 +432,48 @@ func _toggle_learning(on: bool) -> void:
 	_write_situation()
 	_save_settings()
 
+# Start again from the plain swimmer. This session is kept, not deleted.
 func _forget() -> void:
-	# Back to the creature before it ever saw a pellet.
+	_halt_learner()
+	var saved := _archive_run()
+	if not saved.is_empty():
+		previous_session = saved
+	_load_run("Started fresh. Continue my creature brings the last one back")
+
+# Bring back the last session's food brain and its practice history.
+func _continue_creature() -> void:
+	if previous_session.is_empty():
+		return
+	_halt_learner()
+	var from := previous_session
+	var saved := _archive_run() # this session is kept too, and becomes the one to go back to
+	for file in RUN_FILES:
+		var src := from.path_join(file)
+		if FileAccess.file_exists(src):
+			DirAccess.copy_absolute(src, ProjectSettings.globalize_path(RUN_DIR + file))
+	previous_session = saved
+	_load_run("Your creature is back, with what it learned before")
+
+# Load whatever is in the run folder (nothing: the plain swimmer) and resume learning.
+func _load_run(message: String) -> void:
+	status = {}
+	last_round = -1
+	practice_x.clear()
+	practice_rate.clear()
+	practice_reach.clear()
+	_load_practice_history()
+	var actor := ProjectSettings.globalize_path(RUN_DIR + "actor-live.bin")
+	var have := FileAccess.file_exists(actor) and FileAccess.file_exists(ProjectSettings.globalize_path(RUN_DIR + "state.bin"))
+	if mode == Mode.FEED:
+		policy_version = maxi(live_motor.reload_chooser(actor if have else base_chooser), 0)
+	last_actor_time = FileAccess.get_modified_time(actor) if have else 0
+	_update_continue()
+	_refresh_graph()
+	_toast(message)
+	if learning_enabled and not pellets.is_empty() and mode == Mode.FEED:
+		_start_learner()
+
+func _halt_learner() -> void:
 	_stop_learner()
 	var waited := 0
 	while learner_pid > 0 and OS.is_process_running(learner_pid) and waited < 200:
@@ -433,17 +482,46 @@ func _forget() -> void:
 	if learner_pid > 0 and OS.is_process_running(learner_pid):
 		OS.kill(learner_pid)
 	learner_pid = -1
-	for file in ["state.bin", "actor-live.bin", "status.json", "progress.csv"]:
-		_remove_file(RUN_DIR + file)
-	policy_version = maxi(live_motor.reload_chooser(base_chooser), 0)
-	status = {}
-	last_round = -1
-	practice_x.clear()
-	practice_rate.clear()
-	practice_reach.clear()
-	_toast("Forgot everything about pellets")
-	if learning_enabled and not pellets.is_empty() and mode == Mode.FEED:
-		_start_learner()
+
+# Moves the run folder's learning into sessions/<time>/ and returns that folder
+# ("" when there was nothing learned to keep).
+func _archive_run() -> String:
+	var run := ProjectSettings.globalize_path(RUN_DIR)
+	if not FileAccess.file_exists(run.path_join("actor-live.bin")) and not FileAccess.file_exists(run.path_join("state.bin")):
+		return ""
+	var dest := ProjectSettings.globalize_path(SESSIONS_DIR).path_join(Time.get_datetime_string_from_system().replace(":", "-"))
+	DirAccess.make_dir_recursive_absolute(dest)
+	for file in RUN_FILES:
+		if FileAccess.file_exists(run.path_join(file)):
+			DirAccess.rename_absolute(run.path_join(file), dest.path_join(file))
+	if FileAccess.file_exists(run.path_join("format.txt")):
+		DirAccess.copy_absolute(run.path_join("format.txt"), dest.path_join("format.txt"))
+	return dest
+
+# The newest kept session this build can read (same learner format), or "".
+func _latest_session() -> String:
+	var root := ProjectSettings.globalize_path(SESSIONS_DIR)
+	var names := DirAccess.get_directories_at(root)
+	names.sort()
+	for k in range(names.size() - 1, -1, -1):
+		var dir := root.path_join(names[k])
+		if _readable(dir):
+			return dir
+	return ""
+
+func _readable(dir: String) -> bool:
+	var mine := FileAccess.get_file_as_string(RUN_DIR + "format.txt").strip_edges()
+	return FileAccess.file_exists(dir.path_join("state.bin")) and not mine.is_empty() \
+		and FileAccess.get_file_as_string(dir.path_join("format.txt")).strip_edges() == mine
+
+func _update_continue() -> void:
+	if continue_button == null:
+		return
+	if not previous_session.is_empty() and not _readable(previous_session):
+		previous_session = ""
+	continue_button.disabled = previous_session.is_empty()
+	continue_button.tooltip_text = "Bring back the food brain it had last time, with its practice history" \
+		if not continue_button.disabled else "No earlier session saved yet"
 
 func _remove_file(res_path: String) -> void:
 	var path := ProjectSettings.globalize_path(res_path)
@@ -605,9 +683,15 @@ func _build_layout() -> void:
 	trail_row.add_child(trail_select)
 	%Options.add_child(trail_row)
 	%Options.move_child(trail_row, 0)
+	continue_button = Button.new()
+	continue_button.text = "Continue my creature"
+	continue_button.custom_minimum_size.y = 44
+	_style_button(continue_button)
+	continue_button.pressed.connect(_continue_creature)
+	%Options.add_child(continue_button)
 	var forget := Button.new()
-	forget.text = "Forget pellets…"
-	forget.tooltip_text = "Go back to the creature before it ever saw a pellet"
+	forget.text = "Start fresh…"
+	forget.tooltip_text = "Go back to the plain swimmer; this session is kept"
 	forget.custom_minimum_size.y = 44
 	_style_button(forget)
 	forget.pressed.connect(func(): forget_dialog.popup_centered())
@@ -616,9 +700,9 @@ func _build_layout() -> void:
 	_move(%SwitchMode, %Options)
 	_move(%Replay, %Options)
 	forget_dialog = ConfirmationDialog.new()
-	forget_dialog.title = "Forget pellets?"
-	forget_dialog.dialog_text = "This erases everything it has learned about food\nand starts again from the plain swimmer."
-	forget_dialog.ok_button_text = "Forget"
+	forget_dialog.title = "Start fresh?"
+	forget_dialog.dialog_text = "It goes back to the plain swimmer and learns about food again.\nThis session is kept: Continue my creature brings it back."
+	forget_dialog.ok_button_text = "Start fresh"
 	forget_dialog.confirmed.connect(_forget)
 	add_child(forget_dialog)
 

@@ -83,6 +83,7 @@ struct Stats {
     float reach_s = 0; // practice seconds from a pellet appearing to it being eaten, summed
     float reward = 0, food_reward = 0, cost = 0; // cost: danger (bank stops count 1, close calls close_cost)
     unsigned int close_calls = 0;
+    unsigned int hover = 0; // food decisions spent within 10 cm (flat) of a pellet it cannot reach at its depth, with none it can
     float pellets_sum = 0, nearest_flat_sum = 0, nearest_dy_sum = 0; // per food decision (diagnostics)
 };
 
@@ -90,7 +91,7 @@ struct Settings {
     int episode_decisions = 225; // 3 minutes
     float near_fraction = .3f, deep_fraction = .35f;
     float margin_cost = .3f, margin_m = .050f, fault_cost = 400.f;
-    float cost_target_per_h = 3.f; // constrained PPO (danger critic, self-tuning weight) toward this danger per practice hour; 0 = off
+    float cost_target_per_h = 1.5f; // constrained PPO (danger critic, self-tuning weight) toward this danger per practice hour, as the swimmer was trained; 0 = off
     float close_cost = 1.f, close_m = .020f; // danger cost of coming within close_m of the bank (once per approach), as in the swimming chooser's training
     float gamma = .95f; // about 16 s: a bank stop counts against the fast chase that led to it (.9 left 3x more stops)
     float entropy = .01f, actor_lr = 3e-3f; // actor_lr: the food circuit
@@ -101,9 +102,9 @@ struct Settings {
     float eat_reward = 2.f;          // per full pellet of energy gained
     float align = 4.f;               // shaping weight on facing the nearest pellet (held heading cosine x smell)
     float reachable_fraction = .7f; // practice pellets resting within 10 mm of the creature's depth
-    float pellet_life_s = 60.f;      // a practice pellet not reached in this long is replaced
+    float pellet_life_s = 180.f;     // a practice pellet not reached in this long is replaced (live pellets wait indefinitely, so practice ones wait long too)
     float near_min_m = .12f, near_max_m = .40f; // practice pellets this far from the head
-    int min_pellets = 2, max_pellets_practice = 3;
+    int min_pellets = 2, max_pellets_practice = 5;
     int deep_count = 0, deep_rows[depths * phases]{};
     uint32_t seed = 20261220;
 };
@@ -391,6 +392,14 @@ __global__ void step_lanes(Lane* lanes, const int* action, const float* gait, co
                     if (flat < best) { best = flat; dy = y; }
                 }
                 if (lane.food.count) { st.nearest_flat_sum += best; st.nearest_dy_sum += fabsf(dy); }
+                // Hovering: close over (or under) out-of-reach food while nothing reachable is near.
+                bool high_low = false, reachable_near = false;
+                for (int k = 0; k < lane.food.count; ++k) {
+                    auto d = lane.food.items[k].p - head_after; const float y = fabsf(d.y); d.y = 0.f;
+                    if (physics::norm(d) > .10f) continue;
+                    if (y > food::eat_radius_m) high_low = true; else reachable_near = true;
+                }
+                st.hover += high_low && !reachable_near;
             }
         }
         shaped += food_reward;
@@ -535,7 +544,7 @@ bool read_live(const fs::path& path, Live& live, bool& learn) {
 }
 
 // The learner's state: the food circuit, both critics, their Adam moments and the danger weight.
-constexpr uint32_t state_version = 4;
+constexpr uint32_t state_version = 5; // 5: food senses version 4
 void save_state(const fs::path& path, const std::vector<float>& base, const nn::GpuMlp& module, const nn::GpuMlp& critic,
                 const nn::GpuAdam& module_adam, const nn::GpuAdam& critic_adam, const nn::GpuMlp& danger,
                 const nn::GpuAdam& danger_adam, float danger_weight, int round) {
@@ -553,7 +562,7 @@ int main(int argc, char** argv) {
         if (argc < 7) throw std::runtime_error(
             "Usage: GAIT MOTOR STARTS72 STARTS75 STARTS80 OUTPUT [--base-state WHOLE_POND_STATE | --resume FOOD_STATE] "
             "[--live DIR] [--rounds N] [--align W] [--eat-reward R] [--actor-lr LR] [--entropy E] [--gamma G] "
-            "[--fault-cost C] [--margin-cost C] [--cost-target-per-h D (3; 0 = off)] [--close-cost C] [--close-mm D] [--danger-base WHOLE_POND_COST] [--danger-weight W] [--danger-weight-lr LR] [--margin-mm D] [--food-fraction F] [--reachable F] [--pellet-life S] [--near-min-mm D] [--near-max-mm D] [--seed S]");
+            "[--fault-cost C] [--margin-cost C] [--cost-target-per-h D (1.5; 0 = off)] [--close-cost C] [--close-mm D] [--danger-base WHOLE_POND_COST] [--danger-weight W] [--danger-weight-lr LR] [--margin-mm D] [--food-fraction F] [--reachable F] [--pellet-life S] [--max-pellets N] [--near-min-mm D] [--near-max-mm D] [--seed S]");
         const fs::path output = fs::u8path(argv[6]);
         Settings settings;
         fs::path base_state, resume, live_dir, danger_base;
@@ -571,6 +580,7 @@ int main(int argc, char** argv) {
             else if (key == "--entropy") settings.entropy = std::stof(argv[a + 1]);
             else if (key == "--food-fraction") settings.food_fraction = std::stof(argv[a + 1]);
             else if (key == "--reachable") settings.reachable_fraction = std::stof(argv[a + 1]);
+            else if (key == "--max-pellets") settings.max_pellets_practice = std::min(food::max_pellets, std::max(settings.min_pellets, std::stoi(argv[a + 1])));
             else if (key == "--pellet-life") settings.pellet_life_s = std::stof(argv[a + 1]);
             else if (key == "--near-min-mm") settings.near_min_m = std::stof(argv[a + 1]) / 1000.f;
             else if (key == "--near-max-mm") settings.near_max_m = std::stof(argv[a + 1]) / 1000.f;
@@ -653,7 +663,7 @@ int main(int argc, char** argv) {
         int round = 0;
         if (!resume.empty()) {
             auto bytes = cudarl::checkpoint::read(resume.string()); cudarl::checkpoint::Reader in{bytes};
-            if (in.value<uint32_t>() != 0x53444f46 || in.value<uint32_t>() != state_version) throw std::runtime_error("Not a version-4 food learner state");
+            if (in.value<uint32_t>() != 0x53444f46 || in.value<uint32_t>() != state_version) throw std::runtime_error("Not a version-5 food learner state");
             round = in.value<int>();
             base_params = in.array<float>(base.num_params());
             actor.set_params(in.array<float>(actor.num_params()));
@@ -678,15 +688,24 @@ int main(int argc, char** argv) {
             if (!danger_base.empty()) {
                 // The swimming chooser's own danger critic (constrained whole-pond training),
                 // with zero columns for the food senses; its weight carries over too.
-                // CP2's files (cost-NNNN.bin) are raw: its weight, then the critic's parameters.
+                // Two file kinds: CP2's raw cost-NNNN.bin (its weight, then the critic's parameters)
+                // and the checksummed "WPDC" version-1 danger file (weight, parameters, Adam state).
                 // Only the critic carries over; the food circuit's weight starts at --danger-weight.
                 const size_t n = wp::critic_spec().num_params();
+                std::vector<float> params;
                 std::ifstream in(danger_base, std::ios::binary);
                 std::vector<float> raw(1 + n);
-                if (!in.read(reinterpret_cast<char*>(raw.data()), std::streamsize(raw.size() * 4)) || in.peek() != EOF)
-                    throw std::runtime_error("--danger-base: expected a raw whole-pond danger critic (weight + " + std::to_string(n) + " parameters)");
-                for (float v : raw) if (!std::isfinite(v)) throw std::runtime_error("--danger-base: non-finite value");
-                danger.set_params(food::expand(std::vector<float>(raw.begin() + 1, raw.end()), wp::inputs, 1));
+                if (in.read(reinterpret_cast<char*>(raw.data()), std::streamsize(raw.size() * 4)) && in.peek() == EOF) {
+                    params.assign(raw.begin() + 1, raw.end());
+                } else {
+                    auto bytes = cudarl::checkpoint::read(danger_base.string()); cudarl::checkpoint::Reader dc{bytes};
+                    if (dc.value<uint32_t>() != 0x43445057u || dc.value<uint32_t>() != 1u)
+                        throw std::runtime_error("--danger-base: neither a raw nor a version-1 WPDC whole-pond danger critic");
+                    (void)dc.value<float>();
+                    params = dc.array<float>(n);
+                }
+                for (float v : params) if (!std::isfinite(v)) throw std::runtime_error("--danger-base: non-finite value");
+                danger.set_params(food::expand(params, wp::inputs, 1));
             }
         }
         base.set_params(base_params);
@@ -832,7 +851,7 @@ int main(int argc, char** argv) {
                 sum.clearance += s.clearance; sum.other_faults += s.other_faults; sum.time_limits += s.time_limits;
                 sum.stop_food += s.stop_food; sum.stop_after_bite += s.stop_after_bite; sum.stop_fast += s.stop_fast; sum.stop_near_mm += s.stop_near_mm; sum.stop_dy_mm += s.stop_dy_mm;
                 sum.eaten += s.eaten; sum.food_decisions += s.food_decisions; sum.reach_s += s.reach_s;
-                sum.reward += s.reward; sum.food_reward += s.food_reward; sum.cost += s.cost; sum.close_calls += s.close_calls;
+                sum.reward += s.reward; sum.food_reward += s.food_reward; sum.cost += s.cost; sum.close_calls += s.close_calls; sum.hover += s.hover;
                 sum.pellets_sum += s.pellets_sum; sum.nearest_flat_sum += s.nearest_flat_sum; sum.nearest_dy_sum += s.nearest_dy_sum;
             }
             const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count();
@@ -863,7 +882,7 @@ int main(int argc, char** argv) {
                       << std::setprecision(4) << sum.food_reward / rows << " | pellets " << std::setprecision(2) << (sum.food_decisions ? sum.pellets_sum / sum.food_decisions : 0.f)
                       << " nearest " << std::setprecision(0) << (sum.food_decisions ? 1000.f * sum.nearest_flat_sum / sum.food_decisions : 0.f)
                       << " mm dy " << (sum.food_decisions ? 1000.f * sum.nearest_dy_sum / sum.food_decisions : 0.f)
-                      << " mm | toward " << std::setprecision(3) << toward << " turning " << turning
+                      << " mm | hover " << std::setprecision(1) << (food_hours > 0 ? sum.hover * decision_s / 60. / food_hours : 0.) << " min/h | toward " << std::setprecision(3) << toward << " turning " << turning
                       << " | stops " << sum.clearance << " (food " << sum.stop_food << ", after bite " << sum.stop_after_bite << ", fast " << sum.stop_fast
                       << ", close calls " << sum.close_calls << ", danger " << std::setprecision(2) << danger_per_h << "/h weight " << danger_weight
                       << ", pellet " << std::setprecision(0) << sum.stop_near_mm / std::max(1u, sum.stop_food) << " mm away " << sum.stop_dy_mm / std::max(1u, sum.stop_food) << " mm off depth) | entropy " << std::setprecision(3) << totals[2] / minibatches << std::endl;
