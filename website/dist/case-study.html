@@ -9,7 +9,7 @@
   <meta property="og:description" content="The false starts, the fixes that failed and what each one taught me.">
   <meta property="og:type" content="article">
   <title>Case study: teaching a tadpole to swim — Tadpole Pond</title>
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="pages.css">
   <link rel="canonical" href="https://cudarl.drewclark.io/case-study.html">
@@ -20,7 +20,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><img src="assets/mark.svg" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
+      <a class="brand" href="./"><img src="assets/mark.svg?v=2" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
       <nav class="section-links" aria-label="Main navigation">
         <a href="case-study.html" aria-current="page">Case study</a>
         <a href="ai.html">The AI</a>
@@ -51,7 +51,7 @@
         <div><h2>The problem</h2><p>Make a creature learn to swim, keep off the bank and find food in a physics simulation that anyone can watch.</p></div>
         <div><h2>The rules</h2><p>No Python. No machine learning libraries. No scripted steering or hidden pushes. One desktop graphics card, an RTX 5070, to train on.</p></div>
         <div><h2>The approach</h2><p>Teach the tail first, then a brain to steer it. Test each version in long simulated swims, and keep the best all-round one.</p></div>
-        <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food in the Windows app and also swims in a browser, where you can only watch. It still stops at the bank now and then. <a href="ai.html#results">See the measured results</a></p></div>
+        <div><h2>The result</h2><p>A swimmer that crosses its pond, learns to chase food in the Windows app and also swims in a browser, where you can only watch. In simulated swims of up to a day, with no pellets, it explored 93% of the water it could fit into, on average. It stopped at the bank about once every 115 hours. <a href="ai.html#results">See the measured results</a></p></div>
       </section>
 
       <section class="chapter wrap" aria-labelledby="c1">
@@ -92,8 +92,8 @@
             <img src="assets/first-tadpole.webp" width="1280" height="720" loading="lazy" alt="An early app called Tadpole lab. A dark green tadpole swims in a round stone pond with three pieces of food.">
             <figcaption>The October tadpole, partway through training.</figcaption>
           </figure>
-          <p>There was a deeper problem. I had trained it to move with pellets as the reward. After that, teaching it to stop on purpose was so hard that I wasn’t sure it could be done. I’d call that poor engineering on my part.</p>
-          <p>So at the end of October I cut the app back to a bare body in water and started again. This time it would learn to swim first. Food could come later.</p>
+          <p>I had trained my October tadpoles with pellets as the reward, and that got them moving. After that, teaching one to stop on purpose was so hard that I wasn’t sure it could be done. It taught me to build one skill at a time: swimming first, then food.</p>
+          <p>At the end of October I cut the app back to a bare body in water and started again. Today’s tadpole learned to swim its pond without a single pellet. In the Windows app, it learns to go after them while you watch.</p>
         </div>
       </section>
 
@@ -220,7 +220,7 @@
     <div class="wrap footer-inner">
       <div>
         <a class="brand" href="./" aria-label="Tadpole Pond home">
-          <img src="assets/mark.svg" width="40" height="40" alt="">
+          <img src="assets/mark.svg?v=2" width="40" height="40" alt="">
           <span>Tadpole Pond</span>
         </a>
         <p>A creature that learns to swim and find food. Built by Andrew Clark with C++, CUDA and Godot.</p>

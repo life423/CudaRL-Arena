@@ -26,7 +26,7 @@ for(const name of ['preview.css','preview.js','controls.js','scene.js','worker.j
 const engine=gzipSync(readFileSync(join(site,'swim/pond.wasm')),{level:9});
 console.log('Godot WASM compressed bytes',engine.length);
 createServer((req,res)=>{
-  const url=req.url;
+  const url=req.url.replace(/\?v=\d+$/,'');
   if(req.headers.host!=='127.0.0.1:'+port||!['GET','HEAD'].includes(req.method)) {res.writeHead(403);return res.end();}
   if(url==='/') {
     res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8'});
