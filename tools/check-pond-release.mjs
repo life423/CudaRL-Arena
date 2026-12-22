@@ -20,8 +20,15 @@ assert.deepEqual(links.sort(),[root+release.installer,root+release.installer,roo
 assert(html.includes((release.bytes/1e6).toFixed(1)+' MB'));
 assert(html.includes('src="assets/pond.png"'));
 assert(statSync(site+'assets/pond.png').size>0);
-const approved=['app.js','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
+const approved=['app.js','case-study.html','ai.html','pages.css','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
   'release.json','staticwebapp.config.json','styles.css'];
+// Both extra pages share the header links, load nothing inline and never point at a download directly.
+for(const page of ['case-study.html','ai.html']) {
+  const text=read(site+page);
+  assert(html.includes('href="'+page+'"') && text.includes('href="'+page+'" aria-current="page"'));
+  assert(!/<style|style="|<script(?! src="app\.js" defer>)/.test(text) && !text.includes('/releases/download/'));
+  for(const [,file] of text.matchAll(/(?:src|href)="((?:assets\/)?[\w-]+\.(?:css|js|svg|webp|html))"/g)) assert(approved.includes(file),page+' uses '+file);
+}
 const files=readdirSync(site,{recursive:true,withFileTypes:true});
 for(const file of files) assert(!file.isSymbolicLink());
 const names=readdirSync(site,{recursive:true}).filter(p=>statSync(site+p).isFile()).map(p=>p.replaceAll('\\','/'));

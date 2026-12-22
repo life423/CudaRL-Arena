@@ -56,5 +56,10 @@ config.mimeTypes['.pck']='application/octet-stream';
 config.mimeTypes['.wasm']='application/wasm';
 writeFileSync(configPath,JSON.stringify(config,null,2)+'\n');
 writeFileSync(join(output,'index.html'),html);
+for(const page of ['case-study.html','ai.html']) {
+  const text=readFileSync(join(source,page),'utf8').replace('https://godotengine.org/license/','THIRD-PARTY-NOTICES.txt');
+  assert(text.includes('href="THIRD-PARTY-NOTICES.txt"'));
+  writeFileSync(join(output,page),text);
+}
 writeFileSync(join(output,'release.json'),JSON.stringify({installer,version,bytes:binary.length,sha256},null,2)+'\n');
 console.log('Staged',output,version,mb,sha256);

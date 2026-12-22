@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e36">
+  <meta name="description" content="How Tadpole Pond’s AI works: the neural networks, tail physics, constrained PPO training in C++ and CUDA, measured results and links to the code.">
+  <meta property="og:title" content="The AI inside Tadpole Pond">
+  <meta property="og:description" content="Three small networks, a tail that bends in water and the tests behind them.">
+  <meta property="og:type" content="website">
+  <title>The AI — Tadpole Pond</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="learning.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="canonical" href="https://cudarl.drewclark.io/ai.html">
+  <meta property="og:url" content="https://cudarl.drewclark.io/ai.html">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><img src="assets/mark.svg" width="44" height="44" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
+      <nav class="section-links" aria-label="Main navigation">
+        <a href="case-study.html">Case study</a>
+        <a href="ai.html" aria-current="page">The AI</a>
+        <a href="./#questions-title">FAQ</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="dialog">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+    <dialog id="nav-drawer" aria-labelledby="drawer-name">
+      <div class="drawer-head">
+        <span id="drawer-name">Tadpole Pond</span>
+        <button class="close-menu" type="button" aria-label="Close menu" autofocus>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+      </div>
+    </dialog>
+  </header>
+  <main id="main">
+    <div class="page-head wrap">
+      <p class="eyebrow">The AI</p>
+      <h1>Inside the tadpole’s brain.</h1>
+      <p class="page-lead">Three small neural networks run this creature. One chooses where to swim, one beats the tail and one learns to find food. This page covers the version in the Windows app: how it works, how well it does and where to read the code.</p>
+      <nav class="page-links" aria-label="On this page"><a href="#decision">A decision</a><a href="#networks">Networks</a><a href="#body">Body</a><a href="#training">Training</a><a href="#results">Results</a><a href="#practice">Learning to eat</a><a href="#code">Code</a></nav>
+    </div>
+
+    <section class="inside" id="decision" aria-labelledby="decision-title">
+      <div class="wrap">
+        <h2 id="decision-title">Follow a decision</h2>
+        <p class="inside-intro">Sense, choose, move, repeat. Step through the loop.</p>
+        <div class="learning-panel" id="learning-panel" hidden>
+          <div class="inspector-heading"><p>An architecture walkthrough. Live learning runs in the app.</p></div>
+          <div class="stage-tabs" role="tablist" aria-label="Explore the learning loop">
+            <button role="tab" id="learning-tab-0" aria-controls="learning-stage" aria-selected="true" tabindex="0" data-stage="0"><span>01</span> Sense the world</button>
+            <button role="tab" id="learning-tab-1" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="1"><span>02</span> Pick a course</button>
+            <button role="tab" id="learning-tab-2" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="2"><span>03</span> Move the body</button>
+            <button role="tab" id="learning-tab-3" aria-controls="learning-stage" aria-selected="false" tabindex="-1" data-stage="3"><span>04</span> Practice</button>
+          </div>
+          <div class="decision-flow" aria-hidden="true"><div data-flow="0"><span>OBSERVATIONS</span>Food + body state</div><span class="flow-arrow">→</span><div data-flow="1"><span>CHOOSER</span>Heading + speed</div><span class="flow-arrow">→</span><div data-flow="2"><span>MOTOR</span>Command the tail</div><span class="flow-arrow">→</span><div data-flow="3"><span>PHYSICAL WORLD</span>Swim, eat, repeat</div></div>
+          <div class="stage-content" id="learning-stage" role="tabpanel" tabindex="0" aria-labelledby="learning-tab-0"><span class="stage-label" id="stage-label">01 / OBSERVE</span><h3 id="stage-title">Start with what the creature can sense.</h3><p id="stage-copy">The swimmer senses the bank, its motion and nearby food.</p><p class="stage-detail" id="stage-detail">Open Feed to see how it responds to a pellet.</p></div>
+
+        </div>
+        <noscript><p>Turn on JavaScript to step through the loop. The same parts are described below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="part wrap" id="networks" aria-labelledby="networks-title">
+      <h2 id="networks-title">The networks</h2>
+      <div class="part-body">
+        <p>Each one is small enough to run on an ordinary processor. In Feed, the food network’s scores are added to the swimming network’s scores before a choice is made. It starts with no effect at all, so a new tadpole swims exactly as it did before it met food.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Neural networks table">
+          <table role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Network</th><th scope="col" role="columnheader">What it does</th><th scope="col" role="columnheader">Layers</th><th scope="col" role="columnheader">When it learns</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Swimming</th><td role="cell">Every 0.8 seconds, scores seven headings at two speeds</td><td role="cell">92 → 64 → 64 → 14</td><td role="cell">Before release. Fixed in the app.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Tail motor</th><td role="cell">Every 0.08 seconds, adjusts steering, stroke size and rhythm</td><td role="cell">16 hidden units, 3 outputs</td><td role="cell">Before release. Fixed in the app.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Food</th><td role="cell">Shifts the 14 swimming scores toward pellets</td><td role="cell">43 → 32 → 14</td><td role="cell">Live, on your graphics card</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Reward critic</th><td role="cell">Estimates future reward during training</td><td role="cell">64 → 64 → 1 after the inputs</td><td role="cell">During training only</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Danger critic</th><td role="cell">Estimates coming trouble near the bank</td><td role="cell">64 → 64 → 1 after the inputs</td><td role="cell">During training only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 92 inputs describe the swimmer’s own motion, its room to the bank, the depth of the water ahead in seven directions and how long ago it last visited nearby parts of the pond. The network sees each situation twice, once as it is and once mirrored, and averages the two. That keeps left and right even.</p>
+      </div>
+    </section>
+
+    <section class="part wrap" id="body" aria-labelledby="body-title">
+      <h2 id="body-title">The body</h2>
+      <div class="part-body">
+        <p>The tail is 52 mm long and simulated in six segments. One joint behind the head is powered, and it can move side to side and up and down. The rest of the tail bends passively. Nothing else pushes the body: it moves because the tail moves water.</p>
+        <p>Physics advances in steps of 1.25 milliseconds, so there are 640 steps between one choice and the next. The same C++ source describes the body on the graphics card, in the Windows app and in the browser.</p>
+      </div>
+    </section>
+
+    <section class="part wrap" id="training" aria-labelledby="training-title">
+      <h2 id="training-title">The training</h2>
+      <div class="part-body">
+        <p>The swimmer learned by reinforcement learning. It tries things, gets a score and makes the choices that scored well more likely. A graphics card ran 1,024 ponds at once. The last stage before release took 190 updates and 1,992,290,614 physics steps, counting warm-ups and interrupted swims.</p>
+        <p>Two critics judge each choice, one for reward and one for danger. A weight sets how much danger counts. It rises when there’s more danger than the target allows and falls when there’s less. Getting that balance right <a href="case-study.html#c6">took a few tries</a>.</p>
+        <details><summary>For engineers: the training setup</summary>
+          <ul>
+            <li>Constrained PPO with a Lagrange multiplier, updated by dual ascent toward a target danger rate.</li>
+            <li>1,024 worlds &times; 16 decisions per update. Four epochs with batches of 2,048.</li>
+            <li>Generalized advantage estimation with &lambda; = 0.95. The discount is 0.994 for reward and 0.98 for danger, a horizon of about 40 seconds.</li>
+            <li>Danger costs 1 for each bank stop and each close call within 20 mm.</li>
+            <li>Half of all new swims begin at a moment saved 24 to 56 seconds before earlier trouble.</li>
+            <li>Matrix kernels, backpropagation, Adam, sampling and PPO are all in this repository. The CUDA runtime is the only GPU library the trainer needs.</li>
+          </ul>
+        </details>
+        <details><summary>For engineers: how the math is checked</summary>
+          <ul>
+            <li>PPO loss gradients are compared with finite differences.</li>
+            <li>GPU network outputs and advantage estimates are compared with CPU reference versions.</li>
+            <li>The GPU network is tested for bit-identical results across runs.</li>
+            <li>Training files carry a checksum and a format version. Files that don’t match are refused.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="part wrap" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">The results</h2>
+      <div class="part-body">
+        <p>These come from 32 test swims without food: 16 starting points, each run with two random seeds. A swim lasted a full simulated day unless the tadpole reached the bank first, which ends the test.</p>
+        <dl class="measures">
+          <div><dt>Bank stops</dt><dd><strong>6</strong> in 693.2 simulated hours, about one every 116 hours</dd></div>
+          <div><dt>Swimming straight</dt><dd><strong>58%</strong> of the time, turning less than 1° per second</dd></div>
+          <div><dt>Crossing the middle</dt><dd><strong>18</strong> times an hour</dd></div>
+          <div><dt>Pond explored</dt><dd><strong>93%</strong> of the water it could reach, on average</dd></div>
+        </dl>
+        <p>The previous version, M18-3130, stopped 10 times in 667.6 hours on the same test. With counts this small, some of that gap could be luck. The version in the app is called CP2-3320.</p>
+        <h3>What it can’t do yet</h3>
+        <ul>
+          <li>It can’t choose to dive or climb.</li>
+          <li>It doesn’t recover by itself after a bank stop.</li>
+          <li>Chasing food makes stops more likely than swimming alone.</li>
+          <li>Live learning has been tested on one graphics card, an RTX 5070.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="inside" id="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">Watch it learn to eat</h2>
+        <p class="inside-intro">In the app, the food network practices in 256 copies of the pond. This is one recorded session, from its first round to its 60th.</p>
+        <div class="explore">
+        <!-- practice-results -->
+          <div class="experiment">
+          <div class="experiment-body">
+          <div><h3>When is a pellet worth the risk?</h3>
+          <p>Close calls bunch up at rounds 1, 15, 29, 43 and 57. The practice ponds restart together about every 14 rounds, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up. Move through the rounds to compare.</p>
+          <figure class="results"><figcaption>Pellets eaten across all practice ponds</figcaption>
+          <div class="bin"><span>Rounds 1–20</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="73" height="12"/></svg><strong>73</strong></div>
+          <div class="bin"><span>Rounds 21–40</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="82" height="12"/></svg><strong>82</strong></div>
+          <div class="bin"><span>Rounds 41–60</span><svg aria-hidden="true" viewBox="0 0 245 12" preserveAspectRatio="none"><rect width="245" height="12"/></svg><strong>245</strong></div>
+          </figure></div>
+          <div class="trace" data-trace="[[1.54,1,38,0],[1.56,7,3,0],[1.54,7,0,0],[1.52,5,0,0],[1.54,2,3,0],[1.52,2,0,0],[1.5,1,0,0],[1.48,1,0,0],[1.46,1,0,0],[1.44,1,0,0],[1.42,1,0,0],[1.4,4,0,0],[1.38,3,0,0],[1.36,3,0,0],[2.14,0,54,0],[2.14,7,2,0],[2.15,19,2,0],[2.13,6,0,0],[2.11,1,0,0],[2.09,1,0,0],[2.07,1,0,0],[2.05,4,0,0],[2.03,3,0,0],[2.03,4,1,0],[2.01,2,0,0],[1.99,1,0,0],[1.97,4,0,0],[1.95,2,0,0],[2.25,0,22,0],[2.25,6,1,0],[2.23,10,0,0],[2.21,7,0,0],[2.19,0,0,0],[2.17,3,0,0],[2.15,7,0,0],[2.13,6,0,0],[2.11,4,0,0],[2.09,2,0,0],[2.08,6,1,0],[2.06,10,0,0],[2.04,8,0,0],[2.02,6,0,0],[2.53,1,36,0],[2.61,7,7,0],[2.59,12,0,0],[2.57,11,0,0],[2.55,7,0,0],[2.53,4,0,0],[2.51,8,0,0],[2.49,6,0,0],[2.48,19,1,0],[2.46,25,0,0],[2.44,25,0,0],[2.45,10,2,0],[2.45,21,1,0],[2.43,26,0,0],[2.86,2,31,0],[3.05,5,14,0],[3.03,28,0,0],[3.01,14,0,0]]">
+          <div class="trace-heading"><label for="round">Danger weight</label><output for="round" id="weight"></output></div>
+          <svg class="trend" viewBox="0 0 295 60" role="img" aria-label="Danger weight over 60 rounds, starting at 1.54 and ending at 3.01"><polyline points="0,30.71 5,30.33 10,30.71 15,31.10 20,30.71 25,31.10 30,31.48 35,31.86 40,32.24 45,32.62 50,33.00 55,33.38 60,33.76 65,34.14 70,19.30 75,19.30 80,19.11 85,19.50 90,19.88 95,20.26 100,20.64 105,21.02 110,21.40 115,21.40 120,21.78 125,22.16 130,22.54 135,22.92 140,17.21 145,17.21 150,17.59 155,17.97 160,18.35 165,18.73 170,19.11 175,19.50 180,19.88 185,20.26 190,20.45 195,20.83 200,21.21 205,21.59 210,11.89 215,10.37 220,10.75 225,11.13 230,11.51 235,11.89 240,12.27 245,12.65 250,12.84 255,13.22 260,13.60 265,13.41 270,13.41 275,13.79 280,5.61 285,2.00 290,2.38 295,2.76"/><circle r="3" hidden="hidden"/></svg>
+          <input type="range" id="round" min="1" max="60" value="29" aria-label="Practice round" hidden>
+          <div class="axis"><span>Round 1</span><span>Round 60</span></div>
+          <output id="reading" for="round"></output></div></div>
+          <p>This is one feeding run, called reach2. It doesn’t predict how often your tadpole will eat or stop.</p>
+          </div>
+          <!-- results-end -->
+        </div>
+      </div>
+    </section>
+
+    <section class="part wrap" id="code" aria-labelledby="code-title">
+      <h2 id="code-title">Read the code</h2>
+      <div class="part-body">
+        <ul class="code-list">
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-whole-pond/train.cu"><strong>Swimmer training</strong><span>Constrained PPO, practice starts and rewards</span></a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu"><strong>Live food training</strong><span>The learner that runs beside the app</span></a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-whole-pond/whole_pond.h"><strong>Senses and choices</strong><span>The 92 inputs, 14 choices and mirror rule</span></a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h"><strong>Tail physics</strong><span>The bending tail and the forces on it</span></a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/nn/gemm.cu"><strong>Matrix kernels</strong><span>CUDA code under every network</span></a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp"><strong>PPO tests</strong><span>Gradient checks and CPU references</span></a></li>
+        </ul>
+        <div class="page-actions"><a class="button primary" href="case-study.html">Read how it was built</a><a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena">Full source on GitHub<span aria-hidden="true"> ↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="./" aria-label="Tadpole Pond home">
+          <img src="assets/mark.svg" width="40" height="40" alt="">
+          <span>Tadpole Pond</span>
+        </a>
+        <p>An AI experiment by Andrew Clark, built with CudaRL and Godot.</p>
+      </div>
+      <nav aria-label="Project links">
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener noreferrer" href="https://godotengine.org/license/">Notices <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
