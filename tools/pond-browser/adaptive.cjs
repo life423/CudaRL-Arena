@@ -72,14 +72,15 @@ const cases={
   // A chosen swim that becomes too costly stops and can be tried again.
   async playSustained(t) {
     await t.page.emulateMedia({reducedMotion:'reduce'});
-    await t.worker(fake('i<60?12:40')); await t.open();
+    await t.worker(fake('i<30?12:40')); await t.open();
     await t.still('reduced motion is on');
     await t.play.tap(); await t.live('1×');
     await t.still('too slow on this device');
     await t.play.tap(); await t.live('1×');
   },
-  // Each paint draws two images. 4 ms each only stops the automatic swim;
-  // a chosen one keeps going, answers Pause, and stops at 15 ms each.
+  // Each paint draws two images. 4 ms each draws less often but keeps swimming.
+  // 7 ms each stops the automatic swim; a chosen one keeps going, answers
+  // Pause, and stops at 15 ms each.
   async playFrames(t) {
     await t.page.addInitScript(()=>{
       window.drawMs=4;
@@ -89,14 +90,28 @@ const cases={
         return draw.apply(this,a);
       };
     });
-    await t.worker(fake('.3')); await t.open();
+    await t.worker(fake('.3')); await t.open(); await t.live();
+    await t.page.waitForTimeout(8000); await t.live();
+    await t.page.evaluate(()=>{window.drawMs=7;});
     await t.still('too slow on this device');
     await t.play.tap(); await t.live();
-    await t.page.waitForTimeout(1500); await t.live();
+    await t.page.waitForTimeout(8000); await t.live();
     await t.toggle.tap(); await t.status('Swim paused',500);
     await t.toggle.tap(); await t.live();
     await t.page.evaluate(()=>{window.drawMs=15;});
     await t.still('too slow on this device');
+  },
+  // Brief trouble is not a slow device: a slow first second, one very slow
+  // step, one late reply and a burst of late frames must all keep swimming.
+  async briefTrouble(t) {
+    await t.worker(fake('i<=11?30:i===40?400:.5')); await t.open(); await t.live();
+    await t.page.waitForTimeout(3000); await t.live();
+    await t.worker(js((await fake('.5')).body.replace('i++;','i++;if(i===40)for(const end=performance.now()+1200;performance.now()<end;);')));
+    await t.open(); await t.live(); await t.page.waitForTimeout(4000); await t.live();
+    await t.page.evaluate(()=>{const begun=performance.now();
+      const id=setInterval(()=>{const now=performance.now();if(now-begun>1500)clearInterval(id);
+        else for(const end=now+75;performance.now()<end;);},80);});
+    await t.page.waitForTimeout(4000); await t.live();
   },
   async download(t) {
     await t.page.route('**/swim.wasm',r=>r.abort()); await t.open();
