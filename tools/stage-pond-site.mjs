@@ -37,7 +37,9 @@ assert(notices.includes('Godot Engine contributors') && notices.includes('Permis
 assert(html.includes('href="THIRD-PARTY-NOTICES.txt"'));
 mkdirSync(output,{recursive:true});
 cpSync(source,output,{recursive:true});
-writeFileSync(join(output,'THIRD-PARTY-NOTICES.txt'),notices);
+const icons=readFileSync('tools/lucide-license.txt','utf8');
+assert(icons.includes('Lucide Icons and Contributors') && icons.includes('Cole Bemis'));
+writeFileSync(join(output,'THIRD-PARTY-NOTICES.txt'),notices.trimEnd()+'\n\nLucide icons (Twitter and GitHub icons on the website)\n\n'+icons);
 const swim=join(output,'swim');
 mkdirSync(swim);
 for(const name of ['preview.css','preview.js','controls.js','worker.js','scene.js','engine.js'])

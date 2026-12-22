@@ -22,6 +22,12 @@ assert(html.includes('src="assets/pond.png"'));
 assert(statSync(site+'assets/pond.png').size>0);
 const approved=['app.js','case-study.html','ai.html','pages.css','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
   'release.json','staticwebapp.config.json','styles.css'];
+// Every page ends with the same two profile links.
+for(const page of ['index.html','case-study.html','ai.html']) {
+  const text=read(site+page);
+  assert(text.includes('href="https://twitter.com/andrewgenai" aria-label="Andrew Clark on Twitter"'));
+  assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena on GitHub"'));
+}
 // Both extra pages share the header links, load nothing inline and never point at a download directly.
 for(const page of ['case-study.html','ai.html']) {
   const text=read(site+page);

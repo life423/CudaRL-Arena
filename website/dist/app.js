@@ -104,3 +104,6 @@ drawer.addEventListener('click',event=>{
   if(event.target.closest('a,button') || outside)drawer.close();
 });
 mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});
+
+const social=document.querySelector('.social');
+new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
