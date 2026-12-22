@@ -1,5 +1,6 @@
 // Camera magnification is independent of the simulation clock.
 const levels=[1,1.5,2,3,4,6,8];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 export function zoomControls(mat,paint) {
   const group=document.createElement('div');
   group.className='swim-zoom';
@@ -32,7 +33,7 @@ export function zoomControls(mat,paint) {
     update();
     cancelAnimationFrame(animation);
     function ease(now) {
-      const t=Math.min(1,Math.max(0,(now-start)/205));
+      const t=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/205));
       scale=prior+(levels[index]-prior)*(1-(1-t)**3);
       if(t<1)animation=requestAnimationFrame(ease);
       paint(scale);

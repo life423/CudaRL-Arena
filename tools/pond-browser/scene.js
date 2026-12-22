@@ -10,14 +10,15 @@ function godotView(canvas) {
   const caption=canvas.ownerDocument.querySelector('.hero-figure figcaption');
   const note=caption.querySelector('.swim-status');
   const guide=caption.querySelector('.watch-guide');
-  note.setAttribute('role','status');
   let frame, bridge, timer, failure=null, paused=false, speed=8;
   control.type='button';
   control.className='engine';
   function update() {
     const ready=frame?.classList.contains('ready');
     const status=ready?'Godot':frame?'Loading Godot…':'Live';
-    note.textContent=paused?'Swim paused':status+' · '+speed+'× speed';
+    const text=paused?'Swim paused':status+' · '+speed+'× speed';
+    // A repeated caption would be announced again.
+    if(note.textContent!==text)note.textContent=text;
     control.textContent=ready?'Lightweight view':frame?'Cancel loading':failure?'Retry · 44 MB':'Godot view · 44 MB';
     control.title=ready?'Return to the lightweight renderer':frame?'Cancel the Godot download':'Load the Godot renderer for this swim (up to 44 MB)';
     control.disabled=paused;
@@ -77,7 +78,7 @@ function godotView(canvas) {
       stop('slow');
       return true;
     },
-    dispose(){stop();control.remove()},
+    dispose(){clearTimeout(timer);frame?.remove();frame=bridge=null;control.remove()},
     pause(){
       paused=true;
       if(bridge)bridge.active=false;

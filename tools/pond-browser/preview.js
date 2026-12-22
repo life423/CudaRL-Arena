@@ -6,13 +6,21 @@ const photo=mat.querySelector('img');
 const note=caption.querySelector('.swim-status');
 const guide=caption.querySelector('.watch-guide');
 const stillGuide=guide.textContent;
-const original=note.textContent;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const drawer=document.querySelector('#nav-drawer');
 const mode=location.hostname==='127.0.0.1' && location.port==='43762' && new URLSearchParams(location.search).get('test');
 const button=document.createElement('button');
 button.type='button';
 button.className='swim-toggle';
+note.setAttribute('role','status');
+// Every still says why it is still. "Play swim" is the visitor's own choice.
+const reasons={
+  reduced:'Still picture · reduced motion is on',
+  saver:'Still picture · data saver is on',
+  slow:'Still picture · too slow on this device',
+  failed:'Still picture · the swim couldn’t load',
+  stopped:'Still picture · the swim stopped'
+};
 const canvas=document.createElement('canvas');
 canvas.setAttribute('role','img');
 canvas.setAttribute('aria-label','Tadpole swimming under neural control. The gold line traces its recent path.');
@@ -27,30 +35,55 @@ let rolling=0, slow=0;
 const probe=[], history=[];
 const stepMs=80;
 let speed=8, clock=0, wall=0, shown=0, zoom=1;
+let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Slow devices swim at a slower pace so the simulation stays near 10% of a core.
-const pace=cost=>cost>8?0:cost>4?1:cost>2?2:cost>1?4:8;
+// A visitor who pressed Play may spend more: 60 ms still fits one 80 ms step.
+const pace=cost=>cost>(chosen?60:8)?0:cost>4?1:cost>2?2:cost>1?4:8;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
-function fallback(reason) {
-  failed=true;
+function say(text) {
+  if(note.textContent!==text)note.textContent=text;
+}
+function offer(why) {
+  say(reasons[why]);
+  button.textContent='Play swim';
+  button.removeAttribute('aria-disabled');
+  if(!button.isConnected)mat.append(button);
+}
+function fallback(why,reason=why) {
+  const focused=document.activeElement!==button && (mat.contains(document.activeElement) || caption.contains(document.activeElement));
+  if(why==='failed' && canvas.isConnected)why='stopped';
+  failed=true; attempt++;
   stats.reason=reason; stats.state='photo';
   clearTimeout(timeout); clearTimeout(idle); cancelAnimationFrame(request);
   worker?.terminate(); worker=null;
-  removeZoom?.(); draw?.dispose(); canvas.remove(); button.remove(); draw=null;
+  removeZoom?.(); draw?.dispose(); canvas.remove(); draw=null;
   canvas.width=canvas.height=0;
-  note.textContent=original;
   guide.textContent=stillGuide;
   photo.removeAttribute('aria-hidden');
+  offer(why);
+  if(focused)button.focus({preventScroll:true});
+}
+// Begin again from the first pose, with nothing left over from the last try.
+function play() {
+  chosen=true; failed=paused=busy=false;
+  probe.length=history.length=0;
+  stats.ticks=stats.substeps=0;
+  rolling=slow=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=1; hold=10000;
+  button.textContent='Loading…';
+  button.setAttribute('aria-disabled','true');
+  mat.scrollIntoView({block:'nearest'});
+  visibility();
 }
 function step(count) {
   busy=true;
   lastRequest=performance.now();
-  timeout=setTimeout(()=>fallback('worker timeout'),stats.ticks?550:20000);
+  timeout=setTimeout(()=>fallback(stats.ticks?'slow':'failed','worker timeout'),stats.ticks?(chosen?5000:550):20000);
   worker.postMessage(count);
 }
 function receive({data}) {
   clearTimeout(timeout); busy=false;
   if(failed)return;
-  if(data.error)return fallback(data.error);
+  if(data.error)return fallback('failed',data.error);
   const {poses,heap}=data;
   const cost=data.cost/poses.length;
   for(const pose of poses) {
@@ -74,24 +107,32 @@ function receive({data}) {
       // The median ignores one-off hiccups while a phone warms up.
       rolling=[...probe].sort((a,b)=>a-b)[5];
       speed=pace(rolling);
-      if(!speed)return fallback('probe budget');
+      if(!speed)return fallback('slow','probe budget');
       clock=stats.ticks;
     }
   } else if(probe.length===10) {
     rolling=.9*rolling+.1*cost;
     const next=pace(rolling/1.25);
-    if(!next)return fallback('sustained cost');
+    if(!next)return fallback('slow','sustained cost');
+    // Slow down at once. Speed up one level only after a long spell with room
+    // to spare, and wait twice as long after every slowdown.
     if(next<speed){
-      speed=next;
-      if(onscreen())draw.speed(speed);
-    }
+      speed=next; calm=0; hold*=2;
+      draw.speed(speed);
+    } else if(pace(rolling*1.25)>speed){
+      calm+=poses.length*stepMs/speed;
+      if(calm>=hold){
+        speed*=2; calm=0;
+        draw.speed(speed);
+      }
+    } else calm=0;
   }
 }
 function paint() {
   const at=Math.max(0,history.length-1-(stats.ticks-shown));
   const i=Math.floor(at);
   try {draw(history[i],history[i+1]||history[i],at-i,shown,zoom);}
-  catch {fallback('draw failed');}
+  catch {fallback('failed','draw failed');}
 }
 function animate(now) {
   if(!onscreen())return;
@@ -112,11 +153,13 @@ function animate(now) {
   // Buffer 40 ms so interpolation uses real consecutive poses.
   shown=Math.max(shown,Math.min(stats.ticks,clock-40*speed/stepMs));
   if(!canvas.isConnected) {
-    mat.append(canvas);
+    // Keep a pressed Play button in place so it does not lose focus.
+    mat.insertBefore(canvas,button.isConnected?button:null);
     draw.speed(speed);
     photo.setAttribute('aria-hidden','true');
     button.textContent='Pause swim';
-    mat.append(button);
+    button.removeAttribute('aria-disabled');
+    if(!button.isConnected)mat.append(button);
     removeZoom=zoomControls(mat,value=>{zoom=value;if(draw)paint()});
   }
   paint();
@@ -126,7 +169,7 @@ function animate(now) {
   const elapsed=performance.now()-begin;
   slow=elapsed>5 || (lastFrame && now-lastFrame>65)?slow+1:Math.max(0,slow-1);
   if(slow>=6) {
-    if(!draw.dropEngine())return fallback('frame budget');
+    if(!draw.dropEngine() && !chosen)return fallback('slow','frame budget');
     slow=0;
     paint();
     if(failed)return;
@@ -146,20 +189,23 @@ function resize() {
 }
 async function start() {
   if(!onscreen() || worker)return;
+  const run=attempt, stale=()=>run!==attempt || !onscreen() || worker;
   try {
-    const {createScene}=await import('./scene.js');
-    if(!onscreen() || worker)return;
+    // Browsers can remember a failed module, so ask for a fresh one next time.
+    const {createScene}=await import(sceneURL).catch(e=>{sceneURL='./scene.js?retry='+(attempt+1);throw e;});
+    if(stale())return;
     resize();
     const scene=await createScene(canvas);
-    if(!onscreen() || worker)return;
+    if(stale())return;
     draw=scene;
-    worker=new Worker(new URL('./worker.js',import.meta.url));
-    worker.onerror=()=>fallback('worker failed');
-    worker.onmessage=receive;
+    const current=worker=new Worker(new URL('./worker.js',import.meta.url));
+    // Ignore anything still queued from a worker that was already replaced.
+    worker.onerror=()=>{if(worker===current)fallback('failed','worker failed');};
+    worker.onmessage=e=>{if(worker===current)receive(e);};
     stats.state='probe';
     step(1);
     request=requestAnimationFrame(animate);
-  } catch(e) {fallback(String(e))}
+  } catch(e) {if(run===attempt)fallback('failed',String(e))}
 }
 function visibility() {
   cancelAnimationFrame(request); clearTimeout(idle);
@@ -173,15 +219,22 @@ function visibility() {
   if(worker){
     if(canvas.isConnected)draw.resume();
     request=requestAnimationFrame(animate);
-  } else idle=setTimeout(start,350);
+  } else {
+    say('Loading the swim…');
+    idle=setTimeout(start,350);
+  }
 }
 button.onclick=()=>{
+  if(failed)return play();
+  if(!canvas.isConnected)return;
   paused=!paused;
   button.textContent=paused?'Resume swim':'Pause swim';
   visibility();
 };
-if(mode!=='still' && !reduced.matches && !navigator.connection?.saveData &&
-   typeof WebAssembly==='object' && window.Worker && window.IntersectionObserver && window.ResizeObserver) {
+if(mode!=='still' && typeof WebAssembly==='object' && window.Worker && window.IntersectionObserver && window.ResizeObserver) {
+  // Nothing moves or downloads for these visitors until they press Play.
+  const why=reduced.matches?'reduced':navigator.connection?.saveData?'saver':null;
+  if(why) {failed=true; offer(why);}
   const ready=()=>{
     new ResizeObserver(resize).observe(mat);
     new IntersectionObserver(([entry])=>{
@@ -189,7 +242,7 @@ if(mode!=='still' && !reduced.matches && !navigator.connection?.saveData &&
     },{threshold:.2}).observe(mat);
     document.addEventListener('visibilitychange',visibility);
     drawer?.addEventListener('toggle',visibility);
-    reduced.addEventListener('change',()=>{if(reduced.matches)fallback('reduced motion');});
+    reduced.addEventListener('change',()=>{if(reduced.matches)fallback('reduced','reduced motion');});
   };
   if(document.readyState==='complete')ready();
   else window.addEventListener('load',ready,{once:true});
