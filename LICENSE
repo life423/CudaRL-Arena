@@ -1,0 +1,98 @@
+CudaRL-Arena / Tadpole Pond Proprietary License
+
+Copyright (c) 2025-2026 Andrew Clark. All rights reserved.
+
+This is not an open-source license. The project is published so that people
+can look at it. Publication does not give anyone permission to use it, except
+as stated below.
+
+1. What this covers
+
+"The Project" means everything in this repository and its official releases
+that is owned by Andrew Clark ("the Owner"), including source code, scripts,
+shaders, build files, trained weights, checkpoints, training and evaluation
+data, recordings, images, designs, website content and documents. It does not
+include the third-party material described in section 5.
+
+2. What is not allowed
+
+Without the Owner's prior written permission, you may not:
+
+  a. use, run, copy or reproduce the Project, in whole or in part;
+  b. modify, translate, port or adapt it, or make works based on it;
+  c. publish, distribute, host, share, sublicense, rent or sell it;
+  d. include any part of it in another product, service, project or dataset;
+  e. use any part of it to train, fine-tune, distill, test or evaluate a
+     machine-learning model or AI system; or
+  f. remove or change any copyright or license notice.
+
+These limits apply to commercial and non-commercial use alike. All rights not
+expressly granted here are reserved.
+
+3. Official released app
+
+You may download the official Tadpole Pond app from this repository's GitHub
+Releases page or from https://cudarl.drewclark.io, and install and run it,
+unmodified, for your own personal, non-commercial use. This includes the
+learning the app does on your own computer as part of its normal operation.
+You may not redistribute, sell or modify the app, or extract its code, trained
+weights or other assets for use elsewhere. You may also view the official
+website in the ordinary way.
+
+4. GitHub's terms and rights given by law
+
+GitHub's Terms of Service let GitHub users view and fork public repositories
+through GitHub's own features. This license does not take that away, and it
+grants nothing beyond it. A fork stays subject to this license. Nothing here
+limits rights that the law gives you and that cannot be waived by a license,
+or uses that copyright law allows without permission.
+
+5. Third-party material
+
+Third-party material belongs to its own copyright holders and remains under
+its own license. The Owner claims no copyright in it, and nothing here
+restricts rights that those licenses give you. It includes:
+
+  - Godot Engine and the components and fonts bundled with it (MIT and other
+    licenses; see docs/third-party/godot/)
+  - godot-cpp (MIT; external/godot-cpp and docs/third-party/godot/)
+  - NVIDIA CUDA toolkit and runtime components (NVIDIA's license terms; see
+    docs/third-party/cuda/)
+  - Lucide icons, including icons derived from Feather (ISC and MIT; see
+    tools/lucide-license.txt)
+  - Nullsoft Scriptable Install System (NSIS) code in the Windows installers
+    (zlib/libpng and other licenses)
+  - Microsoft Visual C++ runtime components in the Windows builds
+    (Microsoft's license terms)
+  - any other material identified as belonging to someone else
+
+Product names and trademarks belong to their respective owners.
+
+6. Earlier versions
+
+This license applies to this version of the Project and to later versions. It
+does not withdraw any permission that was validly granted with an earlier
+version.
+
+7. Ending of permission
+
+Any permission given by section 3 ends automatically if you break this
+license. You must then stop using the app and delete your copies of it.
+
+8. No warranty
+
+THE PROJECT IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NONINFRINGEMENT.
+
+9. Limit of liability
+
+TO THE FULLEST EXTENT PERMITTED BY LAW, THE OWNER WILL NOT BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM OR CONNECTED WITH THE PROJECT OR ITS USE, INCLUDING ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, OR LOSS OF DATA,
+PROFITS OR HARDWARE.
+
+10. Asking for permission
+
+To ask for written permission, contact the Owner at https://github.com/life423.
