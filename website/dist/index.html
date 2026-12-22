@@ -20,7 +20,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="#" aria-label="Tadpole Pond home"><img src="assets/mark.svg" width="38" height="38" alt=""><span>Tadpole Pond<span class="brand-note">by Andrew Clark</span></span></a>
-    <nav aria-label="Main navigation"><a href="#experience">The experience</a><a href="#inside">The AI</a><a class="nav-download" href="#download">Windows preview <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#experience">The experience</a><a href="#inside">The AI</a><a class="nav-download" href="#download">Download <span aria-hidden="true">&darr;</span></a></nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -28,8 +28,8 @@
         <p class="eyebrow"><span class="little-line"></span> A little world that learns</p>
         <h1 id="hero-title">Give it a little food.<br>See what it <em>learns.</em></h1>
         <p class="intro">Click the water to drop a pellet. Watch a tiny tadpole turn, flick its tail and try to catch it. While you play, it practices on your GPU.</p>
-        <a class="button primary" href="#download">Check Windows requirements <span aria-hidden="true">↓</span></a>
-        <p class="download-note">Swim &amp; Feed · Free Windows preview<br>Live learning requires a compatible NVIDIA GPU.</p>
+        <a class="button primary download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.1.0-preview.2/TadpolePondSetup.exe" aria-describedby="available-version"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download for Windows</a>
+        <p class="download-note" id="available-version">Earlier preview &middot; v0.1.0-preview.2 &middot; Windows x64<br>Swim &amp; Feed is coming soon.</p>
       </div>
       <figure class="hero-figure">
         <div class="image-mat"><img src="assets/pond.png" width="1000" height="720" alt="A teal tadpole swimming through a natural 3D pond with golden food pellets at different depths." fetchpriority="high"></div>
@@ -92,13 +92,15 @@
       </div>
     </section>
     <section class="download-section wrap section" id="download" aria-labelledby="download-title">
-      <div class="download-copy"><p class="eyebrow">Take a look beneath the surface</p><h2 id="download-title">Swim &amp; Feed<br>for Windows.</h2><p>This early experiment runs on your computer. Live practice needs a compatible NVIDIA GPU and driver. There is no CPU training mode.</p>
+      <div class="download-copy"><p class="eyebrow">Take a look beneath the surface</p><h2 id="download-title">Tadpole Pond<br>for Windows.</h2><p>The installer below contains the earlier pond. The upcoming Swim &amp; Feed update will require a compatible NVIDIA GPU and driver for live learning.</p>
         <!-- release-start -->
-        <div class="release-details"><span class="release-version">Windows x64 · Installer coming soon</span><span>We’ll list tested hardware here before release.</span></div>
+        <div class="release-details"><span class="release-version">Available now &middot; Earlier Windows preview</span><span>v0.1.0-preview.2 &middot; 64-bit &middot; 28.5 MB</span></div>
+        <a class="button primary download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.1.0-preview.2/TadpolePondSetup.exe" aria-describedby="available-version"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download for Windows</a>
+        <a class="checksum" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.1.0-preview.2/SHA256SUMS.txt">SHA-256 checksum</a>
         <!-- release-end --></div>
-      <div class="getting-started"><h3>From download to pond</h3><ol><li><span>Download TadpolePondSetup.exe.</span>One Windows installer. No files to unpack.</li><li><span>Run the installer.</span>Install for your account and open Tadpole Pond from the Start menu.</li><li><span>Choose a pond activity.</span>Press 1 to watch it swim or 2 to feed it. Click open water to drop food.</li></ol><p>Each launch starts fresh. To pick up where you left off, open Settings and choose <strong>Continue my creature</strong>.</p></div>
+      <div class="getting-started"><h3>Coming soon in Swim &amp; Feed</h3><ol><li><span>Watch it swim.</span>Press 1 to explore the pond.</li><li><span>Drop a pellet.</span>Press 2 for Feed and click open water.</li><li><span>Follow its progress.</span>Compare the live pond with practice on your GPU.</li></ol><p>Each launch starts fresh. To pick up where you left off, open Settings and choose <strong>Continue my creature</strong>.</p></div>
     </section>
-    <section class="questions wrap" aria-labelledby="questions-title"><h2 id="questions-title">A few things to know.</h2><div class="faq-list">
+    <section class="questions wrap" aria-labelledby="questions-title"><h2 id="questions-title">Swim &amp; Feed questions.</h2><div class="faq-list">
       <details><summary>Do I need an NVIDIA graphics card?</summary><p>Yes for live learning. The swimming controller itself runs on the CPU. We’re still checking which PCs can run the Windows preview without an NVIDIA card.</p></details>
       <details><summary>Do I need to install Godot or Python?</summary><p>The installer will include the game engine and native learner. You won’t need the Godot editor, Python or a separate CUDA development toolkit.</p></details>
       <details><summary>What changes while I play?</summary><p>After you drop food, the learner practices in copies of the pond on your GPU. The visible swimmer can use the new food network after each round. A new version can do worse, too. Check Live pond to see what actually happened in front of you.</p></details>
@@ -108,6 +110,20 @@
       <details><summary>Can I play on Mac or in a browser?</summary><p>This preview is for Windows PCs. The website explains the experiment. All the swimming and learning happen in the downloaded app.</p></details>
     </div></section>
   </main>
-  <footer class="wrap footer"><a class="brand" href="#"><img src="assets/mark.svg" width="30" height="30" alt=""><span>Tadpole Pond</span></a><p>An evolving AI experiment, built with CudaRL and Godot.</p><a href="https://github.com/life423/CudaRL-Arena">Source &amp; releases <span aria-hidden="true">↗</span></a></footer>
+    <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#" aria-label="Tadpole Pond, back to top">
+          <img src="assets/mark.svg" width="40" height="40" alt="">
+          <span>Tadpole Pond</span>
+        </a>
+        <p>An AI experiment by Andrew Clark, built with CudaRL and Godot.</p>
+      </div>
+      <nav aria-label="Project on GitHub">
+        <a href="https://github.com/life423/CudaRL-Arena">Source code <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/life423/CudaRL-Arena/releases">Releases <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,4 +1,6 @@
 {
-  "status": "pending",
-  "installer": "TadpolePondSetup.exe"
+  "version": "0.1.0-preview.2",
+  "installer": "TadpolePondSetup.exe",
+  "bytes": 28546633,
+  "swimAndFeed": "pending"
 }
