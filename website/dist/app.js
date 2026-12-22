@@ -103,6 +103,18 @@ drawer.addEventListener('click',event=>{
   const outside=event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom;
   if(event.target.closest('a,button') || outside)drawer.close();
 });
+// "Beyond the pond" is a section of The AI page with its own tab, so the address decides which tab is current.
+function markTab() {
+  const uses=location.hash==='#uses';
+  for(const link of document.querySelectorAll('.section-links a[href^="ai.html"]')) {
+    if(link.hash==='#uses' ? uses : !uses)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+}
+if(document.querySelector('#uses')) {
+  markTab();
+  addEventListener('hashchange',markTab);
+}
 mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});
 
 const social=document.querySelector('.social');

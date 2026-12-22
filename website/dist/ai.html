@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="learning.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="uses.css">
   <link rel="canonical" href="https://cudarl.drewclark.io/ai.html">
   <meta property="og:url" content="https://cudarl.drewclark.io/ai.html">
   <script src="app.js" defer></script>
@@ -25,6 +26,7 @@
       <nav class="section-links" aria-label="Main navigation">
         <a href="case-study.html">Case study</a>
         <a href="ai.html" aria-current="page">The AI</a>
+        <a href="ai.html#uses">Beyond the pond</a>
         <a href="./#questions-title">FAQ</a>
       </nav>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer" aria-haspopup="dialog">
@@ -44,8 +46,8 @@
     <div class="page-head wrap">
       <p class="eyebrow">The AI</p>
       <h1>Inside the tadpole’s brain.</h1>
-      <p class="page-lead">Three small neural networks run this creature. One chooses where to swim, one beats the tail and one learns to find food. This page covers the version in the Windows app: how it works, how well it does and where to read the code.</p>
-      <nav class="page-links" aria-label="On this page"><a href="#decision">A decision</a><a href="#networks">Networks</a><a href="#body">Body</a><a href="#training">Training</a><a href="#results">Results</a><a href="#practice">Learning to eat</a><a href="#code">Code</a></nav>
+      <p class="page-lead">Three small neural networks run this creature. One chooses where to swim, one beats the tail and one learns to find food. This page covers the version in the Windows app: how it works, how well it does and what else the code I built could be used for.</p>
+      <nav class="page-links" aria-label="On this page"><a href="#decision">A decision</a><a href="#networks">Networks</a><a href="#body">Body</a><a href="#training">Training</a><a href="#results">Results</a><a href="#practice">Learning to eat</a><a href="#uses">Beyond the pond</a><a href="#code">Code</a></nav>
     </div>
 
     <section class="inside" id="decision" aria-labelledby="decision-title">
@@ -170,6 +172,97 @@
           </div>
           <!-- results-end -->
         </div>
+      </div>
+    </section>
+
+    <section class="uses" id="uses" aria-labelledby="uses-title">
+      <div class="uses-intro wrap">
+        <h2 id="uses-title">Beyond the pond</h2>
+        <p>The tadpole is one use of the C++ and CUDA code I built. I’ve also used it to teach a pole to balance and cars to race. That code is in the project’s history, and today’s version is all tadpole. Training needs an NVIDIA graphics card, and I’ve only tested an RTX 5070.</p>
+      </div>
+
+      <article class="use-live">
+        <div class="live-scene wrap">
+          <div class="live-copy">
+            <h3>Game characters that learn while you play</h3>
+            <p>While you play, a second program practices in 256 copies of the pond. After each round, the tadpole on screen can switch to the newly trained food network. A new version can sometimes do worse.</p>
+            <p class="takes"><strong>What it would take:</strong> a fast simulation of the game, what the character can sense and a score for doing well. Players without a suitable NVIDIA card need a plan too. With CUDA turned off, my tadpole still swims but stops learning.</p>
+            <p class="use-links"><a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu">Live learner<span aria-hidden="true"> ↗</span></a></p>
+          </div>
+          <img class="live-photo" loading="lazy" width="1060" height="892" src="assets/live-tadpole.webp" alt="The tadpole in the Windows app, swimming among gold food pellets.">
+        </div>
+        <figure class="practice wrap">
+          <figcaption><strong>256 practice ponds, illustrated</strong><span>Each shows one moment from the same recorded swim.</span></figcaption>
+          <picture><source media="(max-width:700px)" srcset="assets/practice.svg" width="704" height="512"><img loading="lazy" width="1408" height="256" src="assets/practice-wide.svg" alt="256 small pond outlines, each with one swimmer in it."></picture>
+        </figure>
+      </article>
+
+      <article class="use-race wrap">
+        <img loading="lazy" width="930" height="740" src="assets/track.svg" alt="Eight cars spread around a winding circuit seen from above. Nine gold lines fan out from one car to the track walls.">
+        <div class="infield">
+          <h3>Trained characters for games and web pages</h3>
+          <div class="race-copy">
+            <div>
+              <p>In one training run, cars learned to share this track. In a 60-second test afterward, eight of them finished eight clean laps with no crashes. The last training round, with 2,048 cars, still had 12 in contact and 10 wall crashes. Today, the trained tadpole swims in a browser from a file of about 315 KB.</p>
+              <p class="use-links"><a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_traffic.md">Racing results<span aria-hidden="true"> ↗</span></a> <a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/38458c82a46f427fe3b0b929c9dd5bb6ab627a70/tools/pond-browser/swim.cpp">Browser swimmer<span aria-hidden="true"> ↗</span></a></p>
+            </div>
+            <div>
+              <p class="takes"><strong>What it would take:</strong> a simulation close enough to the game for the training to carry over. I’ve connected this to Godot and the browser. Unity, Unreal or another engine would need its own connection.</p>
+              <p class="figure-note">Cars are placed from a saved frame. The gold lines show what one car’s nine sensors reach.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="use-pair wrap">
+        <article class="use-pole">
+          <figure>
+            <img loading="lazy" width="620" height="452" src="assets/poles.svg" alt="On the left, a pole fans out as it falls over. On the right, twelve poles overlap in one narrow upright line.">
+            <figcaption><span>With no push, it falls</span><span>Twelve trained poles, overlaid</span></figcaption>
+          </figure>
+          <h3>Robot and control practice</h3>
+          <p>Pole balancing, a standard control exercise, was solved in all five training runs, in 0.33 to 0.38 seconds each. The tadpole’s tail is a harder problem, because the body only moves by pushing on simulated water.</p>
+          <p class="takes"><strong>What it would take:</strong> an accurate model of the machine, including sensor noise and delays, then careful tests on the real thing. I’ve never run this on a physical robot.</p>
+          <p class="use-links"><a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md">Pole results<span aria-hidden="true"> ↗</span></a> <a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h">Tail physics<span aria-hidden="true"> ↗</span></a></p>
+        </article>
+        <article class="use-avoid">
+          <figure>
+            <img loading="lazy" width="1000" height="620" src="assets/turn-back.svg" alt="A close-up of the pond’s bank. Gold swim paths loop back toward open water before they reach it.">
+            <figcaption>One recorded hour at the east bank. Each gold line turns back before the shore.</figcaption>
+          </figure>
+          <h3>Learning with something to avoid</h3>
+          <p>A danger critic teaches the tadpole to stay clear of the bank while it explores. In tests without pellets, it stopped at the bank 6 times in 693 simulated hours and crossed the middle 18 times an hour. Learning to eat can add stops.</p>
+          <p class="takes"><strong>What it would take:</strong> a clear definition of danger and tests to match. Training this way aims for fewer mistakes and can’t promise none, so real equipment would need separate safety controls.</p>
+          <p class="use-links"><a class="source-link" href="#results">How that was measured</a></p>
+        </article>
+      </div>
+
+      <article class="use-speed wrap">
+        <p class="speed"><strong>15.9 billion</strong> <span>simulated pole steps a second, with 262,144 poles at once on an RTX 5070</span></p>
+        <div class="speed-copy">
+          <h3>Teaching and testing reinforcement learning</h3>
+          <div>
+            <p>That’s the pole simulation alone. Full training, with learning included, ran at about 2 million. Every step is there to read in C++ and CUDA, with no machine learning library in between.</p>
+            <p class="takes"><strong>What it would take:</strong> lessons, a setup guide and small starter projects.</p>
+            <p class="use-links"><a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md">Speed results<span aria-hidden="true"> ↗</span></a> <a class="source-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp">Training tests<span aria-hidden="true"> ↗</span></a></p>
+          </div>
+        </div>
+      </article>
+
+      <div class="uses-end wrap">
+        <div>
+          <h3>Have something in mind?</h3>
+          <p>The code is there to read, and all rights are reserved. If you’d like to use it or build something together, get in touch on <a target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/issues">GitHub</a> or <a target="_blank" rel="noopener noreferrer" href="https://x.com/andrewgenai">Twitter</a>.</p>
+        </div>
+        <details><summary>For engineers: what carries over to a new project</summary>
+          <ul>
+            <li>Networks: matrix math, backpropagation and Adam. Separate from the tadpole. Fully connected layers only.</li>
+            <li>PPO: sampling, advantage estimates and loss gradients. Separate from the tadpole. Handles up to 16 discrete actions, or continuous ones.</li>
+            <li>Parallel worlds and the danger critic: written into the tadpole’s trainer. A pattern to follow with a new world.</li>
+            <li>Live learning: built around pellets and the pond.</li>
+            <li>Godot connection: C++ called straight from the engine. Written for this creature.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
