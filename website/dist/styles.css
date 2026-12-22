@@ -131,6 +131,7 @@ details[open]>summary::after { content:"−" }
 .footer .brand { width:fit-content; color:var(--ink) }
 .footer .brand img { width:2.5rem; height:2.5rem; background:var(--dark); border-color:var(--dark) }
 .footer p { margin:.625rem 0 0 }
+.copyright { flex:0 0 100%; margin-top:.5rem; padding-top:1.25rem; border-top:1px solid var(--line); font-size:.875rem }
 /* One pulse and glow as the footer comes into view, then again on hover or focus. */
 /* Icons sit above the text links. Their outer edges line up with the text. */
 .footer-links { display:grid; justify-items:end; gap:.25rem }
@@ -174,6 +175,7 @@ details[open]>summary::after { content:"−" }
   .footer-inner { flex-direction:column; text-align:center }
   .footer .brand { margin-inline:auto }
   .footer-links { justify-items:center }
+  .copyright { flex:none; width:100% }
   .social { margin-right:0 }
   .footer nav { justify-content:center; column-gap:clamp(.75rem,4vw,1.375rem) }
 }

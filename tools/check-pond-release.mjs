@@ -25,6 +25,7 @@ const approved=['app.js','case-study.html','ai.html','pages.css','assets/edge-ho
 // Every page ends with the same two profile links.
 for(const page of ['index.html','case-study.html','ai.html']) {
   const text=read(site+page);
+  assert(text.includes('© 2026 Andrew Clark. All rights reserved.'));
   assert(text.includes('href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter"'));
   assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub"'));
 }
