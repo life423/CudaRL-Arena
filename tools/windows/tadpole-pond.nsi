@@ -42,7 +42,7 @@ Function ${prefix}.onInit
 FunctionEnd
 !macroend
 !insertmacro Init ""
-!insertmacro Init "un."
+!insertmacro Init "un"
 
 ; Use the same file list in both directions. Never traverse the user's data.
 !macro Item action folder name
@@ -56,7 +56,7 @@ FunctionEnd
 !macro Contents action
   !insertmacro Item ${action} "." "TadpolePond.exe"
   !insertmacro Item ${action} "." "TadpolePond.pck"
-  !insertmacro Item ${action} "addons\flexible_tail_live\bin" "flexible_tail_live.dll"
+  !insertmacro Item ${action} "." "flexible_tail_live.dll"
   !insertmacro Item ${action} "food_learner" "food_live_train.exe"
   !insertmacro Item ${action} "food_learner" "starts-72.bin"
   !insertmacro Item ${action} "food_learner" "starts-75.bin"
@@ -74,6 +74,8 @@ Section "Install"
   !insertmacro Contents install
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
+  ; A silent /D= staging install must never replace the real user registration.
+  StrCmp "$INSTDIR" "$LOCALAPPDATA\Programs\Tadpole Pond" 0 done
   CreateShortcut "$SMPROGRAMS\Tadpole Pond.lnk" "$INSTDIR\TadpolePond.exe"
   WriteRegStr HKCU "${REGKEY}" "DisplayName" "Tadpole Pond"
   WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "${VERSION}"
@@ -84,16 +86,16 @@ Section "Install"
   WriteRegStr HKCU "${REGKEY}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /S'
   WriteRegDWORD HKCU "${REGKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${REGKEY}" "NoRepair" 1
+  done:
 SectionEnd
 
 Section "Uninstall"
   !insertmacro Contents remove
+  StrCmp "$INSTDIR" "$LOCALAPPDATA\Programs\Tadpole Pond" 0 files_only
   Delete "$SMPROGRAMS\Tadpole Pond.lnk"
   DeleteRegKey HKCU "${REGKEY}"
+  files_only:
   Delete "$INSTDIR\Uninstall.exe"
-  RMDir "$INSTDIR\addons\flexible_tail_live\bin"
-  RMDir "$INSTDIR\addons\flexible_tail_live"
-  RMDir "$INSTDIR\addons"
   RMDir "$INSTDIR\live_data"
   RMDir "$INSTDIR\food_learner"
   RMDir "$INSTDIR"

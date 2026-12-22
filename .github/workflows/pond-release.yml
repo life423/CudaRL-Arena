@@ -5,7 +5,9 @@ on:
       - 'website/**'
       - 'tools/pond-browser/**'
       - 'tools/windows/**'
-      - 'tools/check-pond-release.mjs'
+      - 'tools/*pond*.mjs'
+      - 'tools/pond-food/**'
+      - 'tools/pond-whole-pond/godot-preview/**'
       - '.github/workflows/pond-release.yml'
   push:
     branches: [main]
@@ -31,6 +33,8 @@ jobs:
       - name: Validate packaging and prototype scripts without executing them
         shell: pwsh
         run: |
+          node --check tools/stage-pond-site.mjs
+          node --check tools/review-pond-site.mjs
           Get-ChildItem tools/windows,tools/pond-browser,website/dist -File | ForEach-Object {
             if ($_.Extension -eq '.ps1') {
               [scriptblock]::Create((Get-Content $_.FullName -Raw)) | Out-Null

@@ -27,8 +27,9 @@ $actual = foreach ($file in Get-ChildItem -LiteralPath $Payload -File -Recurse -
 $diff = Compare-Object $listed $actual
 if ($diff) { $diff | Out-Host; throw 'Payload does not match installer file list' }
 if (!$Package) { return }
-New-Item -ItemType Directory -Path $destination | Out-Null
-& $MakeNSIS /WX @defines $script
+if (Test-Path -LiteralPath $setup) {throw "Use a fresh release folder"}
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+& $MakeNSIS /WX /INPUTCHARSET UTF8 @defines $script
 $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
 "$hash  TadpolePondSetup.exe" | Set-Content -Encoding ascii "$destination/SHA256SUMS.txt"
 Get-Item -LiteralPath $setup

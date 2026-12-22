@@ -7,6 +7,7 @@ param(
     [switch]$Export,
     [string]$Godot,
     [string]$Bindings,
+    [string]$Template,
     [string]$Notices,
     [string]$Output
 )
@@ -44,7 +45,7 @@ foreach ($arch in 75,80,86,89,90,120) {
 if (((cuobjdump --list-ptx $learner) -join [Environment]::NewLine) -notmatch 'sm_120\b') { throw 'Missing forward PTX' }
 
 # CMake also copies its DLL to a path relative to the source root. Redirect that
-# staging target into staging so it never replaces the development bridge.
+# staging target into the isolated export folder so it never replaces the development bridge.
 $relative = [IO.Path]::GetRelativePath($Source, $project).Replace('\','/')
 if ([IO.Path]::IsPathRooted($relative)) { throw 'Build on the same drive as the source' }
 cmake -S "$Source/tools/pond-flexible-tail-live" -B "$Output/bridge" @common `
@@ -52,15 +53,18 @@ cmake -S "$Source/tools/pond-flexible-tail-live" -B "$Output/bridge" @common `
     -DCUDARL_WHOLE_POND_COMMIT=ON -DCUDARL_WHOLE_POND_STALE=ON -DCUDARL_FOOD=ON
 cmake --build "$Output/bridge" --config Release --target stage_flexible_tail_live
 $bridge = 'addons/flexible_tail_live/bin/flexible_tail_live.dll'
+$exeTemplate = (Get-Item -LiteralPath $Template)
+if ($exeTemplate.VersionInfo.FileVersion -ne '4.4.1') { throw 'Use the matching 4.4.1 Windows release template' }
+$custom = $exeTemplate.FullName.Replace('\','/')
+"custom_template/release=`"$custom`"" | Add-Content "$project/export_presets.cfg"
 & $Godot --headless --path $project --import
 & $Godot --headless --path $project --export-release 'Windows Desktop' "$payload/TadpolePond.exe"
-if (!(Test-Path -LiteralPath "$payload/$bridge")) {
-    New-Item -ItemType Directory -Force -Path "$payload/addons/flexible_tail_live/bin" | Out-Null
-    Copy-Item -LiteralPath "$project/$bridge" -Destination "$payload/$bridge"
+if (!(Test-Path -LiteralPath "$payload/flexible_tail_live.dll")) {
+    Copy-Item -LiteralPath "$project/$bridge" -Destination "$payload/flexible_tail_live.dll"
 }
-if ((Get-FileHash "$payload/$bridge").Hash -ne (Get-FileHash "$project/$bridge").Hash) { throw 'Wrong bridge' }
+if ((Get-FileHash "$payload/flexible_tail_live.dll").Hash -ne (Get-FileHash "$project/$bridge").Hash) { throw 'Wrong bridge' }
 Copy-Item -LiteralPath $Notices -Destination "$payload/THIRD-PARTY-NOTICES.txt"
-foreach ($file in $learner,"$payload/$bridge","$payload/TadpolePond.exe") {
+foreach ($file in $learner,"$payload/flexible_tail_live.dll","$payload/TadpolePond.exe") {
     $dependencies = dumpbin /dependents $file
     $dependencies | Set-Content -LiteralPath "$Output/$([IO.Path]::GetFileName($file)).dependencies.txt"
     if ($dependencies -match 'cudart.*\.dll') { throw 'Unexpected dynamic CUDA runtime dependency' }

@@ -46,7 +46,12 @@ const data = {
   'food_learner/starts-75.bin': fromRepo(starts+'/shore-75.bin')
 };
 for (const name of ['live_data/chooser.bin','live_data/motor.bin','food_learner/base-state.bin','food_learner/danger-base.bin']) {
-  data[name] = resolve(dirname(receipt), lock.inputs[name].path);
+  const file = lock.inputs[name].path;
+  if (file.startsWith('preview-')) {
+    data[name] = fromRepo(swim+'/live_data/'+file);
+  } else {
+    data[name] = resolve(process.env.POND_CP2_INPUTS || dirname(receipt),file);
+  }
 }
 const hashes = {};
 for (const [name,path] of Object.entries(data)) {
@@ -78,12 +83,23 @@ for (const sub of ['run','sessions']) {
 }
 const mkdir = 'DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(RUN_DIR))';
 app = replaceOnce(app,mkdir,[
-  mkdir,
+  'DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SESSIONS_DIR))',
   'var marker := RUN_DIR + "format.txt"',
+  'var folder := ProjectSettings.globalize_path(RUN_DIR).trim_suffix("/")',
+  'var expected := "'+lock.formatMarker+'"',
+  'if DirAccess.dir_exists_absolute(folder):',
+  '\tvar current := FileAccess.get_file_as_string(marker).strip_edges() if FileAccess.file_exists(marker) else ""',
+  '\tif current != expected:',
+  '\t\tvar backup := folder + "-before-" + str(Time.get_unix_time_from_system())',
+  '\t\tif DirAccess.rename_absolute(folder, backup) != OK:',
+  '\t\t\tOS.alert("Cannot set aside an incompatible session. Close other copies of Tadpole Pond and try again.")',
+  '\t\t\tget_tree().quit(1)',
+  '\t\t\treturn',
+  mkdir,
   'if not FileAccess.file_exists(marker):',
   '\tvar file := FileAccess.open(marker, FileAccess.WRITE)',
   '\tif file:',
-  '\t\tfile.store_line("'+lock.formatMarker+'")',
+  '\t\tfile.store_line(expected)',
   '\t\tfile.close()'
 ].join('\n\t'));
 // Export-only UI adapter. The learner is a separate process. Do not link CUDA

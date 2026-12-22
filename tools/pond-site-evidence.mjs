@@ -47,7 +47,7 @@ const bins = [0,20,40].map(i => rounds.slice(i,i+20).reduce((sum,r) => sum + Num
 const points = weights.map((v,i) => [i*5,(60-v*58/Math.max(...weights)).toFixed(2)].join(',')).join(' ');
 assert.deepEqual(trace[28].slice(1,3), [0,22]);
 assert(weights[28] > weights[27]);
-const repo = "https://github.com/life423/CudaRL-Arena/blob/fc0cfc49bc1644d2b620ba2df82d347a8148594e/";
+const repo = "https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/";
 const chart = [
   '<details class="experiment">',
   '<summary>Explore 60 rounds of GPU training</summary>',
