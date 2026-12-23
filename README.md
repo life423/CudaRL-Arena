@@ -150,7 +150,7 @@ Rebuilding the full app also needs two saved training files that aren’t in thi
 | [`tools/pond-food`](tools/pond-food) | Live food learner and the app’s interface |
 | [`tools/pond-browser`](tools/pond-browser) | The browser version, compiled from the same C++ |
 | [`tests`](tests) | CPU and GPU tests |
-| [`assets/research-evidence`](assets/research-evidence) | Recorded results from earlier versions, including the ones that failed |
+| [`assets/research-evidence`](assets/research-evidence) | Notes and results from earlier versions, including the ones that failed. The full raw data is in the [v0.2.0-preview.1 source](https://github.com/life423/CudaRL-Arena/tree/v0.2.0-preview.1/assets/research-evidence) |
 
 **Short on time?** Read [`gemm.cu`](src/nn/gemm.cu) for the CUDA kernels, [`whole_pond.h`](tools/pond-whole-pond/whole_pond.h) for what the tadpole senses, and [`train.cu`](tools/pond-whole-pond/train.cu) for the training loop.
 

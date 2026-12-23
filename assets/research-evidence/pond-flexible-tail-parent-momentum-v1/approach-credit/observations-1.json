@@ -1,8 +1,0 @@
-{
-  "rows":24576, "temperature":0.5,
-  "max_parent_logit_error":1.9073486328125e-06, "parent_cpu_gpu_greedy_disagreements":0,
-  "any_margin_within_twice_parent_error":1,
-  "actual":{"flips":81,"speed_flips":54,"turn_flips":28,"reproduced":81,"prevented":0,"redirected":0,"introduced":0,"mean_kl_parent_to_probe":3.27307604951079e-06},
-  "without":{"flips":13,"speed_flips":6,"turn_flips":7,"reproduced":11,"prevented":70,"redirected":0,"introduced":2,"mean_kl_parent_to_probe":1.23872056680074e-07},
-  "only":{"flips":69,"speed_flips":48,"turn_flips":22,"reproduced":69,"prevented":12,"redirected":0,"introduced":0,"mean_kl_parent_to_probe":2.69532987058506e-06}
-}
