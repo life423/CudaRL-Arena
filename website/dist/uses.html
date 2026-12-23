@@ -55,19 +55,22 @@
 
     <section class="native" aria-labelledby="native-title">
       <div class="wrap">
-        <div class="native-head">
-          <h2 id="native-title">No Python. <span>No PyTorch.</span></h2>
+        <h2 id="native-title">No Python. <span>No PyTorch.</span></h2>
+        <div class="native-body">
           <div>
             <p>Reinforcement learning is usually run from Python. PyTorch’s own graphics card code is fast too, so that isn’t the part I set out to beat.</p>
             <p>What I took out is the Python step between simulating and learning. One C++ program runs both on the same graphics card.</p>
           </div>
-        </div>
-        <div class="loops">
-          <p id="loop-usual">A common setup</p>
-          <ol class="loop" aria-labelledby="loop-usual"><li>Simulate</li><li class="between">Python</li><li>Learn</li><li class="between">Python</li></ol>
-          <p id="loop-mine">What I built</p>
-          <ol class="loop" aria-labelledby="loop-mine"><li>Simulate</li><li>Learn</li></ol>
-          <p class="loop-note">Each row repeats. It shows the order of the steps, not measured times.</p>
+          <div class="loops">
+            <figure>
+              <figcaption>A common setup</figcaption>
+              <svg viewBox="0 0 360 160" role="img" aria-label="Simulating and learning run in C++ and CUDA. Between them, the loop leaves for Python and comes back, both ways."><path class="edge" d="M10 72H350"/><g class="tries"><path d="M80 128C74.5 62.5 128 34.9 180 34M180 34C233.6 40.6 286.6 71.1 280 128M280 128C252.8 95.5 230.2 33.3 180 34M180 34C134.7 45.4 117.1 80.4 80 128"/><path d="M80 128C91 78 112.2 34.3 180 34M180 34C249 38.9 283.7 72 280 128M280 128C258.7 102.6 218.7 35.7 180 34M180 34C146.8 35.6 103 86.7 80 128"/><path d="M80 128C91.4 71.5 128 43.8 180 34M180 34C226.5 28.1 281.6 70.2 280 128M280 128C246 84 232.6 28.4 180 34M180 34C134.5 35.9 116.3 103 80 128"/><path d="M80 128C77.5 64.4 118.5 32 180 34M180 34C233.6 34.8 283 63.1 280 128M280 128C258.6 90.9 231.4 43.5 180 34M180 34C141.5 40.4 112.1 96.9 80 128"/><path d="M80 128C85.4 63.5 124.3 30.1 180 34M180 34C233.6 31.2 287.7 79.8 280 128M280 128C237.9 100.3 211 37.6 180 34M180 34C129 29 124.9 84.7 80 128"/><path d="M80 128C78.9 72.4 112.6 45 180 34M180 34C248 44.2 290 80.6 280 128M280 128C254.8 86.2 209.3 33.5 180 34M180 34C127 27 115 85 80 128"/><path d="M80 128C84.9 63.2 131.9 27.1 180 34M180 34C234.7 44.3 270.1 69.7 280 128M280 128C235.1 102.7 225.6 51 180 34M180 34C125.5 50.4 103.9 104.2 80 128"/></g><g class="path"><path d="M80 128C80 70 122 34 180 34"/><path d="M180 34C238 34 280 70 280 128"/><path d="M280 128C248 92 222 40 180 34"/><path d="M180 34C138 40 112 92 80 128"/><path d="M-5-5L1 0-5 5" transform="translate(110.4 57.3) rotate(-40.5)"/><path d="M-5-5L1 0-5 5" transform="translate(253.8 61.2) rotate(44.4)"/><path d="M-5-5L1 0-5 5" transform="translate(231.9 67.6) rotate(-131.5)"/><path d="M-5-5L1 0-5 5" transform="translate(124.4 72) rotate(130.2)"/></g><circle class="stop" cx="180" cy="34" r="6"/><text x="180" y="18" text-anchor="middle">Python</text><text class="side" x="180" y="98" text-anchor="middle">C++ and CUDA</text><circle cx="80" cy="128" r="6"/><circle cx="280" cy="128" r="6"/><text x="66" y="133" text-anchor="end">Simulate</text><text x="294" y="133">Learn</text></svg>
+            </figure>
+            <figure>
+              <figcaption>What I built</figcaption>
+              <svg viewBox="0 0 360 160" role="img" aria-label="The loop between simulating and learning stays inside C++ and CUDA. It never goes to Python."><path class="edge" d="M10 72H350"/><g class="tries"><path d="M80 128C113.9 95.8 232.4 104.7 280 128M280 128C228.4 164 125.2 162.6 80 128"/><path d="M80 128C109.9 113.9 230.4 107.9 280 128M280 128C250.2 145 130 166.4 80 128"/><path d="M80 128C126.9 100.9 233.5 108.9 280 128M280 128C249.9 154.4 113.1 154.5 80 128"/><path d="M80 128C116.1 106.2 246.1 98.7 280 128M280 128C245.9 155 112.2 152.1 80 128"/><path d="M80 128C123.4 112.7 250.9 95.2 280 128M280 128C243.8 147.5 119.9 158.5 80 128"/><path d="M80 128C119.5 94.9 238.6 94.3 280 128M280 128C244.2 157.6 121.6 157.2 80 128"/><path d="M80 128C126.5 90.7 234.8 104.1 280 128M280 128C232.3 162.8 114.6 150.1 80 128"/></g><g class="path"><path d="M80 128C120 103 240 103 280 128"/><path d="M280 128C240 157 120 157 80 128"/><path d="M-5-5L1 0-5 5" transform="translate(184.8 109.3) rotate(0.7)"/><path d="M-5-5L1 0-5 5" transform="translate(175.2 149.7) rotate(-179.2)"/></g><text class="side" x="180" y="39" text-anchor="middle">No Python</text><text class="side" x="180" y="90" text-anchor="middle">C++ and CUDA</text><circle cx="80" cy="128" r="6"/><circle cx="280" cy="128" r="6"/><text x="66" y="133" text-anchor="end">Simulate</text><text x="294" y="133">Learn</text></svg>
+            </figure>
+          </div>
         </div>
         <dl class="rates">
           <div><dt>Simulation and learning</dt><dd><strong>2.86 million</strong> car steps a second, training 2,048 cars. Median of five runs.</dd></div>
@@ -76,7 +79,7 @@
         </dl>
         <div class="native-foot">
           <p>I measured these on an RTX 5070 in October 2026. They come from the racing and pole programs, not the tadpole app. <span class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_performance.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the racing timings on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the pole timings on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></span></p>
-          <p>The Windows app is native too. It’s a 26.9 MB download with the game engine and the learner inside, so you won’t need Python or a CUDA toolkit.</p>
+          <p>The Windows app is native too. It’s a <span class="math">26.9 MB</span> download with the game engine and the learner inside, so you won’t need Python or a CUDA toolkit.</p>
         </div>
       </div>
     </section>
@@ -108,72 +111,77 @@
         <p>Besides the tadpole, I’ve used this code to teach a pole to balance and cars to race. The pole and racing code is in the project’s history, and today’s version is all tadpole. Each one points to a use of its own.</p>
       </div>
 
-      <article class="use-live">
-        <div class="live-scene wrap">
-          <div class="live-copy">
+      <div class="use-list wrap">
+        <article class="use">
+          <figure>
+            <img loading="lazy" width="1060" height="892" src="assets/live-tadpole.webp" alt="The tadpole in the Windows app, swimming among gold food pellets.">
+          </figure>
+          <div>
             <h3>Game characters that learn while you play</h3>
-            <p>While you play, a second program practices in 256 copies of the pond. After each round, the tadpole on screen can switch to the newly trained food network. A new version can sometimes do worse.</p>
-            <p class="takes"><strong>What it would take:</strong> a fast simulation of the game, what the character can sense and a score for doing well. Players without a suitable NVIDIA card need a plan too. With CUDA turned off, my tadpole still swims but stops learning.</p>
+            <div class="use-copy">
+              <p>While you play, a second program practices in 256 copies of the pond. After each round, the tadpole on screen can switch to the newly trained food network. A new version can sometimes do worse.</p>
+              <p class="takes"><strong>What it would take:</strong> a fast simulation of the game, what the character can sense and a score for doing well. Players without a suitable NVIDIA card need a plan too. With CUDA turned off, my tadpole still swims but stops learning.</p>
+            </div>
             <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-food/live_train.cu"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the live learner’s code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
           </div>
-          <img class="live-photo" loading="lazy" width="1060" height="892" src="assets/live-tadpole.webp" alt="The tadpole in the Windows app, swimming among gold food pellets.">
-        </div>
-      </article>
-
-      <article class="use-race wrap">
-        <img loading="lazy" width="930" height="740" src="assets/track.svg" alt="Eight cars spread around a winding circuit seen from above. Nine gold lines fan out from one car to the track walls.">
-        <div class="infield">
-          <h3>Trained characters for games and web pages</h3>
-          <div class="race-copy">
-            <div>
-              <p>In one training run, cars learned to share this track. In a 60-second test afterward, eight of them finished eight clean laps with no crashes. The last training round, with 2,048 cars, still had 12 in contact and 10 wall crashes. Today, the trained tadpole swims in a browser from a file of about 315 KB.</p>
-              <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_traffic.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the racing results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/38458c82a46f427fe3b0b929c9dd5bb6ab627a70/tools/pond-browser/swim.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the browser swimmer’s code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
-            </div>
-            <div>
-              <p class="takes"><strong>What it would take:</strong> a simulation close enough to the game for the training to carry over. I’ve connected this to Godot and the browser. Unity, Unreal or another engine would need its own connection.</p>
-              <p class="figure-note">Cars are placed from a saved frame. The gold lines show what one car’s nine sensors reach.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <div class="use-pair wrap">
-        <article class="use-pole">
-          <figure>
-            <img loading="lazy" width="620" height="452" src="assets/poles.svg" alt="On the left, a pole fans out as it falls over. On the right, twelve poles overlap in one narrow upright line.">
-            <figcaption><span>With no push, it falls</span><span>Twelve trained poles, overlaid</span></figcaption>
-          </figure>
-          <h3>Robot and control practice</h3>
-          <p>Pole balancing, a standard control exercise, was solved in all five training runs, in 0.33 to 0.38 seconds each. The tadpole’s tail is a harder problem, because the body only moves by pushing on simulated water.</p>
-          <p class="takes"><strong>What it would take:</strong> an accurate model of the machine, including sensor noise and delays, then careful tests on the real thing. I’ve never run this on a physical robot.</p>
-          <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the pole results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the tail physics code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
         </article>
-        <article class="use-avoid">
+        <article class="use">
+          <figure>
+            <img class="plate" loading="lazy" width="930" height="740" src="assets/track.svg" alt="Eight cars spread around a winding circuit seen from above. Nine gold lines fan out from one car to the track walls.">
+            <figcaption>Cars are placed from a saved frame. The gold lines show what one car’s nine sensors reach.</figcaption>
+          </figure>
+          <div>
+            <h3>Trained characters for games and web pages</h3>
+            <div class="use-copy">
+              <p>In one training run, cars learned to share this track. In a 60-second test afterward, eight of them finished eight clean laps with no crashes. The last training round, with 2,048 cars, still had 12 in contact and 10 wall crashes. Today, the trained tadpole swims in a browser from a file of about 315 KB.</p>
+              <p class="takes"><strong>What it would take:</strong> a simulation close enough to the game for the training to carry over. I’ve connected this to Godot and the browser. Unity, Unreal or another engine would need its own connection.</p>
+            </div>
+            <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/racing_traffic.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the racing results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/38458c82a46f427fe3b0b929c9dd5bb6ab627a70/tools/pond-browser/swim.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the browser swimmer’s code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+        <article class="use">
+          <figure>
+            <img class="plate" loading="lazy" width="620" height="452" src="assets/poles.svg" alt="On the left, a pole fans out as it falls over. On the right, twelve poles overlap in one narrow upright line.">
+            <figcaption>Left: with no push, it falls. Right: twelve trained poles, overlaid.</figcaption>
+          </figure>
+          <div>
+            <h3>Robot and control practice</h3>
+            <div class="use-copy">
+              <p>Pole balancing, a standard control exercise, was solved in all five training runs, in 0.33 to 0.38 seconds each. The tadpole’s tail is a harder problem, because the body only moves by pushing on simulated water.</p>
+              <p class="takes"><strong>What it would take:</strong> an accurate model of the machine, including sensor noise and delays, then careful tests on the real thing. I’ve never run this on a physical robot.</p>
+            </div>
+            <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/63f5256ca2790f2e139fd49c9a072004bbed9311/docs/ppo_cartpole.md"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Read the pole results on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the tail physics code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+        <article class="use">
           <figure>
             <img loading="lazy" width="1000" height="620" src="assets/turn-back.svg" alt="A close-up of the pond’s bank. Gold swim paths loop back toward open water before they reach it.">
             <figcaption>One recorded hour at the east bank. Each gold line turns back before the shore.</figcaption>
           </figure>
-          <h3>Learning with something to avoid</h3>
-          <p>A danger critic teaches the tadpole to stay clear of the bank while it explores. In tests without pellets, it stopped at the bank 6 times in 693 simulated hours and crossed the middle 18 times an hour. Learning to eat can add stops.</p>
-          <p class="takes"><strong>What it would take:</strong> a clear definition of danger and tests to match. Training this way aims for fewer mistakes and can’t promise none, so real equipment would need separate safety controls.</p>
-          <p class="use-links"><a class="source-link" href="ai.html#results">How that was measured</a></p>
+          <div>
+            <h3>Learning with something to avoid</h3>
+            <div class="use-copy">
+              <p>A danger critic teaches the tadpole to stay clear of the bank while it explores. In tests without pellets, it stopped at the bank 6 times in 693 simulated hours and crossed the middle 18 times an hour. Learning to eat can add stops.</p>
+              <p class="takes"><strong>What it would take:</strong> a clear definition of danger and tests to match. Training this way aims for fewer mistakes and can’t promise none, so real equipment would need separate safety controls.</p>
+            </div>
+            <p class="use-links"><a class="source-link" href="ai.html#results">How that was measured</a></p>
+          </div>
         </article>
-      </div>
-
-      <article class="use-teach wrap">
-        <div>
-          <h3>Teaching and testing reinforcement learning</h3>
-          <p>Every step is there to read in C++ and CUDA, with no machine learning library in between. These lines are the heart of PPO, the training method, taken straight from the project.</p>
-          <p class="takes"><strong>What it would take:</strong> lessons, a setup guide and small starter projects.</p>
-          <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/rl/gaussian_math.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the full loss code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the training test code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
-        </div>
-        <pre tabindex="0" role="region" aria-label="Six lines of the PPO loss in C++"><code>const T ratio = exp(log_ratio);
+        <article class="use use-teach">
+          <div>
+            <h3>Teaching and testing reinforcement learning</h3>
+            <p>Every step is there to read in C++ and CUDA, with no machine learning library in between. These lines are the heart of PPO, the training method, taken straight from the project.</p>
+            <p class="takes"><strong>What it would take:</strong> lessons, a setup guide and small starter projects.</p>
+            <p class="use-links"><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/rl/gaussian_math.h"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the full loss code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a> <a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp"><svg class="code-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>View the training test code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></p>
+          </div>
+          <pre tabindex="0" role="region" aria-label="Six lines of the PPO loss in C++"><code>const T ratio = exp(log_ratio);
 const T lo = T(1) - T(c.clip), hi = T(1) + T(c.clip);
 const T clipped_ratio = ratio &lt; lo ? lo : (ratio &gt; hi ? hi : ratio);
 const T surr1 = ratio * advantage, surr2 = clipped_ratio * advantage;
 const bool unclipped_is_min = surr1 &lt;= surr2;
 const T g_logp = unclipped_is_min ? -advantage * ratio : T(0);</code></pre>
-      </article>
+        </article>
+      </div>
 
       <div class="uses-end wrap">
         <div>
