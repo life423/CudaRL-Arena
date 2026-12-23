@@ -20,20 +20,22 @@ assert.deepEqual(links.sort(),[root+release.installer,root+release.installer,roo
 assert(html.includes((release.bytes/1e6).toFixed(1)+' MB'));
 assert(html.includes('src="assets/pond.png"'));
 assert(statSync(site+'assets/pond.png').size>0);
-const approved=['app.js','case-study.html','ai.html','pages.css','uses.html','uses.css','assets/share-uses.png','assets/idea-trading.svg','assets/idea-risk.svg','assets/idea-aerospace.svg','assets/idea-vehicles.svg','assets/idea-energy.svg','assets/idea-datacenters.svg','assets/idea-factories.svg','assets/idea-logistics.svg','assets/idea-security.svg','assets/idea-medical.svg','assets/live-tadpole.webp','assets/poles.svg','assets/track.svg','assets/turn-back.svg','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
+const approved=['app.js','case-study.html','ai.html','pages.css','how-it-learns.html','learn.css','assets/learn-swim.svg','assets/learn-ponds.svg','assets/learn-ponds-tall.svg','uses.html','uses.css','assets/share-uses.png','assets/idea-trading.svg','assets/idea-risk.svg','assets/idea-aerospace.svg','assets/idea-vehicles.svg','assets/idea-energy.svg','assets/idea-datacenters.svg','assets/idea-factories.svg','assets/idea-logistics.svg','assets/idea-security.svg','assets/idea-medical.svg','assets/live-tadpole.webp','assets/poles.svg','assets/track.svg','assets/turn-back.svg','assets/edge-hour.svg','assets/open-hour.svg','assets/first-lessons.webp','assets/first-tadpole.webp','assets/stroke.svg','assets/course.svg','assets/navigation.svg','assets/mark.svg','assets/pond.png','index.html','learning.css',
   'release.json','staticwebapp.config.json','styles.css'];
-// Every page ends with the same two profile links.
-for(const page of ['index.html','case-study.html','ai.html','uses.html']) {
+// Every page ends with the same profile links and names the portfolio in its header and footer.
+for(const page of ['index.html','case-study.html','how-it-learns.html','ai.html','uses.html']) {
   const text=read(site+page);
   assert(text.includes('© 2026 Andrew Clark. All rights reserved.'));
+  assert.equal(text.split('href="https://drewclark.io"').length,3,page+' links to the portfolio twice');
+  assert(text.slice(text.indexOf('<footer')).includes('href="https://drewclark.io"'));
   assert(text.includes('href="https://x.com/andrewgenai" aria-label="Andrew Clark on Twitter (opens in a new tab)"'));
   assert(text.includes('href="https://github.com/life423/CudaRL-Arena" aria-label="CudaRL-Arena source code on GitHub (opens in a new tab)"'));
 }
-for(const page of ['index.html','case-study.html','ai.html']) assert(read(site+page).includes('<a href="uses.html">'),page+' links to the uses page');
+for(const page of ['index.html','case-study.html','how-it-learns.html','ai.html']) assert(read(site+page).includes('<a href="uses.html">'),page+' links to the uses page');
 // The section used to live on The AI page, so its old address keeps a pointer.
-assert(read(site+'ai.html').includes('id="uses"'));
+for(const id of ['uses','training','practice']) assert(read(site+'ai.html').includes('id="'+id+'"'));
 // Links that leave the site open a new tab and say so. Links to files on GitHub also name it and carry its icon.
-for(const page of ['index.html','case-study.html','ai.html','uses.html']) {
+for(const page of ['index.html','case-study.html','how-it-learns.html','ai.html','uses.html']) {
   for(const [link,attributes] of read(site+page).matchAll(/<a\b([^>]*href="https?:[^"]*"[^>]*)>[\s\S]*?<\/a>/g)) {
     if(attributes.includes('/releases/download/')) continue;
     assert(/target="_blank"/.test(attributes) && /rel="[^"]*noopener/.test(attributes) && link.includes('(opens in a new tab)'),page+' needs a new tab for '+link.slice(0,160));
@@ -41,7 +43,7 @@ for(const page of ['index.html','case-study.html','ai.html','uses.html']) {
   }
 }
 // The extra pages share the header links, load nothing inline and never point at a download directly.
-for(const page of ['case-study.html','ai.html','uses.html']) {
+for(const page of ['case-study.html','how-it-learns.html','ai.html','uses.html']) {
   const text=read(site+page);
   assert(html.includes('href="'+page+'"') && text.includes('href="'+page+'" aria-current="page"'));
   assert(!/<style|style="|<script(?! src="app\.js" defer>)/.test(text) && !text.includes('/releases/download/'));

@@ -1,66 +1,27 @@
-// A walkthrough of the native application, never a simulated browser AI.
-const learningPanel = document.querySelector('#learning-panel');
-const stageTabs = [...document.querySelectorAll('[data-stage]')];
-const stages = [
-  {
-    "label": "01 / OBSERVE",
-    "title": "Can it reach that pellet?",
-    "copy": "The swimmer senses its own motion and the nearby bank. In Feed, it also gets information about nearby pellets, including how far above or below its reach they are.",
-    "detail": "A pellet directly overhead can look close from above and still be too far away to eat.",
-    "active": 0
-  },
-  {
-    "label": "02 / CHOOSE",
-    "title": "Which way should it swim?",
-    "copy": "Every 0.8 seconds the chooser weighs seven headings at two speeds. The food network adjusts those scores in Feed.",
-    "detail": "The bars combine both speeds so you can see the probability of each heading.",
-    "active": 1
-  },
-  {
-    "label": "03 / MOVE",
-    "title": "How does a turn happen?",
-    "copy": "A learned motor adjusts the tail stroke. One joint drives the tail and the rest of it bends passively. Water resistance turns the stroke into motion.",
-    "detail": "A decision to turn takes time to play out. The swimmer can overshoot a pellet.",
-    "active": 2
-  },
-  {
-    "label": "04 / PRACTICE",
-    "title": "What makes a good chase?",
-    "copy": "Proximal policy optimization (PPO) updates the food network from practice swims. One critic estimates future reward. A second estimates the risk of close calls and stops near the bank.",
-    "detail": "When risk runs above the training target, the learner gives caution more weight. It can still make mistakes.",
-    "active": 3
+// An illustration of one PPO update on made-up chances, never a simulated browser AI.
+const fan = document.querySelector('.fan');
+if (fan) {
+  const before = JSON.parse(fan.dataset.before), picked = Number(fan.dataset.picked);
+  const rays = fan.querySelectorAll('.ray');
+  const slider = document.querySelector('#outcome');
+  // The same wedge as tools/pond-learning-figures.mjs, 15 degrees wide.
+  const ray = chance => {
+    const r = 34 + 720 * chance, s = Math.sin(Math.PI / 24), c = Math.cos(Math.PI / 24), at = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+    return `M${at(-34 * s, -34 * c)}L${at(-r * s, -r * c)}A${at(r, r)} 0 0 1 ${at(r * s, -r * c)}L${at(34 * s, -34 * c)}Z`;
+  };
+  const percent = chance => Math.round(100 * chance) + '%';
+  function judge() {
+    const gain = slider.valueAsNumber / 50; // at most 20% either way
+    const chance = before[picked] * (1 + gain);
+    rays.forEach((p, i) => p.setAttribute('d', ray(i === picked ? chance : before[i] * (1 - chance) / (1 - before[picked]))));
+    const words = gain ? (gain > 0 ? 'Better' : 'Worse') + ' than expected, so this choice goes from a ' + percent(before[picked]) + ' chance to ' + percent(chance) + '.'
+      : 'Just as expected, so this choice keeps its ' + percent(before[picked]) + ' chance.';
+    document.querySelector('#judged').textContent = words;
+    slider.setAttribute('aria-valuetext', gain ? (gain > 0 ? 'Better' : 'Worse') + ' than expected' : 'Just as expected');
   }
-];
-function selectStage(index, moveFocus = false) {
-  const stage = stages[index];
-  stageTabs.forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-  });
-  document.querySelector('#learning-stage').setAttribute('aria-labelledby', `learning-tab-${index}`);
-  document.querySelector('#stage-label').textContent = stage.label;
-  document.querySelector('#stage-title').textContent = stage.title;
-  document.querySelector('#stage-copy').textContent = stage.copy;
-  document.querySelector('#stage-detail').textContent = stage.detail;
-  document.querySelectorAll('[data-flow]').forEach(node => node.classList.toggle('is-active', Number(node.dataset.flow) === stage.active));
-  if (moveFocus) stageTabs[index].focus();
-}
-if (learningPanel) {
-  stageTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectStage(index));
-    tab.addEventListener('keydown', event => {
-      let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % stages.length;
-      else if (event.key === 'ArrowLeft') next = (index + stages.length - 1) % stages.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = stages.length - 1;
-      else return;
-      event.preventDefault();
-      selectStage(next, true);
-    });
-  });
-  learningPanel.hidden = false;
-  selectStage(0);
+  slider.addEventListener('input', judge);
+  document.querySelector('.judge-control').hidden = false;
+  judge();
 }
 
 const trace = document.querySelector('[data-trace]');
@@ -91,7 +52,7 @@ if (trace) {
 
 const drawer=document.querySelector('#nav-drawer');
 const menuButton=document.querySelector('.menu-button');
-const mobile=matchMedia('(max-width:700px)');
+const mobile=matchMedia('(max-width:50.5em)');
 drawer.append(document.querySelector('.header-inner nav').cloneNode(true));
 menuButton.addEventListener('click',()=>{
   drawer.showModal();
@@ -106,4 +67,7 @@ drawer.addEventListener('click',event=>{
 mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});
 
 const social=document.querySelector('.social');
-new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
+if(window.IntersectionObserver)new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
+
+const loop=document.querySelector('.loop');
+if(loop && window.IntersectionObserver)new IntersectionObserver(([entry])=>loop.classList.toggle('seen',entry.isIntersecting),{threshold:.4}).observe(loop);

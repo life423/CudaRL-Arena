@@ -43,7 +43,11 @@ h3 { margin:0 0 .5rem; font-size:1.25rem; line-height:1.3; letter-spacing:-.015e
 .header-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-block:1.125rem }
 .brand { display:flex; align-items:center; gap:.75rem; min-height:44px; font:400 1.75rem/1.1 var(--serif); letter-spacing:-.02em }
 .brand img { flex:none; width:3rem; height:3rem; border:1px solid #719187; border-radius:30% }
-.brand-note { display:block; margin-top:.25rem; color:#c1dfcb; font:500 .8125rem/1.3 var(--sans); letter-spacing:.01em }
+/* The byline is its own link, laid under the name so the two never overlap. */
+.brand-block { position:relative }
+.brand-block .brand>span { padding-bottom:1.375rem }
+.byline-link { position:absolute; left:3.75rem; bottom:0; display:flex; align-items:end; min-height:1.5rem; color:#c1dfcb; font:500 .8125rem/1.3 var(--sans); letter-spacing:.01em; text-decoration:underline; text-decoration-color:#719187; text-underline-offset:4px }
+.byline-link:hover { color:var(--gold); text-decoration-color:currentColor }
 .site-header nav { display:flex; flex-wrap:wrap; align-items:center; gap:clamp(1.5rem,3vw,2.75rem); font-size:1rem; font-weight:600 }
 .site-header nav a { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px }
 .site-header nav a[aria-current] { color:var(--gold) }
@@ -98,7 +102,7 @@ html:has(#nav-drawer[open]) { overflow:hidden }
 /* Doors to the case study and the AI page */
 .more { padding-block:var(--section); background:var(--dark); color:#d5e2d8 }
 .more h2,.more h3 { color:var(--paper) }
-.more-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,3.2vw,3rem) }
+.more-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,2.2vw,2.25rem) }
 .more-grid>a { display:flex; flex-direction:column; overflow:hidden; padding-bottom:clamp(1.5rem,2.6vw,2.25rem); border:1px solid #547568; border-radius:var(--radius) }
 .more-grid>a:hover { border-color:var(--gold) }
 .more-grid>a:focus-visible { outline-color:#ffe0b4; border-radius:var(--radius) }
@@ -161,12 +165,17 @@ details[open]>summary::after { content:"−" }
   .questions { grid-template-columns:1fr; gap:1.5rem }
   .questions h2 { position:static }
 }
-@media(max-width:700px) {
-  .header-inner { padding-block:.875rem }
-  .site-header .brand { max-width:calc(100% - 44px); font-size:1.4375rem; gap:.625rem }
-  .site-header .brand img { width:min(2.5rem,48px); height:auto }
+/* In em, so the menu also folds away when a reader enlarges the text. */
+@media(max-width:50.5em) {
   .site-header .header-inner nav { display:none }
   .menu-button { display:flex }
+}
+@media(max-width:700px) {
+  .header-inner { padding-block:.875rem }
+  .brand-block { max-width:calc(100% - 44px) }
+  .site-header .brand { font-size:1.4375rem; gap:.625rem }
+  .byline-link { left:calc(min(2.5rem,48px) + .625rem) }
+  .site-header .brand img { width:min(2.5rem,48px); height:auto }
   .hero,.turn-story,.download-section,.more-grid { grid-template-columns:minmax(0,1fr) }
   .hero { gap:1.75rem; padding-top:1.75rem }
   .hero-copy,.section-heading,.download-copy,.questions h2 { text-align:center }
@@ -186,7 +195,9 @@ details[open]>summary::after { content:"−" }
   .social { margin-right:0 }
   .footer nav { justify-content:center; column-gap:clamp(.75rem,4vw,1.375rem) }
 }
-@media(max-width:700px) and (scripting:none) {
+/* Very large text on a phone: keep the name and the byline on one line each. */
+@media(max-width:16em) { .site-header .brand { font-size:1.1rem } .byline-link { white-space:nowrap } }
+@media(max-width:50.5em) and (scripting:none) {
   .menu-button { display:none }
   .header-inner { flex-direction:column; gap:8px }
   .site-header .header-inner nav { display:flex; justify-content:center; row-gap:0 }

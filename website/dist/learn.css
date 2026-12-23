@@ -1,0 +1,128 @@
+/* How it learns page. Type sizes come from styles.css and pages.css. */
+.section-pair,.learn-head { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1fr); gap:1.5rem var(--gap); align-items:start }
+.section-pair { margin-bottom:clamp(2rem,3.5vw,3rem) }
+.section-pair h2 { margin:0; font-size:clamp(1.875rem,2.9vw,2.75rem) }
+.section-pair p { max-width:62ch }
+.section-pair p:last-child { margin-bottom:0 }
+.learn-head { grid-template-columns:minmax(0,1fr) minmax(0,.82fr); align-items:center }
+.learn-head .page-links { margin-top:.5rem }
+.learn-head h1 { max-width:none }
+.minute,.ponds figure,.judge,.reach-body figure { margin:0 }
+.minute img,.ponds img { display:block; width:100%; height:auto; border-radius:var(--radius) }
+.minute figcaption,.ponds figcaption,.judge-caption,.reach-body figcaption,.timeline-note { margin-top:.75rem; color:var(--muted); font-size:.9375rem; line-height:1.55 }
+
+/* Drawings share one set of parts. The colors change with the background. */
+.loop,.judge,.timeline,.reach-body { --line-a:#8fc3a6; --line-b:#f3cd9c; --name:#f6f4ed; --sub:#bdd2c5; --back:var(--dark) }
+.loop svg,.timeline svg,.fan,.depth { display:block; width:100%; height:auto; overflow:visible; fill:none; stroke-linecap:round; stroke-linejoin:round }
+.loop text,.timeline text,.fan text,.depth text { fill:var(--name); stroke:none; font:400 17px var(--sans) }
+svg text.name { font-weight:650 }
+svg text.sub { fill:var(--sub); font-size:16px }
+.loop text.title { font:400 30px var(--serif); letter-spacing:-.02em }
+.tall { display:none!important }
+
+.loop svg { max-width:70rem; margin-inline:auto }
+.loop .act { stroke:var(--line-a); stroke-width:3 }
+.loop .learn { stroke:var(--line-b); stroke-width:3 }
+.loop .head { stroke:var(--line-a); stroke-width:3 }
+.loop .head.gold,.timeline .head.gold { stroke:var(--line-b) }
+.loop .spot { fill:var(--back); stroke:var(--name); stroke-width:3 }
+.loop .hub { fill:var(--name) }
+.comet { fill:#fff; opacity:0 }
+.loop-note { max-width:66ch; margin:clamp(2rem,3.5vw,3rem) 0 0; color:#c4d7c9 }
+
+.ponds { padding-block:var(--section); background:var(--sage) }
+.ponds img { padding:clamp(.5rem,1vw,1rem); background:#102f2a }
+
+/* The choice drawing */
+.judging,.reach-section { padding-block:var(--section) }
+.judge { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.5rem clamp(2rem,4vw,4rem); align-items:center; --name:var(--ink); --sub:var(--muted); padding:clamp(1.25rem,2.6vw,2.25rem); background:var(--sage); border-radius:var(--radius) }
+.fan { max-width:36rem; margin-inline:auto }
+.judge-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem var(--gap); margin-top:clamp(1.75rem,3vw,2.5rem) }
+.judge-notes p { max-width:62ch; margin:0 }
+.ray { fill:#a9c9b3 }
+.ray.picked { fill:#e0a45a }
+.ghost { stroke:#3f6a5a; stroke-width:1.5; stroke-dasharray:4 5 }
+.fan .body,.depth .body { fill:#4f9079 }
+.fan .tail,.depth .tail { stroke:#4f9079; stroke-width:6 }
+.fan .eye,.depth .eye { fill:var(--ink) }
+.judge-control[hidden] { display:none }
+.judge-control label { font-weight:600 }
+.judge-control input { display:block; width:100%; height:44px; margin:0; accent-color:#2f6b5b; cursor:pointer }
+.judge-control input:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+.judge .axis { margin-bottom:.75rem; color:var(--muted) }
+.judge output { display:block; min-height:3.3em; font-weight:600 }
+.judge .judge-caption { margin:.5rem 0 0 }
+
+/* Swimming and eating, row by row */
+.two-lessons { padding-bottom:var(--section) }
+.two-lessons>.wrap { padding-top:var(--section); border-top:1px solid var(--line) }
+.lesson-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(6,auto); column-gap:var(--gap) }
+.lesson-grid article,.lesson-grid dl { display:grid; grid-template-rows:subgrid }
+.lesson-grid article { grid-row:span 6 }
+.lesson-grid dl { grid-row:span 4; margin:1.25rem 0 0 }
+.lesson-grid h3 { margin:0; font:400 1.875rem/1.2 var(--serif); letter-spacing:-.025em }
+.lesson-grid .when { margin:.25rem 0 0; color:var(--rust); font-size:1rem; font-weight:600 }
+.lesson-grid dl>div { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:1rem; padding-block:1rem; border-top:1px solid var(--line) }
+.lesson-grid dt { font-weight:650 }
+.lesson-grid dd { margin:0; color:var(--muted) }
+
+/* Live practice */
+.live { padding-block:var(--section); background:var(--sage) }
+.timeline { --name:var(--ink); --sub:var(--muted) }
+.timeline .swim { stroke:#3f7f69; stroke-width:4 }
+.timeline .practice { stroke:#3f7f69; stroke-width:9 }
+.timeline .update { stroke:#c9833a; stroke-width:9 }
+.timeline .tell { stroke:#6d8a7b; stroke-width:2; stroke-dasharray:3 7 }
+.timeline .send { stroke:#c9833a; stroke-width:3 }
+.timeline .head { stroke-width:3 }
+.timeline .head.gold { stroke:#c9833a }
+.timeline .head.dim { stroke:#6d8a7b; stroke-width:2 }
+.live-notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,3vw,3rem); margin-top:clamp(2rem,3.5vw,3rem) }
+.live-notes>div { padding-top:1.25rem; border-top:1px solid #a9bba8 }
+.live-notes p { margin:0; color:var(--muted) }
+
+/* Bite reach */
+.reach-section+.part { border-top:1px solid var(--line) }
+.reach-body { --name:var(--ink); --sub:var(--muted); display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1fr); gap:1.5rem var(--gap); align-items:start }
+.depth .water { fill:#dfe9dc }
+.depth .reach { fill:#b5d5bd }
+.depth .surface { stroke:#3f7f69; stroke-width:3 }
+.depth .bed { fill:#c9bd96 }
+.depth .bite { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:4 5 }
+.depth .fall { stroke:#6d8a7b; stroke-width:1.5; stroke-dasharray:2 6 }
+.depth .pellet { fill:#c26a1c }
+.pellets { margin:0 0 1.25rem }
+.pellets div { display:grid; grid-template-columns:1.5rem minmax(0,1fr); gap:.5rem; padding-block:.75rem; border-top:1px solid var(--line) }
+.pellets div:last-child { border-bottom:1px solid var(--line) }
+.pellets dt { color:var(--rust); font-weight:650 }
+.pellets dd { margin:0 }
+
+@media(max-width:62.5em) {
+  .learn-head,.reach-body,.judge { grid-template-columns:minmax(0,1fr) }
+  .minute,.reach-body figure { max-width:36rem }
+}
+@media(max-width:52em) {
+  .wide { display:none!important }
+  .tall { display:block!important; max-width:26rem }
+  .timeline svg { margin-inline:auto }
+}
+@media(max-width:43.75em) {
+  .fan text { font-size:22px!important }
+  .depth text { font-size:20px!important }
+  .section-pair,.lesson-grid,.live-notes,.judge-notes { grid-template-columns:minmax(0,1fr) }
+  .lesson-grid { grid-template-rows:none; row-gap:2.5rem }
+  .lesson-grid article,.lesson-grid dl { display:block }
+  .lesson-grid dl>div { grid-template-columns:6.5rem minmax(0,1fr) }
+  .judge { margin-inline:calc(-.5*var(--gutter)) }
+}
+@media(max-width:22em) { .lesson-grid dl>div { grid-template-columns:minmax(0,1fr); gap:.25rem } }
+
+/* One lap of the loops when they come into view: two choices, then one update. */
+@media(prefers-reduced-motion:no-preference) {
+  .ray { transition:d .18s ease-out }
+  .comet { offset-rotate:0deg }
+  .wide .comet { offset-path:path("M540 210C470 110 400 60 330 60C240 60 190 130 190 210C190 290 240 360 330 360C400 360 470 310 540 210C470 110 400 60 330 60C240 60 190 130 190 210C190 290 240 360 330 360C400 360 470 310 540 210C610 110 680 60 750 60C840 60 890 130 890 210C890 290 840 360 750 360C680 360 610 310 540 210") }
+  .tall .comet { offset-path:path("M180 350C80 290 30 220 30 150C30 70 90 22 180 22C270 22 330 70 330 150C330 220 280 290 180 350C80 290 30 220 30 150C30 70 90 22 180 22C270 22 330 70 330 150C330 220 280 290 180 350C80 410 30 480 30 550C30 630 90 678 180 678C270 678 330 630 330 550C330 480 280 410 180 350") }
+  .loop.seen .comet { animation:lap 4.9s linear }
+  @keyframes lap { 0% { offset-distance:0%; opacity:0 } 3%,97% { opacity:1 } 100% { offset-distance:100%; opacity:0 } }
+}
