@@ -67,7 +67,7 @@ drawer.addEventListener('click',event=>{
 mobile.addEventListener('change',()=>{if(!mobile.matches && drawer.open)drawer.close()});
 
 const social=document.querySelector('.social');
-new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
+if(window.IntersectionObserver)new IntersectionObserver(([entry])=>social.classList.toggle('seen',entry.isIntersecting),{threshold:.5}).observe(social);
 
 const loop=document.querySelector('.loop');
-if(loop)new IntersectionObserver(([entry])=>loop.classList.toggle('seen',entry.isIntersecting),{threshold:.4}).observe(loop);
+if(loop && window.IntersectionObserver)new IntersectionObserver(([entry])=>loop.classList.toggle('seen',entry.isIntersecting),{threshold:.4}).observe(loop);
