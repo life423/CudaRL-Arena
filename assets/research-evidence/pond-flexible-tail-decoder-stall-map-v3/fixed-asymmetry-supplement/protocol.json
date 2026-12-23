@@ -1,8 +1,0 @@
-{
-  "name": "fixed-asymmetry supplement after oscillator map",
-  "status": "Scoping decision after primary results, before any asymmetry replay. Does not qualify any gain or change the primary verdict.",
-  "reason": "The automated trigger added a requirement that all three motors have a completed trial in each direction. v1-derived actors 88 and +29 had no completed left trials. Apply the requested condition to fully observed Split 32 with no collapses and with course regressions. Report separate fixed commands, never replace a failed motor trial.",
-  "entry": "For each k, require all 80 native aligned Split 32 starts plus 16 zero controls complete, none collapsed, and some aligned course loss. No previous sweep for that k. Require verified exact mirrors and all unchanged v3 inputs.",
-  "sweep": "Use the original v3 fixed-command arm and budget, bias=0, unit A and frequency, g(psi)=abs(W(psi)), asym from -0.25 to +0.25 by 0.05, eight moving fixtures, 6 s. 88 trials per qualifying k. No actor in control. No change to frozen models, decoder, safety or physics. No further trials or retries.",
-  "measurement": "Within each start compare displacement bearing with asym zero using late and entire windows. Positive toward expected direction, negative coefficient for left. Report turns, speed, collapse and full-beat retention. Raw cases.csv uses trim/trim_step to index asymmetry in the supplement only. True bias is zero in the oscillator logs."
-}

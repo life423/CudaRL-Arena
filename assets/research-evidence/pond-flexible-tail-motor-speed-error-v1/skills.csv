@@ -1,8 +1,0 @@
-update,segment,local_update,swim,launch,launch_speed,turn15,turn30,turn60,turn90,legacy,fixed_right,fixed_left,alternating,bank,tilt,depth
-0,original,0,12,8,8.669,8,8,0,0,2,4,4,4,1,0,0
-4,original,4,12,8,8.659,8,8,0,0,3,4,4,4,1,0,0
-8,original,8,12,8,8.579,8,8,0,0,1,4,2,4,1,0,0
-16,original,16,12,8,8.293,8,8,0,0,3,4,2,4,1,0,0
-24,continuation,8,12,8,8.427,8,8,0,0,1,4,2,4,2,0,0
-29,continuation,13,12,8,8.489,8,8,0,0,1,4,3,4,2,0,0
-32,continuation,16,12,8,8.454,8,8,0,0,2,4,0,4,2,0,0

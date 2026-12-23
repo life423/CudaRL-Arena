@@ -1,5 +1,0 @@
-checkpoint,case,branch,cue_s,speed_request,rate_request,handback_s,finish_s,fault,cells,min_native_mm,stall_s
-two,approach_ccw,natural,0.8,6,7.99999952,1.6,17.87375,2,5,-10.52614301,0.0
-two,approach_ccw,changed,0.8,8,7.99999952,1.6,120,0,35,2.519504072e-05,0.0
-one,parallel_cw,natural,100,12,-3.99999976,100.8,120,0,31,8.48074723,8.2
-one,parallel_cw,changed,100,12,0,100.8,120,0,30,8.48074723,9.86

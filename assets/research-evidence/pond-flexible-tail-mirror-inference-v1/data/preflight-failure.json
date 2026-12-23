@@ -1,8 +1,0 @@
-{
-  "schema": 1,
-  "status": "preflight_failed_before_simulation",
-  "reason": "Capture compiled with CUDARL_THREE_DEPTHS, which mismatched the installed appended-16 chooser distant-map identity.",
-  "physics_substeps": 0,
-  "optimizer_updates": 0,
-  "preserved_inputs": "bindings.json"
-}

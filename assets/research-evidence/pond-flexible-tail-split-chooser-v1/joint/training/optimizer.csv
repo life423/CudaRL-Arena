@@ -1,2 +1,0 @@
-step,actor_adam_steps,critic_adam_steps,exact_kl,speed_or_joint_l2,turn_l2
-1,1,10069,3.290074892e-05,0.006674184068,0

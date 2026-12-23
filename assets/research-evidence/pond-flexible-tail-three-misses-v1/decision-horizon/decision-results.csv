@@ -1,4 +1,0 @@
-fixture,index,elapsed_s,clearance_mm,speed_mm_s,remaining_s,travel_mm,first_warning_horizon_s,path_error_at_stop_mm,safe_24s,safe_unflagged,due_stops,warned_due,others,warned_others,later_branches
-fresh-72-departure-ccw-t1-s2,22,17.6,49.4447295757,12.1868028641,5.9875,75.4361803133494,6.4,3.6512224774632998,1,1,4,4,23,0,189
-fresh-80-departure-ccw-t1-s0,21,16.8,49.5424981685,9.79684448242,6.79125,68.3204530916448,7.2,2.674286597146386,3,3,9,8,18,0,216
-fresh-80-parallel-ccw-t1-s0,20,16.0,5.75544467601,9.69914340973,6.89125,64.5248150956422,7.2,0.2986249694639952,6,6,16,16,11,0,216
