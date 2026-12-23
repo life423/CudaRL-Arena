@@ -38,11 +38,11 @@ The physics, the neural networks and the training are written from scratch in C+
 
 **The brain.** Three small networks share the work:
 
-| Network | Its job | Size |
-|:--|:--|:--|
-| Swimming | Picks one of seven headings and two speeds. Trained before release. | 92 → 64 → 64 → 14 |
-| Tail motor | Adjusts steering, stroke size and rhythm. Trained before release. | 16 hidden units, 3 outputs |
-| Food | Shifts the swimming scores toward pellets. Learns live, in the app. | 43 → 32 → 14 |
+- **Swimming** picks one of seven headings and two speeds. It has 92 inputs, two hidden layers of 64 units and 14 outputs.
+- **Tail motor** adjusts steering, stroke size and rhythm. It has 16 hidden units and 3 outputs.
+- **Food** shifts the swimming scores toward pellets. It has 43 inputs, 32 hidden units and 14 outputs.
+
+The first two were trained before release. Food is learned live, in the app.
 
 **The training.** Swimming was trained with constrained PPO, a reinforcement learning method. One critic predicts reward and another predicts danger near the bank. A weight that tunes itself decides how much the danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
 
