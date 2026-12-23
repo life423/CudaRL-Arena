@@ -1,28 +1,7 @@
 /* The dark green section. Uses the type and spacing scale in styles.css. */
 .inside { padding-block:var(--section); background:var(--dark); color:#d5e2d8 }
 .inside h2,.inside h3 { color:var(--paper) }
-.inside a:focus-visible,.inside summary:focus-visible,.inside button:focus-visible,.stage-content:focus-visible,.trace input:focus-visible { outline:3px solid #ffe0b4; outline-offset:4px }
-.inside-intro { max-width:44ch; margin-bottom:1.75rem; font-size:var(--lead) }
-
-.learning-panel[hidden] { display:none }
-
-.inspector-heading p { margin-bottom:1.25rem }
-.stage-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem }
-.stage-tabs button { min-height:3.5rem; padding:.75rem 1rem; background:transparent; border:1px solid #6f9181; border-radius:.4375rem; color:var(--paper); font:600 1rem/1.4 var(--sans); text-align:left; cursor:pointer }
-.stage-tabs button span { margin-right:.375rem; color:#cadbcf; font-weight:400 }
-.stage-tabs button:hover { background:#ffffff0f }
-.stage-tabs button[aria-selected=true] { border-color:#e7bf86; background:#e7bf86; color:var(--dark) }
-.stage-tabs button[aria-selected=true] span { color:#364d37 }
-.decision-flow { display:grid; grid-template-columns:1fr 1.25rem 1fr 1.25rem 1fr 1.25rem 1fr; align-items:center; gap:.5rem; margin-block:1.5rem }
-.decision-flow>div { padding:.875rem .75rem; background:#102e29; border:1px solid #416657; border-radius:.4375rem; font-size:.9375rem; text-align:center }
-.decision-flow>div span { display:block; color:#d3dfd4; font-size:.75rem; letter-spacing:.06em }
-.decision-flow>div.is-active { border-color:#edc18a; background:#294f42 }
-.flow-arrow { text-align:center }
-.stage-content { max-width:50rem; min-height:12rem }
-.stage-label { color:#efc38e; font-size:var(--small); font-weight:600 }
-.stage-content h3 { margin:.375rem 0 .75rem; font:400 1.75rem/1.25 var(--serif); letter-spacing:-.02em }
-.stage-content p { margin-bottom:.75rem }
-.stage-detail { color:#c4d7c9; font-size:.9375rem }
+.inside a:focus-visible,.inside summary:focus-visible,.inside button:focus-visible,.trace input:focus-visible { outline:3px solid #ffe0b4; outline-offset:4px }
 
 .experiment h3 { font:400 1.625rem/1.25 var(--serif); letter-spacing:-.02em }
 .experiment p { max-width:74ch }
@@ -50,17 +29,8 @@
 #reading { display:block; min-height:3.3em }
 
 @media(max-width:900px) {
-  .stage-tabs { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .decision-flow { display:none }
-  .stage-content { padding-top:1.5rem }
   .experiment-body { grid-template-columns:1fr; gap:2rem }
 }
 @media(max-width:700px) {
-  .inside-intro { margin-inline:auto }
-  .stage-tabs button { padding-inline:.75rem; font-size:.9375rem }
-  .stage-tabs button span { display:block }
   .bin { grid-template-columns:min(6.25rem,42%) minmax(0,1fr) 2rem; gap:.5rem }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .stage-tabs button,.decision-flow>div { transition:color .16s,background-color .16s,border-color .16s }
 }

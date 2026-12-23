@@ -72,8 +72,9 @@ const chart = [
   '<p>This is one feeding run, called reach2. It doesn’t predict how often your tadpole will eat or stop.</p>',
   '</div>'
 ].join('\n          ');
-const path = new URL('../website/dist/ai.html', import.meta.url);
+const path = new URL('../website/dist/how-it-learns.html', import.meta.url);
 const html = readFileSync(path,'utf8').replaceAll('\r\n','\n');
+const ai = readFileSync(new URL('../website/dist/ai.html', import.meta.url),'utf8');
 // The last phase before CP2-3320 resumed at 3130. This CSV has no header.
 // Column 13 includes attempted physics substeps during warm-up and normal swim.
 const run=join(swim,'train-cp2');
@@ -96,12 +97,12 @@ assert.match(readFileSync('src/rl/flexible_tail_motor.h','utf8'),/constexpr floa
 const home=readFileSync(new URL('../website/dist/index.html',import.meta.url),'utf8');
 assert(home.includes('Every 0.8 seconds') && home.includes('uses 92 inputs') && home.includes('1,024 simulated ponds'));
 assert(home.includes('<strong>'+(substeps/1e9).toFixed(2)+' billion</strong>'));
-assert(html.includes(substeps.toLocaleString('en-US')+' physics steps'));
-assert(html.includes('92 → 64 → 64 → 14') && html.includes('1,024 ponds at once'));
+assert(ai.includes(substeps.toLocaleString('en-US')+' physics steps'));
+assert(ai.includes('92 → 64 → 64 → 14') && ai.includes('1,024 ponds at once'));
 // The results section quotes these totals in its own words.
 assert.equal(cp2,'6 bank stops in 693.2 simulated hours');
 assert.equal(m18,'10 bank stops in 667.6 simulated hours');
-assert(html.includes('<strong>6</strong> in 693.2 simulated hours') && html.includes('stopped 10 times in 667.6 hours'));
+assert(ai.includes('<strong>6</strong> in 693.2 simulated hours') && ai.includes('stopped 10 times in 667.6 hours'));
 const region = /<!-- practice-results -->[\s\S]*?<!-- results-end -->/;
 assert(region.test(html));
 const updated = html.replace(region, '<!-- practice-results -->\n          '+chart+'\n          <!-- results-end -->');
