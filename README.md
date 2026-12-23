@@ -1,352 +1,164 @@
-# Tadpole Pond
+<p align="center">
+  <a href="https://cudarl.drewclark.io">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="docs/readme/header-phone-still.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/header-still.svg">
+      <source media="(max-width: 640px)" srcset="docs/readme/header-phone.svg">
+      <img src="docs/readme/header.svg" width="100%" alt="Tadpole Pond. It learned to swim. It learns to eat while you watch. A mint-green tadpole swims across a dark pond, leaving a gold trail.">
+    </picture>
+  </a>
+</p>
 
-## Project purpose
+<p align="center">
+  <a href="https://cudarl.drewclark.io"><b>Watch it swim in your browser</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/life423/CudaRL-Arena/releases/tag/v0.2.0-preview.1"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://drewclark.io"><b>Andrew Clark’s portfolio</b></a>
+</p>
 
-Build a technically credible native C++/CUDA reinforcement-learning simulator
-and portfolio project to help me get hired as an AI developer. The project must
-show real learning and sound engineering through reproducible experiments,
-honest evaluation, preserved checkpoints, and a physical creature people can
-interact with. A convincing reaction from a frozen policy is not evidence that
-the creature learned from the interaction.
+Tadpole Pond is a simulated creature that learned to swim by trial and error. Drop food in the Windows app and it starts learning to eat, live, on your own graphics card.
 
-## Creature journey
+The physics, the neural networks and the training are written from scratch in C++ and CUDA. **No Python. No PyTorch.** The training code’s only GPU library is NVIDIA’s CUDA runtime.
 
-1. **Current foundation:** make the existing creature swim naturally around the
-   whole pond indefinitely without banking itself, and swim stably at different
-   depths. Measure open-water and bank-adjacent coverage, continued movement,
-   recoveries, and representative shallow, middle, and deep starts. A depth
-   change during one swim can come later.
-2. **Interactive adaptation:** let users surprise the creature with unexpected
-   actions, then demonstrate measurable real-time adaptation from experience
-   while preserving previously learned skills. Distinguish actual learning
-   updates from a fixed policy's immediate reaction.
-3. **A growing creature:** add physical growth and underwater legs, then teach
-   it to approach, climb out of the pond, crawl in shallow water, and move on
-   land.
-4. **Later abilities:** continue toward manipulation and richer interaction.
+- **One native program.** The simulated ponds, the networks and the training updates all live in GPU memory.
+- **1,024 ponds at once.** The last stage of swim training ran 1.99 billion physics steps on one RTX 5070.
+- **One body, three places.** The same C++ physics runs in GPU training, in the Windows app and in the browser.
 
-No resets, teleports, scripted paths, artificial forces, or physics changes
-count as learned swimming competence. Keep the existing pond, motor 88,
-checkpoints, and research; this roadmap extends the work rather than replacing
-it.
+<sub>The header replays a swim by the released networks at 4× speed.</sub>
 
-The flexible-tail pond, motor 88, checkpoints, and research history are retained.
-The separate [minimal foundation plan](docs/MINIMAL_FOUNDATION_PLAN.txt) describes
-a bounded native diagnostic as supporting work; it does not replace or reset the
-existing pond or research.
+## How it works
 
-Native C++/CUDA reinforcement learning with PPO and one Godot viewer. Physical
-motion comes from torque-limited internal joints and water forces. Godot supplies
-presentation and user controls. The flexible tail has an active root joint with
-yaw and pitch targets, and passive tail bending.
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/readme/how-it-works-phone.svg">
+  <img src="docs/readme/how-it-works.svg" width="100%" alt="Two loops. Before release, 1,024 ponds run on one GPU: the network chooses, the body swims, and PPO updates the network from reward and danger scores. In the app, dropping a pellet starts 256 practice ponds on your NVIDIA GPU. The food network that learns there is swapped into your pond each round.">
+</picture>
 
-Godot presents the flexible-tail creature in its own pond. Its saved motor
-starts swimming from rest and executes gentle left and right turn requests
-in native water physics. Natural whole-pond exploration, safe bank handling,
-and stable swimming across depths are the current unfinished capability goals.
+**The body.** The tail is 52 mm long and simulated in six segments. Only the joint behind the head is powered. The rest bends passively, and the body moves because the tail moves water. [`flexible_tail.h`](src/physics/flexible_tail.h)
 
-Dependable movement is the foundation for that experience. Core aquatic abilities
-include sustained swimming, steering, bank recovery, changing and maintaining
-depth, braking, holding position against flow, and recovering while retaining
-previously learned skills.
-User interaction should lead to measurable adaptation, with actual RL updates
-distinguished from the use of existing training. The longer journey includes
-physical growth, underwater limbs, shallow crawling, land movement and eventually
-manipulation. One learned goal chooser and one reusable body motor remain the
-intended design. The interactive learning loop and later body stages remain to
-build; current-capable swimming is not yet qualified.
+**The brain.** Three small networks share the work:
 
-## Current state
+| Network | Its job | Size | Learns |
+|:--|:--|:--|:--|
+| Swimming | Picks one of seven headings and two speeds | 92 → 64 → 64 → 14 | Before release |
+| Tail motor | Adjusts steering, stroke size and rhythm | 16 hidden units, 3 outputs | Before release |
+| Food | Shifts the swimming scores toward pellets | 43 → 32 → 14 | Live, in the app |
 
-**Open Tadpole Pond | Flexible Tail in Godot Project Manager and click Run.**
-The qualified swimmer starts immediately with motor 88 and the installed
-appended-16 chooser. The locator shows the latest two minutes of travel.
-**P** pauses or resumes, **V** switches between **Full pond** and **Follow**,
-and **H** hides or restores the left controls. Zoom with the buttons, wheel,
-pinch or + / −. **Details** shows the live model and offers **Restart**.
+**The training.** Swimming was trained with constrained PPO, a reinforcement learning method. One critic predicts reward and another predicts danger near the bank. A weight that tunes itself decides how much the danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
 
-**Latest replay** pauses the live world. Select one of the four 30-minute
-long-memory study recordings or a short skill clip. The time slider seeks
-within a recording. Replays loop by default; **Loop replay** can be turned off
-for a finite review. **Back to live** restores the same live swim. Playback of a
-research checkpoint does not install it as the live policy or demonstrate new
-learning. Live mode has no playback timer, but physical guard faults still stop
-the swimmer and are not hidden or auto-reset.
+**The live learning.** The food network starts with no effect at all. It has never seen a pellet before you drop one. A separate native program practices beside the app and hands over new weights after each round. [`live_train.cu`](tools/pond-food/live_train.cu)
 
-The live project now loads appended-feedback chooser16 and frozen rate-response
-motor88. It keeps all32 local inputs and adds three distant visitation inputs,
-initialized with zero weights before training. This pair passes12/12 two-minute
-pond cases,4/4 five-minute and4/4 thirty-minute physical tests without guard
-stops or resets. Worst/mean individual coverage rises31.88/37.90%→42.61/43.91%.
-The default start slightly declines44.93→43.77%; full pond coverage remains
-unfinished. The longest interval below6mm/s is8.14s, down from11.1s. Old choosers
-80/88 and all motor files remain preserved. Godot reproduces all3750 sampled
-states of the selected five-minute trace exactly, and the updated bundle passes
-215 rendered UI checks. See the [appended feedback results](assets/research-evidence/pond-flexible-tail-appended-coverage-v3/README.md).
+## What it can do
 
-The latest chooser continuation used1,024 CUDA worlds and128 new PPO updates
-with the unchanged novelty-weighted transport reward; it is complete and no background
-learner runs in the viewer.
-These finite calm-pond results do not guarantee infinite survival, complete
-pond coverage, other depths or currents. See [qualification and adoption](assets/research-evidence/pond-flexible-tail-reliable-chooser-v1/README.md)
-and [current AI status](docs/AI_STATUS.md). Earlier programs and their failures
-remain preserved in the research archive.
+These results are for the released swimmer, over 32 test swims without food. There were 16 starting points, each run with two random seeds. Each swim lasted a simulated day unless a bank stop ended it first.
 
-Use the [native PPO session workflow](tools/pond-flexible-tail-chooser/README.md)
-for training and full-state resume. The earlier short study launchers retain
-their closed experiment protocols.
+| | Measured |
+|:--|:--|
+| Bank stops | **6 in 693 simulated hours**, about one every 116 hours |
+| Pond explored | **93%** of the water its body fits into at its depth, on average |
+| Swimming straight | **58%** of the time, turning less than 1° per second |
 
-The native extension builds and stages with the
-[flexible-tail build target](tools/pond-flexible-tail-live/README.md).
-The older **CudaRL Frozen Live Demo** entry retains the previous body and
-its saved motor for comparison.
+A bank stop means the tadpole ran out of room at the shore and the simulation ended the swim.
 
-Earlier four-axis experiments used two residual PPO candidates that completed
-32 updates each while the
-original motor stayed frozen. Both finished at 2/16 independent turns against
-the baseline's 3/16. Their straight-swim and resting branches use the original
-motor exactly. The checks reused archived retention evidence after verifying
-that equivalence. Full swimming/resting suites were reserved for meaningful
-turn improvement, which neither candidate reached. The candidates remain
-research checkpoints. The next four-output comparison ran eight updates per
-arm in about 1.82 seconds each. Both rewards passed 2/16 turns and 0/8 sharp
-60°/90° turns. Autonomous exploration remains open. [Latest results](docs/AI_STATUS.md)
+### The perfect score that got turned down
 
-A conservative contact-rejection path preserves physical collisions and
-reports clearance bounds explicitly. Shared device queries fixed a CUDA
-module-load timeout. The full saved 512-world rollout matched its reference
-in 0.42 seconds after two separate startup and physics gates. The four-output
-path also matched its saved rollout in 2.32 seconds and completed both
-eight-update training blocks under the four-second cap.
-[GPU measurements and current limits](docs/GPU_CLEARANCE_RESULTS_2026-11-24.md) · [Motor input audit](docs/MOTOR_336_INPUT_AUDIT_2026-11-24.md) · [Earlier gentle-turn exercise](docs/POND_TURNING_HALF_SECOND_RESULTS_2026-11-24.md)
+<table>
+  <tr>
+    <td width="50%"><img src="website/dist/assets/edge-hour.svg" width="100%" alt="One hour of swimming that loops around the edge of the pond and never crosses the middle."></td>
+    <td width="50%"><img src="website/dist/assets/open-hour.svg" width="100%" alt="One hour of swimming that crosses the middle of the pond in many directions."></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Rejected.</b> No bank stops in 384 hours, because it mostly circled the edge.</td>
+    <td valign="top"><b>Released.</b> The same hour from the same start. It crosses the pond, and it sometimes stops at the bank.</td>
+  </tr>
+</table>
 
-Swim mode has no fixed playback duration. The earlier
-[untimed playback check](docs/UNTIMED_SWIM_RESULTS_2026-11-23.md) used the
-retired safety boundary. The earlier [request-interface comparison](docs/FROZEN_INTERFACE_COMPARISON_V2_RESULTS_2026-11-23.md)
-stopped before any of its 88 cases and established no winner.
+The [case study](https://cudarl.drewclark.io/case-study.html) tells the whole story, dead ends included.
 
-**Earlier November 23 comparison:** the [controlled request-interface comparison](docs/FROZEN_INTERFACE_COMPARISON_RESULTS_2026-11-23.md)
-stopped at its CPU/CUDA prerequisite after 214 controls / 2,140 substeps, before
-any of 88 main cases. Identical commands produced an angular-rate discrepancy
-just beyond the fixed tolerance. Independent stopped-data verification passed;
-there is no interface winner, motor replacement or retraining. All 10,183
-protected original files remain unchanged. Godot Details discloses the stop.
+### Learning to eat
 
-For engineering review, use the [copy-ready AI handoff](docs/AI_HANDOFF_2026-11-23.md).
-It distinguishes measured behavior, failed approaches and unrun preparation,
-including the missing bank observations and future shore-climbing requirement.
+<p align="center"><img src="docs/readme/feeding.svg" width="620" alt="Bar chart of pellets eaten in each five rounds of one 60-round practice session: 22, 6, 11, 34, 14, 13, 27, 28, 34, 36, 100 and 75."></p>
 
-**Earlier November 23 check:** the user-approved
-[requested-turn probe](docs/FROZEN_REQUEST_TURN_RESULTS_2026-11-23.md) is closed
-and independently verified. The saved motor responds to small +/-5-degree
-course changes at 7.75–7.83 mm/s. Larger requests lose speed/posture; all eight
-60/90-degree cases stop at the tilt guard. All 22 cases were measured in one
-13.71-second process, using 5,782 controls and 57,800 substeps. No weights were
-trained or replaced. Continuous pond swimming is still unqualified; the next
-learning need is sustained requested turns in the same motor. Godot Details
-discloses the measured result while keeping the existing saved swimmer.
+This is one recorded session across all 256 practice ponds. Yours will differ, and a new round can be worse than the last.
 
-**Earlier November 23 study:** the [food-free pond study](docs/CONTINUOUS_POND_RESULTS_2026-11-23.md)
-completed 64 native GPU PPO updates without a physics fault, but passed **0/16**
-sixty-second swimming starts. A sixteen-second objective rewarded behavior
-that later slowed/stalled. All prior swimming/recovery tests and 14 holding
-cases passed again. Independent evidence verification passes; the candidate
-is rejected and the qualified calm swimmer stays active. Details displays the
-verified result. No food, scripted turn or rescue was added.
+**Learning to eat can add bank stops.** We froze that network after round 60 and tested it for 15 more rounds. It ate 164 pellets and stopped at the bank once. On the same test, the swimmer without a food network ate 40 and didn’t stop. An earlier version of the food learner stopped 13 times in a similar test.
 
-The [code/design audit](docs/CONTINUOUS_POND_DESIGN_AUDIT_2026-11-23.md) holds the
-unexecuted next run: fix failure scoring and establish requested turning before
-another whole-pond lesson. Numerical preparation alone did not establish that
-the proposed controller could solve it.
+## Run the app
 
-The [turn-probe preparation](docs/FROZEN_REQUEST_TURN_PREPARATION_2026-11-23.md)
-preserves its original zero-integration checks and frozen inputs. Its one
-physical allocation is now closed; no retry or new training follows automatically.
+1. Download **TadpolePondSetup.exe** from the [v0.2.0-preview.1 release](https://github.com/life423/CudaRL-Arena/releases/tag/v0.2.0-preview.1). It is 26.9 MB, for 64-bit Windows.
+2. Run it, then open Tadpole Pond from the Start menu. The installer is unsigned, so Windows may warn about an unknown publisher.
+3. Press <kbd>1</kbd> to watch it swim. Press <kbd>2</kbd> for Feed, then click open water to drop a pellet.
 
-The [held four-axis proposal](docs/CONTINUOUS_POND_V2_PROTOCOL_2026-11-23.md)
-uses sixty-second credit and bounded depth/state feedback on all four existing
-motor outputs. Its native code is prepared with zero physical/optimizer steps;
-another physical study requires fresh explicit approval. No additional study is
-authorized by the failed run. The original data and closed budgets remain intact.
+You don’t need Python, Godot or the CUDA toolkit. **Live learning needs an NVIDIA graphics card**, and has only been tested on an RTX 5070 with driver 621.01. With CUDA turned off on that PC, the tadpole still swam and the app reported that learning had stopped. A PC without an NVIDIA card hasn’t been tested.
 
-**Previous current study:** the explicitly approved [corrected GPU current study](docs/CURRENT_SWIM_V2_RESULTS_2026-11-22.md)
-passed its fresh physics gate and completed 32 native PPO updates. Original
-current-swimming cases improved from **4/16 to 8/16**, short of the unchanged
-16/16 gate. The candidate is not qualified or installed; further withheld/current
-endurance tests did not run. The viewer keeps the qualified calm policy and
-discloses the latest result in Details. The selected 16,384-world CUDA workload
-measured about 500,294 control steps/second including evidence writes. The study
-used 89,566,320 controls and 344 Adam steps, then closed without retries or an
-extension. [The first numerical failure](docs/CURRENT_SWIM_RESULTS_2026-11-22.md)
-and all prior evidence remain preserved.
+## Build and test the source
 
-**November 22:** [learned persistent amplitude](docs/HOLD_LEARNED_AMPLITUDE_RESULTS_2026-11-22.md)
-now passes all six original and six withheld 64-second calm holds, plus both
-uninterrupted five-minute holds. Native PPO learned two amplitude-distribution
-parameters in seven updates; the initial deterministic actor failed all six holds.
-All four short swims and the same 28 long windows stayed byte-identical through
-the frozen backbone. Independent verification passes. This is calm holding from
-rest, with restricted parameter learning; moving-start braking and disturbance
-recovery remain unvalidated. Training is stopped, checkpoint 336 is preserved,
-and no production adoption follows automatically. [AI_STATUS.md](docs/AI_STATUS.md)
-records current evidence and scope. Viewer inspection is recorded or frozen
-physics, not ongoing learning.
+These commands show how the project is built and checked. The [license](LICENSE) doesn’t allow building or running the source without written permission.
 
-### Earlier milestones
+<details>
+<summary><b>What the build uses</b></summary>
+<br>
 
-The approved balanced reward-scale comparison is complete and training is stopped.
-Both arms ran exactly8updates. Gain1 lost short swimming(0/4); holding gain1/1024
-retained4/4short and28/30long windows and improved critic conditioning, but both
-passed0/6holding cases. The scaled arm still travels~8.1mm/s with~64mm drift in
-the final8s and reaches10.42degrees tilt in one case, failing the10degree limit.
-Neither candidate is accepted or installed. Checkpoint336/all prior data remain
-unchanged. [Measured results](docs/HOLD_SCALE_RESULTS_2026-11-04.md) and
-[frozen protocol](docs/HOLD_SCALE_2026-11-04.md) contain exact gates and budgets.
+- Windows and Visual Studio 2022 with the C++ tools
+- CMake 3.24 or newer
+- CUDA Toolkit 13.2 for the GPU parts, which build for RTX 50-series cards by default
+- About 3 GB of disk space, because the repository includes recorded results
 
-Training is stopped. The compatible41-input migration and exact8-update pilot are
-saved in `assets/ppo-four-axis-checkpoints/append41-hold-336to344`.
-Both same-seed replays preserve336observations/actions/critic/trajectories exactly.
-After8updates,4/4short swims and28/30long windows remain, but0/6holding cases pass:
-the creature continues~8.6mm/s and drifts~68mm in8s. Depth and10degree tilt gates
-pass; stopping/position/lane do not. Original336 remains unchanged; no adoption.
-The independent reward check found~334x cost scale, a separate learning concern.
-See [protocol and measured results](docs/APPEND41_HOLD_2026-11-04.md).
+</details>
 
-The earlier November4 position/depth-hold lesson is preserved as
-rejected in `assets/ppo-four-axis-checkpoints/position-hold-r8-336to368-rejected`.
-It completed32updates but passed0/6holding cases at every assessment and regressed
-short swimming to0/4. Low final speed was accompanied by large position/depth
-error and~120degree tilt, so this is not successful holding. Original336 remains
-unchanged. [Protocol and results](docs/POSITION_HOLD_2026-11-04.md) identify the
-new full-position input's incompatibility with the inherited policy.
-
-The earlier November4 half-rate startup trial is preserved in
-`assets/ppo-four-axis-checkpoints/startup-speed-r7-half-rate-336to352-rejected`.
-It completed16updates and improved2-4s speed, but344 still exceeds the10degree
-tilt limit (10.0813degrees);352 regresses further. Neither candidate qualifies.
-Both are rejected; no viewer adoption or new stopping run occurred. See
-[the frozen protocol and outcome](docs/STARTUP_HALF_RATE_2026-11-04.md).
-
-The sustained-depth milestone is saved in
-`assets/ppo-four-axis-checkpoints/update-336-episode64`:4/4 short swims and3/3
-64-second recovery cases pass. Both existing60-second swims hold depth, lane and
-posture;28/30 windows pass. Formal long-case acceptance is0/2 because the2–4s
-speed windows miss7.2mm/s. The earlier32s settling deadline also remains failed.
-The additional `five-minute-evaluation` record passes148/150 windows over two
-300-second frozen swims; only those same startup-speed windows fail. This is
-bounded endurance evidence, not proof of indefinite operation.
-This is not full formal motor acceptance or a runtime-installed policy.
-JSON provenance records hashes, exact protocol, results and remaining limits.
-Original288 and the converted-parent/path-scale320 milestone remain preserved.
-The first stopping trial is saved in
-`assets/ppo-four-axis-checkpoints/stopping-336to352-rejected`. It slowed after
-the zero-speed request but never stopped and regressed to0/4 short swims. Those
-checkpoints are rejected;336 remains the preserved sustained-swimming baseline.
-The subsequent startup-speed trial is preserved in
-`assets/ppo-four-axis-checkpoints/startup-speed-r7-336to352-rejected`.
-Reward7 scores horizontal speed from the first control. At the previous actor
-rate0.00025 it fixes the2-4s speed miss but exceeds the unchanged10degree tilt
-limit. Update344 passes2/4 short and1/2 long cases;352 passes0/4 and0/2.
-Both are rejected;336 remains unchanged. Original uncommitted files and hashes
-are backed up in `build/review-preservation/2026-11-04-before-startup-half-rate`.
-Unrelated Godot editor changes and earlier smooth-exploration evidence are
-preserved separately and remain outside this source checkpoint.
-[HANDOFF.md](HANDOFF.md) describes an older campaign; the current state above
-and asset provenance supersede its choice of baseline.
-Reward5 separates roll/pitch and scores depth-dependent vertical settling from
-the first control. Observation schema2 scales all three body-frame path-error
-inputs by2mm; old checkpoints retain explicit72mm scaling. Checkpoint schema4
-records that choice and rejects mismatched frozen evaluators.
-
-## Run and inspect the creature
-
-The current single Godot frontend loads the qualified saved research policy from
-`res://research_data/learned-amplitude-v1.bin`, with its matching `viewer.json`
-metadata. It starts paused; Play runs actual native physics with frozen inference.
-Swim is untimed and preserves state through Pause/resume; the supported pond
-boundary and physical checks still pause it. Rest remains a64-second check.
-Rest/Swim selection restarts the isolated task from rest, so switching is not a
-braking test. The viewer has no optimizer or background learning worker. See
-[the interface and verification guide](docs/POND_UI_REVIEW_2026-11-22.md).
-It starts in a close aerial creature view; Side view changes the angle, and
-scroll/pinch or + / - adjusts zoom. Title/status use an opaque high-contrast surface.
-
-The earlier imitation-trained controllers and dedicated supervised training paths
-were removed by user request. Missing or incompatible policies produce a usable
-error; the app does not substitute random weights, a teacher or another algorithm.
-
-The native PPO primitives live in src/rl: Gaussian sampling/log probabilities,
-clipped policy loss, GAE and minibatch gathers. Shared MLP, Adam, GEMM and critic
-loss code lives in src/nn. The ppo_motor executable trains a fresh actor/critic
-on the forward8mm/s lesson:40observations, four outputs, eight- or32-second episodes.
-There is no oscillator in this action path. Old two-output checkpoints are
-preserved as evidence and rejected by the new explicit schema. Training worlds and rollout/update buffers stay on
-the GPU; frozen evaluation uses the same motor equations on the CPU.
+**Physics and CPU tests.** No graphics card or CUDA toolkit needed. GitHub runs the same configuration on every push.
 
 ```powershell
-./tools/view-live.ps1  # verify the shipped Windows library and open the viewer
+cmake --preset cpu
+cmake --build --preset cpu
+ctest --preset cpu
 ```
 
-On Windows, import `flexible-tail-preview/project.godot` in Godot 4.4.1 Project Manager and click
-**Run**. The older `live/` project remains a fixture for the original motor
-and its regression tests. For native development, use CMake 3.24+, Visual Studio 2022 C++ tools,
-CUDA for learning and matching prebuilt Godot C++ bindings. Simulation, neural inference and learning are
-native. Offline Python utilities package evidence metadata; they are not part of
-the running creature or its learning system.
+**GPU kernels and tests.** The GPU tests are skipped if no NVIDIA card is found.
 
 ```powershell
-cmake --preset windows
+cmake --preset windows -DCUDARL_BUILD_GODOT=OFF
 cmake --build --preset release
-./build/Release/foundation_tests.exe gaussian:
-./build/Release/foundation_tests.exe ppo:
-./tools/run-ppo.ps1 -Name NEW_UNIQUE_NAME # build, zero-step checks, freeze inputs
-# Its -Run switch executes that identity only after an explicit bounded approval.
+ctest --preset release
 ```
 
-The zero-physics frontend check runs rendered, because headless Godot uses a dummy
-viewport here: `Godot_console.exe --path live --resolution 1280x720 --script
-../tests/godot/pond_ui_smoke.gd`. It tests controls with native stepping disabled.
-New physical or training runs require their own finite approved protocol; old
-budgets remain closed.
+**Swimming trainer and live food learner.**
 
-## Architecture and limitations
+```powershell
+cmake -S tools/pond-whole-pond -B build/whole-pond -G "Visual Studio 17 2022" -A x64
+cmake --build build/whole-pond --config Release --target whole_pond_stale_train
 
-One native world owner, one bridge and one scene: `live/main.tscn`. Its frontend
-is `live/main.gd`; `live/pond_world.gd` only presents native body transforms.
-HoldLabPreview owns frozen policy playback. Shared motor code lives
-in src/nn/motor and physics in src/physics. Keep training independent of Godot.
-Preserve model6, two universal joints/four axes and +/-10microN*m torque limits.
-Calm holding from rest is qualified only within the declared original, withheld
-and five-minute suites. Contact, moving-start braking, disturbance/current holding
-and arbitrary transitions remain unvalidated.
+cmake -S tools/pond-food -B build/pond-food -G "Visual Studio 17 2022" -A x64
+cmake --build build/pond-food --config Release --target food_live_train
+```
 
-Tracked historical source/assets remain recoverable through Git (a812960 and
-prior checkpoints). Unique local research results/checkpoints remain in ignored
-build/ as evidence, not runtime dependencies. Git does not save ignored evidence.
-The removal inventory is build/supervised-removal-inventory.json. The first fresh
-PPO result is pinned in assets/ppo-forward-v1:64updates,4/4four-second frozen
-forward cases, with no imported weights/examples. Provenance, fresh initial state,
-protocol and compact results accompany the checkpoint. Full ignored evidence is
-in build/ppo/fresh-forward-ppo-v1. This is a research checkpoint, not a Godot
-inference asset; it has not been installed in the viewer. Speed changes remain a
-later lesson.
+Rebuilding the full app also needs two saved training files that aren’t in this repository. The installer has everything.
 
-The historical frozen headless evaluation loaded the exact prior PPO checkpoint
-without restoring optimizers. The two60second cases use an explicit1.2x0.8m horizontal
-arena, with no wrapping or resets. First4second parity passed, but later speed,
-lane and COM-path gates failed; only2/30windows passed. The policy is therefore
-not validated for long-duration tracking. Compact evidence is long-evaluation.json
-and long-windows.csv beside the checkpoint; full control traces remain in ignored
-build/ppo/frozen-long-forward-v1. No weights changed during this check.
+**How the math is checked.** The tests compare PPO gradients with finite differences, and compare GPU networks and advantage estimates with CPU versions. They also check that repeated GPU runs match bit for bit. Start with [`test_ppo.cpp`](tests/test_ppo.cpp) and [`test_mlp_gpu.cpp`](tests/test_mlp_gpu.cpp).
 
-Follow [AGENTS.md](AGENTS.md). Preserve the original checkout, editor changes and
-personal data. Third-party notices remain in docs/third-party/.
+## Find your way around
 
-## Copyright and license
+| Folder | What’s inside |
+|:--|:--|
+| [`src/physics`](src/physics) | The body, the bending tail and the forces on it |
+| [`src/nn`](src/nn) | Matrix kernels, networks, backpropagation and the Adam optimizer |
+| [`src/rl`](src/rl) | PPO, sampling, senses and rewards |
+| [`src/godot`](src/godot) | The bridge between C++ and the Godot game engine |
+| [`tools/pond-whole-pond`](tools/pond-whole-pond) | Swimming trainer, long-swim tests and the released networks |
+| [`tools/pond-food`](tools/pond-food) | Live food learner and the app’s interface |
+| [`tools/pond-browser`](tools/pond-browser) | The browser version, compiled from the same C++ |
+| [`tests`](tests) | CPU and GPU tests |
+| [`assets/research-evidence`](assets/research-evidence) | Recorded results from earlier versions, including the ones that failed |
 
-Copyright (c) 2025-2026 Andrew Clark. All rights reserved.
+**Short on time?** Read [`gemm.cu`](src/nn/gemm.cu) for the CUDA kernels, [`whole_pond.h`](tools/pond-whole-pond/whole_pond.h) for what the tadpole senses, and [`train.cu`](tools/pond-whole-pond/train.cu) for the training loop.
 
-This is not open-source software. The code, trained weights, assets and documents
-may not be used, copied, modified, distributed, sold or used to train models
-without written permission. You may download and run the official released app for
-personal use. See [LICENSE](LICENSE). Third-party components keep their own licenses.
+## What it can’t do yet
+
+- It can’t choose to dive or climb, so it can miss food above or below it.
+- It doesn’t recover by itself after a bank stop. You restart the swim.
+- The goal is fewer than one bank stop in 1,000 hours. It isn’t there yet.
+- The browser version is for watching only. Feeding and learning need the Windows app.
+
+## License
+
+Copyright © 2025–2026 Andrew Clark. All rights reserved.
+
+This is not open-source software. The code is here to read. You may not use, copy, change or share any part of it without written permission. You may install and run the official app for personal, non-commercial use. See the [LICENSE](LICENSE) for the full terms. Third-party parts keep [their own licenses](docs/third-party).
