@@ -58,18 +58,18 @@ const repo = "https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5
 const chart = [
   '<div class="experiment">',
   '<div class="experiment-body">',
-  '<div><h3>When is a pellet worth the risk?</h3>',
-  '<p>Close calls bunch up at rounds 1, 15, 29, 43 and 57. The practice ponds restart together about every 14 rounds, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up. Move through the rounds to compare.</p>',
+  '<div><h3>Close calls come in bursts</h3>',
+  '<p>About every 14 rounds the practice ponds restart together, and swimmers can begin near the bank. From round 15 on, each burst pushed the danger weight up.</p>',
   '<figure class="results"><figcaption>Pellets eaten across all practice ponds</figcaption>',
   ...bins.map((n,i) => '<div class="bin"><span>Rounds '+(20*i+1)+'–'+(20*i+20)+'</span><svg aria-hidden="true" viewBox="0 0 '+Math.max(...bins)+' 12" preserveAspectRatio="none"><rect width="'+n+'" height="12"/></svg><strong>'+n+'</strong></div>'),
-  '</figure></div>',
+  '</figure>',
+  '<p class="trace-note">This is one recorded feeding run. It doesn’t predict how often your tadpole will eat or stop.</p></div>',
   '<div class="trace" data-trace="'+JSON.stringify(trace)+'">',
   '<div class="trace-heading"><label for="round">Danger weight</label><output for="round" id="weight"></output></div>',
   '<svg class="trend" viewBox="0 0 295 60" role="img" aria-label="Danger weight over 60 rounds, starting at '+weights[0]+' and ending at '+weights.at(-1)+'"><polyline points="'+points+'"/><circle r="3" hidden="hidden"/></svg>',
   '<input type="range" id="round" min="1" max="60" value="29" aria-label="Practice round" hidden>',
   '<div class="axis"><span>Round 1</span><span>Round 60</span></div>',
   '<output id="reading" for="round"></output></div></div>',
-  '<p>This is one feeding run, called reach2. It doesn’t predict how often your tadpole will eat or stop.</p>',
   '</div>'
 ].join('\n          ');
 const path = new URL('../website/dist/how-it-learns.html', import.meta.url);

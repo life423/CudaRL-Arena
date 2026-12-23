@@ -6,7 +6,8 @@
 .experiment h3 { font:400 1.625rem/1.25 var(--serif); letter-spacing:-.02em }
 .experiment p { max-width:74ch }
 
-.experiment-body { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:center; padding-block:.75rem 2rem }
+.experiment-body { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:start; padding-block:.75rem 0 }
+.trace-note { margin:1rem 0 0; color:#bdd2c5; font-size:.9375rem }
 .experiment-body>div { min-width:0 }
 .results { container-type:inline-size; margin:1.5rem 0 0; padding-top:1.25rem; border-top:1px solid #719187; font-size:.9375rem }
 .results strong { color:#fff }

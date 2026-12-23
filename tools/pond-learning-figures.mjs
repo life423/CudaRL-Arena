@@ -43,7 +43,11 @@ function save(name,svg) {
   const rows=load(join(swim,'day-cp2-3320-s8/traces/endurance_southwest.csv'));
   const span=225, turns=i=>rows.slice(i,i+span).filter(r=>r[4]%7!==3).length;
   const at=28425, part=rows.slice(at,at+span+1);
-  const W=720,H=510,px=392,ox=W/2,oy=H/2;
+  // The shore isn't symmetric, so the frame is fitted to it with one margin all round.
+  const px=392,margin=26, pts=shore(px,0,0).split(' ').map(s=>s.split(',').map(Number));
+  const low=k=>Math.min(...pts.map(q=>q[k])), high=k=>Math.max(...pts.map(q=>q[k]));
+  const W=Math.round(high(0)-low(0)+2*margin), H=Math.round(high(1)-low(1)+2*margin);
+  const ox=n1(margin-low(0)), oy=n1(margin-low(1));
   const p=part.map(r=>[ox+px*r[1],oy+px*r[3]]);
   const changed=part.slice(0,span).map((r,i)=>[i,r[4]%7]).filter(([,o])=>o!==3);
   assert.equal(changed.length,turns(at));
@@ -75,14 +79,14 @@ function save(name,svg) {
   });
   const paths=Array.from({length:256},(_,i)=>pieces[(i*13)%32][Math.floor(i/32)]);
   for(const [name,cols] of [['learn-ponds',32],['learn-ponds-tall',16]]) {
-    const cw=48,ch=36,R=22.5,W=cols*cw,H=256/cols*ch;
+    const cw=49,ch=35,R=25.5,W=cols*cw,H=256/cols*ch;
     save(name,['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 '+W+' '+H+'" fill="none" stroke-linejoin="round" stroke-linecap="round">',
       '<title>256 small ponds, each with a different recorded swim path</title>',
       '<defs><polygon id="p" points="'+shore(R,0,0)+'" fill="#1f5145"/></defs>',
       ...paths.map((path,i)=>{
         const cx=(i%cols+.5)*cw,cy=(Math.floor(i/cols)+.5)*ch;
         const d=path.map(r=>n1(r[1]*R)+' '+n1(r[3]*R)).join(' '), end=path.at(-1);
-        return '<g transform="translate('+cx+' '+cy+')"><use href="#p" xlink:href="#p"/><path d="M'+d+'" stroke="'+mint+'" stroke-width=".9"/><circle cx="'+n1(end[1]*R)+'" cy="'+n1(end[3]*R)+'" r="1.7" fill="'+gold+'"/></g>';
+        return '<g transform="translate('+cx+' '+cy+')"><use href="#p" xlink:href="#p"/><path d="M'+d+'" stroke="'+mint+'" stroke-width="1.35"/><circle cx="'+n1(end[1]*R)+'" cy="'+n1(end[3]*R)+'" r="2.3" fill="'+gold+'"/></g>';
       }),'</svg>',''].join('\n'));
   }
 }
