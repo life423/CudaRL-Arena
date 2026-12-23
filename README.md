@@ -15,7 +15,7 @@
   <a href="https://drewclark.io"><b>Andrew Clark’s portfolio</b></a>
 </p>
 
-Tadpole Pond is a simulated creature that learned to swim by trial and error. Drop food in the Windows app and it starts learning to eat, live, on your own graphics card.
+Tadpole Pond is a simulated creature that learned to steer and explore its pond by trial and error. Drop food in the Windows app and it starts learning to eat, live, on your own graphics card.
 
 The physics, the neural networks and the training are written from scratch in C++ and CUDA. **No Python. No PyTorch.** The training code’s only GPU library is NVIDIA’s CUDA runtime.
 
@@ -30,7 +30,7 @@ The physics, the neural networks and the training are written from scratch in C+
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="docs/readme/how-it-works-phone.svg">
-  <img src="docs/readme/how-it-works.svg" width="100%" alt="Two loops. Before release, 1,024 ponds run on one GPU: the network chooses, the body swims, and PPO updates the network from reward and danger scores. In the app, dropping a pellet starts 256 practice ponds on your NVIDIA GPU. The food network that learns there is swapped into your pond each round.">
+  <img src="docs/readme/how-it-works.svg" width="100%" alt="Two loops. Before release, 1,024 ponds run on one GPU: the network chooses, the body swims, each choice is scored, and PPO updates the network. In the app, dropping a pellet starts 256 practice ponds on your NVIDIA GPU. The food network that learns there is swapped into your pond each round.">
 </picture>
 </p>
 
@@ -42,9 +42,11 @@ The physics, the neural networks and the training are written from scratch in C+
 - **Tail motor** adjusts steering, stroke size and rhythm. It has 16 hidden units and 3 outputs.
 - **Food** shifts the swimming scores toward pellets. It has 43 inputs, 32 hidden units and 14 outputs.
 
+Under them is a basic tail beat, fitted to a simple wave and then frozen. The tail motor adjusts it.
+
 The first two were trained before release. Food is learned live, in the app.
 
-**The training.** Swimming was trained with constrained PPO, a reinforcement learning method. One critic predicts reward and another predicts danger near the bank. A weight that tunes itself decides how much the danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
+**The training.** Swimming was trained with PPO, a reinforcement learning method. One critic predicts reward. The last stage added a second critic that predicts danger near the bank, and a weight that tunes itself decides how much that danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
 
 **The live learning.** The food network starts with no effect at all. It has never seen a pellet before you drop one. A separate native program practices beside the app and hands over new weights after each round. [`live_train.cu`](tools/pond-food/live_train.cu)
 
@@ -102,7 +104,7 @@ These commands show how the project is built and checked. The [license](LICENSE)
 - Windows and Visual Studio 2022 with the C++ tools
 - CMake 3.24 or newer
 - CUDA Toolkit 13.2 for the GPU parts, which build for RTX 50-series cards by default
-- About 3 GB of disk space, because the repository includes recorded results
+- About 4 GB of disk space, because the repository includes recorded results
 
 </details>
 
@@ -134,7 +136,7 @@ cmake --build build/pond-food --config Release --target food_live_train
 
 Rebuilding the full app also needs two saved training files that aren’t in this repository. The installer has everything.
 
-**How the math is checked.** The tests compare PPO gradients with finite differences, and compare GPU networks and advantage estimates with CPU versions. They also check that repeated GPU runs match bit for bit. Start with [`test_ppo.cpp`](tests/test_ppo.cpp) and [`test_mlp_gpu.cpp`](tests/test_mlp_gpu.cpp).
+**How the math is checked.** The tests compare PPO gradients with finite differences, and compare GPU networks and advantage estimates with CPU versions. They also check that repeated GPU runs of the network code match bit for bit. Start with [`test_ppo.cpp`](tests/test_ppo.cpp) and [`test_mlp_gpu.cpp`](tests/test_mlp_gpu.cpp).
 
 ## Find your way around
 
