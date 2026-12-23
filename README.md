@@ -27,20 +27,22 @@ The physics, the neural networks and the training are written from scratch in C+
 
 ## How it works
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="docs/readme/how-it-works-phone.svg">
   <img src="docs/readme/how-it-works.svg" width="100%" alt="Two loops. Before release, 1,024 ponds run on one GPU: the network chooses, the body swims, and PPO updates the network from reward and danger scores. In the app, dropping a pellet starts 256 practice ponds on your NVIDIA GPU. The food network that learns there is swapped into your pond each round.">
 </picture>
+</p>
 
 **The body.** The tail is 52 mm long and simulated in six segments. Only the joint behind the head is powered. The rest bends passively, and the body moves because the tail moves water. [`flexible_tail.h`](src/physics/flexible_tail.h)
 
 **The brain.** Three small networks share the work:
 
-| Network | Its job | Size | Learns |
-|:--|:--|:--|:--|
-| Swimming | Picks one of seven headings and two speeds | 92 → 64 → 64 → 14 | Before release |
-| Tail motor | Adjusts steering, stroke size and rhythm | 16 hidden units, 3 outputs | Before release |
-| Food | Shifts the swimming scores toward pellets | 43 → 32 → 14 | Live, in the app |
+| Network | Its job | Size |
+|:--|:--|:--|
+| Swimming | Picks one of seven headings and two speeds. Trained before release. | 92 → 64 → 64 → 14 |
+| Tail motor | Adjusts steering, stroke size and rhythm. Trained before release. | 16 hidden units, 3 outputs |
+| Food | Shifts the swimming scores toward pellets. Learns live, in the app. | 43 → 32 → 14 |
 
 **The training.** Swimming was trained with constrained PPO, a reinforcement learning method. One critic predicts reward and another predicts danger near the bank. A weight that tunes itself decides how much the danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
 
