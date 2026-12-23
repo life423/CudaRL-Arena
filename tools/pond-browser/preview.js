@@ -45,11 +45,6 @@ let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
 // Keep the 1× floor and the separate 20/25 ms limits for explicit Play.
 const automaticFloorMs=15;
-// One slow moment is not a slow device. Frames must run late for most of about
-// three seconds, or steps stay over budget for five, before the swim stops.
-// Severe stalls (the stuck count and the worker timeout) still stop it sooner.
-const slowFrameMs=3000, slowStepMs=5000;
-let frameMs=30, over=0, probes=0;
 const fastest=12;
 const pace=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:fastest;
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
@@ -81,20 +76,16 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=stuck=clock=wall=shown=calm=over=probes=0; frameMs=30; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=0; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
   visibility();
 }
-function watch() {
-  clearTimeout(timeout);
-  timeout=setTimeout(()=>fallback(stats.ticks?'slow':'failed','worker timeout'),stats.ticks?2000:20000);
-}
 function step(count) {
   busy=true;
   lastRequest=performance.now();
-  watch();
+  timeout=setTimeout(()=>fallback(stats.ticks?'slow':'failed','worker timeout'),stats.ticks?(chosen?2000:550):20000);
   worker.postMessage(count);
 }
 function receive({data}) {
@@ -126,26 +117,15 @@ function receive({data}) {
       // The median ignores one-off hiccups while a phone warms up.
       rolling=[...probe].sort((a,b)=>a-b)[5];
       speed=pace(rolling);
-      if(!speed) {
-        // The page may still be loading, so measure up to three times.
-        if(++probes<3){probe.length=0;return;}
-        return fallback('slow','probe budget');
-      }
+      if(!speed)return fallback('slow','probe budget');
       clock=stats.ticks;
     }
   } else if(probe.length===10) {
     rolling=.9*rolling+.1*cost;
     // A quiet phone can run a step more slowly after startup. The measured
     // 11–12 ms steps still left room to paint and respond at normal speed.
-    let next=pace(rolling/1.25) || (!chosen && rolling<=automaticFloorMs ? 1 : 0);
-    if(next)over=0;
-    else {
-      // Ease to 1× at once, and stop only if that spell lasts.
-      const now=performance.now();
-      over||=now;
-      if(now-over>=slowStepMs)return fallback('slow','sustained cost');
-      next=1;
-    }
+    const next=pace(rolling/1.25) || (!chosen && rolling<=automaticFloorMs ? 1 : 0);
+    if(!next)return fallback('slow','sustained cost');
     // Slow down at once. Speed up one level only after a long spell with room
     // to spare, and wait twice as long after every slowdown.
     if(next<speed){
@@ -180,7 +160,7 @@ function animate(now) {
   clock=Math.min(clock,stats.ticks+6);
   const due=Math.floor(clock)-stats.ticks;
   if(!busy && due>0)step(due);
-  if(lastFrame && now-lastFrame<frameMs)return;
+  if(lastFrame && now-lastFrame<30)return;
   const begin=performance.now();
   // Buffer 40 ms so interpolation uses real consecutive poses.
   shown=Math.max(shown,Math.min(stats.ticks,clock-40*speed/stepMs));
@@ -200,16 +180,12 @@ function animate(now) {
   stats.visibleAt ??= performance.now();
   const elapsed=performance.now()-begin;
   const gap=lastFrame?now-lastFrame:0;
-  // Drawing may use a sixth of each frame. Add up late time; good time clears it twice as fast.
-  slow=elapsed>frameMs/6 || gap>frameMs+35?slow+Math.min(gap,250):Math.max(0,slow-2*gap);
+  slow=elapsed>5 || gap>65?slow+1:Math.max(0,slow-1);
   // A chosen swim may look rough, but must stop before the page stops responding.
   stuck=elapsed>20 || gap>150?stuck+1:Math.max(0,stuck-1);
-  if(slow>=slowFrameMs || stuck>=6) {
+  if(slow>=6 || stuck>=6) {
     const dropped=draw.dropEngine();
-    // Draw the same swim half as often before giving up on it.
-    const eased=!dropped && stuck<6 && frameMs===30;
-    if(eased)frameMs=60;
-    if(!dropped && !eased && (!chosen || stuck>=6))return fallback('slow','frame budget');
+    if(!dropped && (!chosen || stuck>=6))return fallback('slow','frame budget');
     slow=0;
     if(dropped)stuck=0;
     paint();
@@ -250,17 +226,14 @@ async function start() {
 }
 function visibility() {
   cancelAnimationFrame(request); clearTimeout(idle);
-  lastFrame=wall=over=0;
+  lastFrame=wall=0;
   if(!onscreen()) {
-    // A sleeping tab can hold back a reply. Wait for it again on return.
-    clearTimeout(timeout);
     if(!visible || document.hidden)draw?.hide();
     if(paused || drawer?.open)draw?.pause();
     if(worker)stats.state='paused';
     return;
   }
   if(worker){
-    if(busy)watch();
     if(canvas.isConnected)draw.resume();
     request=requestAnimationFrame(animate);
   } else {
