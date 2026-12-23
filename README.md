@@ -81,7 +81,7 @@ The [case study](https://cudarl.drewclark.io/case-study.html) tells the whole st
 
 This is one recorded session across all 256 practice ponds. Yours will differ, and a new round can be worse than the last.
 
-**Learning to eat can add bank stops.** We froze that network after round 60 and tested it for 15 more rounds. It ate 164 pellets and stopped at the bank once. On the same test, the swimmer without a food network ate 40 and didn’t stop. An earlier version of the food learner stopped 13 times in a similar test.
+**Learning to eat can add bank stops.** That network was then tested for 15 more rounds with learning switched off. It ate 164 pellets and stopped at the bank once. On the same test, the swimmer without a food network ate 40 and didn’t stop. An earlier version of the food learner stopped 13 times in a similar test.
 
 ## Run the app
 
