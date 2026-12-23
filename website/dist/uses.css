@@ -1,127 +1,83 @@
-/* Real-world uses page. Uses the scale and colors in styles.css and pages.css. */
-.uses { overflow:clip; border-top:1px solid var(--line) }
-.uses h3 { margin:0 0 1rem; font:400 clamp(1.75rem,2.7vw,2.5rem)/1.12 var(--serif); letter-spacing:-.03em; text-wrap:balance }
-.uses p { max-width:62ch }
-.uses figure { margin-block:0 }
-.use-pair figure { margin-inline:0 }
-.uses img { display:block; width:100%; height:auto }
-.uses figcaption,.figure-note { color:var(--muted); font-size:var(--small) }
-.takes { color:var(--muted) }
-.takes strong { color:var(--ink) }
-.use-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:0 }
-
+/* Real-world uses page. Type sizes come from styles.css and pages.css. Nothing here is
+   larger than the page title, and every section shares one pair of columns. */
 .uses-head h1 { max-width:none }
 .uses-head h1 span { white-space:nowrap }
+.native-body,.ideas-head,.ideas li,.uses-intro,.use,.uses-end { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1fr); gap:1.5rem var(--gap); align-items:start }
+.use h3,.uses-end h3 { margin:0 0 .75rem; font:400 1.625rem/1.25 var(--serif); letter-spacing:-.02em; text-wrap:balance }
+.use-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:0 }
 
 /* No Python. No PyTorch. */
 .native { padding-block:var(--section); background:var(--dark); color:#d5e2d8 }
-.native-head { display:grid; grid-template-columns:auto minmax(18rem,1fr); gap:var(--gap); align-items:end }
-.native h2 { margin:0; color:var(--paper); font:400 clamp(3.25rem,11.6vw,10.5rem)/.94 var(--serif); letter-spacing:-.055em }
-.native h2 span { display:block; color:var(--gold) }
-.native-head p:last-child,.native-foot p { margin-bottom:0 }
-.loops { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.875rem 2rem; align-items:center; margin-top:clamp(2.5rem,4.5vw,4rem) }
-.loops p { margin:0; font-weight:600 }
-.loop { display:grid; grid-template-columns:repeat(4,minmax(min-content,1fr)); margin:0; padding:0; list-style:none; font-size:var(--lead) }
-.loop li { display:flex; align-items:center; min-height:4rem; padding:.5rem clamp(.625rem,1.6vw,1.5rem); background:#c1dfcb; color:#17352e }
-.loop li+li { margin-left:3px }
-.loop li:first-child { border-radius:var(--radius) 0 0 var(--radius) }
-.loop li:last-child { border-radius:0 var(--radius) var(--radius) 0 }
-.loop .between { background:none; box-shadow:inset 0 0 0 1.5px #7d9c90; color:#d5e2d8 }
-.loops .loop-note { grid-column:2; color:#b4cabb; font-size:var(--small); font-weight:400 }
-.rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:2rem; margin:clamp(2.5rem,4.5vw,4rem) 0 0; padding-top:1.75rem; border-top:1px solid #547568 }
-.rates dt { color:var(--gold); font-weight:600 }
-.rates dd { margin:0 }
-.rates strong { display:block; margin:.375rem 0 .5rem; color:var(--paper); font:400 clamp(2.5rem,3.9vw,3.625rem)/1.05 var(--serif); letter-spacing:-.04em }
-.native-foot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem var(--gap); margin-top:2rem; color:#b4cabb }
+.native h2 { color:var(--paper); font-size:clamp(2.25rem,3.9vw,3.75rem) }
+.native h2 span { color:var(--gold); white-space:nowrap }
+.native-body>div>p:last-child { margin-bottom:0 }
+.loops { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.75rem clamp(1.5rem,3vw,3rem) }
+.loops figure { margin:0 }
+.loops figcaption { margin-bottom:.75rem; font-weight:600; text-align:center }
+.loops svg { display:block; width:100%; max-width:26rem; height:auto; margin-inline:auto; fill:#c1dfcb }
+.loops text { fill:#d5e2d8; font:400 15px var(--sans) }
+.loops .side { fill:#b4cabb }
+.loops path { fill:none; stroke-linecap:round; stroke-linejoin:round }
+.loops .edge { stroke:#7d9c90; stroke-width:1.5; stroke-dasharray:4 5 }
+.loops .tries { stroke:#55796c }
+.loops .path { stroke:var(--gold); stroke-width:2.5 }
+.loops .stop { fill:var(--dark); stroke:var(--gold); stroke-width:2.5 }
+.rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.5rem 2rem; margin:clamp(2rem,3.5vw,3rem) 0 0; padding-top:1.5rem; border-top:1px solid #547568 }
+.rates dt { color:var(--gold); font-size:var(--small); font-weight:600 }
+.rates dd { max-width:34ch; margin:0; font-size:1rem }
+.rates strong { display:block; margin:.25rem 0 .375rem; color:var(--paper); font:400 2rem/1.15 var(--serif); letter-spacing:-.03em }
+.native-foot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem var(--gap); margin-top:1.75rem; color:#b4cabb; font-size:.9375rem }
+.native-foot p { max-width:62ch; margin-bottom:0 }
 .native-foot .code-link { color:var(--paper) }
 .native-foot .code-link:hover { color:var(--gold) }
 .native a:focus-visible { outline-color:#ffe0b4 }
 
 /* Ten places it could go */
 .ideas { padding-block:var(--section); background:var(--sage) }
-.ideas-head { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:var(--gap); align-items:end; margin-bottom:clamp(2rem,4vw,3.5rem) }
-.ideas-head h2 { margin:0; font-size:clamp(2.5rem,5.4vw,5rem); line-height:1 }
-.ideas-head p { margin:0 }
-.ideas ul { margin:0; padding:0; list-style:none }
-.ideas li { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); gap:var(--gap); align-items:center; padding-block:1.25rem; border-top:1px solid #bccab5 }
-.ideas h3 { margin:0 0 .5rem; font:400 clamp(1.75rem,3vw,2.75rem)/1.08 var(--serif); letter-spacing:-.035em; text-wrap:balance }
-.ideas li p { max-width:46ch; margin:0; color:var(--muted) }
+.ideas-head { margin-bottom:clamp(1.5rem,2.6vw,2.25rem) }
+.ideas-head h2,.uses-intro h2 { margin:0 }
+.ideas-head p,.uses-intro p { max-width:66ch; margin:0 }
+.ideas ul { margin:0; padding:0; border-bottom:1px solid #bccab5; list-style:none }
+.ideas li { grid-template-columns:calc((100% - var(--gap))*.55/1.55) minmax(0,1fr) minmax(0,17rem); align-items:center; padding-block:.875rem; border-top:1px solid #bccab5 }
+.ideas li>div { display:contents }
+.ideas h3 { margin:0; font:400 1.375rem/1.25 var(--serif); letter-spacing:-.02em; text-wrap:balance }
+.ideas li p { max-width:48ch; margin:0; color:var(--muted); font-size:1rem; line-height:1.5 }
 .ideas img { display:block; width:100%; height:auto }
 
-.uses-intro { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:var(--gap); align-items:end; padding-block:var(--section) clamp(2.5rem,4vw,4rem) }
-.uses-intro h2 { margin:0; font-size:clamp(2.5rem,5.4vw,5rem); line-height:1 }
-.uses-intro p { margin:0 }
-
-/* The feature: the app itself */
-.use-live { background:#04201a; color:#d5e2d8 }
-.use-live h3 { max-width:12ch; color:var(--paper); font-size:clamp(2.25rem,4.6vw,4.25rem); line-height:1.02 }
-.use-live .takes { color:#b4cabb }
-.use-live .takes strong { color:var(--gold) }
-.live-scene { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:center }
-.live-copy { position:relative; z-index:1; grid-area:1/1/2/7; padding-block:var(--section) }
-.live-copy p { max-width:46ch }
-.live-photo { grid-area:1/5/2/13; width:calc(100% + var(--gutter)); max-width:none; -webkit-mask-image:linear-gradient(90deg,#0000 10%,#000 42%); mask-image:linear-gradient(90deg,#0000 10%,#000 42%) }
-.uses .live-photo { width:calc(100% + var(--gutter)); height:100%; min-height:36rem; object-fit:cover }
-.use-live a:focus-visible { outline-color:#ffe0b4 }
-
-/* The cars drive around their own story */
-.use-race { position:relative; margin-top:var(--section) }
-.infield { position:absolute; inset:42% 13% 15% 17%; display:flex; flex-direction:column; justify-content:center }
-.race-copy { display:grid; grid-template-columns:1.12fr 1fr; gap:2rem; font-size:1rem; line-height:1.55 }
-.race-copy p { margin-bottom:.625rem }
-
-.use-pair { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(3rem,7vw,7.5rem); align-items:start; padding-block:var(--section) }
-.use-avoid { padding-top:clamp(3rem,9vw,9rem) }
-.uses .use-pair figure { margin-bottom:1.75rem }
-.use-pair figcaption { padding-top:.75rem }
-.use-pole figcaption { display:flex; justify-content:space-between; gap:1rem }
-.use-pole figcaption span:last-child { text-align:right }
-.uses .use-avoid figure img { width:calc(100% + var(--gutter) + max(0px,(100vw - 82rem)/2 - var(--gutter))); max-width:none; border-radius:var(--radius) 0 0 var(--radius) }
-
-.use-teach { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:var(--gap); align-items:center; padding-bottom:var(--section) }
-.use-teach pre { margin:0; padding:clamp(1.25rem,2.6vw,2.25rem); overflow-x:auto; background:#04201a; color:#d5e2d8; border-radius:var(--radius); font:400 .9375rem/2 Consolas,Menlo,monospace; tab-size:2 }
+/* What it has done so far */
+.uses-intro { padding-block:var(--section) clamp(1.5rem,2.6vw,2.25rem) }
+.use-list { padding-bottom:var(--section) }
+.use { padding-block:2rem; border-top:1px solid var(--line) }
+.use figure { margin:0 }
+.use img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius) }
+.use .plate { padding:1.25rem; background:var(--sage); object-fit:contain }
+.use figcaption { margin-top:.625rem; color:var(--muted); font-size:var(--small); line-height:1.5 }
+.use-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 2.5rem; margin-bottom:.75rem }
+.use-copy p { margin:0 }
+.takes { color:var(--muted) }
+.takes strong { color:var(--ink) }
+.use-teach pre { margin:0; padding:1.25rem 1.5rem; overflow-x:auto; background:#04201a; color:#d5e2d8; border-radius:var(--radius); font:400 .875rem/1.9 Consolas,Menlo,monospace; tab-size:2 }
 .use-teach pre:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
 
-.uses-end { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:var(--gap); align-items:start; padding-bottom:var(--section) }
+.uses-end { padding-bottom:var(--section) }
 .uses-end p a { text-decoration:underline; text-underline-offset:4px }
 .uses-end p a:hover,.use-links a:hover { color:var(--rust) }
-.use-live .use-links a:hover { color:var(--gold) }
 .uses-end details { border-block:1px solid var(--line) }
 .uses-end ul { margin:0 0 1.25rem; padding-left:1.25rem }
 .uses-end li { margin-bottom:.5rem; color:var(--muted) }
 
 /* Breakpoints use em so larger text settings switch to the roomier layout too */
-@media(max-width:75em) {
-  .infield { position:static; padding-top:2rem }
-}
 @media(max-width:62.5em) {
-  .live-scene { display:flex; flex-direction:column-reverse; align-items:stretch }
-  .live-copy { margin-top:-.5rem; padding-block:0 2.5rem }
-  .live-copy p { max-width:62ch }
-  .uses .live-photo { width:calc(100% + 2*var(--gutter)); min-height:0; height:auto; margin-inline:calc(-1*var(--gutter)); aspect-ratio:16/9; -webkit-mask-image:linear-gradient(#000 86%,#0000); mask-image:linear-gradient(#000 86%,#0000) }
-}
-@media(max-width:62.5em) {
-  .native-head { grid-template-columns:minmax(0,1fr) }
-  .native h2 { font-size:clamp(3rem,16.5vw,9rem) }
+  .native-body,.use-copy { grid-template-columns:minmax(0,1fr) }
+  .ideas li { grid-template-columns:calc((100% - var(--gap))*.55/1.55) minmax(0,1fr) minmax(0,10rem) }
 }
 @media(max-width:43.75em) {
-  .ideas-head,.ideas li,.native-foot,.loops { grid-template-columns:minmax(0,1fr) }
-  .ideas-head { gap:1.25rem }
-  .ideas li { gap:1rem; padding-block:1.5rem }
-  .loops { gap:.625rem }
-  .loops .loop+p { margin-top:1rem }
-  .loops .loop-note { grid-column:1 }
-  .loop { font-size:1rem }
-  .loop li { justify-content:center; min-height:3.25rem; padding-inline:.25rem }
+  .ideas-head,.uses-intro,.use,.uses-end,.native-foot,.loops { grid-template-columns:minmax(0,1fr) }
+  .ideas li { grid-template-columns:minmax(0,1fr); gap:.375rem; padding-block:1.125rem }
+  .ideas img { margin-top:.5rem }
+  .use { gap:1.25rem }
   .use-teach pre { font-size:.8125rem }
-  .uses .live-photo { aspect-ratio:4/3; object-position:top }
-  .uses-intro,.use-pair,.use-teach,.uses-end,.race-copy { grid-template-columns:minmax(0,1fr) }
-  .uses-intro { gap:1.25rem }
-  .race-copy { gap:.75rem; font-size:var(--body) }
-  .use-pair { gap:3.75rem }
-  .use-avoid { padding-top:0 }
-  .use-teach,.uses-end { gap:1.25rem }
 }
 @media(max-width:16em) {
-  .uses-head h1 span { white-space:normal }
+  .uses-head h1 span,.native h2 span { white-space:normal }
 }
