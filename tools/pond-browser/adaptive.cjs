@@ -55,10 +55,27 @@ const cases={
   async slow4(t) {
     await t.slow(4); await t.open(); await t.live();
   },
-  async slow22(t) {
-    await t.slow(22); await t.open();
-    await t.still('too slow on this device');
+  // 18 ms is over every automatic limit and under the 20 ms that Play allows.
+  async slow18ms(t) {
+    await t.slow(1,18); await t.open('','?test=phone');
+    await t.stops(6000);
+    assert.equal((await t.stats()).reason,'probe budget');
     await t.play.tap(); await t.live('1×');
+  },
+  // Around 9 ms a step. One start-up reading within 8 ms is enough to begin at
+  // 2×, and 9.5 ms steps then keep swimming with frames on time, for about a
+  // quarter of one core. Without such a reading the picture stays still.
+  async borderline(t) {
+    const cost='i<=21?8.9:i<=31?6.7:9.5';
+    await t.worker(spend(cost,cost)); await t.open('','?test=phone'); await t.live('2×');
+    await t.page.waitForTimeout(6000); await t.live('2×');
+    const s=await t.stats(), gaps=s.intervals.slice().sort((a,b)=>a-b);
+    assert.equal(s.reason,undefined); assert.equal(s.frameMs,30);
+    assert(gaps[gaps.length>>1]<=50,'median gap '+gaps[gaps.length>>1]);
+    await t.worker(spend('9','9')); await t.open('','?test=phone');
+    await t.stops(4000);
+    const still=await t.stats();
+    assert.equal(still.reason,'probe budget'); assert.equal(still.ticks,31);
   },
   async impossible(t) {
     await t.worker(fake('100')); await t.open();
@@ -292,7 +309,7 @@ async function run(browser,name) {
       await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.querySelector('.image-mat').scrollIntoView({block:'center'});});
     },
     async worker(reply) {await page.unroute('**/worker.js');await page.route('**/worker.js',r=>r.fulfill(reply));},
-    async slow(rate) {await page.route('**/worker.js',async r=>r.fulfill(js(slowWorker(await (await r.fetch()).text(),rate))));},
+    async slow(rate,ms) {await page.route('**/worker.js',async r=>r.fulfill(js(slowWorker(await (await r.fetch()).text(),rate,ms))));},
     status:(text,timeout)=>page.waitForFunction(x=>document.querySelector('.swim-status').textContent===x,text,{timeout}),
     captions:()=>page.evaluate(()=>captions),
     // Needs ?test= in the address.
