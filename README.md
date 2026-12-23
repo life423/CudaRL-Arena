@@ -44,7 +44,7 @@ The physics, the neural networks and the training are written from scratch in C+
 
 Under them is a basic tail beat, fitted to a simple wave and then frozen. The tail motor adjusts it.
 
-The first two were trained before release. Food is learned live, in the app.
+The first two networks were trained before release. Food is learned live, in the app.
 
 **The training.** Swimming was trained with PPO, a reinforcement learning method. One critic predicts reward. The last stage added a second critic that predicts danger near the bank, and a weight that tunes itself decides how much that danger counts. [`train.cu`](tools/pond-whole-pond/train.cu)
 
