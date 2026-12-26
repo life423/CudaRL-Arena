@@ -1,3 +1,25 @@
+// One button steps through the speeds this device can keep up with.
+export function speedControl(mat,choose) {
+  const el=document.createElement('button'), value=document.createElement('span'), word=document.createElement('span');
+  let steps=[];
+  el.type='button';
+  el.className='swim-speed';
+  el.title='Change swim speed';
+  word.className='swim-speed-word';
+  word.textContent=' speed';
+  el.append(value,word);
+  mat.append(el);
+  return {
+    show(speed,most) {
+      steps=[...[1,3,6,12].filter(s=>s<most),most];
+      value.textContent=speed+'×';
+      el.disabled=steps.length<2;
+      el.setAttribute('aria-label','Change swim speed. Now '+speed+' times real speed');
+      el.onclick=()=>choose(steps.find(s=>s>speed)??steps[0]);
+    },
+    remove(){el.remove()}
+  };
+}
 // Camera magnification is independent of the simulation clock.
 const levels=[1,1.5,2,3,4,6,8];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

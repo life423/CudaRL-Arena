@@ -1,4 +1,4 @@
-import {zoomControls} from './controls.js';
+import {zoomControls,speedControl} from './controls.js';
 
 const mat=document.querySelector('.image-mat');
 const caption=document.querySelector('.hero-figure figcaption');
@@ -31,18 +31,22 @@ if(mode) {
   stats.cost=[]; stats.paint=[]; stats.intervals=[]; stats.roundTrip=[];
   stats.maxBatch=0; stats.decisionJumps=0;
 }
-let visible=false, paused=false, worker, draw, request, timeout, idle, removeZoom;
+let visible=false, paused=false, worker, draw, request, timeout, idle, removeZoom, dial;
 let lastFrame, lastRequest, busy=false, failed=false;
 let rolling=0, slow=0, stuck=0;
 const probe=[], history=[];
 const stepMs=80;
 // Start close enough to see the tail bend, and closer on touch-first screens.
 // Choose once so a resize never changes the visitor's camera setting.
-const initialZoom=matchMedia('(pointer: coarse) and (hover: none)').matches?3:2;
+const touch=matchMedia('(pointer: coarse) and (hover: none)').matches;
+const initialZoom=touch?3:2;
 // Draw sharply on big screens. Drop to the lighter size before halving the rate.
 const light=840;
-let sharp=initialZoom===2?1280:light;
-let speed=8, clock=0, wall=0, shown=0, zoom=initialZoom;
+let sharp=touch?light:1280;
+// The real tail beats about once a second. A big picture starts at a calm 3×.
+// The visitor can change this limit; a slow device may stay below it.
+let limit=touch?12:3;
+let speed=Math.min(8,limit), clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Keep the 8 ms automatic startup gate. A 2× start at its upper edge costs
 // about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
@@ -61,8 +65,8 @@ const spikeMs=50, spikeEvery=10000, spikeCap=150;
 const fullAfterMs=20000;
 let frameMs=30, over=0, probes=0, measured=false, began=0;
 let spiked=-spikeEvery, smooth=0, fullAfter=fullAfterMs;
-const fastest=12;
-const pace=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:fastest;
+const able=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:12;
+const pace=cost=>Math.min(able(cost),limit);
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function say(text) {
   if(note.textContent!==text)note.textContent=text;
@@ -80,7 +84,7 @@ function fallback(why,reason=why) {
   stats.reason=reason; stats.state='photo';
   clearTimeout(timeout); clearTimeout(idle); cancelAnimationFrame(request);
   worker?.terminate(); worker=null;
-  removeZoom?.(); draw?.dispose(); canvas.remove(); draw=null;
+  removeZoom?.(); dial?.remove(); draw?.dispose(); canvas.remove(); draw=null;
   canvas.width=canvas.height=0;
   guide.textContent=stillGuide;
   photo.removeAttribute('aria-hidden');
@@ -92,7 +96,7 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=stuck=clock=wall=shown=calm=over=probes=began=smooth=0; measured=false; spiked=-spikeEvery; fullAfter=fullAfterMs; frameMs=30; lastFrame=0; speed=8; zoom=initialZoom; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=over=probes=began=smooth=0; measured=false; spiked=-spikeEvery; fullAfter=fullAfterMs; frameMs=30; lastFrame=0; speed=Math.min(8,limit); zoom=initialZoom; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
@@ -165,16 +169,20 @@ function receive({data}) {
     // Slow down at once. Speed up one level only after a long spell with room
     // to spare, and wait twice as long after every slowdown.
     if(next<speed){
-      speed=next; calm=0; hold*=2;
-      draw.speed(speed);
+      hold*=2;
+      setSpeed(next);
     } else if(pace(rolling*1.25)>speed){
       calm+=poses.length*stepMs/speed;
       if(calm>=hold){
-        speed=Math.min(speed*2,fastest); calm=0;
-        draw.speed(speed);
+        setSpeed(Math.min(speed*2,limit));
       }
     } else calm=0;
   }
+}
+function setSpeed(value) {
+  speed=value; calm=0;
+  draw.speed(speed);
+  dial.show(speed,able(rolling));
 }
 function paint() {
   const at=Math.max(0,history.length-1-(stats.ticks-shown));
@@ -198,16 +206,18 @@ function animate(now) {
   if(!busy && due>0)step(due);
   if(lastFrame && now-lastFrame<frameMs)return;
   const begin=performance.now();
-  // Buffer 40 ms so interpolation uses real consecutive poses.
-  shown=Math.max(shown,Math.min(stats.ticks,clock-40*speed/stepMs));
+  // Stay 40 ms behind so interpolation uses real consecutive poses, and at least
+  // two steps, or a calm swim would hold still while it waits for the next one.
+  shown=Math.max(shown,Math.min(stats.ticks,clock-Math.max(2,40*speed/stepMs)));
   if(!canvas.isConnected) {
     // Keep a pressed Play button in place so it does not lose focus.
     mat.insertBefore(canvas,button.isConnected?button:null);
-    draw.speed(speed);
     photo.setAttribute('aria-hidden','true');
     button.textContent='Pause swim';
     button.removeAttribute('aria-disabled');
     if(!button.isConnected)mat.append(button);
+    dial=speedControl(mat,value=>{limit=value;setSpeed(Math.min(value,Math.max(1,able(rolling))));});
+    setSpeed(speed);
     removeZoom=zoomControls(mat,value=>{zoom=value;if(draw)paint()},initialZoom);
   }
   paint();
