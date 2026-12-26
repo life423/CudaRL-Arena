@@ -138,9 +138,9 @@ const cases={
   // Only offer what the device can keep up with, and never pass the choice.
   async speedLimits(t) {
     const dial=t.page.locator('.swim-speed');
-    await t.worker(fake('1.5')); await t.open(); await t.live('4×');
-    for(const next of [1,3,4]){await dial.tap(); await t.live(next+'×');}
-    await t.worker(fake('.3')); await t.open(); await t.live('12×');
+    await t.worker(fake('1.5')); await t.open(); await t.live('3×');
+    for(const next of [4,1,3]){await dial.tap(); await t.live(next+'×');}
+    await t.worker(fake('.3')); await t.open(); await t.top(12);
     await dial.tap(); await t.live('1×');
     await t.page.waitForTimeout(12000); await t.live('1×');
     await t.worker(fake('i<=11?5:12')); await t.open(); await t.live('1×');
@@ -229,11 +229,11 @@ const cases={
   // step, one late reply and a burst of late frames must all keep swimming at
   // the same speed and the full frame rate.
   async briefTrouble(t) {
-    await t.worker(fake('i<=11?30:i===40?400:.5')); await t.open('','?test=phone'); await t.live('12×');
+    await t.worker(fake('i<=11?30:i===150?400:.5')); await t.open('','?test=phone'); await t.top(12);
     await t.page.waitForTimeout(3000); await t.live('12×');
     assert((await t.stats()).cost.includes(400));
-    await t.worker(spend('.5','i===40?1200:0'));
-    await t.open('','?test=phone'); await t.live('12×'); await t.page.waitForTimeout(4000); await t.live('12×');
+    await t.worker(spend('.5','i===150?1200:0'));
+    await t.open('','?test=phone'); await t.top(12); await t.page.waitForTimeout(4000); await t.live('12×');
     assert((await t.stats()).roundTrip.some(x=>x>=1200));
     await t.page.evaluate(()=>{const begun=performance.now();
       const id=setInterval(()=>{const now=performance.now();if(now-begun>1500)clearInterval(id);
@@ -246,10 +246,18 @@ const cases={
     await t.live('12×');
   },
   async download(t) {
-    await t.page.route('**/swim.wasm',r=>r.abort()); await t.open();
+    await t.page.route('**/swim.wasm*',r=>r.abort()); await t.open();
     await t.still('the swim couldn’t load');
-    await t.page.unroute('**/swim.wasm');
+    await t.page.unroute('**/swim.wasm*');
     await t.play.tap(); await t.live();
+  },
+  // Without the zipped copy, or with a damaged one, the plain file still works.
+  async plainFile(t) {
+    let plain=0;
+    await t.page.route('**/swim.wasm',r=>{plain++;return r.continue();});
+    await t.page.route('**/swim.wasm.gz',r=>r.fulfill({status:404})); await t.open(); await t.live();
+    await t.page.route('**/swim.wasm.gz',r=>r.fulfill({body:'not zipped'})); await t.open(); await t.live();
+    assert.equal(plain,2);
   },
   async module(t) {
     await t.page.route('**/scene.js',r=>r.abort()); await t.open();
@@ -258,15 +266,15 @@ const cases={
     await t.play.tap(); await t.live();
   },
   async late(t) {
-    await t.page.route('**/swim.wasm',async r=>{await new Promise(f=>setTimeout(f,5000));await r.continue();});
+    await t.page.route('**/swim.wasm*',async r=>{await new Promise(f=>setTimeout(f,5000));await r.continue();});
     await t.open();
     await t.status('Loading the swim…',600);
     await t.live();
   },
   async limits(t) {
-    for(const [cost,speed] of [[.6,12],[.61,8],[1,8],[2,4],[4,2],[6.42,2],[8,2],[8.1,0],['(i===4?30:.5)',12]]) {
+    for(const [cost,speed] of [[.59,12],[.61,8],[1,8],[2,4],[4,2],[6.42,2],[8,2],[8.1,0],['(i===4?30:.5)',12]]) {
       await t.worker(fake(cost)); await t.open();
-      if(speed)await t.live(speed+'×'); else await t.still('too slow on this device');
+      if(speed)await t.top(speed); else await t.still('too slow on this device');
     }
   },
   // Reported milliseconds only. The first very slow step is ignored. After a
@@ -287,26 +295,27 @@ const cases={
     await t.still('the swim stopped');
   },
   async stopped(t) {
-    await t.worker(fake('i>90?-1:.3')); await t.open(); await t.live('12×');
+    await t.worker(fake('i>150?-1:.3')); await t.open(); await t.top(12);
     await t.page.locator('.swim-zoom button').nth(2).focus();
     await t.still('the swim stopped');
     assert.equal(await t.focused(),'Play swim');
   },
   async motionOff(t) {
-    await t.worker(fake('.3')); await t.open(); await t.live('12×');
+    await t.worker(fake('.3')); await t.open(); await t.live('3×');
     await t.page.emulateMedia({reducedMotion:'reduce'});
     await t.still('reduced motion is on');
   },
-  // 3 ms steps, then fast ones: up one level after ten calm seconds, not before.
+  // 3 ms steps, then fast ones: back to the calm start after ten calm seconds, not before.
   async recovery(t) {
     await t.worker(fake('i<40?3:.3')); await t.open(); await t.live('2×');
     const begun=Date.now();
-    await t.status('Live · 4× speed',25000);
+    await t.status('Live · 3× speed',25000);
     assert(Date.now()-begun>9000);
   },
   async fastestRecovery(t) {
-    await t.worker(fake('i<50?.9:.3')); await t.open(); await t.live('8×');
-    await t.status('Live · 12× speed',18000);
+    await t.worker(fake('i<150?.3:i<250?.9:.3')); await t.open(); await t.top(12);
+    await t.status('Live · 8× speed',9000);
+    await t.status('Live · 12× speed',30000);
   },
   // Costs that wander across a limit must not make the pace jump about.
   async steady(t) {
@@ -361,6 +370,11 @@ async function run(browser,name) {
         return draw.apply(this,a);
       };
     },ms),
+    // Start calm, then step up to the fastest speed this device can keep up with.
+    async top(speed) {
+      await t.live(Math.min(speed,3)+'×');
+      for(const next of [...[6].filter(s=>s<speed),speed])if(speed>3){await page.locator('.swim-speed').tap(); await t.live(next+'×');}
+    },
     // Too slow, and within the time allowed.
     async stops(timeout) {
       await t.status(still+'too slow on this device',timeout);

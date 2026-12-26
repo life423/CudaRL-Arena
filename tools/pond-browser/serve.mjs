@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {withSwimmer} from './hero.mjs';
 import {extname} from 'node:path';
+import {gzipSync} from 'node:zlib';
 const root = 'website/dist/';
 const routes = new Map();
 for (const name of ['assets/stroke.svg','assets/course.svg','assets/navigation.svg','styles.css','learning.css','app.js','assets/mark.svg','assets/pond.png'])
@@ -21,6 +22,10 @@ createServer((req,res)=>{
       const html = withSwimmer(readFileSync(root+'index.html','utf8'),'');
       res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
       return res.end(html);
+    }
+    if (path === '/swim.wasm.gz') {
+      res.writeHead(200,{...headers,'Content-Type':'application/octet-stream'});
+      return res.end(gzipSync(readFileSync(routes.get('/swim.wasm'))));
     }
     if (!routes.has(path)) {res.writeHead(404); return res.end();}
     const body=readFileSync(routes.get(path));

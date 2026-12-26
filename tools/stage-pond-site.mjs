@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync,cpSync,mkdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import './check-pond-release.mjs';
 import {withSwimmer} from './pond-browser/hero.mjs';
@@ -48,6 +49,8 @@ for(const name of ['pond.webp','still.webp','heads.webp'])
   cpSync(join('build/pond-browser/capture',name),join(swim,name));
 for(const name of ['swim.js','swim.wasm','pond.wasm','pond.js','pond.pck','pond.audio.worklet.js','pond.audio.position.worklet.js'])
   cpSync(join('build/pond-browser',name),join(swim,name));
+// The host sends WebAssembly uncompressed, so publish a zipped copy beside it.
+writeFileSync(join(swim,'swim.wasm.gz'),gzipSync(wasm,{level:9}));
 const configPath=join(output,'staticwebapp.config.json');
 const config=JSON.parse(readFileSync(configPath));
 const csp=config.globalHeaders['Content-Security-Policy'];

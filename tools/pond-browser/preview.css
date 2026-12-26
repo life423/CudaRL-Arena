@@ -1,7 +1,7 @@
 /* Let longer pause labels wrap beside the fixed-size zoom targets. */
 .hero-figure { container-type:inline-size }
 .image-mat { position:relative; aspect-ratio:4/3; display:flex; justify-content:space-between; align-items:flex-end; gap:8px; padding:min(.875rem,14px) }
-.image-mat img { position:absolute; inset:0; transform:scale(2); filter:brightness(1.45) saturate(1.1) }
+.image-mat img { position:absolute; inset:0; transform:scale(2); filter:brightness(1.45) }
 @media(pointer:coarse) and (hover:none) { .image-mat img { transform:scale(3) } }
 .image-mat canvas,.godot-view { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border:0 }
 .godot-view { opacity:0 }
