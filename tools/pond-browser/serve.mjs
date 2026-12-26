@@ -24,7 +24,8 @@ createServer((req,res)=>{
       return res.end(html);
     }
     if (path === '/swim.wasm.gz') {
-      res.writeHead(200,{...headers,'Content-Type':'application/octet-stream'});
+      // Label it as the live host does, so the browser unzips it.
+      res.writeHead(200,{...headers,'Content-Type':'application/wasm','Content-Encoding':'gzip'});
       return res.end(gzipSync(readFileSync(routes.get('/swim.wasm'))));
     }
     if (!routes.has(path)) {res.writeHead(404); return res.end();}

@@ -2,6 +2,7 @@
 // PW may point at an installed Playwright and CHROME at an installed browser. Pass case names to run only those.
 const {chromium}=require(process.env.PW || 'playwright');
 const assert=require('node:assert/strict');
+const {gzipSync}=require('node:zlib');
 const fs=require('node:fs');
 const {slowWorker}=require('./slow-worker.cjs');
 const root='http://127.0.0.1:43762/';
@@ -258,6 +259,16 @@ const cases={
     await t.page.route('**/swim.wasm.gz',r=>r.fulfill({status:404})); await t.open(); await t.live();
     await t.page.route('**/swim.wasm.gz',r=>r.fulfill({body:'not zipped'})); await t.open(); await t.live();
     assert.equal(plain,2);
+  },
+  // One small download is enough, whether the browser or the page unzips it.
+  async zippedFile(t) {
+    let plain=0, zipped=0;
+    await t.page.route('**/swim.wasm',r=>{plain++;return r.continue();});
+    await t.page.route('**/swim.wasm.gz',r=>{zipped++;return r.continue();}); await t.open(); await t.live();
+    const wasm=await (await t.page.request.get(root+'swim.wasm')).body();
+    await t.page.route('**/swim.wasm.gz',r=>{zipped++;return r.fulfill({contentType:'application/octet-stream',body:gzipSync(wasm)});});
+    await t.open(); await t.live();
+    assert.deepEqual([plain,zipped],[0,2]);
   },
   async module(t) {
     await t.page.route('**/scene.js',r=>r.abort()); await t.open();

@@ -7,7 +7,13 @@ async function unzipped() {
   try {
     const reply=await fetch('swim.wasm.gz');
     if(!reply.ok)return {};
-    return {wasmBinary:await new Response(reply.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+    let bytes=await reply.arrayBuffer();
+    // The live host labels the file so the browser unzips it. Others leave it zipped.
+    if(new Uint8Array(bytes)[0]===0x1f)
+      bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    // WebAssembly always starts with these four bytes.
+    if(new DataView(bytes).getUint32(0)!==0x0061736d)return {};
+    return {wasmBinary:bytes};
   } catch {return {};}
 }
 // Start loading at once, alongside the pictures.
