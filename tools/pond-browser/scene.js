@@ -1,6 +1,8 @@
 // Orthographic Full pond camera from flexible_tail_preview.gd.
 const angle=Math.hypot(1.4,1);
 const asset=name=>new URL(name,import.meta.url).href;
+// Half the tail's drawn width at each point of its spine, in meters.
+const fin=[.0012,.0019,.0025,.0025,.002,.0012,.0002];
 const clamp=(value,limit)=>Math.max(-limit,Math.min(limit,value));
 
 // Isolate WebGL input from the page. The lightweight view stays visible
@@ -91,10 +93,16 @@ function godotView(canvas) {
 }
 
 export async function createScene(canvas) {
-  const bed=new Image(), heads=new Image();
-  bed.src=asset('pond.webp');
+  const photo=new Image(), heads=new Image();
+  photo.src=asset('pond.webp');
   heads.src=asset('heads.webp');
-  await Promise.all([bed.decode(),heads.decode()]);
+  await Promise.all([photo.decode(),heads.decode()]);
+  // Brighten the pond once, to match the still picture. Browsers without filters keep it darker.
+  const bed=document.createElement('canvas');
+  bed.width=photo.naturalWidth;bed.height=photo.naturalHeight;
+  const wash=bed.getContext('2d',{alpha:false});
+  wash.filter='brightness(1.45) saturate(1.1)';
+  wash.drawImage(photo,0,0);
   const ctx=canvas.getContext('2d',{alpha:false});
   const godot=godotView(canvas);
   const trail=[], p=new Float32Array(31);
@@ -132,17 +140,27 @@ export async function createScene(canvas) {
       ctx.lineTo(x(trail[i][0]),y(trail[i][1],p[29]));ctx.stroke();
     }
     ctx.globalAlpha=1;
-    // Preserve the sampled spine at any magnification. Godot renders the full mesh.
-    for(let i=3;i<21;i+=3){
-      ctx.strokeStyle='#8bc7ac';
-      ctx.lineWidth=Math.max(.85,s*.003*(1-(i-3)/21));
-      ctx.beginPath();ctx.moveTo(x(p[i]),y(p[i+2],p[i+1]));
-      ctx.lineTo(x(p[i+3]),y(p[i+5],p[i+4]));ctx.stroke();
+    // One tapered fin through the sampled spine. Godot renders the full mesh.
+    const spine=[], left=[], right=[];
+    for(let i=3;i<=21;i+=3)spine.push([x(p[i]),y(p[i+2],p[i+1])]);
+    for(let i=0;i<fin.length;i++){
+      const a=spine[Math.max(0,i-1)],b=spine[Math.min(fin.length-1,i+1)];
+      const length=Math.hypot(b[0]-a[0],b[1]-a[1])||1,wide=Math.max(.4,s*fin[i])/length;
+      const dx=(a[1]-b[1])*wide,dy=(b[0]-a[0])*wide;
+      left.push([spine[i][0]+dx,spine[i][1]+dy]);right.unshift([spine[i][0]-dx,spine[i][1]-dy]);
     }
+    ctx.fillStyle='#7cc7a2';
+    ctx.beginPath();ctx.moveTo(...left[0]);
+    for(const side of [left,right]){
+      ctx.lineTo(...side[0]);
+      for(let i=1;i<side.length-1;i++)ctx.quadraticCurveTo(...side[i],(side[i][0]+side[i+1][0])/2,(side[i][1]+side[i+1][1])/2);
+      ctx.lineTo(...side.at(-1));
+    }
+    ctx.closePath();ctx.fill();
     const a=(64+Math.round(Math.atan2(p[2]-p[5],p[0]-p[3])*32/Math.PI))%64;
     const r=s*.015,tile=heads.naturalWidth/8;
     ctx.drawImage(heads,a%8*tile,Math.floor(a/8)*tile,tile,tile,x(p[0])-r,y(p[2],p[1])-r,2*r,2*r);
-    if(span>=72){
+    if(span>=80){
       const radius=Math.max(10,w*13.8/720,.023*s);
       ctx.strokeStyle='#ffe197';ctx.lineWidth=Math.max(1.4,w/500);
       ctx.beginPath();ctx.ellipse(x(p[28]),y(p[30],p[29]),radius,radius*1.4/angle,0,0,2*Math.PI);ctx.stroke();

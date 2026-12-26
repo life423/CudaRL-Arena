@@ -119,6 +119,16 @@ const cases={
     assert.equal(s.frameMs,60);
     assert(gaps[50]>=55 && gaps[50]<=100,'median gap '+gaps[50]);
   },
+  // Big screens start with a sharper picture. It goes first, before the rate.
+  async sharpFirst(t) {
+    const longest=()=>t.page.evaluate(()=>{const c=document.querySelector('.image-mat canvas');return Math.max(c.width,c.height);});
+    await t.drawing(4); await t.worker(fake('.3')); await t.open('','?test=desktop'); await t.live();
+    assert.equal(await longest(),1280);
+    await t.page.waitForFunction(()=>document.querySelector('.image-mat canvas').width===840,null,{timeout:6000});
+    assert.equal((await t.stats()).frameMs,30);
+    await t.rate(60,6000); await t.live();
+    assert.equal(await longest(),840);
+  },
   // After a good stretch the full rate returns. The next wait is twice as long.
   async fullRate(t) {
     await t.drawing(4); await t.worker(fake('.3')); await t.open('','?test=phone'); await t.live();
@@ -288,7 +298,7 @@ for(const api of ['WebAssembly','Worker','IntersectionObserver','ResizeObserver'
     await t.idleStill('this browser can’t run the swim',0);
   };
 async function run(browser,name) {
-  const context=await browser.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true});
+  const context=await browser.newContext(name==='sharpFirst'?{viewport:{width:1440,height:900}}:{viewport:{width:412,height:915},hasTouch:true,isMobile:true});
   const page=await context.newPage(), requests=[], errors=[];
   page.setDefaultTimeout(9000);
   page.on('request',r=>requests.push(new URL(r.url()).pathname));

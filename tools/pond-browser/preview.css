@@ -1,17 +1,19 @@
 /* Let longer pause labels wrap beside the fixed-size zoom targets. */
 .hero-figure { container-type:inline-size }
 .image-mat { position:relative; aspect-ratio:4/3; display:flex; justify-content:space-between; align-items:flex-end; gap:8px; padding:min(.875rem,14px) }
-.image-mat img { position:absolute; inset:0 }
+.image-mat img { position:absolute; inset:0; transform:scale(2); filter:brightness(1.45) saturate(1.1) }
+@media(pointer:coarse) and (hover:none) { .image-mat img { transform:scale(3) } }
 .image-mat canvas,.godot-view { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; border:0 }
 .godot-view { opacity:0 }
 .godot-view.ready { opacity:1 }
 body:has(>canvas:only-of-type) { margin:0; overflow:hidden }
 body>canvas { width:100vw; height:100vh; display:block }
 .engine,.image-mat button { font:600 .9375rem var(--sans); min-height:44px; cursor:pointer; touch-action:manipulation }
-.engine { padding:0 1rem; background:none; border:1px solid #8ba38b; border-radius:.4375rem; color:var(--ink) }
-.engine:hover { background:var(--sage) }
-.engine:disabled { color:var(--muted); cursor:default; background:none }
-.swim-zoom,.swim-toggle { position:relative; border:1px solid #b2d6bc; border-radius:.4375rem; background:#173e36f5; color:var(--paper) }
+.engine { padding:0 1rem; background:none; border:1px solid #719187; border-radius:.4375rem; color:var(--paper) }
+.engine:hover { background:#24574b }
+.engine:disabled { color:#a9c0b4; cursor:default; background:none }
+/* Above the edge fade. */
+.swim-zoom,.swim-toggle { position:relative; z-index:1; border:1px solid #b2d6bc; border-radius:.4375rem; background:#173e36f5; color:var(--paper) }
 .swim-toggle { min-width:0; padding:0 1rem }
 .image-mat .swim-toggle[aria-disabled] { cursor:default }
 .swim-zoom { flex:none; display:flex; align-items:center }
@@ -21,11 +23,11 @@ body>canvas { width:100vw; height:100vh; display:block }
 .swim-zoom button:nth-child(2):disabled { color:var(--paper) }
 .image-mat button:enabled:hover { background:#24574b }
 .image-mat button:focus-visible { outline:3px solid #ffe0b4; outline-offset:-3px }
-.engine:focus-visible { outline:3px solid #ad5609; outline-offset:2px }
+.engine:focus-visible { outline:3px solid #ffe0b4; outline-offset:2px }
 /* Status, its explanation and the view switch read as one caption. */
 .hero-figure figcaption { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 1.5rem; min-height:4.5rem }
-.swim-status { grid-area:1/1; display:flex; align-items:center; gap:.5rem; color:var(--ink); font-size:1rem; font-weight:600 }
-.hero-figure figcaption:has(.engine) .swim-status::before { content:''; width:.5rem; height:.5rem; background:#286552; border-radius:50% }
+.swim-status { grid-area:1/1; display:flex; align-items:center; gap:.5rem; color:var(--paper); font-size:1rem; font-weight:600 }
+.hero-figure figcaption:has(.engine) .swim-status::before { content:''; width:.5rem; height:.5rem; background:#8be0b3; border-radius:50% }
 .engine { grid-area:1/2/3/3 }
 .watch-guide { grid-area:2/1; max-width:58ch; margin:0; font-size:.9375rem; line-height:1.5 }
 @media(max-width:900px) {
