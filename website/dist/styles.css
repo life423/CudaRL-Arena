@@ -87,7 +87,8 @@ html:has(#nav-drawer[open]) { overflow:hidden }
 .hero a:focus-visible { outline-color:#ffe0b4 }
 .download-note { margin:.875rem 0 0; color:#a9c0b4; font-size:var(--small) }
 .hero-figure { margin:0 calc(var(--gutter)*-.5) 0 0; min-width:0 }
-.image-mat { position:relative; overflow:hidden; background:var(--deep); aspect-ratio:4/3 }
+/* Clip, so nothing can scroll the enlarged picture out of place. */
+.image-mat { position:relative; overflow:hidden; overflow:clip; background:var(--deep); aspect-ratio:4/3 }
 .image-mat img { display:block; width:100%; height:100%; object-fit:cover }
 .image-mat::after { content:''; position:absolute; inset:-1px; pointer-events:none; background:radial-gradient(closest-side,transparent 72%,var(--deep) 99%) }
 .hero-figure figcaption { padding-top:.5rem; color:#a9c0b4; font-size:var(--small) }
