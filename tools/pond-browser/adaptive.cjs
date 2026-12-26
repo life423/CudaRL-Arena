@@ -119,6 +119,33 @@ const cases={
     assert.equal(s.frameMs,60);
     assert(gaps[50]>=55 && gaps[50]<=100,'median gap '+gaps[50]);
   },
+  // Desktop starts at 3× however fast it is. The button steps through the speeds.
+  async calmDesktop(t) {
+    const dial=t.page.locator('.swim-speed');
+    await t.worker(fake('.3')); await t.open('','?test=desktop'); await t.live('3×');
+    const begun=await t.stats(), at=Date.now();
+    await t.page.waitForTimeout(4000);
+    const rate=((await t.stats()).ticks-begun.ticks)*80/(Date.now()-at);
+    assert(rate>2.6 && rate<3.4,'measured '+rate);
+    for(const next of [6,12,1,3]){await dial.click(); await t.live(next+'×');assert.equal(await dial.innerText(),next+'× speed');}
+    await dial.focus(); await t.page.keyboard.press('Enter'); await t.live('6×');
+    assert.equal(await t.focused(),'6× speed');
+    // Changing it while paused waits for Resume.
+    await t.toggle.click(); await dial.click(); await t.status('Swim paused',500);
+    await t.toggle.click(); await t.live('12×');
+    assert.equal((await t.stats()).decisionJumps,0);
+  },
+  // Only offer what the device can keep up with, and never pass the choice.
+  async speedLimits(t) {
+    const dial=t.page.locator('.swim-speed');
+    await t.worker(fake('1.5')); await t.open(); await t.live('4×');
+    for(const next of [1,3,4]){await dial.tap(); await t.live(next+'×');}
+    await t.worker(fake('.3')); await t.open(); await t.live('12×');
+    await dial.tap(); await t.live('1×');
+    await t.page.waitForTimeout(12000); await t.live('1×');
+    await t.worker(fake('i<=11?5:12')); await t.open(); await t.live('1×');
+    assert(await dial.isDisabled());
+  },
   // Big screens start with a sharper picture. It goes first, before the rate.
   async sharpFirst(t) {
     const longest=()=>t.page.evaluate(()=>{const c=document.querySelector('.image-mat canvas');return Math.max(c.width,c.height);});
@@ -298,7 +325,7 @@ for(const api of ['WebAssembly','Worker','IntersectionObserver','ResizeObserver'
     await t.idleStill('this browser can’t run the swim',0);
   };
 async function run(browser,name) {
-  const context=await browser.newContext(name==='sharpFirst'?{viewport:{width:1440,height:900}}:{viewport:{width:412,height:915},hasTouch:true,isMobile:true});
+  const context=await browser.newContext(['sharpFirst','calmDesktop'].includes(name)?{viewport:{width:1440,height:900}}:{viewport:{width:412,height:915},hasTouch:true,isMobile:true});
   const page=await context.newPage(), requests=[], errors=[];
   page.setDefaultTimeout(9000);
   page.on('request',r=>requests.push(new URL(r.url()).pathname));
@@ -344,7 +371,7 @@ async function run(browser,name) {
     async still(why,buttons=1) {
       await t.status(still+why);
       assert.equal(await area.locator('canvas').count(),0);
-      assert.equal(await page.locator('.swim-zoom,.engine').count(),0);
+      assert.equal(await page.locator('.swim-zoom,.swim-speed,.engine').count(),0);
       assert.equal(await area.getByRole('button').count(),buttons);
       if(buttons) {
         const box=await t.play.boundingBox();
@@ -362,7 +389,7 @@ async function run(browser,name) {
     async live(speed='') {
       await page.waitForFunction(x=>{
         const text=document.querySelector('.swim-status').textContent;
-        return /^Live · (1|2|4|8|12)× speed$/.test(text) && (!x||text==='Live · '+x+' speed') &&
+        return /^Live · (1|2|3|4|6|8|12)× speed$/.test(text) && (!x||text==='Live · '+x+' speed') &&
           !!document.querySelector('.image-mat canvas');
       },speed);
       assert.equal(await toggle.textContent(),'Pause swim');
@@ -372,7 +399,7 @@ async function run(browser,name) {
         assert(box.width>=44 && box.height>=44);
         assert(await b.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}));
       }
-      assert.equal(await area.getByRole('button').count(),4);
+      assert.equal(await area.getByRole('button').count(),5);
     }
   };
   try {
