@@ -12,13 +12,14 @@ function godotView(canvas) {
   const caption=canvas.ownerDocument.querySelector('.hero-figure figcaption');
   const note=caption.querySelector('.swim-status');
   const guide=caption.querySelector('.watch-guide');
-  let frame, bridge, timer, failure=null, paused=false, speed=8;
+  let frame, bridge, timer, failure=null, paused=false, speed=8, tooFast=0;
   control.type='button';
   control.className='engine';
   function update() {
     const ready=frame?.classList.contains('ready');
     const status=ready?'Godot':frame?'Loading Godot…':'Live';
-    const text=paused?'Swim paused':status+' · '+speed+'× speed';
+    // Say why a picked speed didn't stick. The button shows the speed in use.
+    const text=paused?'Swim paused':tooFast && (ready || !frame)?tooFast+'× is too fast':status+' · '+speed+'× speed';
     // A repeated caption would be announced again.
     if(note.textContent!==text)note.textContent=text;
     control.textContent=ready?'Lightweight view':frame?'Cancel loading':failure?'Retry · 44 MB':'Godot view · 44 MB';
@@ -73,7 +74,7 @@ function godotView(canvas) {
       }
       return true;
     },
-    speed(value){speed=value;update()},
+    speed(value,wanted){speed=value;tooFast=wanted;update()},
     // Keep the same worker, route and zoom if only the 3D renderer is too costly.
     dropEngine(){
       if(!frame)return false;

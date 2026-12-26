@@ -120,15 +120,15 @@ const cases={
     assert.equal(s.frameMs,60);
     assert(gaps[50]>=55 && gaps[50]<=100,'median gap '+gaps[50]);
   },
-  // Desktop starts at 3× however fast it is. The button steps through the speeds.
+  // Desktop starts at 2× however fast it is. The button steps through the speeds.
   async calmDesktop(t) {
     const dial=t.page.locator('.swim-speed');
-    await t.worker(fake('.3')); await t.open('','?test=desktop'); await t.live('3×');
+    await t.worker(fake('.3')); await t.open('','?test=desktop'); await t.live('2×');
     const begun=await t.stats(), at=Date.now();
     await t.page.waitForTimeout(4000);
     const rate=((await t.stats()).ticks-begun.ticks)*80/(Date.now()-at);
-    assert(rate>2.6 && rate<3.4,'measured '+rate);
-    for(const next of [6,12,1,3]){await dial.click(); await t.live(next+'×');assert.equal(await dial.innerText(),next+'× speed');}
+    assert(rate>1.7 && rate<2.3,'measured '+rate);
+    for(const next of [3,6,12,1,2,3]){await dial.click(); await t.live(next+'×');assert.equal(await dial.innerText(),next+'× speed');}
     await dial.focus(); await t.page.keyboard.press('Enter'); await t.live('6×');
     assert.equal(await t.focused(),'6× speed');
     // Changing it while paused waits for Resume.
@@ -136,16 +136,40 @@ const cases={
     await t.toggle.click(); await t.live('12×');
     assert.equal((await t.stats()).decisionJumps,0);
   },
-  // Only offer what the device can keep up with, and never pass the choice.
+  // A tablet is a larger screen too.
+  async calmTablet(t) {
+    await t.worker(fake('.3')); await t.open(); await t.live('2×');
+    await t.page.locator('.swim-speed').tap(); await t.live('3×');
+  },
+  // A pick is a real try. One that is too fast eases back and says so.
   async speedLimits(t) {
     const dial=t.page.locator('.swim-speed');
-    await t.worker(fake('1.5')); await t.open(); await t.live('3×');
-    for(const next of [4,1,3]){await dial.tap(); await t.live(next+'×');}
-    await t.worker(fake('.3')); await t.open(); await t.top(12);
+    await t.worker(fake('5')); await t.open(); await t.top();
+    await t.slower(12,8);
+    for(const next of [1,3]){await dial.tap(); await t.live(next+'×');}
+    // Never speed up past the pick.
+    await t.worker(fake('.3')); await t.open(); await t.top();
     await dial.tap(); await t.live('1×');
     await t.page.waitForTimeout(12000); await t.live('1×');
-    await t.worker(fake('i<=11?5:12')); await t.open(); await t.live('1×');
-    assert(await dial.isDisabled());
+  },
+  // Phones run steps slowly while there is little to do. A slow pick must not
+  // look like a slow phone, or there would be no way back up.
+  async idlePhone(t) {
+    const dial=t.page.locator('.swim-speed');
+    await t.worker(fake('(()=>{const now=performance.now(),gap=now-(self.last||0);self.last=now;return gap>60?12:6;})()'));
+    await t.open(); await t.live('3×');
+    for(const next of [6,12]){await dial.tap(); await t.live(next+'×');}
+    await t.slower(12,8); await dial.tap(); await t.live('1×');
+    await t.page.waitForTimeout(6000); await t.live('1×');
+    assert(await dial.isEnabled());
+    await dial.tap(); await t.live('3×');
+    await t.page.waitForTimeout(6000); await t.live('3×');
+  },
+  // Screen readers and scripts scroll controls into view. The picture must stay put.
+  async staysPut(t) {
+    await t.worker(fake('.3')); await t.open(); await t.live();
+    for(const block of ['start','center','end'])
+      assert.equal(await t.page.evaluate(b=>{document.querySelector('.swim-speed').scrollIntoView({block:b,behavior:'instant'});return document.querySelector('.image-mat').scrollTop;},block),0);
   },
   // Big screens start with a sharper picture. It goes first, before the rate.
   async sharpFirst(t) {
@@ -230,11 +254,11 @@ const cases={
   // step, one late reply and a burst of late frames must all keep swimming at
   // the same speed and the full frame rate.
   async briefTrouble(t) {
-    await t.worker(fake('i<=11?30:i===150?400:.5')); await t.open('','?test=phone'); await t.top(12);
+    await t.worker(fake('i<=11?30:i===150?400:.5')); await t.open('','?test=phone'); await t.top();
     await t.page.waitForTimeout(3000); await t.live('12×');
     assert((await t.stats()).cost.includes(400));
     await t.worker(spend('.5','i===150?1200:0'));
-    await t.open('','?test=phone'); await t.top(12); await t.page.waitForTimeout(4000); await t.live('12×');
+    await t.open('','?test=phone'); await t.top(); await t.page.waitForTimeout(4000); await t.live('12×');
     assert((await t.stats()).roundTrip.some(x=>x>=1200));
     await t.page.evaluate(()=>{const begun=performance.now();
       const id=setInterval(()=>{const now=performance.now();if(now-begun>1500)clearInterval(id);
@@ -283,30 +307,30 @@ const cases={
     await t.live();
   },
   async limits(t) {
-    for(const [cost,speed] of [[.59,12],[.61,8],[1,8],[2,4],[4,2],[6.42,2],[8,2],[8.1,0],['(i===4?30:.5)',12]]) {
+    for(const [cost,speed] of [[.5,3],[2,3],[6.42,3],[8,3],[8.1,0],['(i===4?30:.5)',3]]) {
       await t.worker(fake(cost)); await t.open();
-      if(speed)await t.top(speed); else await t.still('too slow on this device');
+      if(speed)await t.live(speed+'×'); else await t.still('too slow on this device');
     }
   },
   // Reported milliseconds only. The first very slow step is ignored. After a
   // 5 ms probe the second gives exactly 0.9*5+0.1*105 = 15. Hold the boundary,
   // then cross it: about two seconds at 15, then five more before the stop.
   async automaticFloor(t) {
-    await t.worker(fake('i<=11?5:i<=13?105:i<=40?15:15.1'));
+    await t.worker(fake('i<=11?5:i<=13?105:i<=140?15:15.1'));
     await t.open(); await t.live('1×');
     await t.page.waitForTimeout(6000); await t.live('1×');
     await t.stops(3500);
   },
-  // Start at 2×, then reproduce the repeated ~12 ms steps seen on the Pixel.
+  // Start at 3×, then reproduce the repeated ~12 ms steps seen on the Pixel.
   // A late worker error must still stop the swim and preserve its own reason.
   async floorTransition(t) {
-    await t.worker(fake('i<=30?3:i<=130?12:-1'));
-    await t.open(); await t.live('2×');
+    await t.worker(fake('i<=80?3:i<=190?12:-1'));
+    await t.open(); await t.live('3×');
     await t.live('1×'); await t.page.waitForTimeout(6000); await t.live('1×');
     await t.still('the swim stopped');
   },
   async stopped(t) {
-    await t.worker(fake('i>150?-1:.3')); await t.open(); await t.top(12);
+    await t.worker(fake('i>150?-1:.3')); await t.open(); await t.top();
     await t.page.locator('.swim-zoom button').nth(2).focus();
     await t.still('the swim stopped');
     assert.equal(await t.focused(),'Play swim');
@@ -316,16 +340,16 @@ const cases={
     await t.page.emulateMedia({reducedMotion:'reduce'});
     await t.still('reduced motion is on');
   },
-  // 3 ms steps, then fast ones: back to the calm start after ten calm seconds, not before.
+  // Slow steps, then fast ones: back up one level after ten calm seconds, not before.
   async recovery(t) {
-    await t.worker(fake('i<40?3:.3')); await t.open(); await t.live('2×');
+    await t.worker(fake('i<=11?8:i<150?11:.3')); await t.open(); await t.live('3×'); await t.live('1×');
     const begun=Date.now();
-    await t.status('Live · 3× speed',25000);
+    await t.status('Live · 2× speed',30000);
     assert(Date.now()-begun>9000);
   },
   async fastestRecovery(t) {
-    await t.worker(fake('i<150?.3:i<250?.9:.3')); await t.open(); await t.top(12);
-    await t.status('Live · 8× speed',9000);
+    await t.worker(fake('i<150?.3:i<250?6:.3')); await t.open(); await t.top();
+    await t.slower(12,8);
     await t.status('Live · 12× speed',30000);
   },
   // Costs that wander across a limit must not make the pace jump about.
@@ -345,7 +369,7 @@ for(const api of ['WebAssembly','Worker','IntersectionObserver','ResizeObserver'
     await t.idleStill('this browser can’t run the swim',0);
   };
 async function run(browser,name) {
-  const context=await browser.newContext(['sharpFirst','calmDesktop'].includes(name)?{viewport:{width:1440,height:900}}:{viewport:{width:412,height:915},hasTouch:true,isMobile:true});
+  const context=await browser.newContext(name==='calmTablet'?{viewport:{width:820,height:1180},hasTouch:true,isMobile:true}:['sharpFirst','calmDesktop'].includes(name)?{viewport:{width:1440,height:900}}:{viewport:{width:412,height:915},hasTouch:true,isMobile:true});
   const page=await context.newPage(), requests=[], errors=[];
   page.setDefaultTimeout(9000);
   page.on('request',r=>requests.push(new URL(r.url()).pathname));
@@ -381,10 +405,15 @@ async function run(browser,name) {
         return draw.apply(this,a);
       };
     },ms),
-    // Start calm, then step up to the fastest speed this device can keep up with.
-    async top(speed) {
-      await t.live(Math.min(speed,3)+'×');
-      for(const next of [...[6].filter(s=>s<speed),speed])if(speed>3){await page.locator('.swim-speed').tap(); await t.live(next+'×');}
+    // A pick that was too fast: the caption says so and the button shows the speed in use.
+    async slower(from,to) {
+      await t.status(from+'× is too fast',9000);
+      assert.equal((await page.locator('.swim-speed').innerText()).replace(/\D/g,''),String(to));
+    },
+    // Start calm, then step up to the fastest speed.
+    async top() {
+      await t.live('3×');
+      for(const next of [6,12]){await page.locator('.swim-speed').tap(); await t.live(next+'×');}
     },
     // Too slow, and within the time allowed.
     async stops(timeout) {

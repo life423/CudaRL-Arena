@@ -43,13 +43,15 @@ const initialZoom=touch?3:2;
 // Draw sharply on big screens. Drop to the lighter size before halving the rate.
 const light=840;
 let sharp=touch?light:1280;
-// The real tail beats about once a second. Start at a calm 3×.
+// The real tail beats about once a second. Start calm: 3× on a phone, and 2× on
+// a larger screen, where the same swim covers more of it.
+const calmSpeed=touch && Math.min(screen.width,screen.height)<600?3:2;
 // The visitor can change this limit; a slow device may stay below it.
-let limit=3;
+let limit=calmSpeed;
 let speed=limit, clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
-// Keep the 8 ms automatic startup gate. A 2× start at its upper edge costs
-// about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
+// Keep the 8 ms automatic startup gate. A 3× start at its upper edge costs
+// 30% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
 // Keep the 1× floor and the separate 20/25 ms limits for explicit Play.
 const automaticFloorMs=15;
 // One slow moment is not a slow device. Late frames must add up to three
@@ -65,7 +67,11 @@ const spikeMs=50, spikeEvery=10000, spikeCap=150;
 const fullAfterMs=20000;
 let frameMs=30, over=0, probes=0, measured=false, began=0;
 let spiked=-spikeEvery, smooth=0, fullAfter=fullAfterMs;
-const able=cost=>cost>(chosen?20:8)?0:cost>8?1:cost>2?2:cost>1?4:cost>.6?8:12;
+// The visitor picked this speed, so it may use up to half a core.
+let picked=false, tried=0;
+// A phone runs each step slowly until it has real work, so let a start or pick settle.
+const settleMs=2500;
+const able=cost=>cost>(chosen?20:8)?0:picked?[12,8,6,4,3,2].find(s=>s*cost<=40):cost>8?1:cost>2?3:cost>1?4:cost>.6?8:12;
 const pace=cost=>Math.min(able(cost),limit);
 const onscreen=()=>visible && !document.hidden && !drawer?.open && !paused && !failed;
 function say(text) {
@@ -149,6 +155,7 @@ function receive({data}) {
         return fallback('slow','probe budget');
       }
       measured=true;
+      tried=performance.now();
       clock=stats.ticks;
     }
   } else if(measured) {
@@ -168,21 +175,21 @@ function receive({data}) {
     }
     // Slow down at once. Speed up one level only after a long spell with room
     // to spare, and wait twice as long after every slowdown.
-    if(next<speed){
+    if(next<speed && at-tried>=settleMs){
       hold*=2;
       setSpeed(next);
     } else if(pace(rolling*1.25)>speed){
       calm+=poses.length*stepMs/speed;
       if(calm>=hold){
-        setSpeed(Math.min(speed*2,limit));
+        setSpeed(Math.min(speed*2,pace(rolling*1.25)));
       }
     } else calm=0;
   }
 }
 function setSpeed(value) {
   speed=value; calm=0;
-  draw.speed(speed);
-  dial.show(speed,able(rolling));
+  draw.speed(speed,picked && speed<limit?limit:0);
+  dial.show(speed);
 }
 function paint() {
   const at=Math.max(0,history.length-1-(stats.ticks-shown));
@@ -216,7 +223,13 @@ function animate(now) {
     button.textContent='Pause swim';
     button.removeAttribute('aria-disabled');
     if(!button.isConnected)mat.append(button);
-    dial=speedControl(mat,value=>{limit=value;setSpeed(Math.min(value,Math.max(1,able(rolling))));});
+    dial=speedControl(mat,()=>{
+      const steps=calmSpeed===2?[1,2,3,6,12]:[1,3,6,12];
+      // After a speed that was too fast here, go back to the slowest.
+      limit=(picked && speed<limit?0:steps.find(s=>s>(picked?limit:speed)))||1;
+      picked=chosen=true; tried=performance.now();
+      setSpeed(limit);
+    });
     setSpeed(speed);
     removeZoom=zoomControls(mat,value=>{zoom=value;if(draw)paint()},initialZoom);
   }
