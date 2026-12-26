@@ -64,12 +64,12 @@ const cases={
     await t.play.tap(); await t.live('1×');
   },
   // Around 9 ms a step. One start-up reading within 8 ms is enough to begin at
-  // 2×, and 9.5 ms steps then keep swimming with frames on time, for about a
-  // quarter of one core. Without such a reading the picture stays still.
+  // 3×, and 9.5 ms steps then keep swimming with frames on time, for over a
+  // third of one core. Without such a reading the picture stays still.
   async borderline(t) {
     const cost='i<=21?8.9:i<=31?6.7:9.5';
-    await t.worker(spend(cost,cost)); await t.open('','?test=phone'); await t.live('2×');
-    await t.page.waitForTimeout(6000); await t.live('2×');
+    await t.worker(spend(cost,cost)); await t.open('','?test=phone'); await t.live('3×');
+    await t.page.waitForTimeout(6000); await t.live('3×');
     const s=await t.stats(), gaps=s.intervals.slice().sort((a,b)=>a-b);
     assert.equal(s.reason,undefined); assert.equal(s.frameMs,30);
     assert(gaps[gaps.length>>1]<=50,'median gap '+gaps[gaps.length>>1]);
