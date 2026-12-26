@@ -246,10 +246,18 @@ const cases={
     await t.live('12×');
   },
   async download(t) {
-    await t.page.route('**/swim.wasm',r=>r.abort()); await t.open();
+    await t.page.route('**/swim.wasm*',r=>r.abort()); await t.open();
     await t.still('the swim couldn’t load');
-    await t.page.unroute('**/swim.wasm');
+    await t.page.unroute('**/swim.wasm*');
     await t.play.tap(); await t.live();
+  },
+  // Without the zipped copy, or with a damaged one, the plain file still works.
+  async plainFile(t) {
+    let plain=0;
+    await t.page.route('**/swim.wasm',r=>{plain++;return r.continue();});
+    await t.page.route('**/swim.wasm.gz',r=>r.fulfill({status:404})); await t.open(); await t.live();
+    await t.page.route('**/swim.wasm.gz',r=>r.fulfill({body:'not zipped'})); await t.open(); await t.live();
+    assert.equal(plain,2);
   },
   async module(t) {
     await t.page.route('**/scene.js',r=>r.abort()); await t.open();
@@ -258,7 +266,7 @@ const cases={
     await t.play.tap(); await t.live();
   },
   async late(t) {
-    await t.page.route('**/swim.wasm',async r=>{await new Promise(f=>setTimeout(f,5000));await r.continue();});
+    await t.page.route('**/swim.wasm*',async r=>{await new Promise(f=>setTimeout(f,5000));await r.continue();});
     await t.open();
     await t.status('Loading the swim…',600);
     await t.live();

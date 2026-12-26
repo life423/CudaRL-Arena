@@ -97,11 +97,14 @@ export async function createScene(canvas) {
   photo.src=asset('pond.webp');
   heads.src=asset('heads.webp');
   await Promise.all([photo.decode(),heads.decode()]);
-  // Brighten the pond once, to match the still picture. Browsers without filters keep it darker.
+  // Brighten the pond once, to match the still picture. Adding 45% of the picture to
+  // itself works in every browser; Safari has no canvas filters.
   const bed=document.createElement('canvas');
   bed.width=photo.naturalWidth;bed.height=photo.naturalHeight;
   const wash=bed.getContext('2d',{alpha:false});
-  wash.filter='brightness(1.45) saturate(1.1)';
+  wash.drawImage(photo,0,0);
+  wash.globalCompositeOperation='lighter';
+  wash.globalAlpha=.45;
   wash.drawImage(photo,0,0);
   const ctx=canvas.getContext('2d',{alpha:false});
   const godot=godotView(canvas);

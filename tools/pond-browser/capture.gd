@@ -42,5 +42,5 @@ func _ready() -> void:
 	await RenderingServer.frame_post_draw
 	var atlas := get_viewport().get_texture().get_image().get_region(Rect2i(148, 0, 960, 960))
 	atlas.resize(768, 768, Image.INTERPOLATE_LANCZOS)
-	assert(atlas.save_webp("res://heads.webp", true, 0.94) == OK)
+	assert(atlas.save_webp("res://heads.webp", true, 0.85) == OK)
 	get_tree().quit()

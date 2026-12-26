@@ -263,22 +263,29 @@ function resize() {
 async function start() {
   if(!onscreen() || worker)return;
   const run=attempt, stale=()=>run!==attempt || !onscreen() || worker;
+  // The swimmer and the pictures load side by side.
+  let current, broken=false;
   try {
+    current=new Worker(new URL('./worker.js',import.meta.url));
+    // Ignore anything still queued from a worker that was already replaced.
+    current.onerror=()=>{broken=true;if(worker===current)fallback('failed','worker failed');};
+    current.onmessage=e=>{if(worker===current)receive(e);};
     // Browsers can remember a failed module, so ask for a fresh one next time.
     const {createScene}=await import(sceneURL).catch(e=>{sceneURL='./scene.js?retry='+(attempt+1);throw e;});
-    if(stale())return;
+    if(stale())return current.terminate();
     resize();
     const scene=await createScene(canvas);
-    if(stale())return;
+    if(stale())return current.terminate();
     draw=scene;
-    const current=worker=new Worker(new URL('./worker.js',import.meta.url));
-    // Ignore anything still queued from a worker that was already replaced.
-    worker.onerror=()=>{if(worker===current)fallback('failed','worker failed');};
-    worker.onmessage=e=>{if(worker===current)receive(e);};
+    worker=current;
+    if(broken)return fallback('failed','worker failed');
     stats.state='probe';
     step(1);
     request=requestAnimationFrame(animate);
-  } catch(e) {if(run===attempt)fallback('failed',String(e))}
+  } catch(e) {
+    current?.terminate();
+    if(run===attempt)fallback('failed',String(e));
+  }
 }
 function visibility() {
   cancelAnimationFrame(request); clearTimeout(idle);
@@ -325,6 +332,7 @@ if(mode!=='still' && !supported) {
     drawer?.addEventListener('toggle',visibility);
     reduced.addEventListener('change',()=>{if(reduced.matches)fallback('reduced','reduced motion');});
   };
-  if(document.readyState==='complete')ready();
-  else window.addEventListener('load',ready,{once:true});
+  // The still picture comes first. Nothing else on the page holds up the swim.
+  if(photo.complete)ready();
+  else for(const event of ['load','error'])photo.addEventListener(event,ready,{once:true});
 }
