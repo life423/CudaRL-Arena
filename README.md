@@ -127,10 +127,10 @@ The released tadpole can’t dive for food. These results come from test version
 
 ### Why it tips over when it dives
 
-Pitching its nose up or down while it turns rolls its body, and nothing in the simulation rolls it back by itself. If it tilts more than 40°, the swim ends.
+Pitching its nose up or down while it turns tends to roll its body. The water doesn’t roll it back, so the tadpole has to swim itself level again. If it tilts more than 40°, the swim ends.
 
 - **When it happens.** In 870 test hours, 42% of the tip-overs came in just 6% of the time: within about 5 seconds of asking for a new depth, with its nose more than 90° away from where it wanted to go.
-- **What made a difference.** Blocking the turns that led that far from its nose cut tip-overs from 137 to 47. That was only a test. I want it to learn this, not follow a rule.
+- **What made a difference.** Blocking the turns that led that far from its nose cut tip-overs from 137 to 47, in a test with two tadpoles. That was only a test. I want it to learn this, not follow a rule.
 - **Still open.** Practice makes it worse. Trained tadpoles spend more time with the nose far from where they want to go. I haven’t found training that fixes this without costing it food or bank safety.
 
 ## Run the app
