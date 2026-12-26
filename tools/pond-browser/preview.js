@@ -43,10 +43,10 @@ const initialZoom=touch?3:2;
 // Draw sharply on big screens. Drop to the lighter size before halving the rate.
 const light=840;
 let sharp=touch?light:1280;
-// The real tail beats about once a second. A big picture starts at a calm 3×.
+// The real tail beats about once a second. Start at a calm 3×.
 // The visitor can change this limit; a slow device may stay below it.
-let limit=touch?12:3;
-let speed=Math.min(8,limit), clock=0, wall=0, shown=0, zoom=initialZoom;
+let limit=3;
+let speed=limit, clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Keep the 8 ms automatic startup gate. A 2× start at its upper edge costs
 // about 20% of one core in the worker. At 12×, 0.6 ms per step costs 9%.
@@ -96,7 +96,7 @@ function play() {
   chosen=true; failed=paused=busy=false;
   probe.length=history.length=0;
   stats.ticks=stats.substeps=0;
-  rolling=slow=stuck=clock=wall=shown=calm=over=probes=began=smooth=0; measured=false; spiked=-spikeEvery; fullAfter=fullAfterMs; frameMs=30; lastFrame=0; speed=Math.min(8,limit); zoom=initialZoom; hold=10000;
+  rolling=slow=stuck=clock=wall=shown=calm=over=probes=began=smooth=0; measured=false; spiked=-spikeEvery; fullAfter=fullAfterMs; frameMs=30; lastFrame=0; speed=limit; zoom=initialZoom; hold=10000;
   button.textContent='Loading…';
   button.setAttribute('aria-disabled','true');
   mat.scrollIntoView({block:'nearest'});
