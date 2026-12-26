@@ -36,9 +36,12 @@ let lastFrame, lastRequest, busy=false, failed=false;
 let rolling=0, slow=0, stuck=0;
 const probe=[], history=[];
 const stepMs=80;
-// Frame the swimmer closely on touch-first screens, including landscape.
+// Start close enough to see the tail bend, and closer on touch-first screens.
 // Choose once so a resize never changes the visitor's camera setting.
-const initialZoom=matchMedia('(pointer: coarse) and (hover: none)').matches?3:1;
+const initialZoom=matchMedia('(pointer: coarse) and (hover: none)').matches?3:2;
+// Draw sharply on big screens. Drop to the lighter size before halving the rate.
+const light=840;
+let sharp=initialZoom===2?1280:light;
 let speed=8, clock=0, wall=0, shown=0, zoom=initialZoom;
 let chosen=false, attempt=0, sceneURL='./scene.js', calm=0, hold=10000;
 // Keep the 8 ms automatic startup gate. A 2× start at its upper edge costs
@@ -220,8 +223,9 @@ function animate(now) {
   if(slow>=slowFrameMs || stuck>=6) {
     const dropped=draw.dropEngine();
     // Draw the same swim half as often before giving up on it.
-    const eased=!dropped && stuck<6 && frameMs===30;
-    if(eased)frameMs=60;
+    const eased=!dropped && stuck<6 && (sharp>light || frameMs===30);
+    if(eased && sharp>light){sharp=light;resize();}
+    else if(eased)frameMs=60;
     if(!dropped && !eased && (!chosen || stuck>=6))return fallback('slow','frame budget');
     slow=smooth=0;
     if(dropped)stuck=0;
@@ -241,7 +245,7 @@ function animate(now) {
 }
 function resize() {
   if(failed || !mat.clientWidth || !mat.clientHeight)return;
-  const ratio=Math.min(1.75,840/Math.max(mat.clientWidth,mat.clientHeight));
+  const ratio=Math.min(1.75,sharp/Math.max(mat.clientWidth,mat.clientHeight));
   canvas.width=Math.round(mat.clientWidth*ratio);
   canvas.height=Math.round(mat.clientHeight*ratio);
   if(draw && canvas.isConnected)paint();

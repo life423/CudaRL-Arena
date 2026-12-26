@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173e36">
-  <meta name="description" content="Watch a trained tadpole swim in your browser. Feed it in Swim &amp; Feed for Windows and watch it learn to chase pellets on your NVIDIA GPU.">
-  <meta property="og:title" content="Tadpole Pond — a little world that learns">
-  <meta property="og:description" content="Watch the swimming demo in your browser. Teach the tadpole to chase food in the Windows app.">
+  <meta name="description" content="A simulated tadpole that learned to explore its pond. Physics, neural networks and training written from scratch in C++ and CUDA by Andrew Clark. Watch it swim in your browser.">
+  <meta property="og:title" content="Tadpole Pond — reinforcement learning from scratch in C++ and CUDA">
+  <meta property="og:description" content="A tadpole that learned to explore its pond, with no Python or PyTorch. Watch it swim in your browser.">
+  <meta property="og:image" content="https://cudarl.drewclark.io/assets/share-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <title>Tadpole Pond — a little world that learns</title>
+  <title>Tadpole Pond — reinforcement learning in C++ and CUDA</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
   <link rel="stylesheet" href="styles.css">
   <link rel="canonical" href="https://cudarl.drewclark.io/">
@@ -41,55 +45,58 @@
     </dialog>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="little-line"></span> A little world that learns</p>
-        <h1 id="hero-title">Give it a little food.<br>See what it <em>learns.</em></h1>
-        <p class="intro">A trained neural network guides this tadpole around the pond. Drop a pellet in the Windows app and watch it learn to chase food.</p>
-        <a class="button primary download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.2.0-preview.1/TadpolePondSetup.exe" aria-describedby="available-version"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download for Windows</a>
-        <p class="download-note" id="available-version">Windows x64 &middot; 26.9 MB &middot; Unsigned installer<br>Live learning needs a compatible NVIDIA GPU.</p>
+        <p class="eyebrow">Reinforcement learning, built from scratch</p>
+        <h1 id="hero-title">A tadpole that <em>learned</em> to explore its pond.</h1>
+        <p class="intro">I wrote the physics, the neural networks and the training in C++ and CUDA, with no Python or PyTorch.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="case-study.html">Read the case study</a>
+          <a class="button outline download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.2.0-preview.1/TadpolePondSetup.exe" aria-describedby="available-version"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download for Windows</a>
+        </div>
+        <p class="download-note" id="available-version">Windows x64 &middot; 26.9 MB &middot; Live learning needs an NVIDIA GPU</p>
       </div>
       <figure class="hero-figure">
         <div class="image-mat"><img src="assets/pond.png" width="1060" height="900" alt="A mint-green tadpole swimming among gold pellets in Feed mode." fetchpriority="high"></div>
-        <figcaption><span class="figure-label">01 / IN THE POND</span><span class="swim-status">Swim &amp; Feed · Captured in the Windows app</span></figcaption>
+        <figcaption><span class="swim-status">Swim &amp; Feed · Captured in the Windows app</span></figcaption>
       </figure>
-    </section>
-    <section class="turn-story wrap" aria-labelledby="turn-title">
-      <div class="turn-copy">
-        <h2 id="turn-title">Behind a single turn.</h2>
-        <p>Every 0.8 seconds of pond time, one network uses 92 inputs to choose a heading and speed. It senses the bank and remembers where it’s been. A second network adjusts the tail beat. Water resistance turns the body.</p>
-      </div>
-      <div class="training-scale">
-        <p><strong>1.99 billion</strong> physics steps in one stage of training.</p>
-        <p>It ran 1,024 simulated ponds in parallel, on a learning system Andrew Clark wrote from scratch in C++ and CUDA.</p>
+      <dl class="numbers">
+        <div><dt>1,024 ponds</dt><dd>practicing at once, on one RTX 5070</dd></div>
+        <div><dt>1.99 billion</dt><dd>physics steps in the last stage of training</dd></div>
+        <div><dt>93%</dt><dd>of the water it fits in explored, on average, in test swims of up to a day</dd></div>
+        <div><dt>315 KB</dt><dd>for the trained swimmer in this page</dd></div>
+      </dl>
       </div>
     </section>
-    <section class="experience wrap section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading"><h2 id="experience-title">Small interactions.<br>Something worth watching.</h2></div>
+    <section class="wrap section" aria-labelledby="built-title">
+      <div class="section-heading"><h2 id="built-title">What I built</h2></div>
       <div class="steps">
-        <article><span class="step-number">01</span><div><h3>Drop a little food.</h3><p>In the Windows app, choose Feed and click the water. Each pellet sinks to its own depth. Try dropping one close to the tadpole, then another just behind it.</p></div></article>
-        <article><span class="step-number">02</span><div><h3>Watch it choose.</h3><p>Switch to Swim to see the pond from above. The bars show which way the swimmer is likely to turn. Watch how they shift as it nears the bank.</p></div></article>
-        <article><span class="step-number">03</span><div><h3>Let it practice.</h3><p>In Feed, your GPU runs 256 practice ponds. Open the Practice graph. Each dot marks a round of learning. Compare how often the tadpole eats with how long it takes to reach food.</p></div></article>
+        <article><h3>A body that swims</h3><p>The tail bends in six segments and moves only by pushing on the water. There are 640 physics steps between one choice and the next.</p><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/src/physics/flexible_tail.h"><svg class="code-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Tail physics on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></article>
+        <article><h3>A brain that learns</h3><p>The networks, their gradients, the PPO training and the CUDA kernels underneath are my own code. Simulation and learning share one graphics card.</p><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tools/pond-whole-pond/train.cu"><svg class="code-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>Training code on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></article>
+        <article><h3>Tests that catch mistakes</h3><p>Gradients are checked against CPU versions. The released swimmer went through 32 test swims, each up to a simulated day long.</p><a class="code-link" target="_blank" rel="noopener noreferrer" href="https://github.com/life423/CudaRL-Arena/blob/68daf4e82afda17c396e5f7aa65afa656b1225b7/tests/test_ppo.cpp"><svg class="code-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg><span>PPO tests on GitHub<span class="out" aria-hidden="true">↗</span></span><span class="sr"> (opens in a new tab)</span></a></article>
       </div>
     </section>
     <section class="more" aria-labelledby="more-title">
       <div class="wrap">
         <h2 id="more-title">There’s more under the surface.</h2>
         <div class="more-grid">
-          <a href="case-study.html"><img loading="lazy" width="360" height="252" src="assets/open-hour.svg" alt=""><h3>Case study</h3><p>The tail that stopped beating, the perfect score I turned down and the tadpole that ignored its dinner. How this was built, dead ends included.</p><span class="more-link">Read the story</span></a>
+          <a href="case-study.html"><img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt=""><h3>The tail that stopped beating</h3><p>And the perfect score I turned down, and the tadpole that ignored its dinner. How this was built, dead ends included.</p><span class="more-link">Read the case study</span></a>
           <a href="how-it-learns.html"><img loading="lazy" width="784" height="560" src="assets/learn-ponds-tall.svg" alt=""><h3>How it learns</h3><p>Follow one choice from the tail to the score, then into 256 practice ponds and back to the tadpole on your screen.</p><span class="more-link">Follow the loop</span></a>
-          <a href="ai.html"><img loading="lazy" width="360" height="216" src="assets/stroke.svg" alt=""><h3>The AI</h3><p>The networks, the body and the measured results, with its limits and the code behind it.</p><span class="more-link">Look inside</span></a>
+          <a href="ai.html"><img loading="lazy" width="360" height="252" src="assets/open-hour.svg" alt=""><h3>The AI</h3><p>The networks, the body and the measured results, with its limits and the code behind it.</p><span class="more-link">Look inside</span></a>
         </div>
       </div>
     </section>
     <section class="download-section wrap section" id="download" aria-labelledby="download-title">
-      <div class="download-copy"><h2 id="download-title">Tadpole Pond<br>for Windows.</h2><p>Live learning needs a CUDA-compatible NVIDIA GPU and driver. We tested an RTX 5070. The installer is unsigned, so Windows may show an unknown publisher warning.</p>
+      <img class="app-picture" loading="lazy" src="assets/pond.png" width="1060" height="900" alt="Feed mode in the Windows app, with the tadpole swimming among gold pellets.">
+      <div class="download-copy"><h2 id="download-title">Feed it, and it learns.</h2>
+        <p>In the Windows app, choose Feed and click the water. Your graphics card practices in 256 copies of the pond while you watch, and the tadpole can switch to the newly trained food network after each round. A new version can do worse, too.</p>
+        <p>Live learning needs a CUDA-compatible NVIDIA GPU. I’ve tested an RTX 5070. The installer is unsigned, so Windows may show an unknown publisher warning.</p>
         <!-- release-start -->
         <div class="release-details"><span class="release-version">Swim &amp; Feed &middot; v0.2.0-preview.1</span><span>Windows x64 &middot; 26.9 MB &middot; Unsigned preview</span></div>
         <a class="button primary download-link" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.2.0-preview.1/TadpolePondSetup.exe" aria-describedby="available-version"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download for Windows</a>
         <a class="checksum" href="https://github.com/life423/CudaRL-Arena/releases/download/v0.2.0-preview.1/SHA256SUMS.txt">SHA-256 checksum</a>
         <!-- release-end --></div>
-      <div class="getting-started"><h3>Start swimming</h3><ol><li><span>Install for your Windows account.</span>Run TadpolePondSetup.exe and open Tadpole Pond from the Start menu.</li><li><span>Watch it swim.</span>Press 1 to explore the pond.</li><li><span>Drop a pellet.</span>Press 2 for Feed and click open water.</li><li><span>Follow its progress.</span>Compare the live pond with practice on your GPU.</li></ol><p>Each launch starts fresh. To pick up where you left off, open Settings and choose <strong>Continue my creature</strong>.</p></div>
     </section>
     <section class="questions wrap" aria-labelledby="questions-title"><h2 id="questions-title">Swim &amp; Feed questions.</h2><div class="faq-list">
       <details id="gpu"><summary>Do I need an NVIDIA graphics card?</summary><p>Only live training uses CUDA. We tested an NVIDIA GeForce RTX 5070 with driver 621.01. With CUDA disabled on that PC, Swim still worked and the app reported that learning had stopped. We haven’t tested a PC without NVIDIA hardware.</p><p>The learner includes native CUDA code for compute capabilities 7.5, 8.0, 8.6, 8.9, 9.0 and 12.0. Those are build targets. Only the RTX 5070 was tested.</p></details>

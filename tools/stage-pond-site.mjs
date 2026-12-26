@@ -18,7 +18,7 @@ const sha256=createHash('sha256').update(binary).digest('hex');
 assert.equal(readFileSync(join(folder,'SHA256SUMS.txt'),'utf8').trim(),sha256+'  '+installer);
 if (old===version) assert.equal(sha256,releasedHash,'The installer for this version has changed');
 const mb=(binary.length/1e6).toFixed(1)+' MB';
-const note='Windows x64 &middot; '+mb+' &middot; Unsigned installer<br>Live learning needs a compatible NVIDIA GPU.';
+const note='Windows x64 &middot; '+mb+' &middot; Live learning needs an NVIDIA GPU';
 // Require the browser build at staging time. The picture is always the first paint.
 const wasm=readFileSync('build/pond-browser/swim.wasm');
 const functions=new Set(WebAssembly.Module.exports(new WebAssembly.Module(wasm)).map(x=>x.name));
