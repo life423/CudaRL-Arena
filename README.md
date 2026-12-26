@@ -85,6 +85,54 @@ This is one recorded session across all 256 practice ponds. Yours will differ, a
 
 **Learning to eat can add bank stops.** That network was then tested for 15 more rounds with learning switched off. It ate 164 pellets and stopped at the bank once. On the same test, the swimmer without a food network ate 40 and didn’t stop. An earlier version of the food learner stopped 13 times in a similar test.
 
+## Racing PyTorch
+
+I raced my learning code against PyTorch on two small tasks. I won one and lost one.
+
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/readme/race-phone.svg">
+  <img src="docs/readme/race.svg" width="100%" alt="Learning speed in million steps per second, learning included. Racing cars: my C++ and CUDA code 6.04, best-tuned PyTorch 4.28, everyday PyTorch 0.23. Balancing poles: my C++ and CUDA code 2.18, best-tuned PyTorch 2.51, everyday PyTorch 0.25.">
+</picture>
+</p>
+
+- **Same work.** Both sides had the same task, network sizes, batch sizes and number of updates. In the car race they also learned about equally well.
+- **Best against best.** I picked the fastest PyTorch version beforehand from separate speed runs. It was compiled, replayed CUDA graphs and used a beta version of Triton for Windows.
+- **Not the same preparation.** I sped up my car code for its race. My pole code ran unchanged. Before the speed-ups, my car code ran at 3.2 million steps per second, slower than the best PyTorch.
+- **What it doesn’t show.** These results are for two small tasks on one PC, not for PyTorch in general or for the tadpole.
+
+<sub>Measured December 23 and 24, 2026, on an RTX 5070 with driver 621.01, Windows 11 and PyTorch 2.16. Middle value of 12 timed blocks per version for cars and 10 runs for poles. The car race is the first of two planned. PyTorch was only used for these races, in a separate folder. The app and its training don’t use it.</sub>
+
+## How it was tested
+
+**How the math is checked.** The tests compare PPO gradients with finite differences, and compare GPU networks and advantage estimates with CPU versions. They also check that repeated GPU runs of the network code match bit for bit. Start with [`test_ppo.cpp`](tests/test_ppo.cpp) and [`test_mlp_gpu.cpp`](tests/test_mlp_gpu.cpp).
+
+**Breaking the bank check on purpose.** A swim is meant to stop before the tadpole’s body touches the bank, the bed or the surface. To test the code that decides this, I wrote a second checker that shares no code with it. Then I put in 63 mistakes, one at a time, some in the code and some in the tests themselves. **All 63 were caught by the checks I had predicted.**
+
+That took two tries. The first time, three mistakes made a different set of checks fail than I had predicted. I corrected two predictions, replaced the third mistake and ran all 63 again.
+
+This shows that the tests notice these 63 mistakes. It doesn’t prove that the tadpole can never touch the bank. Replaying its long recorded swims through the same checks is still to do. These tests aren’t in the repository yet.
+
+## What didn’t work
+
+The released tadpole can’t dive for food. These results come from test versions that can, and from a first try at learning without a graphics card. None of them are in the app.
+
+| What I tried | What happened |
+|:--|:--|
+| **Three new diving skills** | They tipped over 156, 174 and 186 times. The skill they were meant to replace tipped over 134 times in the same test. |
+| **Rewarding where its nose really points,** not where it asks to go | It tipped over half as often, 72 times instead of 143. But it ran into the safety stop at the bank, bed or surface 90 times instead of 62, and ate half as many of the pellets far above or below it. |
+| **Learning on the processor** | It ate about as well as on the graphics card, but failed the bank limits I set beforehand: 27 stops in practice (limit 15) and 7 in the test (limit 6). The graphics card had 13 and 4. Three tadpoles are too few to say whether it is really less safe. |
+
+<sub>Each diving result adds up four trained tadpoles over 435 simulated hours, with learning switched off.</sub>
+
+### Why it tips over when it dives
+
+Pitching its nose up or down while it turns tends to roll its body. The water doesn’t roll it back, so the tadpole has to swim itself level again. If it tilts more than 40°, the swim ends.
+
+- **When it happens.** In 870 test hours, 42% of the tip-overs came in just 6% of the time: within about 5 seconds of asking for a new depth, with its nose more than 90° away from where it wanted to go.
+- **What made a difference.** Blocking the turns that led that far from its nose cut tip-overs from 137 to 47, in a test with two tadpoles. That was only a test. I want it to learn this, not follow a rule.
+- **Still open.** Practice makes it worse. Trained tadpoles spend more time with the nose far from where they want to go. I haven’t found training that fixes this without costing it food or bank safety.
+
 ## Run the app
 
 1. Download **TadpolePondSetup.exe** from the [v0.2.0-preview.1 release](https://github.com/life423/CudaRL-Arena/releases/tag/v0.2.0-preview.1). It is 26.9 MB, for 64-bit Windows.
@@ -135,8 +183,6 @@ cmake --build build/pond-food --config Release --target food_live_train
 ```
 
 Rebuilding the full app also needs two saved training files that aren’t in this repository. The installer has everything.
-
-**How the math is checked.** The tests compare PPO gradients with finite differences, and compare GPU networks and advantage estimates with CPU versions. They also check that repeated GPU runs of the network code match bit for bit. Start with [`test_ppo.cpp`](tests/test_ppo.cpp) and [`test_mlp_gpu.cpp`](tests/test_mlp_gpu.cpp).
 
 ## Find your way around
 
