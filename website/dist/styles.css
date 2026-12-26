@@ -74,7 +74,8 @@ html:has(#nav-drawer[open]) { overflow:hidden }
 .site-header:has(+main>.hero) { background:linear-gradient(var(--dark),var(--deep)) }
 .hero { overflow:hidden; background:var(--deep); color:var(--paper) }
 .hero-inner { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1fr); gap:clamp(1.75rem,3vw,3rem) clamp(1.5rem,3vw,3rem); align-items:center; padding-block:clamp(1.25rem,2vw,2rem) clamp(2.25rem,3.5vw,3.5rem) }
-.eyebrow { margin:0 0 1.125rem; color:#a9cdb8; font-size:1rem; font-weight:600 }
+.eyebrow { margin:0 0 1.25rem; color:var(--muted); font-size:1rem; font-weight:600 }
+.hero .eyebrow { color:#a9cdb8 }
 .hero h1 em { color:var(--gold) }
 .intro { max-width:36ch; margin-bottom:1.75rem; color:#d5e2d8; font-size:var(--lead) }
 .hero-actions { display:flex; flex-wrap:wrap; gap:.75rem }
@@ -183,7 +184,8 @@ details[open]>summary::after { content:"−" }
   .hero-actions .button { flex:1 1 100% }
   .numbers { order:3; margin-top:2rem }
     .hero h1 { font-size:clamp(2.125rem,10vw,3.75rem); margin-bottom:.875rem }
-  .eyebrow { margin-bottom:.75rem; font-size:.9375rem }
+  .eyebrow { margin-bottom:1rem }
+  .hero .eyebrow { margin-bottom:.75rem; font-size:.9375rem }
   .intro { max-width:39ch; margin-bottom:.5rem }
   .steps { grid-template-columns:1fr; gap:1.75rem }
   .download-copy .button { width:100% }
