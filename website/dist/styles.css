@@ -175,14 +175,20 @@ details[open]>summary::after { content:"−" }
   .hero-inner,.download-section,.more-grid { grid-template-columns:minmax(0,1fr) }
   /* The pond comes right after the headline, inside the first screen. */
   .hero-inner { gap:0; padding-top:1.5rem }
+  /* The pond and its controls stay in the dark. What follows gets its own ground below a clear edge. */
+  .hero { background:var(--bar) }
+  .hero-inner { position:relative; z-index:0; grid-template-rows:repeat(4,auto) }
+  .hero-inner::before { content:''; position:absolute; z-index:-1; grid-area:1/1/5/2; inset:-1.5rem calc(var(--gutter)*-1) 0; border-bottom:1px solid #719187; background:var(--deep) }
   .hero-copy { display:contents }
   .hero-copy>* { order:2 }
   .hero .eyebrow,.hero h1,.hero .intro { order:0 }
   .hero-figure { order:1; margin:0 calc(var(--gutter)*-1) }
-  .hero-figure figcaption { padding-inline:var(--gutter) }
-  .hero-actions { margin-top:1.25rem }
+  .hero-figure figcaption { padding-inline:var(--gutter); padding-bottom:1.5rem }
+  .hero-actions { margin-top:2rem }
   .hero-actions .button { flex:1 1 100% }
-  .numbers { order:3; margin-top:2rem }
+  .hero .outline:not(:hover) { border-color:#b2d6bc }
+  .download-note { color:#c3d3c9 }
+  .numbers { order:3; margin-top:2rem; border-top-color:#719187 }
     .hero h1 { font-size:clamp(2.125rem,10vw,3.75rem); margin-bottom:.875rem }
   .eyebrow { margin-bottom:1rem }
   .hero .eyebrow { margin-bottom:.75rem; font-size:.9375rem }
